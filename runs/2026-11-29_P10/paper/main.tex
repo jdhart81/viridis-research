@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,
+  literate={∑}{{$\sum$}}1 {∈}{{$\in$}}1 {ℝ}{{$\mathbb{R}$}}1 {∀}{{$\forall$}}1
+           {∃}{{$\exists$}}1 {≤}{{$\le$}}1 {→}{{$\to$}}1 {∧}{{$\wedge$}}1 {ι}{{$\iota$}}1
+           {∪}{{$\cup$}}1 {·}{{$\cdot$}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposal}{Proposed statement}
+
+\title{Inventory Arithmetic for Greenhouse-Gas Ledgers:\\
+Proposed Sealed Statements for Scope Partition and Emission-Factor Intervals}
+\author{Justin Hart\\Viridis LLC}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A corporate greenhouse-gas inventory is computed as activity amount times emission factor,
+summed over activities and reported per scope. We propose two Lean~4 statements over Mathlib
+that pin down the arithmetic such a ledger relies on. \texttt{P10.InventoryPartition} states that
+the total equals the sum of its scope totals for any assignment of activities to three scopes,
+that it is additive over disjoint activity sets, that it is non-negative and monotone in the
+factors when amounts are non-negative, and that it scales with any unit conversion of the
+factors. \texttt{P10.FactorInterval} states that when every factor lies in a known interval and
+amounts are non-negative, the total lies between the totals at the lower and upper factors, both
+ends are attained, and the width is the amount-weighted sum of factor widths. Each module
+carries worked examples and negative controls. We make no proof claim. The statements are
+submitted for sealing, and the proofs are later tasks. They concern arithmetic only, not any
+emission factor, activity datum, scope assignment or reported inventory.
+\end{abstract}
+
+\section{Introduction}
+Corporate and national greenhouse-gas (GHG) inventories rest on a simple calculation. For each
+activity (kilowatt-hours bought, litres of fuel burnt), multiply the activity amount by an
+emission factor and sum. The GHG Protocol Corporate Standard~\citep{ghgprotocol2004} then asks
+the reporter to split the result into Scope~1 (direct), Scope~2 (purchased energy) and Scope~3
+(other indirect) emissions. The Viridis GHG Ledger performs this computation and returns a total
+per scope with an audit hash.
+
+The question of project P10 is narrow. Which arithmetic identities do those totals depend on, and
+can they be stated precisely enough to be checked by machine? A second question follows. When an
+emission factor is known only within bounds, how far can a reported total move? This paper
+records the first step: two proposed formal statements, written in Lean~4 over
+Mathlib~\citep{mathlib2020}, which the project's sealing policy will fix as exact targets for
+later proof tasks.
+
+These results are not new mathematics. They are the accounting identity and elementary interval
+arithmetic for a linear form with non-negative weights. Their value lies in fixing exactly what is
+asserted, under which hypotheses, and what is not asserted. Machine-checked proofs can then be
+tied to a stated target rather than to an informal description.
+
+\section{Background and related work}
+The GHG Protocol~\citep{ghgprotocol2004} defines the scopes and the activity-times-factor method
+used in its calculation tools. The 2006 IPCC Guidelines~\citep{ipcc2006uncertainty} treat
+uncertainty in inventories probabilistically. Approach~1 propagates errors analytically, and
+Approach~2 uses Monte Carlo simulation, with uncertainty described by probability density
+functions. The interval statement proposed here is different in kind. It is a deterministic worst
+case over all factors within given bounds, with no distribution attached. It complements the
+IPCC approaches and does not replace them.
+
+\section{Formal development}
+\begin{definition}
+For a finite set $s$ of activities, amounts $a$ and factors $f$, the inventory total is
+$T(s,a,f)=\sum_{i\in s} a_i f_i$.
+\end{definition}
+
+\begin{proposal}[\texttt{P10.InventoryPartition}]
+For every activity type with decidable equality:
+(1) for every $\mathrm{scope}:\iota\to\{0,1,2\}$,
+$T(s,a,f)=\sum_{j=0}^{2}T(\{i\in s:\mathrm{scope}(i)=j\},a,f)$;
+(2) $T(s\cup t,a,f)=T(s,a,f)+T(t,a,f)$ for disjoint $s,t$;
+(3) if $a_i\ge 0$ and $f_i\ge 0$ on $s$, then $T(s,a,f)\ge 0$; if $a_i\ge 0$ and $f_i\le f'_i$ on
+$s$, then $T(s,a,f)\le T(s,a,f')$;
+(4) $T(s,a,u f)=u\,T(s,a,f)$ for every real $u$.
+\end{proposal}
+
+\begin{proposal}[\texttt{P10.FactorInterval}]
+If $lo_i\le f_i\le hi_i$ and $a_i\ge 0$ for every $i\in s$, then
+(1) $T(s,a,lo)\le T(s,a,f)\le T(s,a,hi)$;
+(2) $T(s,a,hi)-T(s,a,lo)=\sum_{i\in s}a_i(hi_i-lo_i)\ge 0$;
+(3) some admissible factor vector attains each end (namely $lo$ and $hi$).
+\end{proposal}
+
+The Lean text of the two \texttt{Statement} definitions follows. The full modules, with
+docstrings and checked examples, are in \texttt{proposals/}.
+
+\begin{lstlisting}[language={},caption={Core of \texttt{ViridisStatements.P10.InventoryPartition}.}]
+def total {ι : Type} (s : Finset ι) (a f : ι → ℝ) : ℝ :=
+  ∑ i ∈ s, a i * f i
+
+def Statement : Prop :=
+  ∀ (ι : Type) [DecidableEq ι],
+    (∀ (s : Finset ι) (a f : ι → ℝ) (scope : ι → Fin 3),
+        total s a f = ∑ j : Fin 3, total (s.filter (fun i => scope i = j)) a f) ∧
+    (∀ (s t : Finset ι) (a f : ι → ℝ), Disjoint s t →
+        total (s ∪ t) a f = total s a f + total t a f) ∧
+    ((∀ (s : Finset ι) (a f : ι → ℝ), (∀ i ∈ s, 0 ≤ a i) → (∀ i ∈ s, 0 ≤ f i) →
+        0 ≤ total s a f) ∧
+      (∀ (s : Finset ι) (a f f' : ι → ℝ), (∀ i ∈ s, 0 ≤ a i) → (∀ i ∈ s, f i ≤ f' i) →
+        total s a f ≤ total s a f')) ∧
+    (∀ (s : Finset ι) (a f : ι → ℝ) (u : ℝ),
+        total s a (fun i => u * f i) = u * total s a f)
+\end{lstlisting}
+
+\begin{lstlisting}[language={},caption={Core of \texttt{ViridisStatements.P10.FactorInterval}.}]
+def Statement : Prop :=
+  ∀ (ι : Type) [DecidableEq ι] (s : Finset ι) (a f lo hi : ι → ℝ),
+    (∀ i ∈ s, lo i ≤ f i) → (∀ i ∈ s, f i ≤ hi i) → (∀ i ∈ s, 0 ≤ a i) →
+    (total s a lo ≤ total s a f ∧ total s a f ≤ total s a hi) ∧
+    (total s a hi - total s a lo = ∑ i ∈ s, a i * (hi i - lo i) ∧
+      0 ≤ total s a hi - total s a lo) ∧
+    ((∃ g : ι → ℝ, (∀ i ∈ s, lo i ≤ g i ∧ g i ≤ hi i) ∧ total s a g = total s a lo) ∧
+      (∃ g : ι → ℝ, (∀ i ∈ s, lo i ≤ g i ∧ g i ≤ hi i) ∧ total s a g = total s a hi))
+\end{lstlisting}
+
+\paragraph{Design choices.} Scopes are indexed by \texttt{Fin 3}, as the brief specifies.
+Factors may be negative (removals). Only the amounts must be non-negative for the order
+statements. We stated tightness of the interval as attainment by an admissible factor vector,
+not as the literal observation that $lo$ and $hi$ satisfy the hypotheses. The content is the
+same, but this form reads as what ``tight'' means. Each module defines its own \texttt{total}, so
+that it depends on Mathlib alone.
+
+\section{Results: sanity checks and controls}
+Both modules compile against the pinned toolchain (Lean v4.28.0, Mathlib
+\texttt{8f9d9cf}). Their checked examples use \texttt{norm\_num}, \texttt{simp} and
+\texttt{fin\_cases} rather than \texttt{decide}, because equality of reals is not decidable.
+Table~\ref{tab:ex} shows the worked example.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrr}\toprule
+Activity & Amount & Factor (kg CO$_2$e/unit) & Bounds & Scope\\\midrule
+Grid electricity & 1000 kWh & 2/5 & [7/20, 9/20] & 2\\
+Diesel & 100 L & 27/10 & exact & 1\\\midrule
+Total & & 670 kg & [620, 720] & \\\bottomrule
+\end{tabular}
+\caption{Worked example checked in both modules. Scope totals are 270 (Scope~1), 400 (Scope~2)
+and 0 (Scope~3). The interval width is $1000\cdot(9/20-7/20)=100$.}\label{tab:ex}
+\end{table}
+
+Negative controls, each a checked example:
+(i) with a negative amount (a refund, $a=-1$), raising the factor from 1 to 2 lowers the total
+from $-1$ to $-2$, so monotonicity needs $a\ge 0$;
+(ii) counting the same activities twice gives $1340\neq 670$, so additivity needs disjointness;
+(iii) with $a=-1$, $lo=0$, $f=1$, $hi=2$, the total at $f$ ($-1$) lies below the total at $lo$
+($0$), so the interval bound needs $a\ge 0$;
+(iv) with crossed bounds, the ``width'' is negative.
+
+To guard against proposing a false or vacuous target, we also wrote short scratch proofs of both
+statements, kept outside the submission. We claim no proof here. Proofs under the sealed text are
+tasks P10-T002 and P10-T003.
+
+\section{Limitations}
+The statements concern arithmetic only. They certify no emission factor, activity datum, scope
+assignment, factor pack or reported inventory. The scope map is arbitrary, and the statement
+cannot tell a correct assignment from a wrong one. The factor bounds are inputs. The interval is
+a worst case, not a confidence interval. Correlated errors between factors are not modelled, and
+the worst case lets every factor sit at its bound at the same time. Uncertainty in activity
+amounts, market- versus location-based Scope~2, global-warming-potential conversion, and double
+counting between reporters (the queued extension P10-T004) are all outside scope.
+
+The frontier duty for this session was a test plan for premise \texttt{M-HasteNeglect} (project
+P2). We found no public outcome dataset that varies the monitoring interval and records neglect
+costs, so we proposed no plan. Details are in \texttt{notes.md}.
+
+\section{Reproducibility}
+The proposals are \texttt{proposals/P10.InventoryPartition.lean} and
+\texttt{proposals/P10.FactorInterval.lean}. Each imports only Mathlib and compiles with
+\texttt{lean} under toolchain \texttt{leanprover/lean4:v4.28.0} and Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. The rationale files list every hypothesis.
+No data or analysis code was used.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-11-29 (P10-T001): first version. Proposed \texttt{P10.InventoryPartition} and
+\texttt{P10.FactorInterval}, with worked examples and negative controls.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

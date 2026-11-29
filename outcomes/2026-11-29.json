@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 5.09,
+  "date": "2026-11-29",
+  "decision_requests": [
+    "D-029",
+    "D-030"
+  ],
+  "github": {
+    "event": "schedule",
+    "head_sha": "bf53ae195880282235c87c54dcb537462bdd420a",
+    "run_attempt": 1,
+    "run_id": 46206975579,
+    "run_started_at": "2026-11-29T00:33:44Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/46206975579",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "d7275786664a4a404f9d8303b809f724b73541712fa65abeeb8d584117dd71df",
+  "paper_built": true,
+  "project": "P10",
+  "proposed_statements": [
+    "P10.FactorInterval",
+    "P10.InventoryPartition"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-11-29_P10",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P10-T001",
+  "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Proposed Sealed Statements for Scope Partition and Emission-Factor Intervals",
+  "written_at": "2026-11-29T01:12:33Z",
+  "written_by": "verify",
+  "zip_sha256": "840b901730e5af085a11649743f0865b1caa44095769873f39fab8de07d6595a"
+}

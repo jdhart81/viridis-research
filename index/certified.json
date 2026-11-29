@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 29,
+  "merged_runs": 30,
   "problems": 0,
   "proven_statements": 18,
   "sealed_statements": 21,
@@ -902,6 +902,17 @@
    "run_dir": "runs/2026-11-28_P7",
    "task": "P7-T002",
    "title": "The Levins extinction threshold under habitat loss: a Lean proof of the sign of the growth term"
+  },
+  {
+   "date": "2026-11-29",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "d7275786664a4a404f9d8303b809f724b73541712fa65abeeb8d584117dd71df",
+   "paper_built": true,
+   "project": "P10",
+   "run_dir": "runs/2026-11-29_P10",
+   "task": "P10-T001",
+   "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Proposed Sealed Statements for Scope Partition and Emission-Factor Intervals"
   }
  ],
  "schema": "viridis-certified-index-v1",

@@ -1,0 +1,13 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P10",
+  "task": "P10-T001",
+  "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Proposed Sealed Statements for Scope Partition and Emission-Factor Intervals",
+  "abstract": "A corporate greenhouse-gas inventory is computed as activity amount times emission factor, summed over activities and reported per scope. We propose two Lean 4 statements over Mathlib that pin down the arithmetic such a ledger relies on. P10.InventoryPartition states that the total equals the sum of its scope totals for any assignment of activities to three scopes, is additive over disjoint activity sets, is non-negative and monotone in the factors when amounts are non-negative, and scales with any unit conversion of the factors. P10.FactorInterval states that when every factor lies in a known interval and amounts are non-negative, the total lies between the totals at the lower and upper factors, both ends are attained, and the width is the amount-weighted sum of factor widths. Each module carries worked examples (a 670 kg inventory of grid electricity and diesel, with interval [620, 720]) and negative controls showing that the non-negativity and disjointness hypotheses cannot be dropped. We make no proof claim: the statements are submitted for sealing, and proofs are later tasks. The statements certify arithmetic only, not any emission factor, activity datum, scope assignment or reported inventory; the interval is a worst case, not a confidence interval.",
+  "claims": [],
+  "proposals": [
+    {"statement_id": "P10.InventoryPartition", "file": "proposals/P10.InventoryPartition.lean", "rationale_file": "proposals/P10.InventoryPartition.md"},
+    {"statement_id": "P10.FactorInterval", "file": "proposals/P10.FactorInterval.lean", "rationale_file": "proposals/P10.FactorInterval.md"}
+  ],
+  "next_steps": "Once both proposals are sealed, run P10-T002 (prove P10.InventoryPartition: Finset.sum_fiberwise, sum_union, sum_nonneg, sum_le_sum, mul_sum) and P10-T003 (prove P10.FactorInterval: sum_le_sum, sum_sub_distrib, linarith; witnesses lo and hi for tightness). Frontier duty for M-HasteNeglect stays open: no public outcome dataset that varies the monitoring interval and records neglect cost was found; see notes.md."
+}
