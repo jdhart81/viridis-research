@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-029",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-11-29T01:12:36Z",
+  "posted_comment_id": 7248633093,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7248633093",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P10.InventoryPartition proposed by runs/2026-11-29_P10"
 }
