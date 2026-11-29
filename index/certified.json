@@ -4,7 +4,7 @@
   "merged_runs": 30,
   "problems": 0,
   "proven_statements": 18,
-  "sealed_statements": 21,
+  "sealed_statements": 23,
   "tested_claims": 2
  },
  "epistemic": {
@@ -16,7 +16,7 @@
    "statements": {
     "CONDITIONALLY_PROVED": 7,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 3
+    "UNRESOLVED": 5
    }
   },
   "frontier": {
@@ -125,6 +125,8 @@
     }
    ],
    "unproved": [
+    "P10.FactorInterval",
+    "P10.InventoryPartition",
     "P2.DecisionInformationCapacity",
     "P2.MultiRingAlignment",
     "P7.SpeciesArea"
@@ -174,6 +176,22 @@
     "reason": "proved; the reviewed premise list is empty",
     "reviewed_by": "policy",
     "status": "FORMALLY_PROVED"
+   },
+   "P10.FactorInterval": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P10.InventoryPartition": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
    },
    "P2.Afforestation": {
     "formal": "PROVED_CONDITIONAL",
@@ -988,6 +1006,32 @@
    "sha256": "800bd9b9fec5033192b40a9d02dae8abf5c15195b3e2b6f2a1c438a7ab08c734",
    "status": "PROVEN",
    "task": "P1-T002"
+  },
+  "P10.FactorInterval": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P10.FactorInterval.Statement",
+   "decision": "D-030",
+   "path": "lean/ViridisStatements/P10/FactorInterval.lean",
+   "project": "P10",
+   "proof": null,
+   "sealed_at": "2026-11-29T07:57:35Z",
+   "sealed_by": "policy",
+   "sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5",
+   "status": "SEALED_UNPROVEN",
+   "task": "P10-T001"
+  },
+  "P10.InventoryPartition": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P10.InventoryPartition.Statement",
+   "decision": "D-029",
+   "path": "lean/ViridisStatements/P10/InventoryPartition.lean",
+   "project": "P10",
+   "proof": null,
+   "sealed_at": "2026-11-29T07:57:35Z",
+   "sealed_by": "policy",
+   "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
+   "status": "SEALED_UNPROVEN",
+   "task": "P10-T001"
   },
   "P2.Afforestation": {
    "closed_by_single_tactic": false,
