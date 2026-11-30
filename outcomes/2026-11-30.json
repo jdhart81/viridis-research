@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 5.85,
+  "date": "2026-11-30",
+  "decision_requests": [
+    "D-031",
+    "D-032"
+  ],
+  "github": {
+    "event": "schedule",
+    "head_sha": "bf53ae195880282235c87c54dcb537462bdd420a",
+    "run_attempt": 1,
+    "run_id": 46334080359,
+    "run_started_at": "2026-11-30T01:18:19Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/46334080359",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "7fdba06fd9a0522bae92e46a4a8549c4837f234d5cfbc03abadc6d073e2a6764",
+  "paper_built": true,
+  "project": "P9",
+  "proposed_statements": [
+    "P9.EquivalentSoilMass",
+    "P9.SoilTurnover"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-11-30_P9",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P9-T001",
+  "title": "Sealed Targets for a Soil-Carbon Kernel: One-Pool Turnover and the Equivalent-Soil-Mass Overstatement",
+  "written_at": "2026-11-30T02:00:15Z",
+  "written_by": "verify",
+  "zip_sha256": "534a262fff176b28ce52bd06213f2002564d3bdd2ede96e100bd026464b090dd"
+}

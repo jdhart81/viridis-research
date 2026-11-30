@@ -1,0 +1,159 @@
+16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 16.
+LaTeX Font Info:    ... okay on input line 16.
+ (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count302
+\scratchdimen=\dimen181
+\scratchbox=\box56
+\nofMPsegments=\count303
+\nofMParguments=\count304
+\everyMPshowfont=\toks31
+\MPscratchCnt=\count305
+\MPscratchDim=\dimen182
+\MPnumerator=\count306
+\makeMPintoPDFobject=\count307
+\everyMPtoPDFconversion=\toks32
+)
+\c@lstlisting=\count308
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: <default>
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(72.26999pt, 469.75502pt, 72.26999pt)
+* v-part:(T,H,B)=(72.26999pt, 650.43001pt, 72.26999pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=469.75502pt
+* \textheight=650.43001pt
+* \oddsidemargin=0.0pt
+* \evensidemargin=0.0pt
+* \topmargin=-37.0pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=11.0pt
+* \footskip=30.0pt
+* \marginparwidth=59.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+Package hyperref Info: Link coloring OFF on input line 16.
+(./main.out) (./main.out)
+\@outlinefile=\write3
+\openout3 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 18.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 18.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+LaTeX Font Info:    Trying to load font information for OMS+cmtt on input line 
+32.
+LaTeX Font Info:    No file OMScmtt.fd. on input line 32.
+
+
+LaTeX Font Warning: Font shape `OMS/cmtt/m/n' undefined
+(Font)              using `OMS/cmsy/m/n' instead
+(Font)              for symbol `textbackslash' on input line 32.
+
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 34.
+[2]
+Overfull \hbox (23.15248pt too wide) in paragraph at lines 101--113
+ [][] 
+ []
+
+[3]
+Overfull \hbox (20.86183pt too wide) in paragraph at lines 129--130
+\OT1/cmr/m/n/10.95 The pro-pos-als are \OT1/cmtt/m/n/10.95 proposals/P9.SoilTur
+nover.lean \OT1/cmr/m/n/10.95 and \OT1/cmtt/m/n/10.95 proposals/P9.EquivalentSo
+ilMass.lean\OT1/cmr/m/n/10.95 .
+ []
+
+
+Overfull \hbox (196.97443pt too wide) in paragraph at lines 129--130
+\OT1/cmr/m/n/10.95 Each com-piles with \OT1/cmtt/m/n/10.95 lean \OT1/cmr/m/n/10
+.95 un-der toolchain \OT1/cmtt/m/n/10.95 leanprover/lean4:v4.28.0 \OT1/cmr/m/n/
+10.95 and Math-lib com-mit \OT1/cmtt/m/n/10.95 8f9d9cff6bd728b17a24e163c9402775
+d9e6a365\OT1/cmr/m/n/10.95 ,
+ []
+
+
+Overfull \hbox (9.5099pt too wide) in paragraph at lines 133--134
+\OT1/cmr/m/n/10.95 a-tive con-trols, and wrote the ra-tio-nales. Recorded the f
+rontier-duty find-ing for \OT1/cmtt/m/n/10.95 M-HasteNeglect\OT1/cmr/m/n/10.95 
+. 
+ []
+
+(./main.bbl [4]) [5] (./main.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+
+
+LaTeX Font Warning: Some font shapes were not available, defaults substituted.
+
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 0ED6424749F480E00D32FD0DF4D3EF3E;1773.
+ ) 
+Here is how much of TeX's memory you used:
+ 12632 strings out of 476106
+ 185719 string characters out of 5793932
+ 2292975 words of memory out of 5000000
+ 34426 multiletter control sequences out of 15000+600000
+ 569446 words of font info for 81 fonts, out of 8000000 for 9000
+ 59 hyphenation exceptions out of 8191
+ 75i,11n,79p,1358b,1954s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </tmp/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1
+/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
+/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
+ts/cm/cmr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
+mr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/t
+exlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/
+texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-
+dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/symbols/msbm10.pfb>
+Output written on main.pdf (5 pages, 217784 bytes).
+PDF statistics:
+ 252 PDF objects out of 1000 (max. 8388607)
+ 207 compressed objects within 3 object streams
+ 75 named destinations out of 1000 (max. 500000)
+ 97 words of extra memory for PDF output out of 10000 (max. 10000000)
+

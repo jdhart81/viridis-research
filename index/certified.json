@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 30,
+  "merged_runs": 31,
   "problems": 0,
   "proven_statements": 18,
   "sealed_statements": 23,
@@ -931,6 +931,17 @@
    "run_dir": "runs/2026-11-29_P10",
    "task": "P10-T001",
    "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Proposed Sealed Statements for Scope Partition and Emission-Factor Intervals"
+  },
+  {
+   "date": "2026-11-30",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "7fdba06fd9a0522bae92e46a4a8549c4837f234d5cfbc03abadc6d073e2a6764",
+   "paper_built": true,
+   "project": "P9",
+   "run_dir": "runs/2026-11-30_P9",
+   "task": "P9-T001",
+   "title": "Sealed Targets for a Soil-Carbon Kernel: One-Pool Turnover and the Equivalent-Soil-Mass Overstatement"
   }
  ],
  "schema": "viridis-certified-index-v1",

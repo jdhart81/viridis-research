@@ -1,0 +1,21 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P9",
+ "task": "P9-T001",
+ "title": "Sealed Targets for a Soil-Carbon Kernel: One-Pool Turnover and the Equivalent-Soil-Mass Overstatement",
+ "abstract": "We propose two Lean 4 statement modules over Mathlib as sealed targets for project P9. P9.SoilTurnover: in the yearly one-pool model C' = C + I - kC with 0 < k <= 1 and I >= 0, I/k is the steady state, the gap to it shrinks by the factor 1 - k each year, a stock below it rises without overshooting, and the steady state rises with input and falls with the turnover rate. P9.EquivalentSoilMass: for a uniform profile, a fixed-depth comparison overstates the stock change relative to an equal-soil-mass comparison by exactly c1*d*(rho1 - rho0), positive under compaction, zero when density is unchanged and negative under loosening. Both are classical (Jenny 1941; Olson 1963; Ellert and Bettany 1995). Each module includes witnesses and negative controls checked by the kernel (norm_num over the reals, decide over integer mirrors). No proof of either proposal is claimed.",
+ "claims": [],
+ "proposals": [
+  {
+   "statement_id": "P9.SoilTurnover",
+   "file": "proposals/P9.SoilTurnover.lean",
+   "rationale_file": "proposals/P9.SoilTurnover.md"
+  },
+  {
+   "statement_id": "P9.EquivalentSoilMass",
+   "file": "proposals/P9.EquivalentSoilMass.lean",
+   "rationale_file": "proposals/P9.EquivalentSoilMass.md"
+  }
+ ],
+ "next_steps": "Once Justin seals both statements, run P9-T002 (prove P9.SoilTurnover: induction on n for the closed form using Function.iterate_succ_apply, then field_simp/ring; part 3 from pow_le_one0 and nlinarith; part 4 from div_lt_div_of_pos_right/left) and P9-T003 (prove P9.EquivalentSoilMass: ring for part 1, then sign of c1*d*(rho1-rho0)). Private scratch proofs along these lines compiled on 2026-11-30, so both targets are consistent. Frontier duty for M-HasteNeglect found no public outcome data; a later run could look at ranger-patrol (e.g. SMART) or heritage-inspection datasets."
+}

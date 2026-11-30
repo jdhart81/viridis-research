@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,commentstyle=\color{gray}}
+
+\title{Sealed Targets for a Soil-Carbon Kernel:\\ One-Pool Turnover and the Equivalent-Soil-Mass Overstatement}
+\author{Justin Hart\\Viridis LLC}
+\date{30 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Soil-carbon accounting has to answer two questions. Where is a soil's carbon stock heading under a steady practice? And is a measured gain real, or an artefact of comparing a fixed depth of soil whose bulk density has changed? This paper sets down, as two Lean~4 statement modules over Mathlib, the formal targets for the arithmetic behind both answers. They are proposed for sealing in project P9 of the Viridis Research programme. \texttt{P9.SoilTurnover} concerns the yearly one-pool model $C' = C + I - kC$ with $0<k\le 1$ and $I\ge 0$. It states that $I/k$ is the steady state, that the gap to it shrinks by the factor $1-k$ each year, that a stock below it rises without overshooting, and that the steady state rises with input and falls with the turnover rate. \texttt{P9.EquivalentSoilMass} concerns a uniform profile. It states that a fixed-depth comparison overstates the stock change, relative to an equal-soil-mass comparison, by exactly $c_1 d(\rho_1-\rho_0)$: positive under compaction, zero when density is unchanged, and negative under loosening. Both results are classical. The contribution is a precise formal statement of each, with witnesses and negative controls checked by the Lean kernel, and an explicit account of what the statements do not settle. No proof of either statement is claimed here.
+\end{abstract}
+
+\section{Introduction}
+Claims of soil-carbon sequestration feed into carbon credits and national inventories. Two pieces of arithmetic sit underneath many such claims. The first is the steady state of a turnover model: under constant input and first-order decomposition, the stock tends to the ratio of input to turnover rate, and the gap closes geometrically \citep{jenny1941,olson1963}. The second is the equivalent-soil-mass correction. If bulk density changes between surveys, for example after compaction or a change in tillage, then comparing stocks to a fixed depth compares different masses of soil and mixes a change in density with a change in carbon \citep{ellert1995}.
+
+The P9 project of the Viridis Research programme builds a machine-checked core for this arithmetic, for use by the Global Soil Intelligence Platform (GSIP). Tonight's task (P9-T001) is the first step: to draft the two statements precisely enough to be sealed as fixed targets for later proof tasks (P9-T002, P9-T003). The question for this paper is what exactly should be proved, under which hypotheses, and what a proof would and would not mean.
+
+\section{Background and related work}
+Jenny's \emph{Factors of Soil Formation} \citep{jenny1941} introduced the quantitative view of soil properties as functions of state factors. It includes the balance of organic-matter accumulation and decomposition. Olson \citep{olson1963} formalised the balance between litter input and first-order decomposition and the approach to a steady-state store. The decomposition constant $k$ in litter studies is commonly attributed to his paper. Ellert and Bettany \citep{ellert1995} showed that comparisons of soil organic matter under contrasting management were distorted by differences in the mass of soil compared, and recommended comparisons on an equivalent soil mass. The formal development uses Lean~4 and Mathlib \citep{mathlib2020}.
+
+\section{Formal development}
+Both modules work over the real numbers and define everything inside their own namespace. The listings below transcribe the Lean source into ASCII for typesetting: \texttt{R} for $\mathbb{R}$, \texttt{Nat} for $\mathbb{N}$, \texttt{rho} for $\rho$, \texttt{<=} for $\le$, \texttt{/\textbackslash} for $\wedge$, \texttt{->} for $\to$ and \texttt{<->} for $\leftrightarrow$. The authoritative text is in \texttt{proposals/}.
+
+\subsection{\texttt{P9.SoilTurnover}}
+\begin{lstlisting}
+def step (k I C : R) : R :=
+  C + I - k * C
+
+def stock (k I : R) (n : Nat) (C : R) : R :=
+  (step k I)^[n] C
+
+noncomputable def steady (k I : R) : R :=
+  I / k
+
+def Statement : Prop :=
+  -- (1) steady state
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      step k I (steady k I) = steady k I) /\
+  -- (2) closed form
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      forall (n : Nat) (C : R), stock k I n C - steady k I = (1 - k) ^ n * (C - steady k I)) /\
+  -- (3) monotone approach
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      forall (n : Nat) (C : R),
+        |stock k I n C - steady k I| <= |C - steady k I| /\
+        (C <= steady k I ->
+          stock k I n C <= stock k I (n + 1) C /\ stock k I (n + 1) C <= steady k I)) /\
+  -- (4) sensitivity
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      (forall I' : R, I < I' -> steady k I < steady k I') /\
+      (forall k' : R, k < k' -> 0 < I -> steady k' I < steady k I))
+\end{lstlisting}
+Here \texttt{f\^{}[n]} is the $n$-fold iterate. The hypotheses play these roles. $0<k$ makes $I/k$ meaningful (Lean sets $x/0=0$). $k\le 1$ gives $0\le 1-k$, which part~3 needs. Parts 1, 2 and 4 hold without $k\le 1$. $0\le I$ fixes the physical domain, and part~4b carries its own $0<I$.
+
+\paragraph{Hand check.} $\mathrm{step}(C) - I/k = (1-k)C + I - I/k$, and $I - I/k = -(1-k)I/k$, so the gap after one step is $(1-k)(C-I/k)$. Induction gives part~2. Since $0 \le 1-k \le 1$, part~3's bound follows. $\mathrm{stock}_{n+1}-\mathrm{stock}_n = k(I/k-\mathrm{stock}_n)$, and the closed form keeps the sign of $C-I/k$, so a stock below the steady state rises and stays below it.
+
+\subsection{\texttt{P9.EquivalentSoilMass}}
+\begin{lstlisting}
+def stockFD (c rho d : R) : R :=
+  c * rho * d
+
+def stockESM (c rho0 d : R) : R :=
+  c * rho0 * d
+
+def overstatement (c0 c1 rho0 rho1 d : R) : R :=
+  (stockFD c1 rho1 d - stockFD c0 rho0 d) - (stockESM c1 rho0 d - stockESM c0 rho0 d)
+
+def Statement : Prop :=
+  -- (1) exact overstatement
+  (forall c0 c1 rho0 rho1 d : R,
+      (stockFD c1 rho1 d - stockFD c0 rho0 d) - (stockESM c1 rho0 d - stockESM c0 rho0 d) =
+        c1 * d * (rho1 - rho0)) /\
+  -- (2) compaction overstates
+  (forall c0 c1 rho0 rho1 d : R, 0 < c1 -> 0 < d ->
+      (0 < overstatement c0 c1 rho0 rho1 d <-> rho0 < rho1) /\
+      (overstatement c0 c1 rho0 rho1 d = 0 <-> rho1 = rho0)) /\
+  -- (3) loosening understates
+  (forall c0 c1 rho0 rho1 d : R, 0 < c1 -> 0 < d -> rho1 < rho0 ->
+      overstatement c0 c1 rho0 rho1 d < 0)
+\end{lstlisting}
+The specification refers to ``the overstatement'' in parts~2 and~3, so the module names it with \texttt{overstatement}. Part~1 spells the expression out. The uniform-profile assumption is built into the definitions: $\mathrm{stockESM}(c_1,\rho_0,d)=c_1\rho_0 d$ presumes that the soil mass added or removed by the density change has concentration $c_1$.
+
+\paragraph{Hand check.} The two equivalent-mass terms share $\rho_0 d$, and the $c_0\rho_0 d$ terms cancel, which leaves $c_1\rho_1 d - c_1\rho_0 d = c_1 d(\rho_1-\rho_0)$. With $c_1 d>0$ the sign of this product is the sign of $\rho_1-\rho_0$.
+
+\section{Results}
+\subsection{Witnesses and negative controls}
+Each module contains \texttt{example}s that the Lean kernel checks. Equality of real numbers is not decidable, so the checks over $\mathbb{R}$ are closed by \texttt{norm\_num}. Each check is then mirrored over $\mathbb{Z}$, with denominators cleared, and closed by \texttt{decide}. We observe that \texttt{decide} on rational literals does not reduce in the kernel: reduction gets stuck inside \texttt{Rat.mul} and \texttt{Rat.inv}. This is why we used the integer mirrors. Table~\ref{tab:checks} lists the checks.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Check & Values \\
+\midrule
+SoilTurnover & witness & $k=\tfrac12, I=1$: steady $=2$; stocks from 0: $1, \tfrac32$; $1-2=\tfrac12(0-2)$\\
+SoilTurnover & negative control & $k=2, I=1$: steady $\tfrac12$; stocks from 0: $1$, then $0$ \\
+SoilTurnover & negative control & $I=0$: steady $=0$ for every $k$ \\
+EquivalentSoilMass & witness & $c_0=c_1=2$, $\rho_0=\tfrac65$, $\rho_1=\tfrac32$, $d=30$: gain $18$, all overstatement\\
+EquivalentSoilMass & witness & reversed densities: overstatement $-18$ \\
+EquivalentSoilMass & negative control & $c_1=0$: overstatement $0$ although $\rho_0<\rho_1$\\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks in the proposed modules, all checked by the kernel.}
+\label{tab:checks}
+\end{table}
+
+The $k=2$ control shows that the hypothesis $k\le1$ carries weight. The first year overshoots the steady state $\tfrac12$, and the second year falls back to $0$, so the approach is not monotone. The $c_1=0$ control shows that both biconditionals of part~2 need $0<c_1$.
+
+\subsection{Consistency of the targets}
+Before proposing, we wrote private scratch proofs of both \texttt{Statement}s and compiled them with the pinned toolchain. This guards against a mis-transcribed target, such as a false conjunct, that a later proof task could not close. The scratch files are not part of the output, and no proof is claimed: proving the sealed statements is the job of P9-T002 and P9-T003, and the verifier decides what is proved.
+
+\subsection{Frontier duty: premise \texttt{M-HasteNeglect}}
+Tonight's first deliverable was a test plan for the premise that monitoring cost per unit time is $h/t + nt$ with constant $h,n>0$. A test would need public outcome data recording, across sites monitored at different intervals $t$, both the per-visit (haste) cost and the losses from neglect. We searched for such data and found none: the nearest matches were satellite revisit statistics and maintenance-scheduling studies in engineering. So we registered no plan. Section~\ref{sec:lim} explains why.
+
+\section{Limitations}\label{sec:lim}
+A proof of either statement would establish the arithmetic of the model, not the model. A single pool with constant input and constant rate is an assumption. Real soils have several pools with very different turnover times, inputs change from year to year, and decomposition depends on climate, texture and management. $I$ and $k$ are field inputs that these statements neither supply nor certify. The turnover statement is about the yearly recursion. In the continuous-time model $\dot C = I - kC$, the yearly contraction factor is $e^{-k}$, not $1-k$. The equivalent-soil-mass statement assumes a uniform profile. Real profiles vary with depth, and correcting measured cores needs layer-by-layer cumulative mass and concentration, which this statement does not compute. Neither statement certifies any measured stock, permanence period or credit. The frontier-duty search was brief and not systematic, and suitable data may exist that it missed.
+
+\section{Reproducibility}
+The proposals are \texttt{proposals/P9.SoilTurnover.lean} and \texttt{proposals/P9.EquivalentSoilMass.lean}. Each compiles with \texttt{lean} under toolchain \texttt{leanprover/lean4:v4.28.0} and Mathlib commit \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}, with no imports beyond Mathlib. The rationale files \texttt{proposals/*.md} list every hypothesis and what each statement does not settle. No data or analysis code was used.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-11-30 (P9-T001): first version. Drafted both statement modules with witnesses and negative controls, and wrote the rationales. Recorded the frontier-duty finding for \texttt{M-HasteNeglect}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
