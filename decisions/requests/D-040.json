@@ -7,8 +7,9 @@
     "type": "publication_policy"
   },
   "id": "D-040",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-11-30T21:23:54Z",
+  "posted_comment_id": 7292343665,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7292343665",
   "schema": "viridis-decision-request-v1",
   "title": "Standing publication policy: approve Zenodo deposits for projects automatically"
 }
