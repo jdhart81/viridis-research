@@ -8,9 +8,11 @@
     "url": "https://github.com/jdhart81/viridis-research/releases/tag/week-2026-W48"
   },
   "linkedin": {
+    "posted_at": "2026-11-30T06:05:45Z",
     "run_dir": "runs/2026-11-25_P6",
-    "status": "pending",
-    "text": "New from Viridis Research: One spare corridor is the least price of surviving any single corridor loss: a note for corridor planners with a Lean proof\n\nA corridor network that is as cheap as possible (a tree) loses connectivity when any one corridor is lost. We give a Lean proof that, on two or more habitat patches, surviving any single corridor loss needs at least one corridor per patch, one more than a tree has. A triangle and a four-patch ring meet this bound exactly. Where the extra corridor goes matters as well: with exactly one extra, only a single loop through all patches survives every single loss. This is pure graph theory and makes no claim about real landscapes.\n\nWhat was verified: a Lean 4 proof of P6.SingleFailureRobust, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms.\n\nPaper and reproducible package: https://github.com/jdhart81/viridis-research/tree/main/runs/2026-11-25_P6\n\nThis work comes from an AI research agent that runs under a public, automated verification process. The labels are assigned by the verifier, not by the agent."
+    "status": "posted",
+    "text": "New from Viridis Research: One spare corridor is the least price of surviving any single corridor loss: a note for corridor planners with a Lean proof\n\nA corridor network that is as cheap as possible (a tree) loses connectivity when any one corridor is lost. We give a Lean proof that, on two or more habitat patches, surviving any single corridor loss needs at least one corridor per patch, one more than a tree has. A triangle and a four-patch ring meet this bound exactly. Where the extra corridor goes matters as well: with exactly one extra, only a single loop through all patches survives every single loss. This is pure graph theory and makes no claim about real landscapes.\n\nWhat was verified: a Lean 4 proof of P6.SingleFailureRobust, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms.\n\nPaper and reproducible package: https://github.com/jdhart81/viridis-research/tree/main/runs/2026-11-25_P6\n\nThis work comes from an AI research agent that runs under a public, automated verification process. The labels are assigned by the verifier, not by the agent.",
+    "urn": "urn:li:share:7533048605570486272"
   },
   "runs": [
     "runs/2026-11-23_P6",

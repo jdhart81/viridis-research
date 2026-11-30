@@ -3,7 +3,8 @@
     "proven:P2.Restoration",
     "proven:P2.Harmonization",
     "proven:P3.LoopMassBalance",
-    "proven:P3.CyclicSymbiosis"
+    "proven:P3.CyclicSymbiosis",
+    "proven:P6.SingleFailureRobust"
   ],
   "schema": "viridis-announced-v1"
 }
