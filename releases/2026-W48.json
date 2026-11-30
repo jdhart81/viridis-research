@@ -1,0 +1,23 @@
+{
+  "complete": false,
+  "errors": [],
+  "github_release": {
+    "id": 462975142,
+    "status": "done",
+    "tag": "week-2026-W48",
+    "url": "https://github.com/jdhart81/viridis-research/releases/tag/week-2026-W48"
+  },
+  "linkedin": {},
+  "runs": [
+    "runs/2026-11-23_P6",
+    "runs/2026-11-24_P6",
+    "runs/2026-11-25_P6",
+    "runs/2026-11-26_P6",
+    "runs/2026-11-27_P7",
+    "runs/2026-11-28_P7",
+    "runs/2026-11-29_P10"
+  ],
+  "schema": "viridis-week-v1",
+  "week": "2026-W48",
+  "zenodo": {}
+}
