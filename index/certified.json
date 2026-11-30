@@ -4,7 +4,7 @@
   "merged_runs": 31,
   "problems": 0,
   "proven_statements": 18,
-  "sealed_statements": 23,
+  "sealed_statements": 25,
   "tested_claims": 2
  },
  "epistemic": {
@@ -16,7 +16,7 @@
    "statements": {
     "CONDITIONALLY_PROVED": 7,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 5
+    "UNRESOLVED": 7
    }
   },
   "frontier": {
@@ -129,7 +129,9 @@
     "P10.InventoryPartition",
     "P2.DecisionInformationCapacity",
     "P2.MultiRingAlignment",
-    "P7.SpeciesArea"
+    "P7.SpeciesArea",
+    "P9.EquivalentSoilMass",
+    "P9.SoilTurnover"
    ],
    "unreviewed": []
   },
@@ -421,6 +423,22 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P7.SpeciesArea": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P9.EquivalentSoilMass": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P9.SoilTurnover": {
     "formal": "UNPROVED",
     "premise_contradicted": false,
     "premises": null,
@@ -1442,6 +1460,32 @@
    "sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8",
    "status": "SEALED_UNPROVEN",
    "task": "P7-T001"
+  },
+  "P9.EquivalentSoilMass": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P9.EquivalentSoilMass.Statement",
+   "decision": "D-032",
+   "path": "lean/ViridisStatements/P9/EquivalentSoilMass.lean",
+   "project": "P9",
+   "proof": null,
+   "sealed_at": "2026-11-30T08:59:57Z",
+   "sealed_by": "policy",
+   "sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58",
+   "status": "SEALED_UNPROVEN",
+   "task": "P9-T001"
+  },
+  "P9.SoilTurnover": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P9.SoilTurnover.Statement",
+   "decision": "D-031",
+   "path": "lean/ViridisStatements/P9/SoilTurnover.lean",
+   "project": "P9",
+   "proof": null,
+   "sealed_at": "2026-11-30T08:59:57Z",
+   "sealed_by": "policy",
+   "sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d",
+   "status": "SEALED_UNPROVEN",
+   "task": "P9-T001"
   }
  },
  "tested_claims": [
