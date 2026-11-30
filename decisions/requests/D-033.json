@@ -1,0 +1,14 @@
+{
+  "body_md": "This approves Zenodo deposits for project P6, *Habitat networks: minimal corridors, redundancy and route reliability*. Under the publication policy (Z5), each P6 run with a compiled paper and a non-trivial PROVEN claim then gets its own Zenodo record and DOI at the weekly publication. Without this approval, P6 runs are published on GitHub only.\n\n- **What P6 publishes:** machine-checked graph facts about corridor networks for HDFM.\n- **Creator:** Hart, Justin D. (Viridis LLC, ORCID 0009-0008-3082-2482). AI assistance is disclosed in the description.\n- **Scope and novelty note:** in `config/channels.json` (`zenodo.projects.P6.record_note`).\n- **Existing records:** this does not touch any of them.\n\nZenodo DOIs cannot be deleted.\n",
+  "created_at": "2026-11-30T16:27:02Z",
+  "created_by": "pull-request",
+  "effect": {
+    "project": "P6",
+    "type": "zenodo_concept"
+  },
+  "id": "D-033",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Approve Zenodo records for project P6"
+}
