@@ -34,9 +34,9 @@
     },
     "2026-11-24_P6": {
       "project": "P6",
-      "reason": "no approved Zenodo record for this project",
       "run_dir": "runs/2026-11-24_P6",
-      "status": "skipped"
+      "status": "pending",
+      "version": "2026-11-24_P6"
     },
     "2026-11-25_P6": {
       "project": "P6",
