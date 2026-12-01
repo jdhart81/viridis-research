@@ -77,7 +77,7 @@
       "P6": {
         "approved_by": "D-033",
         "concept_recid": null,
-        "latest_deposition_id": 24728931,
+        "latest_deposition_id": 24729040,
         "record_note": "Scope and novelty. Project P6 machine-checks classical facts about corridor networks used by HDFM: a connected network of n patches needs at least n-1 corridors and exactly n-1 only when it is a tree, every tree corridor is critical, surviving any single corridor loss needs at least n corridors, and weakest-link and parallel-route bounds. These are textbook graph theory, not new theorems. Its extension statement joins them to a persistence threshold through a colonisation map that is assumed, not derived. Nothing here says how a real corridor changes movement, colonisation or persistence of any species."
       },
       "P7": {
@@ -203,6 +203,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.24728931",
         "project": "P6",
         "record_id": 24728931,
+        "week": "2026-W48"
+      },
+      "2026-11-26_P6": {
+        "doi": "10.5281/zenodo.24729040",
+        "doi_url": "https://doi.org/10.5281/zenodo.24729040",
+        "project": "P6",
+        "record_id": 24729040,
         "week": "2026-W48"
       }
     },
