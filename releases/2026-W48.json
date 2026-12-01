@@ -33,9 +33,17 @@
       "status": "skipped"
     },
     "2026-11-24_P6": {
+      "approved_by": "D-033",
+      "concept_doi": "10.5281/zenodo.24728923",
+      "concept_recid": 24728923,
+      "deposition_id": 24728924,
+      "doi": "10.5281/zenodo.24728924",
+      "doi_url": "https://doi.org/10.5281/zenodo.24728924",
       "project": "P6",
+      "record_id": 24728924,
       "run_dir": "runs/2026-11-24_P6",
-      "status": "pending",
+      "status": "done",
+      "url": "https://zenodo.org/records/24728924",
       "version": "2026-11-24_P6"
     },
     "2026-11-25_P6": {
