@@ -81,9 +81,17 @@
       "status": "skipped"
     },
     "2026-11-28_P7": {
+      "approved_by": "D-034",
+      "concept_doi": "10.5281/zenodo.24729060",
+      "concept_recid": 24729060,
+      "deposition_id": 24729061,
+      "doi": "10.5281/zenodo.24729061",
+      "doi_url": "https://doi.org/10.5281/zenodo.24729061",
       "project": "P7",
+      "record_id": 24729061,
       "run_dir": "runs/2026-11-28_P7",
-      "status": "pending",
+      "status": "done",
+      "url": "https://zenodo.org/records/24729061",
       "version": "2026-11-28_P7"
     },
     "2026-11-29_P10": {

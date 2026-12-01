@@ -83,7 +83,7 @@
       "P7": {
         "approved_by": "D-034",
         "concept_recid": null,
-        "latest_deposition_id": null,
+        "latest_deposition_id": 24729061,
         "record_note": "Scope and novelty. Project P7 machine-checks the habitat threshold of the Levins metapopulation model with habitat loss (persistence exactly when e/c is below the habitat fraction) and elementary bounds of the species-area power law. These are classical results, not new theorems. The models are assumed; nothing here estimates an extinction or colonisation rate, a species-area exponent, or the persistence of any real population."
       },
       "P8": {
@@ -210,6 +210,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.24729040",
         "project": "P6",
         "record_id": 24729040,
+        "week": "2026-W48"
+      },
+      "2026-11-28_P7": {
+        "doi": "10.5281/zenodo.24729061",
+        "doi_url": "https://doi.org/10.5281/zenodo.24729061",
+        "project": "P7",
+        "record_id": 24729061,
         "week": "2026-W48"
       }
     },
