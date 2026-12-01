@@ -1,0 +1,30 @@
+{
+  "answer": "yes",
+  "answered_at": "2026-12-01T19:31:19Z",
+  "approved_by": "auto: 24h window, no hold",
+  "author": "auto-approve",
+  "authority": "auto",
+  "body": null,
+  "comment_id": null,
+  "comment_url": null,
+  "effect": {
+    "project": "P10",
+    "type": "zenodo_concept"
+  },
+  "effect_result": {
+    "applied": true
+  },
+  "gate": {
+    "checks": {
+      "A1_posted_24h_ago": true,
+      "A3_no_owner_hold": true,
+      "Z1_active_project": true,
+      "Z2_record_note": true,
+      "Z3_new_records_only": true
+    },
+    "hours_since_posted": 26.87
+  },
+  "id": "D-037",
+  "recorded_at": "2026-12-01T19:31:20Z",
+  "schema": "viridis-decision-record-v1"
+}

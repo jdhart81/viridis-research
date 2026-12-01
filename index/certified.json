@@ -4,7 +4,7 @@
   "merged_runs": 32,
   "problems": 0,
   "proven_statements": 18,
-  "sealed_statements": 25,
+  "sealed_statements": 27,
   "tested_claims": 2
  },
  "epistemic": {
@@ -16,7 +16,7 @@
    "statements": {
     "CONDITIONALLY_PROVED": 7,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 7
+    "UNRESOLVED": 9
    }
   },
   "frontier": {
@@ -130,6 +130,8 @@
     "P2.DecisionInformationCapacity",
     "P2.MultiRingAlignment",
     "P7.SpeciesArea",
+    "P8.LandEquivalentRatio",
+    "P8.LightBudget",
     "P9.EquivalentSoilMass",
     "P9.SoilTurnover"
    ],
@@ -423,6 +425,22 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P7.SpeciesArea": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P8.LandEquivalentRatio": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P8.LightBudget": {
     "formal": "UNPROVED",
     "premise_contradicted": false,
     "premises": null,
@@ -1471,6 +1489,32 @@
    "sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8",
    "status": "SEALED_UNPROVEN",
    "task": "P7-T001"
+  },
+  "P8.LandEquivalentRatio": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P8.LandEquivalentRatio.Statement",
+   "decision": "D-041",
+   "path": "lean/ViridisStatements/P8/LandEquivalentRatio.lean",
+   "project": "P8",
+   "proof": null,
+   "sealed_at": "2026-12-01T19:31:19Z",
+   "sealed_by": "policy",
+   "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083",
+   "status": "SEALED_UNPROVEN",
+   "task": "P8-T001"
+  },
+  "P8.LightBudget": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P8.LightBudget.Statement",
+   "decision": "D-042",
+   "path": "lean/ViridisStatements/P8/LightBudget.lean",
+   "project": "P8",
+   "proof": null,
+   "sealed_at": "2026-12-01T19:31:19Z",
+   "sealed_by": "policy",
+   "sha256": "10b950fa3a1f37911c8c298775e2c5174f54e82f283c6ba2ca1f0d181a0b6b75",
+   "status": "SEALED_UNPROVEN",
+   "task": "P8-T001"
   },
   "P9.EquivalentSoilMass": {
    "closed_by_single_tactic": false,

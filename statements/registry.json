@@ -507,6 +507,50 @@
       "sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8",
       "task": "P7-T001"
     },
+    "P8.LandEquivalentRatio": {
+      "constant": "ViridisStatements.P8.LandEquivalentRatio.Statement",
+      "decision": "D-041",
+      "module": "ViridisStatements.P8.LandEquivalentRatio",
+      "path": "lean/ViridisStatements/P8/LandEquivalentRatio.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P8",
+      "sealed_at": "2026-12-01T19:31:19Z",
+      "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083",
+      "task": "P8-T001"
+    },
+    "P8.LightBudget": {
+      "constant": "ViridisStatements.P8.LightBudget.Statement",
+      "decision": "D-042",
+      "module": "ViridisStatements.P8.LightBudget",
+      "path": "lean/ViridisStatements/P8/LightBudget.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P8",
+      "sealed_at": "2026-12-01T19:31:19Z",
+      "sha256": "10b950fa3a1f37911c8c298775e2c5174f54e82f283c6ba2ca1f0d181a0b6b75",
+      "task": "P8-T001"
+    },
     "P9.EquivalentSoilMass": {
       "constant": "ViridisStatements.P9.EquivalentSoilMass.Statement",
       "decision": "D-032",

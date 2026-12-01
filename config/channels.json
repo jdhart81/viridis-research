@@ -33,19 +33,19 @@
         "record_note": "Scope and novelty. Project P1 aims to replace the assumed topological step (FaceCount) in Trees Cannot Cut (doi:10.5281/zenodo.21686446) with machine-checked theorems about finite rasters. Its first result, Gray's 1971 bit-quad formula for the Euler characteristic of an 8-connected binary image (IEEE Transactions on Computers C-20(5):551-561, doi:10.1109/T-C.1971.223289), is a Lean 4 formalization of a known formula, not a new result. We are not aware of an earlier machine-checked proof, but we have not searched exhaustively and claim no novelty. Until the remaining rungs (L2 and L3) are proved, the FaceCount assumption is not discharged."
       },
       "P10": {
-        "approved_by": null,
+        "approved_by": "D-037",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P10 machine-checks the arithmetic of a greenhouse gas inventory as the Viridis GHG Ledger computes it: the scope partition, additivity, monotonicity and unit scaling of activity times factor, the interval a total lies in when each factor is known only within bounds, and when an allocation of shared emissions conserves the total. This is accounting arithmetic, not new theorems. Nothing here certifies an emission factor, an activity datum, a scope assignment or any reported inventory; the interval is a worst case, not a confidence interval."
       },
       "P11": {
-        "approved_by": null,
+        "approved_by": "D-038",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P11 machine-checks the telescoping catchment water balance with its runoff bound, and the supply and energy limits and monotonicity of Fu's form of the Budyko curve. These are classical results (Budyko 1974; Fu 1981), not new theorems. Fu's curve is an assumed empirical form. Nothing here estimates a water balance term, a catchment parameter or any effect of land cover on runoff."
       },
       "P12": {
-        "approved_by": null,
+        "approved_by": "D-039",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P12 machine-checks the carbon-nitrogen bookkeeping behind the Solar Wing nitrogen-delivery study: the ceiling a fixed C:N ratio puts on new carbon, when added nitrogen raises carbon gain and when it gives nothing, the carbon held in pools of different C:N ratios, and when delivered nitrogen gives a net carbon benefit after delivery emissions. These follow from Liebig's law of the minimum and fixed stoichiometry and are not new theorems. A fixed ratio and a sharp minimum are assumptions. Nothing here certifies a C:N ratio, a retention fraction, any delivery, any aircraft or any carbon outcome."
@@ -75,25 +75,25 @@
         "record_note": "Scope and novelty. Project P5 is a correction. It checks with the Lean kernel that an unrestricted axiom in an early Viridis source (January 2026) is false as written, and that an early theorem named no_finite_compensation proves the opposite of its name. The statements proved here are elementary facts about the algebra cap = P*D/C and are not new theorems. They say nothing about whether any agent preserves biodiversity, about any measured quantity, or about the Intelligence Bound as a physical conjecture, which remains a conjecture."
       },
       "P6": {
-        "approved_by": null,
+        "approved_by": "D-033",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P6 machine-checks classical facts about corridor networks used by HDFM: a connected network of n patches needs at least n-1 corridors and exactly n-1 only when it is a tree, every tree corridor is critical, surviving any single corridor loss needs at least n corridors, and weakest-link and parallel-route bounds. These are textbook graph theory, not new theorems. Its extension statement joins them to a persistence threshold through a colonisation map that is assumed, not derived. Nothing here says how a real corridor changes movement, colonisation or persistence of any species."
       },
       "P7": {
-        "approved_by": null,
+        "approved_by": "D-034",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P7 machine-checks the habitat threshold of the Levins metapopulation model with habitat loss (persistence exactly when e/c is below the habitat fraction) and elementary bounds of the species-area power law. These are classical results, not new theorems. The models are assumed; nothing here estimates an extinction or colonisation rate, a species-area exponent, or the persistence of any real population."
       },
       "P8": {
-        "approved_by": null,
+        "approved_by": "D-035",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P8 machine-checks the arithmetic of the land-equivalent ratio and a two-layer Beer-Lambert light budget used in agroforestry accounting. These are standard definitions and identities, not new theorems. Nothing here measures a yield, a light-extinction coefficient or the performance of any agroforestry design."
       },
       "P9": {
-        "approved_by": null,
+        "approved_by": "D-036",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P9 machine-checks the steady state and geometric approach of a one-pool soil carbon turnover model, the exact overstatement of a fixed-depth stock comparison when bulk density changes, and the reversal of a practice-driven gain in the same model. These are classical results, not new theorems. A single pool with constant input and rate is an assumed model and a uniform profile is assumed. Nothing here certifies a turnover rate, a measured stock, a permanence period or any soil carbon credit."
