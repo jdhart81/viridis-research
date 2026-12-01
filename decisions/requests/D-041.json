@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-041",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-01T05:06:38Z",
+  "posted_comment_id": 7301430840,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7301430840",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P8.LandEquivalentRatio proposed by runs/2026-12-01_P8"
 }
