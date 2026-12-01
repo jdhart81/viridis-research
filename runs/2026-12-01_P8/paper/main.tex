@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  breaklines=true,frame=single,rulecolor=\color{gray},
+  commentstyle=\color{gray},morecomment=[l]{--},
+  literate={ι}{{$\iota$}}1 {ℝ}{{$\mathbb{R}$}}1 {→}{{$\to$}}2 {∀}{{$\forall$}}1
+           {∈}{{$\in$}}1 {∑}{{$\sum$}}1 {∧}{{$\wedge$}}1 {≤}{{$\le$}}1}
+
+\newtheorem{proposition}{Proposition}
+
+\title{Agroforestry accounting in Lean: proposed statements for the land equivalent ratio and the shared light budget}
+\author{Justin Hart, Viridis LLC}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Mixed tree--crop systems are usually judged against separate sole-crop plots with two
+calculations. The land equivalent ratio (LER) measures how much sole-crop land would be needed to
+match the mixture. The Beer--Lambert light budget shows how a tree layer and the crop beneath it
+share incoming light. We draft both as precise statements in the Lean~4 proof assistant over
+Mathlib, as targets to be sealed and proved in later sessions of project P8. The first statement
+says that LER $=\sum_i Y_i/M_i$ is exactly the least sole-crop area that matches one unit area of
+the mixture. A non-interacting mosaic has LER $=1$. When LER $>1$ the saved land fraction
+$1-1/\mathrm{LER}$ lies in $(0,1)$. Without overyielding by any component, LER is at most the
+number of components. The second says that a tree layer above a crop, both following
+Beer--Lambert interception, intercepts $1-e^{-(k_tL_t+k_cL_c)}$ in total. The crop under the
+trees gets exactly the fraction $e^{-k_tL_t}$ of what it would intercept alone. Adding tree leaf
+area never lowers total interception and never raises the crop's. Both modules compile under the
+pinned toolchain, carry worked examples and negative controls checked by Lean, and resist simple
+automatic tactics. We state the hypotheses each statement uses and what it leaves open: LER
+compares land only, and the light budget assumes horizontally uniform layers and Beer--Lambert
+interception, with yields, extinction coefficients and leaf areas as field inputs. We also report
+that we could not, this session, fix in advance a test of the independent-links premise
+underlying an earlier corridor-reliability statement, and explain why.
+\end{abstract}
+
+\section{Introduction}
+
+Agroforestry and intercropping are promoted for producing more from the same land than separate
+plots would \citep{MeadWilley1980}. Two calculations carry most of that argument. The first is
+the \emph{land equivalent ratio}: if component $i$ yields $M_i$ per unit area as a sole crop and
+$Y_i$ per unit area in the mixture, then
+\[
+  \mathrm{LER} = \sum_i \frac{Y_i}{M_i},
+\]
+and a value above one is read as a land saving. The second is the \emph{light budget} of a tree
+canopy above a crop. With Beer--Lambert interception \citep{MonsiSaeki2005}, a layer with
+extinction coefficient $k$ and leaf area index $L$ transmits $e^{-kL}$ of the light reaching it,
+and the question is how incident light splits between trees, crop and ground.
+
+Both calculations are elementary, but they are reported, compared and combined in assessments
+whose conclusions depend on them being read correctly. The question we address is narrow: what
+exactly do these two pieces of accounting guarantee, under which hypotheses, and can we state
+those guarantees precisely enough for a machine to check them? This session's task (P8-T001) is
+to \emph{propose} the statements. Proofs are later tasks (P8-T002, P8-T003), and sealing, which
+fixes a statement as the exact target, is a human decision.
+
+We make no claim about real yields, real canopies or the value of any system. A later proof of
+either statement would show that the accounting is internally correct. It would not show that a
+stand behaves as the model says.
+
+\section{Background and related work}
+
+\paragraph{Land equivalent ratio.} \citet{MeadWilley1980} set out the LER as the relative land
+area under sole crops required to produce the yields achieved in the mixture. Their reading,
+``least sole-crop land that matches the mixture'', is what our first statement makes formal: the
+sum of ratios is not just a convention but the optimum of a small covering problem. LER is a land
+index only. It does not weigh the components by value and it depends on how the sole-crop
+references are chosen and managed.
+
+\paragraph{Canopy light.} \citet{MonsiSaeki2005} (an English translation of their 1953 paper)
+described light attenuation in plant stands by a Beer--Lambert law, $I=I_0e^{-KF}$, with
+extinction coefficient $K$ and cumulative leaf area index $F$. For two stacked uniform layers the
+light reaching the lower layer is the transmission of the upper layer, which gives the budget
+identity of our second statement.
+
+\paragraph{Formal statements.} The statements are written in Lean~4 against Mathlib
+\citep{mathlib2020}, using only finite sums, real division and the real exponential. They sit in
+the Viridis Research programme beside \texttt{P2.Afforestation}, which covers tree establishment
+and carbon. P8 covers what a mixture gains or loses in land and light.
+
+\section{Formal development}
+
+\subsection{\texttt{P8.LandEquivalentRatio}}
+
+Components are indexed by a finite set $s$; $M,Y:\iota\to\mathbb{R}$. The statement is a
+conjunction of four parts, each over every index type and assuming $0<M_i$ and $0\le Y_i$ for
+$i\in s$.
+
+\begin{proposition}[proposed]\label{prop:ler}
+Let $\mathrm{LER}=\sum_{i\in s}Y_i/M_i$.
+\begin{enumerate}
+\item (Least matching land) If $Y_i\le a_iM_i$ for all $i\in s$ then $\mathrm{LER}\le\sum_{i\in s}a_i$;
+  and $a_i=Y_i/M_i$ satisfies $Y_i\le a_iM_i$ with $\sum_i a_i=\mathrm{LER}$.
+\item (Mosaic null) If $\sum_{i\in s}w_i=1$ and $Y_i=w_iM_i$ for all $i\in s$, then $\mathrm{LER}=1$.
+\item (Land saving) If $\mathrm{LER}>1$ then $0<1-1/\mathrm{LER}<1$ and
+  $1-1/\mathrm{LER}=(\mathrm{LER}-1)/\mathrm{LER}$.
+\item (Ceiling) If $Y_i\le M_i$ for all $i\in s$ then $\mathrm{LER}\le|s|$.
+\end{enumerate}
+\end{proposition}
+
+Before writing the Lean we checked each part by hand. In part~1, $M_i>0$ turns $Y_i\le a_iM_i$
+into $Y_i/M_i\le a_i$, and summing gives the bound. The allocation does not need $a_i\ge0$. In
+part~2, $M_i\neq0$ gives $Y_i/M_i=w_i$. Part~3 uses $0<1/\mathrm{LER}<1$, and part~4 uses
+$Y_i/M_i\le1$. The non-negativity of $Y$ is not used mathematically. It keeps the statement in
+the physical domain, as the project brief requires. The Lean text is:
+
+\begin{lstlisting}
+noncomputable def ler {ι : Type} (s : Finset ι) (M Y : ι → ℝ) : ℝ := ∑ i ∈ s, Y i / M i
+
+def Statement : Prop :=
+  -- 1. least matching land
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      (∀ a : ι → ℝ, (∀ i ∈ s, Y i ≤ a i * M i) → ler s M Y ≤ ∑ i ∈ s, a i) ∧
+      ((∀ i ∈ s, Y i ≤ (Y i / M i) * M i) ∧ ∑ i ∈ s, Y i / M i = ler s M Y)) ∧
+  -- 2. mosaic null
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      ∀ w : ι → ℝ, ∑ i ∈ s, w i = 1 → (∀ i ∈ s, Y i = w i * M i) → ler s M Y = 1) ∧
+  -- 3. land saving
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      1 < ler s M Y →
+        0 < 1 - 1 / ler s M Y ∧ 1 - 1 / ler s M Y < 1 ∧
+        1 - 1 / ler s M Y = (ler s M Y - 1) / ler s M Y) ∧
+  -- 4. ceiling
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      (∀ i ∈ s, Y i ≤ M i) → ler s M Y ≤ s.card)
+\end{lstlisting}
+
+\subsection{\texttt{P8.LightBudget}}
+
+For real $k_t,L_t,k_c,L_c$ let $\tau=e^{-k_tL_t}$, $\sigma=e^{-k_cL_c}$, tree interception
+$1-\tau$, crop interception under trees $\tau(1-\sigma)$, crop interception alone $1-\sigma$ and
+total $T=(1-\tau)+\tau(1-\sigma)$.
+
+\begin{proposition}[proposed]\label{prop:light}
+For all $k_t,L_t,k_c,L_c\ge0$:
+\begin{enumerate}
+\item (Budget identity) $T=1-e^{-(k_tL_t+k_cL_c)}$.
+\item (Bounds) $0\le1-\tau$, $0\le\tau(1-\sigma)$, $T<1$, $1-\tau\le T$ and $1-\sigma\le T$.
+\item (Shading) the crop's interception under the trees equals $\tau$ times its interception
+  alone, $1-\sigma$, and so is at most $1-\sigma$.
+\item (More tree leaf area) If $L_t\le L_t'$, the crop's interception with $L_t'$ is at most that
+  with $L_t$, and the total with $L_t'$ is at least that with $L_t$.
+\end{enumerate}
+\end{proposition}
+
+Again we checked the algebra by hand. $(1-\tau)+\tau(1-\sigma)=1-\tau\sigma$ and
+$\tau\sigma=e^{-(k_tL_t+k_cL_c)}$. Non-negative optical depths give $0<\tau,\sigma\le1$, and then
+$\tau\sigma\le\tau$, $\tau\sigma\le\sigma$ and $\tau\sigma>0$ give the bounds. Raising $L_t$
+lowers $\tau$ when $k_t\ge0$. The Lean text is:
+
+\begin{lstlisting}
+noncomputable def tau (kt Lt : ℝ) : ℝ := Real.exp (-(kt * Lt))
+
+noncomputable def sigma (kc Lc : ℝ) : ℝ := Real.exp (-(kc * Lc))
+
+noncomputable def treeI (kt Lt : ℝ) : ℝ := 1 - tau kt Lt
+
+noncomputable def cropUnder (kt Lt kc Lc : ℝ) : ℝ := tau kt Lt * (1 - sigma kc Lc)
+
+noncomputable def cropAlone (kc Lc : ℝ) : ℝ := 1 - sigma kc Lc
+
+noncomputable def total (kt Lt kc Lc : ℝ) : ℝ := treeI kt Lt + cropUnder kt Lt kc Lc
+
+def Statement : Prop :=
+  -- 1. budget identity
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      total kt Lt kc Lc = 1 - Real.exp (-(kt * Lt + kc * Lc))) ∧
+  -- 2. bounds
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      0 ≤ treeI kt Lt ∧ 0 ≤ cropUnder kt Lt kc Lc ∧ total kt Lt kc Lc < 1 ∧
+      treeI kt Lt ≤ total kt Lt kc Lc ∧ cropAlone kc Lc ≤ total kt Lt kc Lc) ∧
+  -- 3. shading
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      cropUnder kt Lt kc Lc = tau kt Lt * cropAlone kc Lc ∧
+      cropUnder kt Lt kc Lc ≤ cropAlone kc Lc) ∧
+  -- 4. more tree leaf area
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      ∀ Lt' : ℝ, Lt ≤ Lt' →
+        cropUnder kt Lt' kc Lc ≤ cropUnder kt Lt kc Lc ∧
+        total kt Lt kc Lc ≤ total kt Lt' kc Lc)
+\end{lstlisting}
+
+\section{Results}
+
+\paragraph{Compilation and checks.} Both modules compile with \texttt{lean} under toolchain
+\texttt{v4.28.0} and the pinned Mathlib. They contain no forbidden constructs and import only
+Mathlib. Each carries the sanity checks requested in the brief as Lean \texttt{example}s, listed
+in Table~\ref{tab:controls}. Arithmetic over $\mathbb{R}$ is not decidable by evaluation, and
+\texttt{decide} also failed on rational arithmetic under this toolchain. The real-valued checks
+are therefore discharged by \texttt{norm\_num}, \texttt{simp} and \texttt{linarith}. In the LER
+module we mirror the witness and mosaic arithmetic in $\mathbb{N}$ by cross-multiplication and
+check those with \texttt{decide}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Check & Outcome \\
+\midrule
+LER & $M=(4,2)$, $Y=(3,1)$ & LER $=5/4$, saving $=1/5=(\mathrm{LER}-1)/\mathrm{LER}$ \\
+LER & allocation $(3/4,1/2)$ vs.\ $(1/2,\cdot)$ & first matches; second fails ($3>2$) \\
+LER & mosaic $w=(1/2,1/2)$ & LER $=1$ \\
+LER & negative control: $Y=M$, $w=(1,1)$ & $\sum w=2$, LER $=2\neq1$ (also attains ceiling) \\
+LER & negative control: $Y=(8,2)$, $M=(4,2)$ & LER $=3>|s|=2$ \\
+Light & $k_tL_t=0$ & $\tau=1$, tree share $0$, crop under $=$ crop alone \\
+Light & all depths $0$ & total $=0=1-e^{0}$ \\
+Light & negative control: $k_t=-1$, $L_t=1$ & tree share $=1-e<0$ \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls, each checked as a Lean \texttt{example} in the
+proposal module.}
+\label{tab:controls}
+\end{table}
+
+\paragraph{Resistance to simple tactics.} A proposal is only useful as a target if trivial
+automation does not close it. We applied \texttt{simp}, \texttt{norm\_num} (with and without
+unfolding the definitions), \texttt{aesop}, \texttt{decide}, \texttt{trivial}, \texttt{tauto} and
+\texttt{simp\_all} to each \texttt{Statement}. None closed it.
+
+\paragraph{Satisfiability check.} As a guard against proposing a false target, we wrote scratch
+Lean derivations of both statements outside the submitted package. Both compiled. They are not
+submitted and are not offered as proofs. The proofs are the business of P8-T002 and P8-T003,
+under the verifier's checks. We mention the check only because it bears on whether the drafts
+are worth sealing.
+
+\section{Limitations}
+
+The statements are accounting identities, and their hypotheses carry the modelling.
+\begin{itemize}
+\item LER compares land only. It ignores value, labour, risk, timing and which component a grower
+  wants, so LER $>1$ does not mean that a mixture is better. Yields are field inputs and must be
+  measured per unit area under the same management. The statement does not choose the sole-crop
+  reference and does not treat estimation error. Tree components that yield over years are
+  outside it.
+\item The light budget assumes two horizontally uniform layers with the trees wholly above the
+  crop, and Beer--Lambert interception. Alley, row and scattered-tree systems are not uniform.
+  Clumping, leaf angle, direct versus diffuse light and scattering are not modelled. $k$ and $L$
+  are field inputs. Interception is not growth or yield.
+\item The sanity checks are point examples, not a search for counterexamples. The probe list is
+  ours and may differ from the verifier's.
+\end{itemize}
+
+\paragraph{Untested premise duty (negative result).} This session was also asked to fix in
+advance a test of the premise that an animal's success on each corridor link is independent of
+its success on the others, on which the earlier statement \texttt{P6.SerialParallel} rests. We
+identified a candidate public dataset of radio-tagged Arctic grayling passing a series of beaver
+dams \citep{Cutting2018}. We did not propose a plan, for two reasons. The paper and the data
+repository's documentation were unreachable from the session, so the data layout could only be
+learned by opening the outcome file itself, which would spoil it as unopened data. And for
+strictly serial links, conditional per-link passage rates multiply to cumulative passage by the
+chain rule whatever the dependence, so a valid test needs an identifying design, such as
+individual random-effect variance or fish that first meet a link from different starting points.
+The notebook records the design for a later session.
+
+\section{Reproducibility}
+
+The package contains \texttt{proposals/P8.LandEquivalentRatio.lean} and
+\texttt{proposals/P8.LightBudget.lean} with their rationale files. Each module is checked by
+running \texttt{lean <file>} with \texttt{LEAN\_PATH} pointing at Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365} under \texttt{leanprover/lean4:v4.28.0}. No
+data, code or network access is needed. The paper compiles with \texttt{latexmk -pdf}.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-12-01 (P8-T001): first version. Drafted \texttt{P8.LandEquivalentRatio} and
+  \texttt{P8.LightBudget}, with worked examples and negative controls checked in Lean. Recorded
+  why no test plan for the independent-links premise was proposed.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 13.71,
+  "date": "2026-12-01",
+  "decision_requests": [
+    "D-041",
+    "D-042"
+  ],
+  "github": {
+    "event": "schedule",
+    "head_sha": "464f1dd8c9ab5a6994578967caf89e7dd6a3bb5e",
+    "run_attempt": 1,
+    "run_id": 46574338167,
+    "run_started_at": "2026-12-01T04:14:50Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/46574338167",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "355d56065e3c7b6131585ee388c212f0c499a4d28396a0f77d5a5c3009f9ff84",
+  "paper_built": true,
+  "project": "P8",
+  "proposed_statements": [
+    "P8.LandEquivalentRatio",
+    "P8.LightBudget"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-01_P8",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P8-T001",
+  "title": "Agroforestry accounting in Lean: proposed statements for the land equivalent ratio and the shared light budget",
+  "written_at": "2026-12-01T05:06:34Z",
+  "written_by": "verify",
+  "zip_sha256": "1c58511ba23c4e3aebd8040fc2645ba36851c5f968d06a8669f9968041098d1a"
+}

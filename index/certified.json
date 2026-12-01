@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 31,
+  "merged_runs": 32,
   "problems": 0,
   "proven_statements": 18,
   "sealed_statements": 25,
@@ -960,6 +960,17 @@
    "run_dir": "runs/2026-11-30_P9",
    "task": "P9-T001",
    "title": "Sealed Targets for a Soil-Carbon Kernel: One-Pool Turnover and the Equivalent-Soil-Mass Overstatement"
+  },
+  {
+   "date": "2026-12-01",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "355d56065e3c7b6131585ee388c212f0c499a4d28396a0f77d5a5c3009f9ff84",
+   "paper_built": true,
+   "project": "P8",
+   "run_dir": "runs/2026-12-01_P8",
+   "task": "P8-T001",
+   "title": "Agroforestry accounting in Lean: proposed statements for the land equivalent ratio and the shared light budget"
   }
  ],
  "schema": "viridis-certified-index-v1",
