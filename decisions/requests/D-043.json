@@ -1,0 +1,30 @@
+{
+  "body_md": "The run [`runs/2026-12-02_P11`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-02_P11) (task P11-T001) proposes a new formal target `P11.WaterBalance`.\n\n- File: [`runs/2026-12-02_P11/proposals/P11.WaterBalance.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-02_P11/proposals/P11.WaterBalance.lean), sha256 `ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c`\n- Rationale: [`runs/2026-12-02_P11/proposals/P11.WaterBalance.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-02_P11/proposals/P11.WaterBalance.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P11 · The catchment water balance\n\nModel: a catchment observed over discrete periods `i = 0, 1, 2, …`. In period `i` it receives\nprecipitation `P i`, loses evaporation `E i` and runoff `Q i`, and its storage (soil water,\ngroundwater, snow, lakes) at the start of period `i` is `S i`. The storage recursion\n\n  `S (i + 1) = S i + P i - E i - Q i`\n\nis the conservation of water in the catchment, assuming no other inflow or outflow (no\ninter-basin transfer, no deep leakage past the gauge, no abstraction). All quantities are real\nnumbers in the same unit (for example mm over the catchment area).\n\n`Statement` (for all `P E Q S : ℕ → ℝ` obeying the recursion, and every `n : ℕ`):\n1. telescoping: `S n - S 0 = ∑ i ∈ range n, (P i - E i - Q i)`;\n2. closure: if `S n = S 0`, then `∑ Q = ∑ P - ∑ E` over `range n`;\n3. runoff bound: if `S 0 ≤ S n` and `0 ≤ E i` for every `i < n`, then `∑ Q ≤ ∑ P`;\n4. runoff ratio: under the hypotheses of part 3 and `0 < ∑ P`, `(∑ Q) / (∑ P) ≤ 1`.\n\nThis is an accounting identity and its consequences. It estimates no term of the balance and\nmakes no claim about any measured precipitation, evaporation, runoff or storage. The runoff bound\nneeds storage not to fall over the period: a catchment that drains its storage can yield more\nrunoff than it received as precipitation.\n-/\n\nnamespace ViridisStatements.P11.WaterBalance\n\n/-- The storage recursion: storage changes by precipitation minus evaporation minus runoff. -/\ndef Balance (P E Q S : ℕ → ℝ) : Prop :=\n  ∀ i : ℕ, S (i + 1) = S i + P i - E i - Q i\n\n/-- **Proposed sealed target `P11.WaterBalance`.** -/\ndef Statement : Prop :=\n  ∀ (P E Q S : ℕ → ℝ), Balance P E Q S → ∀ n : ℕ,\n    -- 1. telescoping\n    (S n - S 0 = ∑ i ∈ Finset.range n, (P i - E i - Q i)) ∧\n    -- 2. closure\n    (S n = S 0 →\n      ∑ i ∈ Finset.range n, Q i =\n        ∑ i ∈ Finset.range n, P i - ∑ i ∈ Finset.range n, E i) ∧\n    -- 3. runoff bound\n    (S 0 ≤ S n → (∀ i < n, 0 ≤ E i) →\n      ∑ i ∈ Finset.range n, Q i ≤ ∑ i ∈ Finset.range n, P i) ∧\n    -- 4. runoff ratio\n    (S 0 ≤ S n → (∀ i < n, 0 ≤ E i) → 0 < ∑ i ∈ Finset.range n, P i →\n      (∑ i ∈ Finset.range n, Q i) / (∑ i ∈ Finset.range n, P i) ≤ 1)\n\n/-! ## Sanity checks -/\n\n/-- Witness. Three periods with `P = 10, 8, 6`, `E = 4, 4, 4`, `Q = 5, 4, 3` from `S 0 = 20`\n(integer data, checked by `decide`): storage goes `20 → 21 → 21 → 20`, so it is unchanged, and\ntotal runoff `12` equals total precipitation `24` minus total evaporation `12` (part 2). -/\nexample :\n    let P : List ℤ := [10, 8, 6]\n    let E : List ℤ := [4, 4, 4]\n    let Q : List ℤ := [5, 4, 3]\n    let S : List ℤ := [20, 21, 21, 20]\n    (∀ i : Fin 3, S[i.val]! + P[i.val]! - E[i.val]! - Q[i.val]! = S[i.val + 1]!) ∧\n      S[3]! = S[0]! ∧ Q.sum = 12 ∧ P.sum = 24 ∧ E.sum = 12 ∧ Q.sum = P.sum - E.sum := by\n  decide\n\n/-- The same witness over the reals, as an instance of `Balance`: the data extended by zero\nfluxes after period 2 (storage then stays at 20) obey the recursion for every period. -/\nexample :\n    Balance (fun i => ([10, 8, 6] : List ℝ).getD i 0) (fun i => ([4, 4, 4] : List ℝ).getD i 0)\n      (fun i => ([5, 4, 3] : List ℝ).getD i 0) (fun i => ([20, 21, 21] : List ℝ).getD i 20) := by\n  intro i\n  match i with\n  | 0 => norm_num\n  | 1 => norm_num\n  | 2 => norm_num\n  | k + 3 => simp\n\n/-- Witness over the reals: the three-period sums of the example above. -/\nexample :\n    ∑ i ∈ Finset.range 3, ([5, 4, 3] : List ℝ).getD i 0 =\n      ∑ i ∈ Finset.range 3, ([10, 8, 6] : List ℝ).getD i 0 -\n        ∑ i ∈ Finset.range 3, ([4, 4, 4] : List ℝ).getD i 0 := by\n  simp [Finset.sum_range_succ]\n  norm_num\n\n/-- Negative control for part 3. Storage falls: `S 0 = 10`, `P 0 = 5`, `E 0 = 0`, `Q 0 = 8`\ngives `S 1 = 7 < S 0`, and the one-period runoff `8` exceeds the precipitation `5`. The\nhypothesis `S 0 ≤ S n` cannot be dropped. -/\nexample :\n    (10 : ℤ) + 5 - 0 - 8 = 7 ∧ (7 : ℤ) < 10 ∧ (5 : ℤ) < 8 := by\n  decide\n\nend ViridisStatements.P11.WaterBalance\n\n```\n</details>",
+  "created_at": "2026-12-02T05:21:25Z",
+  "created_by": "verify:46810615155",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P11",
+    "sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+    "source_path": "runs/2026-12-02_P11/proposals/P11.WaterBalance.lean",
+    "statement_id": "P11.WaterBalance",
+    "task": "P11-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-043",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P11.WaterBalance proposed by runs/2026-12-02_P11"
+}

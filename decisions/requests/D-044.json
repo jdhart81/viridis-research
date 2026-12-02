@@ -1,0 +1,30 @@
+{
+  "body_md": "The run [`runs/2026-12-02_P11`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-02_P11) (task P11-T001) proposes a new formal target `P11.BudykoFu`.\n\n- File: [`runs/2026-12-02_P11/proposals/P11.BudykoFu.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-02_P11/proposals/P11.BudykoFu.lean), sha256 `3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d`\n- Rationale: [`runs/2026-12-02_P11/proposals/P11.BudykoFu.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-02_P11/proposals/P11.BudykoFu.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P11 · Fu's form of the Budyko curve and its supply and energy limits\n\nModel: over the long term a catchment's mean annual evaporation `E` is set by its mean annual\nprecipitation `P` (the water supply) and its potential evaporation `E₀` (the energy supply).\nBudyko's framework writes the evaporative fraction `E / P` as a function of the aridity index\n`φ = E₀ / P`. Fu's form (Fu 1981; Zhang et al. 2004) is\n\n  `fu φ w = 1 + φ - (1 + φ ^ w) ^ (1 / w)`,   `φ ≥ 0`, `w ≥ 1`,\n\nwith `^` the real power `Real.rpow` and `w` a catchment parameter. The two limits of the Budyko\nframework are the supply limit `E / P ≤ 1` (a catchment cannot evaporate more than it receives,\nover the long term) and the energy limit `E / P ≤ φ`, that is `E ≤ E₀`.\n\n`Statement` (each part for all real `φ, w` with `0 ≤ φ` and `1 ≤ w`):\n1. non-negative: `0 ≤ fu φ w`;\n2. energy limit: `fu φ w ≤ φ`;\n3. supply limit: `fu φ w ≤ 1`;\n4. no evaporation at `w = 1`: `fu φ 1 = 0`.\n\nThis is real analysis of one formula. Fu's curve is an assumed empirical form; `φ` and `w` are\ncatchment inputs. No claim is made that any catchment follows the curve, about any value of `φ`\nor `w`, or about how land cover (forest or otherwise) changes `w`.\n-/\n\nnamespace ViridisStatements.P11.BudykoFu\n\n/-- Fu's evaporative fraction `E / P` at aridity index `φ` and parameter `w`. -/\nnoncomputable def fu (φ w : ℝ) : ℝ := 1 + φ - (1 + φ ^ w) ^ (1 / w)\n\n/-- **Proposed sealed target `P11.BudykoFu`.** -/\ndef Statement : Prop :=\n  -- 1. non-negative\n  (∀ φ w : ℝ, 0 ≤ φ → 1 ≤ w → 0 ≤ fu φ w) ∧\n  -- 2. energy limit\n  (∀ φ w : ℝ, 0 ≤ φ → 1 ≤ w → fu φ w ≤ φ) ∧\n  -- 3. supply limit\n  (∀ φ w : ℝ, 0 ≤ φ → 1 ≤ w → fu φ w ≤ 1) ∧\n  -- 4. no evaporation at `w = 1`\n  (∀ φ : ℝ, 0 ≤ φ → fu φ 1 = 0)\n\n/-! ## Sanity checks -/\n\n/-- Witness. `φ = 1`, `w = 2`: `fu = 2 - √2`. -/\nexample : fu 1 2 = 2 - Real.sqrt 2 := by\n  rw [fu, Real.sqrt_eq_rpow, Real.one_rpow]\n  norm_num\n\n/-- The witness `2 - √2` lies in `[0, 1]`, as parts 1 and 3 require (and below `φ = 1`). -/\nexample : 0 ≤ 2 - Real.sqrt 2 ∧ 2 - Real.sqrt 2 ≤ 1 := by\n  have h1 : 1 ≤ Real.sqrt 2 := by\n    rw [show (1 : ℝ) = Real.sqrt 1 by simp]\n    exact Real.sqrt_le_sqrt (by norm_num)\n  have h2 : Real.sqrt 2 ≤ 2 := by\n    rw [Real.sqrt_le_left (by norm_num)]\n    norm_num\n  constructor <;> linarith\n\n/-- The same witness, squared out and checked by `decide` over the integers: `s = 2 - √2` is the root\nof `s ^ 2 - 4 s + 2 = 0` in `[0, 1]`, and that polynomial changes sign on `[0, 1]`\n(`+2` at `0`, `-1` at `1`; integer arithmetic). -/\nexample : ((0 : ℤ) ^ 2 - 4 * 0 + 2 = 2) ∧ ((1 : ℤ) ^ 2 - 4 * 1 + 2 = -1) := by\n  decide\n\n/-- Witness. No energy (`φ = 0`): `fu 0 w = 0` for every `w ≥ 1`. -/\nexample (w : ℝ) (hw : 1 ≤ w) : fu 0 w = 0 := by\n  have hw0 : w ≠ 0 := by positivity\n  simp [fu, Real.zero_rpow hw0]\n\n/-- Witness for part 4 at `φ = 3`: `fu 3 1 = 0`. -/\nexample : fu 3 1 = 0 := by\n  norm_num [fu]\n\n/-- Negative control for part 1. Below the range, at `w = 1/2` and `φ = 1`:\n`fu 1 (1/2) = 2 - 2 ^ 2 = -2 < 0`, so the hypothesis `1 ≤ w` cannot be dropped. -/\nexample : fu 1 (1 / 2) = -2 := by\n  rw [fu, Real.one_rpow]\n  norm_num\n\n/-- The arithmetic of the negative control, checked by `decide` over the integers. -/\nexample : (1 : ℤ) + 1 - (1 + 1) ^ 2 = -2 ∧ (1 : ℤ) + 1 - (1 + 1) ^ 2 < 0 := by\n  decide\n\nend ViridisStatements.P11.BudykoFu\n\n```\n</details>",
+  "created_at": "2026-12-02T05:21:25Z",
+  "created_by": "verify:46810615155",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P11",
+    "sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+    "source_path": "runs/2026-12-02_P11/proposals/P11.BudykoFu.lean",
+    "statement_id": "P11.BudykoFu",
+    "task": "P11-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-044",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P11.BudykoFu proposed by runs/2026-12-02_P11"
+}

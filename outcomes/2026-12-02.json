@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 8.51,
+  "date": "2026-12-02",
+  "decision_requests": [
+    "D-043",
+    "D-044"
+  ],
+  "github": {
+    "event": "schedule",
+    "head_sha": "464f1dd8c9ab5a6994578967caf89e7dd6a3bb5e",
+    "run_attempt": 1,
+    "run_id": 46810615155,
+    "run_started_at": "2026-12-02T04:32:39Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/46810615155",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "8f620816e1fd24722009dcb37745d4a96164f77a67bfc7bbff8f7dee1f744b36",
+  "paper_built": true,
+  "project": "P11",
+  "proposed_statements": [
+    "P11.BudykoFu",
+    "P11.WaterBalance"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-02_P11",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P11-T001",
+  "title": "A formal core for catchment water: proposed statements for the water balance and Fu's Budyko bounds",
+  "written_at": "2026-12-02T05:21:24Z",
+  "written_by": "verify",
+  "zip_sha256": "37b242585d1a31193a58a9ad2d020f377041db22decf1ccc2018d4223ec4433b"
+}

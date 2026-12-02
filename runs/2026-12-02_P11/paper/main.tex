@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black},
+  morekeywords={def,theorem,example,namespace,end,import,noncomputable,by,fun},
+  morecomment=[l]{--},
+  extendedchars=true,
+  literate=
+    {φ}{{$\varphi$}}1
+    {∑}{{$\sum$}}1
+    {≤}{{$\le$}}1
+    {∈}{{$\in$}}1
+    {ℝ}{{$\mathbb{R}$}}1
+    {ℕ}{{$\mathbb{N}$}}1
+    {→}{{$\to$}}1
+    {∀}{{$\forall$}}1
+    {∧}{{$\wedge$}}1
+    {·}{{$\cdot$}}1
+}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\title{A Formal Core for Catchment Water:\\
+Proposed Statements for the Water Balance and Fu's Budyko Bounds}
+\author{Justin Hart\\Viridis LLC}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every catchment hydrology estimate has to balance a water budget. Every long-term estimate of
+evaporation has to respect two limits: a catchment cannot evaporate more water than it
+receives, nor more than the available energy can drive. We set out the formal core of a
+catchment water kernel as two Lean~4 statements over Mathlib, proposed for sealing. The first,
+\texttt{P11.WaterBalance}, states that the storage recursion $S_{i+1}=S_i+P_i-E_i-Q_i$
+telescopes over any horizon. It follows that runoff equals precipitation minus evaporation when
+storage closes, and that total runoff is at most total precipitation when storage does not fall
+and evaporation is non-negative. The second, \texttt{P11.BudykoFu}, states that Fu's form of the
+Budyko curve, $F(\varphi,w)=1+\varphi-(1+\varphi^w)^{1/w}$, lies between $0$ and
+$\min(1,\varphi)$ for every aridity index $\varphi\ge 0$ and parameter $w\ge 1$, and vanishes at
+$w=1$. Both are classical results, not new theorems. For each statement we give the exact Lean
+text, the hand check of every part against the pinned Mathlib, sanity witnesses and a negative
+control checked in Lean, and an account of what the statement does not settle. Neither
+statement estimates any water-balance term, value of $w$ or effect of land cover. We also record
+why tonight we could not register a test plan for the corridor premise of independent link
+crossings.
+\end{abstract}
+
+\section{Introduction}
+
+Forest cover is among the main reasons catchments differ in how much of their rain they return
+as streamflow. Any claim about that effect rests on two pieces of mathematics that are easy to
+take for granted. The first is the water balance: precipitation, evaporation, runoff and storage
+change must add up. The second is the Budyko envelope: a catchment's long-term evaporative
+fraction $E/P$ cannot exceed the water supply ($E\le P$) or the energy supply ($E\le E_0$). Fu's
+one-parameter curve is a widely used closed form inside this envelope
+\citep{fu1981,zhang2004}.
+
+Project P11 of Viridis Research builds a machine-checked kernel of these facts. Tonight's task
+(P11-T001) is the first step. It drafts the two target statements precisely enough that they
+can be sealed and then proved by later sessions (P11-T002 and P11-T003). This paper presents
+the drafts, the checks behind them, and what they do and do not claim. We state at the outset
+that a Lean proof of either statement would certify the mathematics only. It would not certify
+any measured or modelled water-balance term, any value of $\varphi$ or $w$, or any effect of
+land cover on runoff.
+
+\section{Background and related work}
+
+\paragraph{The catchment water balance.} Over a period, a catchment's storage (soil water,
+groundwater, snow, surface water) changes by precipitation minus evaporation minus runoff,
+provided no other flux crosses its boundary. Summed over many periods, the storage change is the
+sum of the period balances. Over long averages the storage term is often taken as negligible,
+which gives $E\approx P-Q$. This approximation underlies most applications of the Budyko
+framework.
+
+\paragraph{The Budyko framework.} \citet{budyko1974} organised long-term catchment water
+balances by the aridity index $\varphi=E_0/P$. In this view the evaporative fraction $E/P$ is
+bounded by the supply limit $1$ and the energy limit $\varphi$, and tends to them in the arid
+and humid extremes respectively. \citet{fu1981} derived the one-parameter family
+\[
+  F(\varphi,w)=1+\varphi-\bigl(1+\varphi^{w}\bigr)^{1/w},\qquad w\ge 1 .
+\]
+\citet{zhang2004} analysed this form and its parameter $w$, which collects catchment
+characteristics including vegetation. The mathematics needed here is standard real analysis.
+The key fact is that $t\mapsto t^{w}$ is superadditive on $[0,\infty)$ for $w\ge1$, which is
+the Minkowski-type inequality $(a^w+b^w)^{1/w}\le a+b$.
+
+\paragraph{Formal tools.} The statements are written in Lean~4 \citep{lean4} over Mathlib
+\citep{mathlib2020}, with toolchain \texttt{v4.28.0} and the pinned Mathlib commit
+\texttt{8f9d9cf}. They use only \texttt{Finset.sum}, real division and the real power
+\texttt{Real.rpow}.
+
+\section{Formal development}
+
+\subsection{\texttt{P11.WaterBalance}}
+
+\begin{definition}
+For real sequences $P,E,Q,S:\mathbb{N}\to\mathbb{R}$ (precipitation, evaporation, runoff and
+storage per period), \emph{Balance} holds if $S_{i+1}=S_i+P_i-E_i-Q_i$ for every $i$.
+\end{definition}
+
+\begin{proposition}[proposed statement]
+If Balance holds, then for every $n$, with all sums over $i<n$:
+(1) $S_n-S_0=\sum(P_i-E_i-Q_i)$;
+(2) if $S_n=S_0$ then $\sum Q_i=\sum P_i-\sum E_i$;
+(3) if $S_0\le S_n$ and $E_i\ge0$ for $i<n$, then $\sum Q_i\le\sum P_i$;
+(4) under (3) and $\sum P_i>0$, $\sum Q_i/\sum P_i\le 1$.
+\end{proposition}
+
+\begin{lstlisting}[caption={The proposed sealed statement \texttt{P11.WaterBalance} (excerpt of \texttt{proposals/P11.WaterBalance.lean}).}]
+def Balance (P E Q S : ℕ → ℝ) : Prop :=
+  ∀ i : ℕ, S (i + 1) = S i + P i - E i - Q i
+
+def Statement : Prop :=
+  ∀ (P E Q S : ℕ → ℝ), Balance P E Q S → ∀ n : ℕ,
+    (S n - S 0 = ∑ i ∈ Finset.range n, (P i - E i - Q i)) ∧
+    (S n = S 0 →
+      ∑ i ∈ Finset.range n, Q i =
+        ∑ i ∈ Finset.range n, P i - ∑ i ∈ Finset.range n, E i) ∧
+    (S 0 ≤ S n → (∀ i < n, 0 ≤ E i) →
+      ∑ i ∈ Finset.range n, Q i ≤ ∑ i ∈ Finset.range n, P i) ∧
+    (S 0 ≤ S n → (∀ i < n, 0 ≤ E i) → 0 < ∑ i ∈ Finset.range n, P i →
+      (∑ i ∈ Finset.range n, Q i) / (∑ i ∈ Finset.range n, P i) ≤ 1)
+\end{lstlisting}
+
+\paragraph{Hand check.} Part (1) follows by induction on $n$. The step adds the period-$n$
+balance to both sides (\texttt{Finset.sum\_range\_succ}). Part (2) follows by splitting the sum
+(\texttt{Finset.sum\_sub\_distrib}). Part (3) follows from (1), $S_n-S_0\ge0$ and
+$\sum E_i\ge0$ (\texttt{Finset.sum\_nonneg}). Part (4) is (3) divided by a positive number
+(\texttt{div\_le\_one}).
+
+\paragraph{Controls.} The module includes the following checked examples. (i)~A witness checked
+by \texttt{decide} over the integers. With $P=(10,8,6)$, $E=(4,4,4)$, $Q=(5,4,3)$ and $S_0=20$,
+storage runs $20\to21\to21\to20$, and $\sum Q=12=24-12=\sum P-\sum E$. (ii)~The same data as
+real sequences, extended by zero fluxes, satisfy Balance in every period, and their sums satisfy
+the closure identity. (iii)~A negative control for part~(3), checked by \texttt{decide}. With
+$S_0=10$, $P_0=5$, $E_0=0$ and $Q_0=8$, we get $S_1=7<S_0$ and runoff $8>5$. Here the
+hypothesis $S_0\le S_n$ fails and so does the conclusion, so the storage condition cannot be
+dropped.
+
+\subsection{\texttt{P11.BudykoFu}}
+
+\begin{lstlisting}[caption={The proposed sealed statement \texttt{P11.BudykoFu} (excerpt of \texttt{proposals/P11.BudykoFu.lean}).}]
+noncomputable def fu (φ w : ℝ) : ℝ := 1 + φ - (1 + φ ^ w) ^ (1 / w)
+
+def Statement : Prop :=
+  (∀ φ w : ℝ, 0 ≤ φ → 1 ≤ w → 0 ≤ fu φ w) ∧
+  (∀ φ w : ℝ, 0 ≤ φ → 1 ≤ w → fu φ w ≤ φ) ∧
+  (∀ φ w : ℝ, 0 ≤ φ → 1 ≤ w → fu φ w ≤ 1) ∧
+  (∀ φ : ℝ, 0 ≤ φ → fu φ 1 = 0)
+\end{lstlisting}
+
+\paragraph{Hand check.} Write $N=(1+\varphi^w)^{1/w}$. The energy limit $F\le\varphi$ is
+$1\le N$, which follows from $1\le 1+\varphi^w$ and $1/w>0$. The supply limit $F\le1$ is
+$\varphi\le N$, which follows from $\varphi^w\le1+\varphi^w$, raising to $1/w$, and
+$(\varphi^w)^{1/w}=\varphi$ for $\varphi\ge0$. Non-negativity is $N\le1+\varphi$, which is the
+superadditivity $1+\varphi^w\le(1+\varphi)^w$ for $w\ge1$. The pinned Mathlib provides it
+directly as \texttt{Real.rpow\_add\_rpow\_le\_add} (with $a=1$), and in the unrooted form as
+\texttt{Real.add\_rpow\_le\_rpow\_add}. We confirmed the signatures of both against the pinned
+library. At $w=1$, $N=1+\varphi$, so $F=0$. As an independent check that the draft is not
+false, we wrote scratch proofs of both statements against the pinned toolchain. They are not
+part of the output and are not claimed here; the proofs are the work of P11-T002 and P11-T003.
+
+\paragraph{Controls.} The module includes the following checked examples. (i)~$\varphi=1$,
+$w=2$ gives $F=2-\sqrt2\in[0,1]$. The integer arithmetic behind the bracket is also checked by
+\texttt{decide}. (ii)~$\varphi=0$ gives $F=0$ for every $w\ge1$. (iii)~$F(3,1)=0$. (iv)~A
+negative control below the range: at $w=1/2$ and $\varphi=1$, $F=2-2^2=-2<0$, so the hypothesis
+$w\ge1$ cannot be weakened to $w>0$.
+
+\subsection{What the statements do not settle}
+
+Both statements are mathematics about their own definitions. \texttt{P11.WaterBalance} is an
+accounting identity. It assumes a closed control volume (no inter-basin transfer, deep leakage
+or abstraction) and estimates no term. Its runoff bound needs storage not to fall: a catchment
+drawing down groundwater or glacier storage can deliver more runoff than its precipitation.
+\texttt{P11.BudykoFu} is real analysis of an assumed empirical form. It does not say that any
+catchment follows Fu's curve, and it asserts no value of $\varphi$ or $w$. It says nothing about
+how land cover changes $w$, which is a field question P11 does not answer.
+
+\section{Results}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Parts & Status after tonight \\
+\midrule
+\texttt{P11.WaterBalance} & 4 & proposed; compiles with checked controls \\
+\texttt{P11.BudykoFu} & 4 & proposed; compiles with checked controls \\
+\bottomrule
+\end{tabular}
+\caption{Proposals drafted in P11-T001. Neither is sealed yet, and no proof is claimed.}
+\end{table}
+
+Both modules compile against the pinned toolchain and contain none of the forbidden constructs.
+In our own probing, simple tactics (\texttt{simp}, \texttt{norm\_num}, \texttt{aesop}) applied to
+the unfolded statements did not close them. Whether a probe closes a statement is decided by the
+verifier, not by us.
+
+\paragraph{Frontier duty (negative result).} We were asked first to register a test plan for the
+corridor premise \texttt{M-IndependentLinks}: route success is the product of independent
+per-link crossing probabilities. We did not register one. The most promising public outcome data
+we found is the Bournemouth University data record of twaite shad and sea lamprey approach and
+passage at successive River Severn weirs. In a serial route, however, the per-link rate at each
+barrier can only be estimated among animals that reached it. The product of those conditional
+rates then equals observed route success by the chain rule, so a comparison of the two cannot
+come out contradicted. A decisive test needs animals that start partway along the route (for
+example releases between barriers), and we could not confirm that such a design, or the layout
+of the file, is available without opening the outcome data. The details are in the lab
+notebook.
+
+\section{Limitations}
+
+These are drafts. The sealed versions may differ if Justin Hart amends them at sealing. The
+statements cover the known rung only: monotonicity of $F$ in $w$ and $\varphi$ and its limit as
+$w\to\infty$ are deferred to the extension \texttt{P11.BudykoMonotone}. The water balance is in
+discrete time with a closed boundary. Continuous-time balances, uncertain terms and open
+boundaries are out of scope.
+
+\section{Reproducibility}
+
+The output consists of two proposal modules and their rationales:
+\begin{itemize}
+\item \texttt{proposals/P11.WaterBalance.lean} and its \texttt{.md} rationale;
+\item \texttt{proposals/P11.BudykoFu.lean} and its \texttt{.md} rationale.
+\end{itemize}
+Each module compiles with \texttt{lean} under the toolchain
+\texttt{leanprover/lean4:v4.28.0} and the Mathlib commit
+\begin{center}\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}.\end{center}
+Each rationale lists every hypothesis, the controls, and what the statement does not
+settle. No data or analysis code was used.
+
+\section*{Changelog}
+\sloppy
+\begin{itemize}
+\item 2026-12-02 (P11-T001): first version. Proposed the statements
+\texttt{P11.WaterBalance} and \texttt{P11.BudykoFu}.
+\item 2026-12-02 (P11-T001): recorded why no test plan was registered for the corridor
+premise of independent link crossings (\texttt{M-IndependentLinks}).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,21 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P11",
+  "task": "P11-T001",
+  "title": "A formal core for catchment water: proposed statements for the water balance and Fu's Budyko bounds",
+  "abstract": "We propose two Lean 4 statements over Mathlib as the formal core of a catchment water kernel. P11.WaterBalance states that the storage recursion S(i+1) = S(i) + P(i) - E(i) - Q(i) telescopes over any horizon. It follows that runoff equals precipitation minus evaporation when storage closes, and that total runoff is at most total precipitation (runoff ratio at most 1) when storage does not fall and evaporation is non-negative. P11.BudykoFu states that Fu's form of the Budyko curve, F = 1 + phi - (1 + phi^w)^(1/w), lies between 0 and min(1, phi) for every aridity index phi >= 0 and parameter w >= 1, and is 0 at w = 1. Both are classical results. For each we give the exact Lean text, a hand check of every part against the pinned Mathlib, witnesses and negative controls checked in Lean, and what the statement does not settle. Neither estimates any water-balance term, value of w or effect of land cover. We also record why no test plan was registered tonight for the corridor premise M-IndependentLinks: serial per-link rates are conditional on reaching each link, which makes the obvious comparison circular.",
+  "claims": [],
+  "proposals": [
+    {
+      "statement_id": "P11.WaterBalance",
+      "file": "proposals/P11.WaterBalance.lean",
+      "rationale_file": "proposals/P11.WaterBalance.md"
+    },
+    {
+      "statement_id": "P11.BudykoFu",
+      "file": "proposals/P11.BudykoFu.lean",
+      "rationale_file": "proposals/P11.BudykoFu.md"
+    }
+  ],
+  "next_steps": "Once the two proposals are sealed, run P11-T002 (prove WaterBalance: induction with Finset.sum_range_succ, then Finset.sum_sub_distrib, Finset.sum_nonneg, div_le_one) and P11-T003 (prove BudykoFu: Real.rpow_add_rpow_le_add with a = 1 for part 1, Real.one_le_rpow for part 2, Real.rpow_le_rpow with Real.rpow_mul for part 3, simp for part 4). Frontier duty for M-IndependentLinks is still open. Read only the documentation of BORDaR record 453 (River Severn shad and lamprey weir passage) to see whether the tagging site relative to each weir is recorded. If it is, a non-circular plan can compare passage at weir k+1 between fish that passed weir k and fish tagged just below weir k+1; see notes.md."
+}
