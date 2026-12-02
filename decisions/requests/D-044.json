@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-044",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-02T05:21:29Z",
+  "posted_comment_id": 7335851040,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7335851040",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P11.BudykoFu proposed by runs/2026-12-02_P11"
 }
