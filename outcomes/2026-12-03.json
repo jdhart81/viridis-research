@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 12.74,
+  "date": "2026-12-03",
+  "decision_requests": [
+    "D-045",
+    "D-046"
+  ],
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "464f1dd8c9ab5a6994578967caf89e7dd6a3bb5e",
+    "run_attempt": 1,
+    "run_id": 47056718843,
+    "run_started_at": "2026-12-03T07:17:25Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/47056718843",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "3281f90a06260df6dbc00db525ca0dd22a1a5fd624d3451003e88a4b44c11ab9",
+  "paper_built": true,
+  "project": "P12",
+  "proposed_statements": [
+    "P12.PoolStoichiometry",
+    "P12.StoichiometricCeiling"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-03_P12",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P12-T001",
+  "title": "The Stoichiometric Ceiling on Forest Carbon Gain: Sealed Statements for a Carbon-Nitrogen Accounting Kernel",
+  "written_at": "2026-12-03T08:09:32Z",
+  "written_by": "verify",
+  "zip_sha256": "6b0dc7a59240b1babe1a819d2297ec8c484a2af95924d5a551517f9d6e08cd10"
+}

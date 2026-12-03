@@ -1,0 +1,30 @@
+{
+  "body_md": "The run [`runs/2026-12-03_P12`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-03_P12) (task P12-T001) proposes a new formal target `P12.PoolStoichiometry`.\n\n- File: [`runs/2026-12-03_P12/proposals/P12.PoolStoichiometry.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-03_P12/proposals/P12.PoolStoichiometry.lean), sha256 `1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa`\n- Rationale: [`runs/2026-12-03_P12/proposals/P12.PoolStoichiometry.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-03_P12/proposals/P12.PoolStoichiometry.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P12 · Pool stoichiometry: carbon held in pools of different C:N ratios\n\nModel: an ecosystem is split into pools indexed by a finite set `s` (wood, foliage, litter, soil).\nPool `i` holds nitrogen `N i` and carbon at C:N ratio `r i`, so the carbon it holds is `r i * N i`\nand the ecosystem holds `carbon s N r = ∑ i ∈ s, r i * N i`.\n\n`Statement`: for every type of pools `ι` with decidable equality, a conjunction of two parts.\n1. Bound. If `0 ≤ N i` and `0 ≤ r i ≤ rmax` for every `i ∈ s`, then\n   `carbon s N r ≤ rmax * ∑ i ∈ s, N i` and `0 ≤ carbon s N r`.\n2. Transfer. For `lo ≠ hi` in `s` and every real `δ`, moving `δ` of nitrogen from pool `lo` to\n   pool `hi` (written with `Function.update`) changes the carbon held by exactly\n   `(r hi - r lo) * δ`.\n\nThis is bookkeeping in the model. Moving nitrogen between pools is an operation on the numbers\n`N i`; the statement says nothing about how fast, or whether, nitrogen moves between pools in a\nreal forest, and it certifies no C:N ratio and no pool size.\n-/\n\nnamespace ViridisStatements.P12.PoolStoichiometry\n\n/-- Carbon held in the pools `s`, pool `i` holding nitrogen `N i` at C:N ratio `r i`. -/\ndef carbon {ι : Type} (s : Finset ι) (N r : ι → ℝ) : ℝ :=\n  ∑ i ∈ s, r i * N i\n\n/-- Nitrogen after moving `δ` from pool `lo` to pool `hi`. -/\ndef transfer {ι : Type} [DecidableEq ι] (N : ι → ℝ) (lo hi : ι) (δ : ℝ) : ι → ℝ :=\n  Function.update (Function.update N lo (N lo - δ)) hi (N hi + δ)\n\n/-- **Proposed sealed target `P12.PoolStoichiometry`.** -/\ndef Statement : Prop :=\n  ∀ (ι : Type) [DecidableEq ι],\n    -- (1) bound: carbon is at most the largest ratio times total nitrogen, and nonnegative\n    (∀ (s : Finset ι) (N r : ι → ℝ) (rmax : ℝ),\n        (∀ i ∈ s, 0 ≤ N i) → (∀ i ∈ s, 0 ≤ r i ∧ r i ≤ rmax) →\n        carbon s N r ≤ rmax * ∑ i ∈ s, N i ∧ 0 ≤ carbon s N r) ∧\n    -- (2) transfer: moving `δ` from ratio `r lo` to ratio `r hi` changes carbon by `(r hi - r lo) * δ`\n    (∀ (s : Finset ι) (N r : ι → ℝ) (lo hi : ι) (δ : ℝ), lo ∈ s → hi ∈ s → lo ≠ hi →\n        carbon s (transfer N lo hi δ) r - carbon s N r = (r hi - r lo) * δ)\n\n/-! ## Sanity checks -/\n\n/-- Witness: wood (ratio `300`, `N = 1`) and soil (ratio `12`, `N = 10`) hold\n`300 + 120 = 420`. Index `0` is wood, `1` is soil. -/\nexample : carbon Finset.univ ![(1 : ℝ), 10] ![(300 : ℝ), 12] = 420 := by\n  norm_num [carbon, Fin.sum_univ_two]\n\n/-- The bound of part 1 at `rmax = 300`: `420 ≤ 300 * 11 = 3300`. -/\nexample : carbon Finset.univ ![(1 : ℝ), 10] ![(300 : ℝ), 12] ≤\n    300 * ∑ i : Fin 2, ![(1 : ℝ), 10] i := by\n  norm_num [carbon, Fin.sum_univ_two]\n\n/-- Transfer: moving `1/10` of nitrogen from soil to wood adds `(300 - 12) * (1/10) = 144/5`. -/\nexample : carbon Finset.univ (transfer ![(1 : ℝ), 10] 1 0 (1/10)) ![(300 : ℝ), 12] -\n    carbon Finset.univ ![(1 : ℝ), 10] ![(300 : ℝ), 12] = 144/5 := by\n  norm_num [carbon, transfer, Fin.sum_univ_two, Function.update_apply]\n\n/-- Negative control for the hypothesis `0 ≤ N i` in part 1: one pool with `N = -1`, `r = 0` and\nanother with `N = 1`, `r = rmax = 1` hold carbon `1`, but `rmax` times the total nitrogen is `0`. -/\nexample : ¬ (carbon Finset.univ ![(-1 : ℝ), 1] ![(0 : ℝ), 1] ≤\n    1 * ∑ i : Fin 2, ![(-1 : ℝ), 1] i) := by\n  norm_num [carbon, Fin.sum_univ_two]\n\nend ViridisStatements.P12.PoolStoichiometry\n\n```\n</details>",
+  "created_at": "2026-12-03T08:09:33Z",
+  "created_by": "verify:47056718843",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P12",
+    "sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+    "source_path": "runs/2026-12-03_P12/proposals/P12.PoolStoichiometry.lean",
+    "statement_id": "P12.PoolStoichiometry",
+    "task": "P12-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-046",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P12.PoolStoichiometry proposed by runs/2026-12-03_P12"
+}

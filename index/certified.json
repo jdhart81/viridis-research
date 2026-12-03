@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 33,
+  "merged_runs": 34,
   "problems": 0,
   "proven_statements": 18,
   "sealed_statements": 27,
@@ -61,7 +61,9 @@
      "evidence": "UNTESTED",
      "id": "M-IndependentRoutes",
      "kind": "modelling",
-     "open_plans": [],
+     "open_plans": [
+      "P12-IndependentRoutesUnderpasses"
+     ],
      "statements": [
       "P6.SerialParallel"
      ],
@@ -141,6 +143,16 @@
    "P6-NucleationIslandSize": "runs/2026-11-26_P6"
   },
   "plans": {
+   "P12-IndependentRoutesUnderpasses": {
+    "hypothesis": "For a given species, weekly use of one road underpass is independent of weekly use of another underpass on the same road, so that at most 10% of underpass pairs show BH-significant dependence and the n-weighted mean phi coefficient is below 0.10 in magnitude.",
+    "project": "P12",
+    "registered_at": "2026-12-03",
+    "registered_by": "policy",
+    "tests": [
+     "M-IndependentRoutes"
+    ],
+    "verdict_run": null
+   },
    "P6-NucleationIslandSize": {
     "hypothesis": "In planted tree islands on former pasture in southern Costa Rica, the per-m^2 density of naturally established tree seedlings alive at the 2013 census increases with island size (4x4 < 8x8 < 12x12 m), as the n^(2/3) surface penalty of M-Nucleation implies; significantly lower density in large than small islands contradicts it.",
     "project": "P6",
@@ -153,6 +165,7 @@
    }
   },
   "registered_plans": [
+   "P12-IndependentRoutesUnderpasses",
    "P6-NucleationIslandSize"
   ],
   "schema": "viridis-epistemic-v1",
@@ -1000,6 +1013,17 @@
    "run_dir": "runs/2026-12-02_P11",
    "task": "P11-T001",
    "title": "A formal core for catchment water: proposed statements for the water balance and Fu's Budyko bounds"
+  },
+  {
+   "date": "2026-12-03",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "3281f90a06260df6dbc00db525ca0dd22a1a5fd624d3451003e88a4b44c11ab9",
+   "paper_built": true,
+   "project": "P12",
+   "run_dir": "runs/2026-12-03_P12",
+   "task": "P12-T001",
+   "title": "The Stoichiometric Ceiling on Forest Carbon Gain: Sealed Statements for a Carbon-Nitrogen Accounting Kernel"
   }
  ],
  "schema": "viridis-certified-index-v1",

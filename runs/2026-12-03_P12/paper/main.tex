@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\lstdefinelanguage{lean}{
+  keywords={def,theorem,example,namespace,end,import,by,fun,Prop,Type},
+  sensitive=true,
+  comment=[l]{--},
+  morecomment=[s]{/-}{-/},
+}
+\lstset{
+  language=lean,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{green!40!black},
+  columns=fullflexible,
+  breaklines=true,
+  frame=single,
+  extendedchars=true,
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1
+    {∀}{{$\forall$}}1
+    {≤}{{$\le$}}1
+    {≠}{{$\ne$}}1
+    {→}{{$\to$}}1
+    {∑}{{$\sum$}}1
+    {∈}{{$\in$}}1
+    {∧}{{$\wedge$}}1
+    {δ}{{$\delta$}}1
+    {ι}{{$\iota$}}1
+    {·}{{$\cdot$}}1
+    {⟨}{{$\langle$}}1
+    {⟩}{{$\rangle$}}1
+}
+
+\title{The Stoichiometric Ceiling on Forest Carbon Gain:\\
+Sealed Statements for a Carbon--Nitrogen Accounting Kernel}
+\author{Justin Hart\\Viridis LLC}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Any claim that delivering nitrogen to a forest adds carbon first needs a bookkeeping kernel: how
+much carbon a unit of nitrogen can carry, when added nitrogen raises carbon gain, when it gives
+nothing because another limit binds, and how much carbon an ecosystem can hold in pools of
+different carbon-to-nitrogen (C:N) ratios. We state this kernel as two formal statements in
+Lean~4 over Mathlib, intended to be sealed as fixed proof targets. The first,
+\texttt{P12.StoichiometricCeiling}, models carbon gain as $G=\min(C_{\mathrm{pot}}, rN)$ for a
+fixed C:N ratio $r>0$ and asserts a ceiling, a marginal bound of $r\,d$ for added nitrogen $d\ge0$,
+an exact gain of $r\,d$ in the nitrogen-limited regime, and zero gain in the saturated regime. The
+second, \texttt{P12.PoolStoichiometry}, bounds the carbon held in nonnegative nitrogen pools by
+the largest ratio times total nitrogen and gives the exact change $(r_{hi}-r_{lo})\delta$ when
+nitrogen $\delta$ moves between pools. For each we record the hypotheses, a hand check of why
+the statement is true, numerical witnesses and a negative control, all of which compile as
+checked examples. We give no proof of either statement in this paper; proofs are later tasks.
+These are bookkeeping identities, not new theorems, and they certify no field value: a fixed C:N
+ratio and a sharp minimum are model assumptions that real stands do not follow exactly.
+\end{abstract}
+
+\section{Introduction}
+
+Project P12 of the Viridis Research program builds the formal core of the carbon--nitrogen
+accounting behind a study of nitrogen delivery to forests. Before asking whether delivered
+nitrogen adds carbon, one needs the arithmetic that any such argument rests on. Nitrogen limits
+net primary production across much of the terrestrial biosphere~\citep{vitousek1991nlim}, and the
+progressive nitrogen limitation hypothesis~\citep{luo2004pnl} holds that available nitrogen becomes
+increasingly limiting as carbon and nitrogen are locked into long-lived biomass and soil organic
+matter. Underneath both ideas lies a simple stoichiometric budget~\citep{sterner2002stoich}: tissue
+built at C:N ratio $r$ carries $r$ units of carbon per unit of nitrogen, and growth is capped by
+whichever resource runs out first.
+
+The question for tonight is how to state that budget as precise, machine-checkable targets that
+are (i) true, (ii) not trivially closed by simple automation, (iii) honest about their
+hypotheses, and (iv) useful as rungs for the queued extension that nets delivery emissions against
+carbon gain. We propose two statements and document their controls. Neither statement is new
+mathematics; their value is that later claims in the project can be reduced to them exactly.
+
+\section{Background and related work}
+
+\paragraph{Law of the minimum and stoichiometry.} Modelling growth as the minimum of
+resource-specific potentials is the classical law of the minimum; ecological stoichiometry
+\citep{sterner2002stoich} develops the consequences of fixed or constrained elemental ratios in
+organisms and ecosystems. In forests, wood has C:N ratios in the hundreds while foliage, litter and
+soil organic matter have much lower ratios, so where nitrogen sits matters for how much carbon a
+given nitrogen stock supports.
+
+\paragraph{Progressive nitrogen limitation.} \citet{luo2004pnl} proposed that ecosystem carbon gain
+under elevated CO$_2$ is progressively constrained by nitrogen. Field tests at the Duke FACE site
+\citep{finzi2006pnl} found more nitrogen immobilised in tree biomass and the forest floor under
+elevated CO$_2$, but also a widening of ecosystem C:N ratios, which can delay the limitation. That
+second finding shows directly that a fixed C:N ratio is an assumption, not a law.
+
+\paragraph{Formal verification.} The statements are written in Lean~4 against Mathlib
+\citep{mathlib2020}. Sibling Viridis projects use the same pattern of small, self-contained sealed
+modules; for example the inventory identity of project P10 is a finite-sum statement of the same
+shape as our pool statement.
+
+\section{Formal development}
+
+\subsection{The stoichiometric ceiling}
+
+Let $r>0$ be the C:N ratio of new biomass, $N\ge0$ the available nitrogen and $C_{\mathrm{pot}}\ge0$
+the carbon gain that other limits would allow. Define
+\[
+  \mathrm{gain}(r,N,C_{\mathrm{pot}}) = \min(C_{\mathrm{pot}},\, rN).
+\]
+
+\begin{proposition}[proposed statement \texttt{P12.StoichiometricCeiling}]
+For all real $r,N,C_{\mathrm{pot}},d$ with $r>0$, $N\ge0$, $C_{\mathrm{pot}}\ge0$, $d\ge0$:
+\begin{enumerate}
+\item $\mathrm{gain}(r,N,C_{\mathrm{pot}})\le rN$ and $\mathrm{gain}(r,N,C_{\mathrm{pot}})\le C_{\mathrm{pot}}$;
+\item $0\le \mathrm{gain}(r,N+d,C_{\mathrm{pot}})-\mathrm{gain}(r,N,C_{\mathrm{pot}})\le r\,d$;
+\item if $r(N+d)\le C_{\mathrm{pot}}$ then the difference equals $r\,d$;
+\item if $C_{\mathrm{pot}}\le rN$ then $\mathrm{gain}(r,N+d,C_{\mathrm{pot}})=\mathrm{gain}(r,N,C_{\mathrm{pot}})$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Why it should hold (hand check).} Part 1 is $\min(a,b)\le a,b$. Since $r>0$ and
+$d\ge0$, $rN\le r(N+d)$; $\min$ is monotone in its second argument, giving the lower bound of part
+2, and 1-Lipschitz, giving the upper bound $r(N+d)-rN=rd$. In part 3 both minima equal their second
+argument; in part 4 both equal $C_{\mathrm{pot}}$.
+
+\paragraph{Witnesses and control.} With $r=30$, $N=2$, $C_{\mathrm{pot}}=100$ the gain is $60$;
+adding $d=1$ gives $90$ (exactly $rd$ more); adding $d=3$ gives $100$, a rise of $40<rd=90$; with
+$N=4$ the stand is saturated and $d=1$ adds nothing. As a negative control, $d=-1$ lowers the gain
+from $60$ to $30$, so part 2's lower bound needs $d\ge0$. All five facts are checked examples in
+the module.
+
+\begin{lstlisting}
+def gain (r N Cpot : ℝ) : ℝ := min Cpot (r * N)
+
+def Statement : Prop :=
+  (∀ r N Cpot : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot →
+      gain r N Cpot ≤ r * N ∧ gain r N Cpot ≤ Cpot) ∧
+  (∀ r N Cpot d : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot → 0 ≤ d →
+      0 ≤ gain r (N + d) Cpot - gain r N Cpot ∧
+      gain r (N + d) Cpot - gain r N Cpot ≤ r * d) ∧
+  (∀ r N Cpot d : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot → 0 ≤ d →
+      r * (N + d) ≤ Cpot → gain r (N + d) Cpot - gain r N Cpot = r * d) ∧
+  (∀ r N Cpot d : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot → 0 ≤ d →
+      Cpot ≤ r * N → gain r (N + d) Cpot = gain r N Cpot)
+\end{lstlisting}
+
+\subsection{Pool stoichiometry}
+
+Let pools be indexed by a finite set $s$ of a type $\iota$ with decidable equality; pool $i$ holds
+nitrogen $N_i$ at C:N ratio $r_i$. The ecosystem carbon is $\mathrm{carbon}(s,N,r)=\sum_{i\in s}
+r_iN_i$. Moving $\delta$ from pool $lo$ to pool $hi$ replaces $N_{lo}$ by $N_{lo}-\delta$ and
+$N_{hi}$ by $N_{hi}+\delta$ (two \texttt{Function.update}s).
+
+\begin{proposition}[proposed statement \texttt{P12.PoolStoichiometry}]
+For every type $\iota$ with decidable equality:
+\begin{enumerate}
+\item if $N_i\ge0$ and $0\le r_i\le r_{\max}$ for all $i\in s$, then
+  $0\le\mathrm{carbon}(s,N,r)\le r_{\max}\sum_{i\in s}N_i$;
+\item for $lo,hi\in s$ with $lo\ne hi$ and every real $\delta$, the transfer changes the carbon by
+  exactly $(r_{hi}-r_{lo})\delta$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Hand check.} Part 1 is termwise $0\le r_iN_i\le r_{\max}N_i$ summed. For part 2 the
+termwise difference is $-r_{lo}\delta$ at $lo$, $r_{hi}\delta$ at $hi$ (using $lo\ne hi$) and $0$
+elsewhere.
+
+\paragraph{Witnesses and control.} Wood (ratio 300, $N=1$) and soil (ratio 12, $N=10$) hold
+$300+120=420$, below $300\cdot 11$; moving $1/10$ from soil to wood adds
+$(300-12)/10=144/5$. Negative control: pools with $(N,r)=(-1,0)$ and $(1,1)$ and $r_{\max}=1$
+hold carbon $1$ while $r_{\max}\sum N_i=0$, so part 1 needs $N_i\ge0$.
+
+\begin{lstlisting}
+def carbon {ι : Type} (s : Finset ι) (N r : ι → ℝ) : ℝ :=
+  ∑ i ∈ s, r i * N i
+
+def transfer {ι : Type} [DecidableEq ι] (N : ι → ℝ) (lo hi : ι) (δ : ℝ) : ι → ℝ :=
+  Function.update (Function.update N lo (N lo - δ)) hi (N hi + δ)
+
+def Statement : Prop :=
+  ∀ (ι : Type) [DecidableEq ι],
+    (∀ (s : Finset ι) (N r : ι → ℝ) (rmax : ℝ),
+        (∀ i ∈ s, 0 ≤ N i) → (∀ i ∈ s, 0 ≤ r i ∧ r i ≤ rmax) →
+        carbon s N r ≤ rmax * ∑ i ∈ s, N i ∧ 0 ≤ carbon s N r) ∧
+    (∀ (s : Finset ι) (N r : ι → ℝ) (lo hi : ι) (δ : ℝ), lo ∈ s → hi ∈ s → lo ≠ hi →
+        carbon s (transfer N lo hi δ) r - carbon s N r = (r hi - r lo) * δ)
+\end{lstlisting}
+
+\section{Results}
+
+\begin{itemize}
+\item Both modules compile under the pinned toolchain (Lean v4.28.0, pinned Mathlib), with every
+  definition inside its own namespace and imports limited to Mathlib.
+\item All sanity checks and negative controls compile as \texttt{example}s, closed by
+  \texttt{norm\_num}. The brief asked for \texttt{decide}; real-number arithmetic is not decidable
+  by evaluation in Lean, so \texttt{norm\_num} is used, as in existing sealed modules.
+\item We probed both statements with simple tactics (\texttt{simp}, \texttt{norm\_num},
+  \texttt{aesop}, \texttt{decide}, \texttt{linarith}, \texttt{simp\_all} with the definitions
+  unfolded); none closed either statement. So the statements are not trivial for automation.
+\item To guard against proposing a false target, we wrote scratch proofs of both statements
+  outside the output package. They are not submitted and we make no claim about them; the proofs
+  are the work of later tasks (P12-T002 and P12-T003).
+\end{itemize}
+
+\section{A proposed test of a corridor premise}
+
+The program also asks each session to propose a pre-registered test of the most depended-on
+untested premise. Tonight that premise is \emph{independent routes}, which project P6 relies on:
+alternative corridor routes between two patches fail independently, so the probability that at
+least one succeeds is $1-\prod_i(1-q_i)$. We propose a test on public weekly camera-trap detection
+histories from 5 and 7 road underpasses at two locations in eastern Australia \citep{goldingay2022underpass}; the
+data are on Zenodo record 6622285, mirroring Dryad doi:10.5061/dryad.cvdncjt6m. Underpasses along one
+road join the same forest blocks, so they are alternative routes. For every species and pair of
+underpasses we form the $2\times2$ table of weekly use over jointly monitored weeks, apply Fisher's
+exact test with Benjamini--Hochberg control at $q=0.05$, and pool the phi coefficients. The
+premise is judged contradicted if at least a quarter of pairs show significant dependence and the
+weighted mean $|\phi|\ge0.10$, and supported if at most a tenth do and $|\phi|<0.10$. We wrote the
+plan without opening any detection-history file; only the record's metadata and README were read.
+Detection stands in for successful crossing, which is the main limitation. The plan is not
+evidence yet: it is run on a later night, if the verifier registers it.
+
+\section{Limitations}
+
+These statements are about their own definitions. A fixed C:N ratio and a sharp minimum are
+modelling assumptions. Real stands adjust tissue C:N with nitrogen supply, as the widening
+ecosystem C:N at Duke FACE shows~\citep{finzi2006pnl}, and respond to several limits at once, so
+the real response is smoother than $\min$. The quantities $r$, $N$, $C_{\mathrm{pot}}$, $N_i$ and
+$r_i$ are field inputs. Moving nitrogen between pools is bookkeeping in the model; the statement
+says nothing about how fast, or whether, nitrogen moves between pools in a real forest. No C:N
+ratio, retention fraction, carbon potential, delivery, aircraft or carbon outcome is certified by
+these statements or by any later proof of them.
+
+\section{Reproducibility}
+
+The proposed modules are \texttt{proposals/P12.StoichiometricCeiling.lean} and
+\texttt{proposals/P12.PoolStoichiometry.lean}, with rationales in the matching \texttt{.md} files.
+Each compiles with \texttt{lean <file>} against Lean \texttt{v4.28.0} and Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. No data were used.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-12-03 (P12-T001): first version. Proposed \texttt{P12.StoichiometricCeiling} and
+  \texttt{P12.PoolStoichiometry} with witnesses and negative controls; no prior paper existed.
+  Proposed a pre-registered test plan for the independent-routes premise.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

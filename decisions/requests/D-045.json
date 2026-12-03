@@ -1,0 +1,30 @@
+{
+  "body_md": "The run [`runs/2026-12-03_P12`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-03_P12) (task P12-T001) proposes a new formal target `P12.StoichiometricCeiling`.\n\n- File: [`runs/2026-12-03_P12/proposals/P12.StoichiometricCeiling.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-03_P12/proposals/P12.StoichiometricCeiling.lean), sha256 `9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197`\n- Rationale: [`runs/2026-12-03_P12/proposals/P12.StoichiometricCeiling.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-03_P12/proposals/P12.StoichiometricCeiling.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P12 · Stoichiometric ceiling on carbon gain\n\nModel: new biomass is built at a fixed carbon-to-nitrogen ratio `r > 0`. With available nitrogen\n`N ≥ 0` and a carbon potential `Cpot ≥ 0` (the carbon gain that the other limits, such as light,\nwater and the growing season, would allow), the carbon gain is the sharp minimum\n`gain r N Cpot = min Cpot (r * N)` (Liebig's law of the minimum with two limits).\n\n`Statement`: for all real `r`, `N`, `Cpot`, `d` with `0 < r`, `0 ≤ N`, `0 ≤ Cpot`, `0 ≤ d`,\n1. ceiling: `gain r N Cpot ≤ r * N` and `gain r N Cpot ≤ Cpot`;\n2. marginal bound: adding nitrogen `d` raises the gain by at least `0` and at most `r * d`;\n3. nitrogen-limited: if `r * (N + d) ≤ Cpot`, adding `d` raises the gain by exactly `r * d`;\n4. saturated: if `Cpot ≤ r * N`, adding `d` leaves the gain unchanged.\n\nThis is arithmetic about the definition below. A fixed C:N ratio and a sharp minimum are model\nassumptions; `r`, `N` and `Cpot` are field inputs, and no ratio, nitrogen stock, carbon potential,\ndelivery or carbon outcome is certified.\n-/\n\nnamespace ViridisStatements.P12.StoichiometricCeiling\n\n/-- Carbon gain from nitrogen `N` built at C:N ratio `r`, capped by the carbon potential `Cpot`. -/\ndef gain (r N Cpot : ℝ) : ℝ := min Cpot (r * N)\n\n/-- **Proposed sealed target `P12.StoichiometricCeiling`.** -/\ndef Statement : Prop :=\n  -- (1) ceiling\n  (∀ r N Cpot : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot →\n      gain r N Cpot ≤ r * N ∧ gain r N Cpot ≤ Cpot) ∧\n  -- (2) marginal bound\n  (∀ r N Cpot d : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot → 0 ≤ d →\n      0 ≤ gain r (N + d) Cpot - gain r N Cpot ∧\n      gain r (N + d) Cpot - gain r N Cpot ≤ r * d) ∧\n  -- (3) nitrogen-limited: every unit of added nitrogen carries `r` units of carbon\n  (∀ r N Cpot d : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot → 0 ≤ d →\n      r * (N + d) ≤ Cpot → gain r (N + d) Cpot - gain r N Cpot = r * d) ∧\n  -- (4) saturated: once the carbon potential binds, added nitrogen gives nothing\n  (∀ r N Cpot d : ℝ, 0 < r → 0 ≤ N → 0 ≤ Cpot → 0 ≤ d →\n      Cpot ≤ r * N → gain r (N + d) Cpot = gain r N Cpot)\n\n/-! ## Sanity checks -/\n\n/-- Witness: `r = 30`, `N = 2`, `Cpot = 100` gives a gain of `60` (nitrogen-limited). -/\nexample : gain 30 2 100 = 60 := by\n  norm_num [gain]\n\n/-- Adding `d = 1` gives `90`, exactly `r * d = 30` more (part 3 applies: `30 * 3 ≤ 100`). -/\nexample : gain 30 (2 + 1) 100 = 90 ∧ gain 30 (2 + 1) 100 - gain 30 2 100 = 30 * 1 := by\n  norm_num [gain]\n\n/-- Adding `d = 3` gives `100`: capped, a rise of `40 < r * d = 90`. -/\nexample : gain 30 (2 + 3) 100 = 100 ∧\n    gain 30 (2 + 3) 100 - gain 30 2 100 = 40 ∧ (40 : ℝ) < 30 * 3 := by\n  norm_num [gain]\n\n/-- Saturated (part 4): with `N = 4` the cap `100 ≤ 120` binds, and adding `d = 1` gives nothing. -/\nexample : gain 30 (4 + 1) 100 = gain 30 4 100 := by\n  norm_num [gain]\n\n/-- Negative control for the hypothesis `0 ≤ d` in part 2: removing nitrogen (`d = -1`) lowers\nthe gain from `60` to `30`, so the lower bound `0 ≤ gain r (N + d) Cpot - gain r N Cpot` fails. -/\nexample : gain 30 (2 + (-1)) 100 - gain 30 2 100 < 0 := by\n  norm_num [gain]\n\nend ViridisStatements.P12.StoichiometricCeiling\n\n```\n</details>",
+  "created_at": "2026-12-03T08:09:33Z",
+  "created_by": "verify:47056718843",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P12",
+    "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+    "source_path": "runs/2026-12-03_P12/proposals/P12.StoichiometricCeiling.lean",
+    "statement_id": "P12.StoichiometricCeiling",
+    "task": "P12-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-045",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P12.StoichiometricCeiling proposed by runs/2026-12-03_P12"
+}

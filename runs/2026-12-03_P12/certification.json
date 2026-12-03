@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-03",
+  "engine_sha": "f21a0f9e69ee76ef086470578f27d9de43001508",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [
+      "P12-IndependentRoutesUnderpasses"
+    ],
+    "premise": "M-IndependentRoutes",
+    "result": "registered"
+  },
+  "labels": {},
+  "lean": {},
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 6,
+  "plan_registrations": [
+    {
+      "detail": "registered 2026-12-03; a later night may run it; tests: M-IndependentRoutes",
+      "plan_id": "P12-IndependentRoutesUnderpasses",
+      "result": "registered"
+    }
+  ],
+  "premise_reviews": [],
+  "project": "P12",
+  "proposals": [
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "statement_id": "P12.StoichiometricCeiling",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    },
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+      "statement_id": "P12.PoolStoichiometry",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    }
+  ],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 5,
+    "entries": 6,
+    "resolved": [
+      "10.1002/ece3.9075",
+      "10.1007/BF00002772",
+      "10.1145/3372885.3373824",
+      "10.1641/0006-3568(2004)054[0731:PNLOER]2.0.CO;2",
+      "10.1890/04-1748"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-03_P12",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P12-T001",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

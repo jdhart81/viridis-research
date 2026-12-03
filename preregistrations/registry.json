@@ -1,5 +1,46 @@
 {
   "plans": {
+    "P12-IndependentRoutesUnderpasses": {
+      "code": {
+        "code/test_independent_routes.py": "16e748619df88078f5f8e39dedf8ae6dbbe7e59bd07a661c64d468f46437e520"
+      },
+      "data": {},
+      "entry": "code/test_independent_routes.py",
+      "hypothesis": "For a given species, weekly use of one road underpass is independent of weekly use of another underpass on the same road, so that at most 10% of underpass pairs show BH-significant dependence and the n-weighted mean phi coefficient is below 0.10 in magnitude.",
+      "outcome_inputs": {
+        "data/Bandicoots_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Bandicoots_Grafton_detection_histories.txt/content",
+        "data/Bandicoots_Port_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Bandicoots_Port_detection_histories.txt/content",
+        "data/Brushtail_possum_Port_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Brushtail_possum_Port_detection_histories.txt/content",
+        "data/Cat_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Cat_Grafton_detection_histories.txt/content",
+        "data/Common_brushtail_possum_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Common_brushtail_possum_Grafton_detection_histories.txt/content",
+        "data/Dingo-dog_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Grafton_detection_histories.txt/content",
+        "data/Dingo-dog_Port_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Port_detection_histories.txt/content",
+        "data/Eastern_grey_kangaroo_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Grafton_detection_histories.txt/content",
+        "data/Eastern_grey_kangaroo_Port_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Port_detection_histories.txt/content",
+        "data/Echidna_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Echidna_Grafton_detection_histories.txt/content",
+        "data/Fox_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Fox_Grafton_detection_histories.txt/content",
+        "data/Fox_Port_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Fox_Port_detection_histories.txt/content",
+        "data/LaceMonitor_Grafton_detection_history.txt": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Grafton_detection_history.txt/content",
+        "data/LaceMonitor_Port_detection_history.txt": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Port_detection_history.txt/content",
+        "data/Red-necked_pademelon_Port_detection_history.txt": "https://zenodo.org/api/records/6622285/files/Red-necked_pademelon_Port_detection_history.txt/content",
+        "data/Red-necked_wallaby_Grafton_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Grafton_detection_histories.txt/content",
+        "data/Red-necked_wallaby_Port_detection_histories.txt": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Port_detection_histories.txt/content",
+        "data/Rufous_bettong_Grafton_detection_history.txt": "https://zenodo.org/api/records/6622285/files/Rufous_bettong_Grafton_detection_history.txt/content",
+        "data/SwampWallaby_Grafton_detection_history.txt": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Grafton_detection_history.txt/content",
+        "data/SwampWallaby_Port_detection_history.txt": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Port_detection_history.txt/content"
+      },
+      "path": "preregistrations/P12-IndependentRoutesUnderpasses.md",
+      "project": "P12",
+      "registered_at": "2026-12-03",
+      "registered_by": "policy",
+      "run_dir": "runs/2026-12-03_P12",
+      "sha256": "1241a60b8347976d1219d2b698fb7856976e0bac7e89503302da3e36a6b42298",
+      "tests": [
+        "M-IndependentRoutes"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
+    },
     "P6-NucleationIslandSize": {
       "code": {
         "code/analyze.py": "399d6e6b33dcef2f11f05b9697f45d98aa59cefc82572d774d4717a50e3d38a8"

@@ -1,0 +1,115 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P12",
+ "task": "P12-T001",
+ "title": "The Stoichiometric Ceiling on Forest Carbon Gain: Sealed Statements for a Carbon-Nitrogen Accounting Kernel",
+ "abstract": "Any claim that delivering nitrogen to a forest adds carbon first needs a bookkeeping kernel: how much carbon a unit of nitrogen can carry, when added nitrogen raises carbon gain, when it gives nothing because another limit binds, and how much carbon an ecosystem can hold in pools of different carbon-to-nitrogen (C:N) ratios. We state this kernel as two formal statements in Lean 4 over Mathlib, intended to be sealed as fixed proof targets. The first, P12.StoichiometricCeiling, models carbon gain as G = min(Cpot, r*N) for a fixed C:N ratio r>0 and asserts a ceiling, a marginal bound of r*d for added nitrogen d>=0, an exact gain of r*d in the nitrogen-limited regime, and zero gain in the saturated regime. The second, P12.PoolStoichiometry, bounds the carbon held in nonnegative nitrogen pools by the largest ratio times total nitrogen and gives the exact change (r_hi - r_lo)*delta when nitrogen delta moves between pools. For each we record the hypotheses, a hand check of why the statement is true, numerical witnesses and a negative control, all of which compile as checked examples. We give no proof of either statement in this paper; proofs are later tasks. These are bookkeeping identities, not new theorems, and they certify no field value: a fixed C:N ratio and a sharp minimum are model assumptions that real stands do not follow exactly.",
+ "claims": [],
+ "proposals": [
+  {
+   "statement_id": "P12.StoichiometricCeiling",
+   "file": "proposals/P12.StoichiometricCeiling.lean",
+   "rationale_file": "proposals/P12.StoichiometricCeiling.md"
+  },
+  {
+   "statement_id": "P12.PoolStoichiometry",
+   "file": "proposals/P12.PoolStoichiometry.lean",
+   "rationale_file": "proposals/P12.PoolStoichiometry.md"
+  }
+ ],
+ "next_steps": "Once Justin seals the two proposals, P12-T002 proves P12.StoichiometricCeiling (case split on le_total Cpot (r*N), min_eq_left/min_eq_right, nlinarith for r*N <= r*(N+d)) and P12-T003 proves P12.PoolStoichiometry (Finset.mul_sum + Finset.sum_le_sum; for the transfer, Finset.sum_sub_distrib, pull out lo then hi with Finset.add_sum_erase, remaining terms vanish by Function.update_apply). Scratch proofs along these lines compiled on 2026-12-03 but were not submitted. Add premise reviews (M-FixedCN, M-LiebigMin) when proved. Frontier duty for M-IndependentRoutes: see notes.md.",
+ "plan_proposals": [
+  {
+   "plan_id": "P12-IndependentRoutesUnderpasses",
+   "hypothesis": "For a given species, weekly use of one road underpass is independent of weekly use of another underpass on the same road, so that at most 10% of underpass pairs show BH-significant dependence and the n-weighted mean phi coefficient is below 0.10 in magnitude.",
+   "tests": [
+    "M-IndependentRoutes"
+   ],
+   "entry": "code/test_independent_routes.py",
+   "verdict_file": "results/verdict.json",
+   "verdict_key": "verdict",
+   "outcome_inputs": [
+    {
+     "path": "data/Bandicoots_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Bandicoots_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Bandicoots_Port_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Bandicoots_Port_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Brushtail_possum_Port_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Brushtail_possum_Port_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Cat_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Cat_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Common_brushtail_possum_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Common_brushtail_possum_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Dingo-dog_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Dingo-dog_Port_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Port_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Eastern_grey_kangaroo_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Eastern_grey_kangaroo_Port_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Port_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Echidna_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Echidna_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Fox_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Fox_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Fox_Port_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Fox_Port_detection_histories.txt/content"
+    },
+    {
+     "path": "data/LaceMonitor_Grafton_detection_history.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Grafton_detection_history.txt/content"
+    },
+    {
+     "path": "data/LaceMonitor_Port_detection_history.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Port_detection_history.txt/content"
+    },
+    {
+     "path": "data/Red-necked_pademelon_Port_detection_history.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Red-necked_pademelon_Port_detection_history.txt/content"
+    },
+    {
+     "path": "data/Red-necked_wallaby_Grafton_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Grafton_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Red-necked_wallaby_Port_detection_histories.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Port_detection_histories.txt/content"
+    },
+    {
+     "path": "data/Rufous_bettong_Grafton_detection_history.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/Rufous_bettong_Grafton_detection_history.txt/content"
+    },
+    {
+     "path": "data/SwampWallaby_Grafton_detection_history.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Grafton_detection_history.txt/content"
+    },
+    {
+     "path": "data/SwampWallaby_Port_detection_history.txt",
+     "url": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Port_detection_history.txt/content"
+    }
+   ]
+  }
+ ]
+}
