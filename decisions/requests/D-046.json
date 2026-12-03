@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-046",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-03T08:09:37Z",
+  "posted_comment_id": 7371900816,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7371900816",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P12.PoolStoichiometry proposed by runs/2026-12-03_P12"
 }
