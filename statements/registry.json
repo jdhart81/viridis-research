@@ -111,6 +111,94 @@
       "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
       "task": "P10-T001"
     },
+    "P11.BudykoFu": {
+      "constant": "ViridisStatements.P11.BudykoFu.Statement",
+      "decision": "D-044",
+      "module": "ViridisStatements.P11.BudykoFu",
+      "path": "lean/ViridisStatements/P11/BudykoFu.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P11",
+      "sealed_at": "2026-12-03T08:16:14Z",
+      "sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+      "task": "P11-T001"
+    },
+    "P11.WaterBalance": {
+      "constant": "ViridisStatements.P11.WaterBalance.Statement",
+      "decision": "D-043",
+      "module": "ViridisStatements.P11.WaterBalance",
+      "path": "lean/ViridisStatements/P11/WaterBalance.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P11",
+      "sealed_at": "2026-12-03T08:16:14Z",
+      "sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+      "task": "P11-T001"
+    },
+    "P12.PoolStoichiometry": {
+      "constant": "ViridisStatements.P12.PoolStoichiometry.Statement",
+      "decision": "D-046",
+      "module": "ViridisStatements.P12.PoolStoichiometry",
+      "path": "lean/ViridisStatements/P12/PoolStoichiometry.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P12",
+      "sealed_at": "2026-12-03T08:16:14Z",
+      "sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+      "task": "P12-T001"
+    },
+    "P12.StoichiometricCeiling": {
+      "constant": "ViridisStatements.P12.StoichiometricCeiling.Statement",
+      "decision": "D-045",
+      "module": "ViridisStatements.P12.StoichiometricCeiling",
+      "path": "lean/ViridisStatements/P12/StoichiometricCeiling.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P12",
+      "sealed_at": "2026-12-03T08:16:14Z",
+      "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "task": "P12-T001"
+    },
     "P2.Afforestation": {
       "constant": "ViridisStatements.P2.Afforestation.Statement",
       "decision": "D-007",

@@ -1,0 +1,58 @@
+{
+  "answer": "yes",
+  "answered_at": "2026-12-03T08:16:14Z",
+  "author": "sealing-policy",
+  "authority": "policy",
+  "body": null,
+  "comment_id": null,
+  "comment_url": null,
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P12",
+    "sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+    "source_path": "runs/2026-12-03_P12/proposals/P12.PoolStoichiometry.lean",
+    "statement_id": "P12.PoolStoichiometry",
+    "task": "P12-T001",
+    "type": "seal_statement"
+  },
+  "effect_result": {
+    "applied": true,
+    "sealed": "P12.PoolStoichiometry"
+  },
+  "gate": {
+    "checks": {
+      "G1_written_by_verifier": true,
+      "G2_not_trivial": true,
+      "G3_statement_set_by_task": true,
+      "G4_file_unchanged": true,
+      "G5_not_sealed": true
+    },
+    "probe_tactics": [
+      "aesop",
+      "decide",
+      "linarith",
+      "norm_num",
+      "omega",
+      "rfl",
+      "simp",
+      "simp_all",
+      "tauto",
+      "trivial"
+    ]
+  },
+  "id": "D-046",
+  "policy_decision": "D-018",
+  "recorded_at": "2026-12-03T08:16:15Z",
+  "schema": "viridis-decision-record-v1"
+}
