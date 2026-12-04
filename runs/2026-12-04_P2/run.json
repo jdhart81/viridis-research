@@ -1,0 +1,45 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P2",
+ "task": "P2-T007",
+ "title": "Re-certifying the Live Viridis OS Decision Kernels: Sealed-Statement Proposals for Symbiotic Surplus and Ecological-Thermodynamic Allocation",
+ "abstract": "This revision of the P2 re-certification program proposes sealed statements for two more live Viridis OS kernels. P2.SymbioticSurplus restates four canon theorems behind the Symbiotic surplus kernel, which audits a coupling between an AI controller and a biosphere. (i) If each partner's learning rate is at most its Intelligence Bound ceiling PD/epsL plus the subsidy it receives, and the subsidies cancel, the two rates sum to at most the joint ceiling. (ii) Conservation and stationarity of mutual information force equal and opposite flows. (iii) The coupling is mutualistic, meaning the surplus (Phi_EA+Phi_AE)-sigma_hk is nonnegative, exactly when the subsidy covers the housekeeping dissipation. (iv) Under Cauchy-Schwarz, the cos^2(Theta) extraction efficiency lies in [0,1]. P2.EcologicalAllocation restates five canon theorems behind the Ecological-thermodynamic allocation kernel, a water-filling rule x=min(1,max(0,(b-lambda c)/q)). The share lies in [0,1], the unclipped point zeroes the marginal net benefit, a larger embodied burden lowers net benefit, and the documented example gives 1/2. Both statements certify each kernel's audit or allocation rule for inputs declared by its user. They do not certify the declared values, costs, frictions or energy accounts, nor the physics (the Intelligence Bound, conservation of mutual information, Cauchy-Schwarz for a real geometry), which enters as hypotheses. All nine theorems are elementary. One automated tactic (grind with the definition unfolded) closes the allocation statement outright, and we report this rather than alter the target. We also note where the canon text claims more than its theorems prove. No theorem says the clipped allocation is optimal, which is true for q>0 and false for q<0, and none models the energy budget behind lambda. Both modules compile under Lean v4.28.0 with a pinned Mathlib and carry witnesses and negative controls. No proof is claimed. Separately, we ran a preregistered test from project P12 of the premise that alternative wildlife routes are used independently, on underpass camera data from eastern Australia. Its frozen rule returns NOT_SUPPORTED: 5 of 32 eligible underpass pairs show significant dependence, all of it positive, and the weighted mean phi is 0.13. Lean proofs for five kernels from earlier sessions and four earlier proposals are retained.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "empirical",
+   "text": "Registered plan P12-IndependentRoutesUnderpasses (tests premise M-IndependentRoutes), run unchanged on the 20 Goldingay et al. (2022) underpass detection-history files (Zenodo 6622285): 32 eligible underpass pairs, BH-significant dependence in 15.6% of pairs, n-weighted mean phi 0.133; the frozen decision rule returns NOT_SUPPORTED (neither SUPPORTED nor CONTRADICTED). Three files were skipped by the frozen parser.",
+   "evidence": [
+    "results/verdict.json",
+    "code/test_independent_routes.py"
+   ],
+   "reproduce": {
+    "entry": "code/test_independent_routes.py"
+   },
+   "preregistration": "P12-IndependentRoutesUnderpasses"
+  },
+  {
+   "id": "C2",
+   "kind": "conjecture",
+   "text": "Observation, not a sealed claim: in the canon file TRWFN_ViridisRun139.lean (sha256 26144b57...30b8530), no theorem states that clippedAllocation b c q lambda maximises b*x - (q/2)*x^2 - lambda*c*x over [0,1]; interior_stationarity concerns only the unclipped point. The optimality reading holds for q > 0 and fails for q < 0 (convex objective); module controls show the clipped share need not be stationary (b=10, c=1, q=2, lambda=1: share 1, marginal 7)."
+  },
+  {
+   "id": "C3",
+   "kind": "conjecture",
+   "text": "Observation, not a sealed claim: in SymbioticIntelligenceBound.lean (sha256 c3b54a74...2b28132), the docstring of joint_bound_from_partners presents subsidy cancellation as following from Result 2, but the theorem takes Phi_EA + Phi_AE = 0 as a separate hypothesis; and the docstring of cos_sq_extraction_bounded claims attainment of 1 exactly at perfect alignment, which the theorem does not state (it proves only 0 <= cos2 <= 1)."
+  }
+ ],
+ "proposals": [
+  {
+   "statement_id": "P2.SymbioticSurplus",
+   "file": "proposals/P2.SymbioticSurplus.lean",
+   "rationale_file": "proposals/P2.SymbioticSurplus.md"
+  },
+  {
+   "statement_id": "P2.EcologicalAllocation",
+   "file": "proposals/P2.EcologicalAllocation.lean",
+   "rationale_file": "proposals/P2.EcologicalAllocation.md"
+  }
+ ],
+ "next_steps": "1) After Justin decides on sealing P2.SymbioticSurplus and P2.EcologicalAllocation, run their proof tasks: canon proofs port verbatim after unfolding the named Symbiotic definitions (scratch check tonight); grind [clippedAllocation] closes the allocation statement. 2) Justin to decide whether the allocation target is worth sealing as is (closed by one tactic) and whether a separate statement of clipped optimality for q > 0 (and a budget/lambda link) should be proposed to back the kernel's water-filling claim. 3) Flag the SIB docstring points (cancellation 'from Result 2'; cos^2 attainment) for kernel documentation. 4) Then P2-T008 (Inverse-square shadow-price planner). 5) P12 premise test M-IndependentRoutes returned NOT_SUPPORTED (5/32 BH-significant pairs, all positive phi; weighted phi 0.133); 3 files skipped by the frozen parser (site counts 14/12/10) - a future plan could fix parsing in a new registration. 6) context/STATEMENT_PROPOSAL.md absent again. No Aristotle jobs pending."
+}

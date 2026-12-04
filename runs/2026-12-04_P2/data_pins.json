@@ -1,0 +1,105 @@
+{
+  "inputs": [
+    {
+      "path": "data/Bandicoots_Grafton_detection_histories.txt",
+      "sha256": "b2c7c3b8ed6f73bd8075d14cc554f577f907a4595974ca2e33290eeff1c5db0e",
+      "url": "https://zenodo.org/api/records/6622285/files/Bandicoots_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Bandicoots_Port_detection_histories.txt",
+      "sha256": "d8a9fa451e9b09fc2434d2ce70a7edae10e9cb95f52539a50c90795592d1d336",
+      "url": "https://zenodo.org/api/records/6622285/files/Bandicoots_Port_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Brushtail_possum_Port_detection_histories.txt",
+      "sha256": "be9952db969cd3cb75abcc2b00ca6985ef32f65042e5872e190cb9585d146473",
+      "url": "https://zenodo.org/api/records/6622285/files/Brushtail_possum_Port_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Cat_Grafton_detection_histories.txt",
+      "sha256": "a77cd98e48289e11c05226ac2b2361fb2eada1ee0edb80abb4e5989b97847f8d",
+      "url": "https://zenodo.org/api/records/6622285/files/Cat_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Common_brushtail_possum_Grafton_detection_histories.txt",
+      "sha256": "fda4949ee818957086f8ab01465c5cae89b69f8fd1d2f310c0a8f8678cdce5cc",
+      "url": "https://zenodo.org/api/records/6622285/files/Common_brushtail_possum_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Dingo-dog_Grafton_detection_histories.txt",
+      "sha256": "a22938c285515fdc9724f1fc19597d535af66e3b7cdd8b759ab70c6a821ceec9",
+      "url": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Dingo-dog_Port_detection_histories.txt",
+      "sha256": "c2fd47df10487acaba1aaf15dc6c0ec4ed1992bd26cf54ce6cda891e408ae777",
+      "url": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Port_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Eastern_grey_kangaroo_Grafton_detection_histories.txt",
+      "sha256": "f18f645ad98de74e8648cc5593c723cd52325a2d5fc43e37285f2d3ac77a1d0b",
+      "url": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Eastern_grey_kangaroo_Port_detection_histories.txt",
+      "sha256": "fd2bafb193664e1ae28bfde886b1d6e037faf209cd60a188119abddd41605437",
+      "url": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Port_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Echidna_Grafton_detection_histories.txt",
+      "sha256": "760a263d2941614f38ab690772235140c5b97ad57946a2b909a3105d526c4ad6",
+      "url": "https://zenodo.org/api/records/6622285/files/Echidna_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Fox_Grafton_detection_histories.txt",
+      "sha256": "963caf79a660f629897943ddc2b4e451b4a35710e88e973aefdb9cf6841b45db",
+      "url": "https://zenodo.org/api/records/6622285/files/Fox_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Fox_Port_detection_histories.txt",
+      "sha256": "dd76f06d62097c99835ff64b48a1de26646b6d1fabf02c7c141e6432e357ae72",
+      "url": "https://zenodo.org/api/records/6622285/files/Fox_Port_detection_histories.txt/content"
+    },
+    {
+      "path": "data/LaceMonitor_Grafton_detection_history.txt",
+      "sha256": "1fc980a8d437235da8ca379168c33d5a6ad5ab1864f993884d6750029fb5cc60",
+      "url": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Grafton_detection_history.txt/content"
+    },
+    {
+      "path": "data/LaceMonitor_Port_detection_history.txt",
+      "sha256": "87c03d4231531f1d544bba49ea1433b02a1084e445eed7318ed5c282c69ccabc",
+      "url": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Port_detection_history.txt/content"
+    },
+    {
+      "path": "data/Red-necked_pademelon_Port_detection_history.txt",
+      "sha256": "d709f7d14f4fbdfd1aecf6daa5d71c0de25152ec9c9a61aa7bf090411824640c",
+      "url": "https://zenodo.org/api/records/6622285/files/Red-necked_pademelon_Port_detection_history.txt/content"
+    },
+    {
+      "path": "data/Red-necked_wallaby_Grafton_detection_histories.txt",
+      "sha256": "e4cb5a375669681b2007ca16f525a05498fdaef74d1cea5d3e129112144c406a",
+      "url": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Grafton_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Red-necked_wallaby_Port_detection_histories.txt",
+      "sha256": "d6642d17b74d537cca41df892190f2d815595d53a5f88736250ad77cd183756a",
+      "url": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Port_detection_histories.txt/content"
+    },
+    {
+      "path": "data/Rufous_bettong_Grafton_detection_history.txt",
+      "sha256": "0c06c1dabc4cbfb25eadd8c79112f6dce3e2c8974ffe09bd53989f92c914f751",
+      "url": "https://zenodo.org/api/records/6622285/files/Rufous_bettong_Grafton_detection_history.txt/content"
+    },
+    {
+      "path": "data/SwampWallaby_Grafton_detection_history.txt",
+      "sha256": "4dfdf5477e4768199d184e96954ab29071bf244353a527efff4547810fa27f95",
+      "url": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Grafton_detection_history.txt/content"
+    },
+    {
+      "path": "data/SwampWallaby_Port_detection_history.txt",
+      "sha256": "97ae10b0fbd9588192d7c9636da71a430436509494db4a46a71c472e980eaf32",
+      "url": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Port_detection_history.txt/content"
+    }
+  ],
+  "schema": "viridis-data-pins-v1"
+}

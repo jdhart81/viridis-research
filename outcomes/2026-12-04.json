@@ -1,0 +1,50 @@
+{
+  "agent_minutes": 43.99,
+  "date": "2026-12-04",
+  "decision_requests": [
+    "D-047",
+    "D-048"
+  ],
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "464f1dd8c9ab5a6994578967caf89e7dd6a3bb5e",
+    "run_attempt": 1,
+    "run_id": 47287992710,
+    "run_started_at": "2026-12-04T07:17:18Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/47287992710",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "empirical",
+      "label": "TESTED"
+    },
+    "C2": {
+      "kind": "conjecture",
+      "label": "ASSUMED"
+    },
+    "C3": {
+      "kind": "conjecture",
+      "label": "ASSUMED"
+    }
+  },
+  "manifest_sha256": "d1e1e8fb2db5d16f39666e85844b17198f325dfc3142a0a4a38eeebe94325ee4",
+  "paper_built": true,
+  "project": "P2",
+  "proposed_statements": [
+    "P2.EcologicalAllocation",
+    "P2.SymbioticSurplus"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-04_P2",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P2-T007",
+  "title": "Re-certifying the Live Viridis OS Decision Kernels: Sealed-Statement Proposals for Symbiotic Surplus and Ecological-Thermodynamic Allocation",
+  "written_at": "2026-12-04T08:41:45Z",
+  "written_by": "verify",
+  "zip_sha256": "9874feed4b79c192045f2a757efe0e0ea8cddd4e52f1dc93c4fcad90331b85dc"
+}

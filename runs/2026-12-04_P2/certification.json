@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-04",
+  "engine_sha": "ad3620555c3e7e0eef3b41806d23bd348ce94b4e",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "entry": "code/test_independent_routes.py",
+      "epistemic": {
+        "empirical": "INCONCLUSIVE",
+        "formal": "NOT_APPLICABLE",
+        "preregistration": {
+          "hypothesis": "For a given species, weekly use of one road underpass is independent of weekly use of another underpass on the same road, so that at most 10% of underpass pairs show BH-significant dependence and the n-weighted mean phi coefficient is below 0.10 in magnitude.",
+          "plan": "P12-IndependentRoutesUnderpasses",
+          "registered_at": "2026-12-03",
+          "registered_by": "policy",
+          "sha256": "1241a60b8347976d1219d2b698fb7856976e0bac7e89503302da3e36a6b42298",
+          "verdict": "NOT_SUPPORTED",
+          "verdict_file": "results/verdict.json"
+        },
+        "reason": "plan P12-IndependentRoutesUnderpasses, registered 2026-12-03, returned NOT_SUPPORTED on re-executed, pinned data",
+        "schema": "viridis-epistemic-v1",
+        "status": "UNRESOLVED"
+      },
+      "inputs": 20,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/test_independent_routes.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 20 pinned input file(s)",
+      "text": "Registered plan P12-IndependentRoutesUnderpasses (tests premise M-IndependentRoutes), run unchanged on the 20 Goldingay et al. (2022) underpass detection-history files (Zenodo 6622285): 32 eligible underpass pairs, BH-significant dependence in 15.6% of pairs, n-weighted mean phi 0.133; the frozen decision rule returns NOT_SUPPORTED (neither SUPPORTED nor CONTRADICTED). Three files were skipped by the frozen parser."
+    },
+    "C2": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "Observation, not a sealed claim: in the canon file TRWFN_ViridisRun139.lean (sha256 26144b57...30b8530), no theorem states that clippedAllocation b c q lambda maximises b*x - (q/2)*x^2 - lambda*c*x over [0,1]; interior_stationarity concerns only the unclipped point. The optimality reading holds for q > 0 and fails for q < 0 (convex objective); module controls show the clipped share need not be stationary (b=10, c=1, q=2, lambda=1: share 1, marginal 7)."
+    },
+    "C3": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "Observation, not a sealed claim: in SymbioticIntelligenceBound.lean (sha256 c3b54a74...2b28132), the docstring of joint_bound_from_partners presents subsidy cancellation as following from Result 2, but the theorem takes Phi_EA + Phi_AE = 0 as a separate hypothesis; and the docstring of cos_sq_extraction_bounded claims attainment of 1 exactly at perfect alignment, which the theorem does not state (it proves only 0 <= cos2 <= 1)."
+    }
+  },
+  "lean": {},
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 32,
+  "plan_registrations": [],
+  "premise_reviews": [],
+  "project": "P2",
+  "proposals": [
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1",
+      "statement_id": "P2.SymbioticSurplus",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    },
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
+      "statement_id": "P2.EcologicalAllocation",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    }
+  ],
+  "reexecution": {
+    "C1": {
+      "claim_id": "C1",
+      "duration_s": 1.02,
+      "entry": "code/test_independent_routes.py",
+      "files": [
+        {
+          "claimed_sha256": "f0b6e9b4af2349d40fb282c4563f178ffda38ce73af41504b5fba3873d7f0c4e",
+          "path": "results/verdict.json",
+          "produced_sha256": "f0b6e9b4af2349d40fb282c4563f178ffda38ce73af41504b5fba3873d7f0c4e",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/Bandicoots_Grafton_detection_histories.txt",
+          "sha256": "b2c7c3b8ed6f73bd8075d14cc554f577f907a4595974ca2e33290eeff1c5db0e",
+          "url": "https://zenodo.org/api/records/6622285/files/Bandicoots_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Bandicoots_Port_detection_histories.txt",
+          "sha256": "d8a9fa451e9b09fc2434d2ce70a7edae10e9cb95f52539a50c90795592d1d336",
+          "url": "https://zenodo.org/api/records/6622285/files/Bandicoots_Port_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Brushtail_possum_Port_detection_histories.txt",
+          "sha256": "be9952db969cd3cb75abcc2b00ca6985ef32f65042e5872e190cb9585d146473",
+          "url": "https://zenodo.org/api/records/6622285/files/Brushtail_possum_Port_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Cat_Grafton_detection_histories.txt",
+          "sha256": "a77cd98e48289e11c05226ac2b2361fb2eada1ee0edb80abb4e5989b97847f8d",
+          "url": "https://zenodo.org/api/records/6622285/files/Cat_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Common_brushtail_possum_Grafton_detection_histories.txt",
+          "sha256": "fda4949ee818957086f8ab01465c5cae89b69f8fd1d2f310c0a8f8678cdce5cc",
+          "url": "https://zenodo.org/api/records/6622285/files/Common_brushtail_possum_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Dingo-dog_Grafton_detection_histories.txt",
+          "sha256": "a22938c285515fdc9724f1fc19597d535af66e3b7cdd8b759ab70c6a821ceec9",
+          "url": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Dingo-dog_Port_detection_histories.txt",
+          "sha256": "c2fd47df10487acaba1aaf15dc6c0ec4ed1992bd26cf54ce6cda891e408ae777",
+          "url": "https://zenodo.org/api/records/6622285/files/Dingo-dog_Port_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Eastern_grey_kangaroo_Grafton_detection_histories.txt",
+          "sha256": "f18f645ad98de74e8648cc5593c723cd52325a2d5fc43e37285f2d3ac77a1d0b",
+          "url": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Eastern_grey_kangaroo_Port_detection_histories.txt",
+          "sha256": "fd2bafb193664e1ae28bfde886b1d6e037faf209cd60a188119abddd41605437",
+          "url": "https://zenodo.org/api/records/6622285/files/Eastern_grey_kangaroo_Port_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Echidna_Grafton_detection_histories.txt",
+          "sha256": "760a263d2941614f38ab690772235140c5b97ad57946a2b909a3105d526c4ad6",
+          "url": "https://zenodo.org/api/records/6622285/files/Echidna_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Fox_Grafton_detection_histories.txt",
+          "sha256": "963caf79a660f629897943ddc2b4e451b4a35710e88e973aefdb9cf6841b45db",
+          "url": "https://zenodo.org/api/records/6622285/files/Fox_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Fox_Port_detection_histories.txt",
+          "sha256": "dd76f06d62097c99835ff64b48a1de26646b6d1fabf02c7c141e6432e357ae72",
+          "url": "https://zenodo.org/api/records/6622285/files/Fox_Port_detection_histories.txt/content"
+        },
+        {
+          "path": "data/LaceMonitor_Grafton_detection_history.txt",
+          "sha256": "1fc980a8d437235da8ca379168c33d5a6ad5ab1864f993884d6750029fb5cc60",
+          "url": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Grafton_detection_history.txt/content"
+        },
+        {
+          "path": "data/LaceMonitor_Port_detection_history.txt",
+          "sha256": "87c03d4231531f1d544bba49ea1433b02a1084e445eed7318ed5c282c69ccabc",
+          "url": "https://zenodo.org/api/records/6622285/files/LaceMonitor_Port_detection_history.txt/content"
+        },
+        {
+          "path": "data/Red-necked_pademelon_Port_detection_history.txt",
+          "sha256": "d709f7d14f4fbdfd1aecf6daa5d71c0de25152ec9c9a61aa7bf090411824640c",
+          "url": "https://zenodo.org/api/records/6622285/files/Red-necked_pademelon_Port_detection_history.txt/content"
+        },
+        {
+          "path": "data/Red-necked_wallaby_Grafton_detection_histories.txt",
+          "sha256": "e4cb5a375669681b2007ca16f525a05498fdaef74d1cea5d3e129112144c406a",
+          "url": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Grafton_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Red-necked_wallaby_Port_detection_histories.txt",
+          "sha256": "d6642d17b74d537cca41df892190f2d815595d53a5f88736250ad77cd183756a",
+          "url": "https://zenodo.org/api/records/6622285/files/Red-necked_wallaby_Port_detection_histories.txt/content"
+        },
+        {
+          "path": "data/Rufous_bettong_Grafton_detection_history.txt",
+          "sha256": "0c06c1dabc4cbfb25eadd8c79112f6dce3e2c8974ffe09bd53989f92c914f751",
+          "url": "https://zenodo.org/api/records/6622285/files/Rufous_bettong_Grafton_detection_history.txt/content"
+        },
+        {
+          "path": "data/SwampWallaby_Grafton_detection_history.txt",
+          "sha256": "4dfdf5477e4768199d184e96954ab29071bf244353a527efff4547810fa27f95",
+          "url": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Grafton_detection_history.txt/content"
+        },
+        {
+          "path": "data/SwampWallaby_Port_detection_history.txt",
+          "sha256": "97ae10b0fbd9588192d7c9636da71a430436509494db4a46a71c472e980eaf32",
+          "url": "https://zenodo.org/api/records/6622285/files/SwampWallaby_Port_detection_history.txt/content"
+        }
+      ],
+      "log_tail": "NOT_SUPPORTED\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/test_independent_routes.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 20 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 9,
+    "entries": 9,
+    "resolved": [
+      "10.1002/047174882X",
+      "10.1002/ece3.9075",
+      "10.1016/B978-0-7506-4682-6.X5000-8",
+      "10.1017/CBO9780511804441",
+      "10.1137/1.9781611971262",
+      "10.1145/3372885.3373824",
+      "10.1147/rd.53.0183",
+      "10.5281/zenodo.20705183",
+      "10.5281/zenodo.21855690"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-04_P2",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P2-T007",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

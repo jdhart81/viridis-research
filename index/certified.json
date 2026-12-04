@@ -1,17 +1,17 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 34,
+  "merged_runs": 35,
   "problems": 0,
   "proven_statements": 18,
   "sealed_statements": 31,
-  "tested_claims": 2
+  "tested_claims": 3
  },
  "epistemic": {
   "counts": {
    "claims": {
-    "CONJECTURED": 16,
-    "UNRESOLVED": 7
+    "CONJECTURED": 18,
+    "UNRESOLVED": 8
    },
    "statements": {
     "CONDITIONALLY_PROVED": 7,
@@ -61,14 +61,14 @@
      "evidence": "UNTESTED",
      "id": "M-IndependentRoutes",
      "kind": "modelling",
-     "open_plans": [
-      "P12-IndependentRoutesUnderpasses"
-     ],
+     "open_plans": [],
      "statements": [
       "P6.SerialParallel"
      ],
      "text": "Alternative corridor routes between two patches fail independently (no shared links or common disturbance), so the probability that at least one succeeds equals 1 minus the product of their failure probabilities.",
-     "verdicts": {}
+     "verdicts": {
+      "INCONCLUSIVE": 1
+     }
     },
     {
      "evidence": "UNTESTED",
@@ -144,6 +144,7 @@
    "unreviewed": []
   },
   "plan_verdicts": {
+   "P12-IndependentRoutesUnderpasses": "runs/2026-12-04_P2",
    "P6-NucleationIslandSize": "runs/2026-11-26_P6"
   },
   "plans": {
@@ -155,7 +156,7 @@
     "tests": [
      "M-IndependentRoutes"
     ],
-    "verdict_run": null
+    "verdict_run": "runs/2026-12-04_P2"
    },
    "P6-NucleationIslandSize": {
     "hypothesis": "In planted tree islands on former pasture in southern Costa Rica, the per-m^2 density of naturally established tree seedlings alive at the 2013 census increases with island size (4x4 < 8x8 < 12x12 m), as the n^(2/3) surface penalty of M-Nucleation implies; significantly lower density in large than small islands contradicts it.",
@@ -434,7 +435,14 @@
       "evidence": "UNTESTED",
       "id": "M-IndependentRoutes",
       "kind": "modelling",
-      "tested_by": [],
+      "tested_by": [
+       {
+        "claim_id": "C1",
+        "empirical": "INCONCLUSIVE",
+        "plan": "P12-IndependentRoutesUnderpasses",
+        "run_dir": "runs/2026-12-04_P2"
+       }
+      ],
       "text": "Alternative corridor routes between two patches fail independently (no shared links or common disturbance), so the probability that at least one succeeds equals 1 minus the product of their failure probabilities."
      }
     ],
@@ -537,6 +545,22 @@
      "verdict_file": "results/verdict.json"
     },
     "run_dir": "runs/2026-11-26_P6",
+    "status": "UNRESOLVED"
+   },
+   {
+    "claim_id": "C1",
+    "date": "2026-12-04",
+    "empirical": "INCONCLUSIVE",
+    "preregistration": {
+     "hypothesis": "For a given species, weekly use of one road underpass is independent of weekly use of another underpass on the same road, so that at most 10% of underpass pairs show BH-significant dependence and the n-weighted mean phi coefficient is below 0.10 in magnitude.",
+     "plan": "P12-IndependentRoutesUnderpasses",
+     "registered_at": "2026-12-03",
+     "registered_by": "policy",
+     "sha256": "1241a60b8347976d1219d2b698fb7856976e0bac7e89503302da3e36a6b42298",
+     "verdict": "NOT_SUPPORTED",
+     "verdict_file": "results/verdict.json"
+    },
+    "run_dir": "runs/2026-12-04_P2",
     "status": "UNRESOLVED"
    }
   ]
@@ -1060,6 +1084,20 @@
    "run_dir": "runs/2026-12-03_P12",
    "task": "P12-T001",
    "title": "The Stoichiometric Ceiling on Forest Carbon Gain: Sealed Statements for a Carbon-Nitrogen Accounting Kernel"
+  },
+  {
+   "date": "2026-12-04",
+   "doi": null,
+   "labels": {
+    "ASSUMED": 2,
+    "TESTED": 1
+   },
+   "manifest_sha256": "d1e1e8fb2db5d16f39666e85844b17198f325dfc3142a0a4a38eeebe94325ee4",
+   "paper_built": true,
+   "project": "P2",
+   "run_dir": "runs/2026-12-04_P2",
+   "task": "P2-T007",
+   "title": "Re-certifying the Live Viridis OS Decision Kernels: Sealed-Statement Proposals for Symbiotic Surplus and Ecological-Thermodynamic Allocation"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -1688,6 +1726,17 @@
    "run_dir": "runs/2026-11-26_P6",
    "task": "P6-T004",
    "text": "Run of the registered plan P6-NucleationIslandSize on the Zenodo 4731126 file tree_recruits-2007-2013.csv: the frozen analysis returns NOT_ESTIMABLE (0 island sites found). The frozen code reads a column named 'Treat' while the file's column is 'Trt', so no rows are classified; the verdict is uninformative about M-Nucleation."
+  },
+  {
+   "claim_id": "C1",
+   "date": "2026-12-04",
+   "doi": null,
+   "entry": "code/test_independent_routes.py",
+   "pinned_inputs": 20,
+   "project": "P2",
+   "run_dir": "runs/2026-12-04_P2",
+   "task": "P2-T007",
+   "text": "Registered plan P12-IndependentRoutesUnderpasses (tests premise M-IndependentRoutes), run unchanged on the 20 Goldingay et al. (2022) underpass detection-history files (Zenodo 6622285): 32 eligible underpass pairs, BH-significant dependence in 15.6% of pairs, n-weighted mean phi 0.133; the frozen decision rule returns NOT_SUPPORTED (neither SUPPORTED nor CONTRADICTED). Three files were skipped by the frozen parser."
   }
  ]
 }

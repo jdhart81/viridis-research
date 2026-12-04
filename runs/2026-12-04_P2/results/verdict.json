@@ -1,0 +1,727 @@
+{
+ "bh_q": 0.05,
+ "decision_rule": {
+  "contradicted_min_sig_fraction": 0.25,
+  "phi_threshold": 0.1,
+  "supported_max_sig_fraction": 0.1
+ },
+ "eligible_pairs": 32,
+ "files": [
+  {
+   "file": "Bandicoots_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Bandicoots_Port_detection_histories.txt",
+   "status": "wide, first 5 sites",
+   "underpasses": 5
+  },
+  {
+   "file": "Brushtail_possum_Port_detection_histories.txt",
+   "status": "wide, first 5 sites",
+   "underpasses": 5
+  },
+  {
+   "file": "Cat_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Common_brushtail_possum_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Dingo-dog_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Dingo-dog_Port_detection_histories.txt",
+   "status": "wide, first 5 sites",
+   "underpasses": 5
+  },
+  {
+   "file": "Eastern_grey_kangaroo_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Eastern_grey_kangaroo_Port_detection_histories.txt",
+   "status": "wide, first 5 sites",
+   "underpasses": 5
+  },
+  {
+   "file": "Echidna_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Fox_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Fox_Port_detection_histories.txt",
+   "status": "wide, first 5 sites",
+   "underpasses": 5
+  },
+  {
+   "file": "LaceMonitor_Grafton_detection_history.txt",
+   "status": "wide, 14 sites and no U/F labels",
+   "underpasses": 0
+  },
+  {
+   "file": "LaceMonitor_Port_detection_history.txt",
+   "status": "wide, 12 sites and no U/F labels",
+   "underpasses": 0
+  },
+  {
+   "file": "Red-necked_pademelon_Port_detection_history.txt",
+   "status": "wide, first 5 sites",
+   "underpasses": 5
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "Red-necked_wallaby_Port_detection_histories.txt",
+   "status": "wide, 10 sites and no U/F labels",
+   "underpasses": 0
+  },
+  {
+   "file": "Rufous_bettong_Grafton_detection_history.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "SwampWallaby_Grafton_detection_history.txt",
+   "status": "wide, first 7 sites",
+   "underpasses": 7
+  },
+  {
+   "file": "SwampWallaby_Port_detection_history.txt",
+   "status": "wide, first 5 sites",
+   "underpasses": 5
+  }
+ ],
+ "median_abs_error_parallel_formula": 0.019891161568774574,
+ "min_pairs": 8,
+ "pairs": [
+  {
+   "file": "Bandicoots_Grafton_detection_histories.txt",
+   "n": 125,
+   "p_at_least_one_independent": 0.19718399999999991,
+   "p_at_least_one_observed": 0.20799999999999996,
+   "p_value": 0.3576832993816749,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": -0.11607142857142858,
+   "significant_bh": false,
+   "table": [
+    0,
+    13,
+    13,
+    99
+   ]
+  },
+  {
+   "file": "Bandicoots_Grafton_detection_histories.txt",
+   "n": 122,
+   "p_at_least_one_independent": 0.22373018005912393,
+   "p_at_least_one_observed": 0.2213114754098361,
+   "p_value": 0.6793993760554136,
+   "pair": [
+    0,
+    5
+   ],
+   "phi": 0.023222269010133103,
+   "significant_bh": false,
+   "table": [
+    2,
+    11,
+    14,
+    95
+   ]
+  },
+  {
+   "file": "Bandicoots_Grafton_detection_histories.txt",
+   "n": 124,
+   "p_at_least_one_independent": 0.2203433922996878,
+   "p_at_least_one_observed": 0.20967741935483875,
+   "p_value": 0.3730458265611417,
+   "pair": [
+    1,
+    5
+   ],
+   "phi": 0.103857726978276,
+   "significant_bh": false,
+   "table": [
+    3,
+    10,
+    13,
+    98
+   ]
+  },
+  {
+   "file": "Bandicoots_Port_detection_histories.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.5533871270407206,
+   "p_at_least_one_observed": 0.4794520547945206,
+   "p_value": 3.4005444187878133e-06,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": 0.3826342918649112,
+   "significant_bh": true,
+   "table": [
+    23,
+    4,
+    43,
+    76
+   ]
+  },
+  {
+   "file": "Bandicoots_Port_detection_histories.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.24634077688121592,
+   "p_at_least_one_observed": 0.226027397260274,
+   "p_value": 0.031249545534167984,
+   "pair": [
+    0,
+    2
+   ],
+   "phi": 0.19822996612372057,
+   "significant_bh": false,
+   "table": [
+    5,
+    22,
+    6,
+    113
+   ]
+  },
+  {
+   "file": "Bandicoots_Port_detection_histories.txt",
+   "n": 165,
+   "p_at_least_one_independent": 0.5142699724517905,
+   "p_at_least_one_observed": 0.49090909090909096,
+   "p_value": 0.039960860422545895,
+   "pair": [
+    1,
+    2
+   ],
+   "phi": 0.1736827623895551,
+   "significant_bh": false,
+   "table": [
+    10,
+    68,
+    3,
+    84
+   ]
+  },
+  {
+   "file": "Brushtail_possum_Port_detection_histories.txt",
+   "n": 39,
+   "p_at_least_one_independent": 0.217619986850756,
+   "p_at_least_one_observed": 0.17948717948717952,
+   "p_value": 0.07240033555823029,
+   "pair": [
+    0,
+    4
+   ],
+   "phi": 0.3759581596602553,
+   "significant_bh": false,
+   "table": [
+    2,
+    2,
+    3,
+    32
+   ]
+  },
+  {
+   "file": "Brushtail_possum_Port_detection_histories.txt",
+   "n": 39,
+   "p_at_least_one_independent": 0.1729125575279422,
+   "p_at_least_one_observed": 0.17948717948717952,
+   "p_value": 1.0,
+   "pair": [
+    1,
+    4
+   ],
+   "phi": -0.0891578689526865,
+   "significant_bh": false,
+   "table": [
+    0,
+    2,
+    5,
+    32
+   ]
+  },
+  {
+   "file": "Eastern_grey_kangaroo_Grafton_detection_histories.txt",
+   "n": 125,
+   "p_at_least_one_independent": 0.16831999999999991,
+   "p_at_least_one_observed": 0.16000000000000003,
+   "p_value": 0.2460313859892687,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": 0.1041033217682352,
+   "significant_bh": false,
+   "table": [
+    2,
+    10,
+    8,
+    105
+   ]
+  },
+  {
+   "file": "Eastern_grey_kangaroo_Port_detection_histories.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.7726121223494089,
+   "p_at_least_one_observed": 0.7808219178082192,
+   "p_value": 0.5315127460749604,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": -0.06216453083706885,
+   "significant_bh": false,
+   "table": [
+    10,
+    5,
+    99,
+    32
+   ]
+  },
+  {
+   "file": "Eastern_grey_kangaroo_Port_detection_histories.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.2625258022142991,
+   "p_at_least_one_observed": 0.2534246575342466,
+   "p_value": 0.30908596678890166,
+   "pair": [
+    0,
+    2
+   ],
+   "phi": 0.07835074955374613,
+   "significant_bh": false,
+   "table": [
+    4,
+    11,
+    22,
+    109
+   ]
+  },
+  {
+   "file": "Eastern_grey_kangaroo_Port_detection_histories.txt",
+   "n": 165,
+   "p_at_least_one_independent": 0.7802020202020201,
+   "p_at_least_one_observed": 0.7818181818181819,
+   "p_value": 1.0,
+   "pair": [
+    1,
+    2
+   ],
+   "phi": -0.009602077346081563,
+   "significant_bh": false,
+   "table": [
+    21,
+    100,
+    8,
+    36
+   ]
+  },
+  {
+   "file": "Fox_Grafton_detection_histories.txt",
+   "n": 125,
+   "p_at_least_one_independent": 0.13907199999999997,
+   "p_at_least_one_observed": 0.11199999999999999,
+   "p_value": 0.0010331227177923035,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": 0.4156249165680171,
+   "significant_bh": true,
+   "table": [
+    4,
+    3,
+    7,
+    111
+   ]
+  },
+  {
+   "file": "Fox_Port_detection_histories.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.4989679114280353,
+   "p_at_least_one_observed": 0.4657534246575342,
+   "p_value": 0.04501139587594459,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": 0.1779604640407203,
+   "significant_bh": false,
+   "table": [
+    15,
+    11,
+    42,
+    78
+   ]
+  },
+  {
+   "file": "Fox_Port_detection_histories.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.6678551322949897,
+   "p_at_least_one_observed": 0.6575342465753424,
+   "p_value": 0.6599831858310667,
+   "pair": [
+    0,
+    2
+   ],
+   "phi": 0.05497430551685304,
+   "significant_bh": false,
+   "table": [
+    17,
+    9,
+    70,
+    50
+   ]
+  },
+  {
+   "file": "Fox_Port_detection_histories.txt",
+   "n": 165,
+   "p_at_least_one_independent": 0.7440220385674932,
+   "p_at_least_one_observed": 0.6545454545454545,
+   "p_value": 1.8817177877030034e-06,
+   "pair": [
+    1,
+    2
+   ],
+   "phi": 0.3722772080450119,
+   "significant_bh": true,
+   "table": [
+    52,
+    12,
+    44,
+    57
+   ]
+  },
+  {
+   "file": "Red-necked_pademelon_Port_detection_history.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.4715706511540627,
+   "p_at_least_one_observed": 0.4383561643835616,
+   "p_value": 0.019151173416602524,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": 0.20646036341497126,
+   "significant_bh": false,
+   "table": [
+    12,
+    46,
+    6,
+    82
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 125,
+   "p_at_least_one_independent": 0.341056,
+   "p_at_least_one_observed": 0.33599999999999997,
+   "p_value": 0.769371190859196,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": 0.033319348655013944,
+   "significant_bh": false,
+   "table": [
+    5,
+    16,
+    21,
+    83
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 125,
+   "p_at_least_one_independent": 0.33440000000000003,
+   "p_at_least_one_observed": 0.32799999999999996,
+   "p_value": 0.7648825856766595,
+   "pair": [
+    0,
+    4
+   ],
+   "phi": 0.042796049251091296,
+   "significant_bh": false,
+   "table": [
+    5,
+    16,
+    20,
+    84
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 122,
+   "p_at_least_one_independent": 0.27338081160978245,
+   "p_at_least_one_observed": 0.23770491803278693,
+   "p_value": 0.0054620982444205796,
+   "pair": [
+    0,
+    5
+   ],
+   "phi": 0.28410573335467015,
+   "significant_bh": true,
+   "table": [
+    7,
+    12,
+    10,
+    93
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 111,
+   "p_at_least_one_independent": 0.30557584611638666,
+   "p_at_least_one_observed": 0.3063063063063063,
+   "p_value": 1.0,
+   "pair": [
+    0,
+    6
+   ],
+   "phi": -0.005261312144059449,
+   "significant_bh": false,
+   "table": [
+    3,
+    16,
+    15,
+    77
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 127,
+   "p_at_least_one_independent": 0.36127472254944504,
+   "p_at_least_one_observed": 0.3307086614173228,
+   "p_value": 0.05004315414055272,
+   "pair": [
+    1,
+    4
+   ],
+   "phi": 0.1905151285772505,
+   "significant_bh": false,
+   "table": [
+    9,
+    17,
+    16,
+    85
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 124,
+   "p_at_least_one_independent": 0.3116545265348596,
+   "p_at_least_one_observed": 0.29032258064516125,
+   "p_value": 0.10125787385834266,
+   "pair": [
+    1,
+    5
+   ],
+   "phi": 0.15631557871448984,
+   "significant_bh": false,
+   "table": [
+    6,
+    20,
+    10,
+    88
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 110,
+   "p_at_least_one_independent": 0.34611570247933876,
+   "p_at_least_one_observed": 0.36363636363636365,
+   "p_value": 0.35163677179051184,
+   "pair": [
+    1,
+    6
+   ],
+   "phi": -0.11467027346885184,
+   "significant_bh": false,
+   "table": [
+    2,
+    22,
+    16,
+    70
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 125,
+   "p_at_least_one_independent": 0.2949759999999999,
+   "p_at_least_one_observed": 0.28800000000000003,
+   "p_value": 0.5156143545930526,
+   "pair": [
+    4,
+    5
+   ],
+   "phi": 0.05252017392445682,
+   "significant_bh": false,
+   "table": [
+    4,
+    19,
+    13,
+    89
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 111,
+   "p_at_least_one_independent": 0.34331628926223523,
+   "p_at_least_one_observed": 0.3153153153153153,
+   "p_value": 0.06452804522830144,
+   "pair": [
+    4,
+    6
+   ],
+   "phi": 0.18453388330847365,
+   "significant_bh": false,
+   "table": [
+    7,
+    17,
+    11,
+    76
+   ]
+  },
+  {
+   "file": "Red-necked_wallaby_Grafton_detection_histories.txt",
+   "n": 110,
+   "p_at_least_one_independent": 0.28520661157024796,
+   "p_at_least_one_observed": 0.24545454545454548,
+   "p_value": 0.004745459345798004,
+   "pair": [
+    5,
+    6
+   ],
+   "phi": 0.30423782416192285,
+   "significant_bh": true,
+   "table": [
+    7,
+    10,
+    10,
+    83
+   ]
+  },
+  {
+   "file": "SwampWallaby_Port_detection_history.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.9719459560893225,
+   "p_at_least_one_observed": 0.952054794520548,
+   "p_value": 0.11344357901075207,
+   "pair": [
+    0,
+    1
+   ],
+   "phi": 0.15034515740963114,
+   "significant_bh": false,
+   "table": [
+    94,
+    6,
+    39,
+    7
+   ]
+  },
+  {
+   "file": "SwampWallaby_Port_detection_history.txt",
+   "n": 146,
+   "p_at_least_one_independent": 0.9158378682679678,
+   "p_at_least_one_observed": 0.8835616438356164,
+   "p_value": 0.07080960767742726,
+   "pair": [
+    0,
+    2
+   ],
+   "phi": 0.15703097602052482,
+   "significant_bh": false,
+   "table": [
+    78,
+    22,
+    29,
+    17
+   ]
+  },
+  {
+   "file": "SwampWallaby_Port_detection_history.txt",
+   "n": 39,
+   "p_at_least_one_independent": 0.8665351742274818,
+   "p_at_least_one_observed": 0.8717948717948718,
+   "p_value": 1.0,
+   "pair": [
+    0,
+    4
+   ],
+   "phi": -0.03138824102871723,
+   "significant_bh": false,
+   "table": [
+    8,
+    24,
+    2,
+    5
+   ]
+  },
+  {
+   "file": "SwampWallaby_Port_detection_history.txt",
+   "n": 165,
+   "p_at_least_one_independent": 0.9741046831955923,
+   "p_at_least_one_observed": 0.9515151515151515,
+   "p_value": 0.03545745781224525,
+   "pair": [
+    1,
+    2
+   ],
+   "phi": 0.17409805693774627,
+   "significant_bh": false,
+   "table": [
+    111,
+    39,
+    7,
+    8
+   ]
+  },
+  {
+   "file": "SwampWallaby_Port_detection_history.txt",
+   "n": 39,
+   "p_at_least_one_independent": 0.9428007889546351,
+   "p_at_least_one_observed": 0.9487179487179487,
+   "p_value": 1.0,
+   "pair": [
+    2,
+    4
+   ],
+   "phi": -0.05085476277156078,
+   "significant_bh": false,
+   "table": [
+    9,
+    27,
+    1,
+    2
+   ]
+  }
+ ],
+ "premise": "M-IndependentRoutes",
+ "significant_fraction": 0.15625,
+ "verdict": "NOT_SUPPORTED",
+ "weighted_mean_phi": 0.13261611307691265
+}
