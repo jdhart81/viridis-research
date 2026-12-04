@@ -265,6 +265,28 @@
       "sha256": "6cacf42553cfce79999becc6a7a15f64ef9171da65aada4a5385f7e18336e377",
       "task": "P2-T006"
     },
+    "P2.EcologicalAllocation": {
+      "constant": "ViridisStatements.P2.EcologicalAllocation.Statement",
+      "decision": "D-048",
+      "module": "ViridisStatements.P2.EcologicalAllocation",
+      "path": "lean/ViridisStatements/P2/EcologicalAllocation.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P2",
+      "sealed_at": "2026-12-04T21:11:58Z",
+      "sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
+      "task": "P2-T007"
+    },
     "P2.Harmonization": {
       "constant": "ViridisStatements.P2.Harmonization.Statement",
       "decision": "D-008",
@@ -330,6 +352,28 @@
       "sealed_at": "2026-10-31T13:19:05Z",
       "sha256": "fd40b113c06beaed7940b2bf84d931a8b9179dcabaf3c2d27f7300dc27ccff18",
       "task": "P2-T002"
+    },
+    "P2.SymbioticSurplus": {
+      "constant": "ViridisStatements.P2.SymbioticSurplus.Statement",
+      "decision": "D-047",
+      "module": "ViridisStatements.P2.SymbioticSurplus",
+      "path": "lean/ViridisStatements/P2/SymbioticSurplus.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P2",
+      "sealed_at": "2026-12-04T21:11:58Z",
+      "sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1",
+      "task": "P2-T007"
     },
     "P2.Tempo": {
       "constant": "ViridisStatements.P2.Tempo.Statement",

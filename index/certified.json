@@ -4,7 +4,7 @@
   "merged_runs": 35,
   "problems": 0,
   "proven_statements": 18,
-  "sealed_statements": 31,
+  "sealed_statements": 33,
   "tested_claims": 3
  },
  "epistemic": {
@@ -16,7 +16,7 @@
    "statements": {
     "CONDITIONALLY_PROVED": 7,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 13
+    "UNRESOLVED": 15
    }
   },
   "frontier": {
@@ -134,7 +134,9 @@
     "P12.PoolStoichiometry",
     "P12.StoichiometricCeiling",
     "P2.DecisionInformationCapacity",
+    "P2.EcologicalAllocation",
     "P2.MultiRingAlignment",
+    "P2.SymbioticSurplus",
     "P7.SpeciesArea",
     "P8.LandEquivalentRatio",
     "P8.LightBudget",
@@ -301,6 +303,14 @@
     "reviewed_by": null,
     "status": "UNRESOLVED"
    },
+   "P2.EcologicalAllocation": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
    "P2.Harmonization": {
     "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
@@ -347,6 +357,14 @@
     "reason": "proved from 1 premise(s) about the world that the proof does not establish",
     "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
+   },
+   "P2.SymbioticSurplus": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
    },
    "P2.Tempo": {
     "formal": "PROVED_CONDITIONAL",
@@ -1313,6 +1331,19 @@
    "status": "SEALED_UNPROVEN",
    "task": "P2-T006"
   },
+  "P2.EcologicalAllocation": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P2.EcologicalAllocation.Statement",
+   "decision": "D-048",
+   "path": "lean/ViridisStatements/P2/EcologicalAllocation.lean",
+   "project": "P2",
+   "proof": null,
+   "sealed_at": "2026-12-04T21:11:58Z",
+   "sealed_by": "policy",
+   "sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
+   "status": "SEALED_UNPROVEN",
+   "task": "P2-T007"
+  },
   "P2.Harmonization": {
    "closed_by_single_tactic": false,
    "constant": "ViridisStatements.P2.Harmonization.Statement",
@@ -1373,6 +1404,19 @@
    "sha256": "fd40b113c06beaed7940b2bf84d931a8b9179dcabaf3c2d27f7300dc27ccff18",
    "status": "PROVEN",
    "task": "P2-T002"
+  },
+  "P2.SymbioticSurplus": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P2.SymbioticSurplus.Statement",
+   "decision": "D-047",
+   "path": "lean/ViridisStatements/P2/SymbioticSurplus.lean",
+   "project": "P2",
+   "proof": null,
+   "sealed_at": "2026-12-04T21:11:58Z",
+   "sealed_by": "policy",
+   "sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1",
+   "status": "SEALED_UNPROVEN",
+   "task": "P2-T007"
   },
   "P2.Tempo": {
    "closed_by_single_tactic": false,
