@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-047",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-04T08:41:50Z",
+  "posted_comment_id": 7406274848,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7406274848",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P2.SymbioticSurplus proposed by runs/2026-12-04_P2"
 }
