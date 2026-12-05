@@ -1,0 +1,27 @@
+{
+  "answer": "yes",
+  "answered_at": "2026-12-05T20:54:51Z",
+  "author": "publication-policy",
+  "authority": "policy",
+  "body": null,
+  "comment_id": null,
+  "comment_url": null,
+  "effect": {
+    "project": "P24",
+    "type": "zenodo_concept"
+  },
+  "effect_result": {
+    "applied": true
+  },
+  "gate": {
+    "checks": {
+      "Z1_active_project": true,
+      "Z2_record_note": true,
+      "Z3_new_records_only": true
+    }
+  },
+  "id": "D-062",
+  "policy_decision": "D-040",
+  "recorded_at": "2026-12-05T20:54:52Z",
+  "schema": "viridis-decision-record-v1"
+}
