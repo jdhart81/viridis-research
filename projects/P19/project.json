@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P19/README.md",
+    "projects/P19/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P19",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of fire as an expected-loss problem: the chance of at least one fire over a horizon from the return interval, the expected annual loss, and when a fuel treatment pays for itself, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Disturbance risk: expected fire loss and when a fuel break pays"
+}

@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P14/README.md",
+    "projects/P14/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P14",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core that measures biodiversity as information: the bounds on Simpson diversity and the replication principle for pooled communities, the bridge from the information side of the Viridis framework to field biodiversity metrics, each sealed as a statement under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Ecological information: biodiversity measured as information"
+}

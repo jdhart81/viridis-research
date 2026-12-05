@@ -1,0 +1,69 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P14-T001",
+      "kind": "proposal",
+      "rung": "known",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "title": "Propose sealed statements for simpson concentration bounds and replication principle for pooled communities",
+      "produces": [
+        "P14.SimpsonBounds",
+        "P14.Replication"
+      ],
+      "links": [
+        "P5",
+        "P7"
+      ],
+      "brief": "Draft 2 statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace. Include the sanity checks listed there as checked examples, and describe the negative control in the rationale. The rationale file lists every hypothesis and says what the statement does not settle."
+    },
+    {
+      "id": "P14-T002",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P14-T001"
+      ],
+      "max_runs": 5,
+      "statement_id": "P14.SimpsonBounds",
+      "title": "Prove simpson concentration bounds",
+      "brief": "Prove the sealed statement P14.SimpsonBounds. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names."
+    },
+    {
+      "id": "P14-T003",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P14-T001"
+      ],
+      "max_runs": 5,
+      "statement_id": "P14.Replication",
+      "title": "Prove replication principle for pooled communities",
+      "brief": "Prove the sealed statement P14.Replication. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names."
+    },
+    {
+      "id": "P14-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P14-T002",
+        "P14-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose diversity as an information budget",
+      "produces": [
+        "P14.InformationBudget"
+      ],
+      "links": [
+        "P5",
+        "P17"
+      ],
+      "brief": "Propose exactly one statement, P14.InformationBudget, as specified under 'Next rung' in inputs/context/STATEMENT_PROPOSAL.md. It must go beyond the sealed statements of this project, not restate them: import them from inputs/statements/ and build on them. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; if the result is already published, say so plainly and credit it (it is then an extension, not a new theorem). Include the sanity checks and describe the negative control. The rationale lists every hypothesis and says what the statement does not settle."
+    }
+  ]
+}
