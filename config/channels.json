@@ -97,6 +97,96 @@
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P9 machine-checks the steady state and geometric approach of a one-pool soil carbon turnover model, the exact overstatement of a fixed-depth stock comparison when bulk density changes, and the reversal of a practice-driven gain in the same model. These are classical results, not new theorems. A single pool with constant input and rate is an assumed model and a uniform profile is assumed. Nothing here certifies a turnover rate, a measured stock, a permanence period or any soil carbon credit."
+      },
+      "P13": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P13 machine-checks the formal core of community conservation: the commons dilemma (individual gain against shared depletion) and proportional sharing of a common pool, with a matching rule as the extension. It builds on Hardin and Ostrom. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies any community's governance, payout, contribution or ecological outcome."
+      },
+      "P14": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P14 machine-checks biodiversity measured as information: bounds on the Simpson index and the effect of replicating a community, with an information budget as the extension. It builds on Shannon, Simpson and Hill numbers. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a measured diversity value or a survey."
+      },
+      "P15": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P15 machine-checks energy flow through food chains: the cap transfer efficiency puts on each trophic level and the resulting ceiling on chain length, with a power-to-bits link as the extension. It builds on Lindeman's trophic efficiency. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a measured efficiency or food web. Any link to the Intelligence Bound is a conjecture."
+      },
+      "P16": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P16 machine-checks survey detection: the chance repeated surveys all miss a present species, and the posterior probability of occupancy after non-detection, with verification effort as the extension. It builds on MacKenzie et al. occupancy models. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a detection probability, a survey or a species' absence."
+      },
+      "P17": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P17 machine-checks old-growth genetics: heterozygosity decay under drift and the harmonic-mean effective population size, with seed-mix design as the extension. It builds on Wright and Crow and Kimura. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies any population's diversity, size or seed source."
+      },
+      "P18": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P18 machine-checks climate shift: climate velocity, whether a population can keep pace, and the summit trap on mountains, with tracking corridors as the extension. It builds on Loarie et al. (2009). These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a measured velocity, dispersal rate or range shift."
+      },
+      "P19": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P19 machine-checks disturbance risk: expected fire loss and the condition under which a fuel break pays, with cut-set fuel breaks as the extension. It is elementary expected-value accounting. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a fire probability, a loss estimate or the value of any treatment."
+      },
+      "P20": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P20 machine-checks site design under a budget: submodularity of habitat coverage and the best single parcel, with the greedy guarantee as the extension. It builds on Nemhauser, Wolsey and Fisher (1978). These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a parcel's value, a price or a land-trust decision."
+      },
+      "P21": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P21 machine-checks harvest decisions: the logistic ceiling rK/4 on sustainable yield and the discounted value of keeping old growth standing against harvesting it now, with the Faustmann rotation as the extension. It builds on Verhulst, Schaefer, Faustmann and Hartman. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a growth rate, a discount rate, a stand value or a harvest plan."
+      },
+      "P22": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P22 machine-checks forest succession: saturating carbon accumulation with stand age and why longer disturbance intervals hold more carbon on average, with random disturbance as the extension. It builds on Odum and Van Wagner. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a carbon stock, an accumulation rate or a disturbance regime."
+      },
+      "P23": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P23 machine-checks mutualist networks: when partner losses cause secondary extinctions and why species with many partners are buffered, with robustness curves as the extension. It builds on Memmott, Waser and Price (2004). These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. It makes no claim about resource transfer through mycorrhizal networks, and certifies no network, species or extinction."
+      },
+      "P24": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P24 machine-checks spread on landscapes: the R0 threshold between die-out and outbreak, the size of a sub-threshold outbreak, and the control fraction 1 - 1/R0, with percolation on a habitat network as the extension. It builds on Kermack and McKendrick and Anderson and May. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies an R0, a pest, a pathogen or a control programme."
+      },
+      "P25": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P25 machine-checks adaptation: the breeder's equation and the lag behind a moving climate optimum, with the decay of adaptive capacity in small populations as the extension. It builds on Lush, Falconer and Lynch and Lande. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a heritability, a selection differential or any population's adaptive capacity."
+      },
+      "P26": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P26 machine-checks conservation economics: additionality (an inflated baseline over-credits by exactly the inflation) and the nonnegative value of waiting before an irreversible choice, with quasi-option value as the extension. It builds on Arrow and Fisher (1974) and Henry (1974). These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies a baseline, a credit, a price or any project's additionality."
+      },
+      "P27": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P27 machine-checks the accounting that links computation to regeneration: the number of bit erasures an energy budget allows under a stated energy floor per bit, and the minimum regenerative investment I* = cE/rho that offsets a compute budget's emissions, with regeneration per bit as the extension. The floor (for example Landauer's k_B T ln 2) is an input, not something proved here. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. The Intelligence Bound remains a conjecture and is not proved or relied on. Nothing here certifies a removal rate, a carbon intensity, an offset or any computing system's energy use."
       }
     },
     "runs": {
