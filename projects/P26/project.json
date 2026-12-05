@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P26/README.md",
+    "projects/P26/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P26",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core that keeps conservation money honest: additionality (credit only what would not have happened anyway) and the nonnegative value of keeping options open before an irreversible conversion, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Conservation economics: additionality and the value of waiting"
+}
