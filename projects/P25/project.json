@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P25/README.md",
+    "projects/P25/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P25",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of whether restored populations can adapt: the breeder's equation and the lag between a moving climate optimum and the population mean, linked to genetic diversity and climate velocity, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Evolution and adaptation: response to selection and the adaptive lag"
+}

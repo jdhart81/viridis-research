@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P24/README.md",
+    "projects/P24/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P24",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of spread: the R0 threshold between die-out and outbreak, the total size of a sub-threshold outbreak, and the control fraction that tips spread below threshold, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Spread on landscapes: outbreak thresholds for pests, pathogens and invasives"
+}

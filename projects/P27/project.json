@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P27/README.md",
+    "projects/P27/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P27",
+  "mode": "research",
+  "priority": 2,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal accounting that links computation to regeneration: the bit budget implied by an energy floor per bit, and the minimum regenerative investment that makes a compute budget net-regenerative, with the Intelligence Bound kept as a conjecture, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Compute and regeneration: the ledger linking computation to regenerative investment"
+}

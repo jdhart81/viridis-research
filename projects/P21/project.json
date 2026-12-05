@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P21/README.md",
+    "projects/P21/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P21",
+  "mode": "research",
+  "priority": 2,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of harvest decisions: the logistic ceiling on sustainable yield and the discounted value of keeping old growth standing against harvesting it now, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Population dynamics and harvest: sustainable yield and the value of standing old growth"
+}

@@ -668,6 +668,41 @@
    "status": "active",
    "title": "Site design: which parcels first under a budget"
   },
+  "P21": {
+   "priority": 2,
+   "status": "active",
+   "title": "Population dynamics and harvest: sustainable yield and the value of standing old growth"
+  },
+  "P22": {
+   "priority": 3,
+   "status": "active",
+   "title": "Forest succession: carbon accumulation and the cost of resetting the clock"
+  },
+  "P23": {
+   "priority": 3,
+   "status": "active",
+   "title": "Interaction networks: mutualists, mycorrhizae and secondary extinctions"
+  },
+  "P24": {
+   "priority": 3,
+   "status": "active",
+   "title": "Spread on landscapes: outbreak thresholds for pests, pathogens and invasives"
+  },
+  "P25": {
+   "priority": 3,
+   "status": "active",
+   "title": "Evolution and adaptation: response to selection and the adaptive lag"
+  },
+  "P26": {
+   "priority": 3,
+   "status": "active",
+   "title": "Conservation economics: additionality and the value of waiting"
+  },
+  "P27": {
+   "priority": 2,
+   "status": "active",
+   "title": "Compute and regeneration: the ledger linking computation to regenerative investment"
+  },
   "P3": {
    "priority": 1,
    "status": "active",

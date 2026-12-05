@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P22/README.md",
+    "projects/P22/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P22",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of how stands become old growth: saturating carbon accumulation with age, and why a landscape with longer disturbance intervals holds more carbon on average, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Forest succession: carbon accumulation and the cost of resetting the clock"
+}

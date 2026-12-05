@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P23/README.md",
+    "projects/P23/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P23",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of robustness in mutualist networks such as plant-pollinator and plant-mycorrhizal webs: which losses cause secondary extinctions and why generalists are buffered, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Interaction networks: mutualists, mycorrhizae and secondary extinctions"
+}

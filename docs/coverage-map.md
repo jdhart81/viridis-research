@@ -48,6 +48,13 @@ its tasks that are not done.
 | P18 | Climate shift | HDFM corridor direction, assisted migration | research | known, extension | none | known | 0/4 | 1 |
 | P19 | Disturbance risk | Trees Cannot Cut, fuel-break planning | research | known, extension | none | known | 0/4 | 1 |
 | P20 | Site design | Corridor Map parcel priority, land-trust offers | research | known, extension | none | known | 0/4 | 1 |
+| P21 | Population dynamics and harvest | Old-growth retention value, HDFM | research | known, extension | none | known | 0/4 | 1 |
+| P22 | Forest succession | Carbon Continuity, old-growth carbon value | research | known, extension | none | known | 0/4 | 1 |
+| P23 | Interaction networks | VergeCommon biodiversity, mycorrhizal network value | research | known, extension | none | known | 0/4 | 1 |
+| P24 | Spread on landscapes | Forest-health monitoring, invasive response | research | known, extension | none | known | 0/4 | 1 |
+| P25 | Evolution and adaptation | Seed sourcing, assisted migration | research | known, extension | none | known | 0/4 | 1 |
+| P26 | Conservation economics | Credit integrity, GHG Ledger, co-op payouts | research | known, extension | none | known | 0/4 | 1 |
+| P27 | Compute and regeneration | Viridis Security, agent fleet, regenerative investment | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 
