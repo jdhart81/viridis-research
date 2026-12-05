@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 13.78,
+  "date": "2026-12-05",
+  "decision_requests": [
+    "D-049",
+    "D-050"
+  ],
+  "github": {
+    "event": "schedule",
+    "head_sha": "464f1dd8c9ab5a6994578967caf89e7dd6a3bb5e",
+    "run_attempt": 1,
+    "run_id": 47463508564,
+    "run_started_at": "2026-12-05T01:46:44Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/47463508564",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "a807d668ab2138f937ae50b858043ee47fb3ec236ef70ac919bd04209861a0c2",
+  "paper_built": true,
+  "project": "P13",
+  "proposed_statements": [
+    "P13.CommonsDilemma",
+    "P13.ProportionalShare"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-05_P13",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P13-T001",
+  "title": "Commons and Fair Shares: Proposed Formal Statements for the Linear Public-Goods Dilemma and Proportional Benefit Sharing",
+  "written_at": "2026-12-05T02:52:32Z",
+  "written_by": "verify",
+  "zip_sha256": "d5ce2b004e54c8f75c487893f06c198e7e7bd0cd46c4bf0a6eda23ae9fdae43b"
+}

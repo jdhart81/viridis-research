@@ -1,0 +1,151 @@
+ \marginparwidth=59.0pt
+* \marginparsep=10.0pt
+* \columnsep=10.0pt
+* \skip\footins=10.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+\c@lstlisting=\count304
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count305
+\scratchdimen=\dimen179
+\scratchbox=\box56
+\nofMPsegments=\count306
+\nofMParguments=\count307
+\everyMPshowfont=\toks31
+\MPscratchCnt=\count308
+\MPscratchDim=\dimen180
+\MPnumerator=\count309
+\makeMPintoPDFobject=\count310
+\everyMPtoPDFconversion=\toks32
+)
+Package hyperref Info: Link coloring OFF on input line 38.
+ (./main.out) (./main.out)
+\@outlinefile=\write3
+\openout3 = `main.out'.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 40.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 40.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+LaTeX Font Info:    Font shape `OT1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `OT1/cmtt/m/n' tried instead on input line 100.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
+nput line 113.
+
+Underfull \hbox (badness 10000) in paragraph at lines 113--113
+[]\OT1/cmr/m/n/10.95 Listing 1: The pro-posed state-ment \OT1/cmtt/m/n/10.95 P1
+3.CommonsDilemma \OT1/cmr/m/n/10.95 (ex-cerpt of
+ []
+
+[2]
+Underfull \hbox (badness 10000) in paragraph at lines 151--151
+[]\OT1/cmr/m/n/10.95 Listing 2: The pro-posed state-ment \OT1/cmtt/m/n/10.95 P1
+3.ProportionalShare \OT1/cmr/m/n/10.95 (ex-cerpt of
+ []
+
+
+Overfull \hbox (4.75017pt too wide) in paragraph at lines 182--199
+ [][] 
+ []
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+
+Overfull \hbox (53.95819pt too wide) in paragraph at lines 209--215
+[]\OT1/cmr/m/n/10.95 We also ran sim-ple probe tac-tics (\OT1/cmtt/m/n/10.95 si
+mp\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 norm[]num\OT1/cmr/m/n/10.95 , \OT1/c
+mtt/m/n/10.95 aesop\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 decide\OT1/cmr/m/n/
+10.95 , \OT1/cmtt/m/n/10.95 trivial\OT1/cmr/m/n/10.95 , \OT1/cmtt/m/n/10.95 tau
+to\OT1/cmr/m/n/10.95 , and \OT1/cmtt/m/n/10.95 simp[]all\OT1/cmr/m/n/10.95 /\OT
+1/cmtt/m/n/10.95 linarith
+ []
+
+[3]
+Overfull \hbox (29.698pt too wide) in paragraph at lines 227--233
+[]\OT1/cmr/bx/n/10.95 Frontier duty. \OT1/cmr/m/n/10.95 This ses-sion was also 
+asked to reg-is-ter a test plan for premise \OT1/cmtt/m/n/10.95 M-IndependentRo
+utes
+ []
+
+
+Overfull \hbox (94.9871pt too wide) in paragraph at lines 236--241
+\OT1/cmr/m/n/10.95 The two pro-posal mod-ules are \OT1/cmtt/m/n/10.95 proposals
+/P13.CommonsDilemma.lean \OT1/cmr/m/n/10.95 and \OT1/cmtt/m/n/10.95 proposals/P
+13.ProportionalShare.lean\OT1/cmr/m/n/10.95 ,
+ []
+
+
+Overfull \hbox (48.72371pt too wide) in paragraph at lines 236--241
+\OT1/cmr/m/n/10.95 toolchain \OT1/cmtt/m/n/10.95 leanprover/lean4:v4.28.0 \OT1/
+cmr/m/n/10.95 and Math-lib com-mit \OT1/cmtt/m/n/10.95 8f9d9cff6bd728b17a24e163
+c9402775d9e6a365\OT1/cmr/m/n/10.95 .
+ []
+
+[4]
+Overfull \hbox (21.61398pt too wide) in paragraph at lines 249--252
+[]\OT1/cmr/m/n/10.95 2026-12-05 (P13-T001): first ver-sion. Drafted \OT1/cmtt/m
+/n/10.95 P13.CommonsDilemma \OT1/cmr/m/n/10.95 and \OT1/cmtt/m/n/10.95 P13.Prop
+ortionalShare
+ []
+
+(./main.bbl) [5] (./main.aux)
+ ***********
+LaTeX2e <2023-11-01> patch level 1
+L3 programming layer <2024-01-22>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: F4FAC85A4BA4AA4F734197EF6DFD7A23;1325.
+ ) 
+Here is how much of TeX's memory you used:
+ 12392 strings out of 476106
+ 182210 string characters out of 5793933
+ 2283975 words of memory out of 5000000
+ 34208 multiletter control sequences out of 15000+600000
+ 570692 words of font info for 86 fonts, out of 8000000 for 9000
+ 59 hyphenation exceptions out of 8191
+ 75i,11n,79p,541b,1188s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </tmp/texmf-var/fonts/pk/ljfour/jknappen/ec/tcrm1095.600pk></usr/share/texli
+ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/share/texlive/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/font
+s/type1/public/amsfonts/cmextra/cmex9.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/
+public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
+amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
+s/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cm
+r12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/s
+hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/tex
+live/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/t
+exmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fon
+ts/type1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/public/amsfonts/cm/cmtt12.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/ams
+fonts/symbols/msbm10.pfb>
+Output written on main.pdf (5 pages, 239992 bytes).
+PDF statistics:
+ 239 PDF objects out of 1000 (max. 8388607)
+ 191 compressed objects within 2 object streams
+ 61 named destinations out of 1000 (max. 500000)
+ 73 words of extra memory for PDF output out of 10000 (max. 10000000)
+

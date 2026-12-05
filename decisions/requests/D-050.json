@@ -1,0 +1,30 @@
+{
+  "body_md": "The run [`runs/2026-12-05_P13`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-05_P13) (task P13-T001) proposes a new formal target `P13.ProportionalShare`.\n\n- File: [`runs/2026-12-05_P13/proposals/P13.ProportionalShare.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-05_P13/proposals/P13.ProportionalShare.lean), sha256 `1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de`\n- Rationale: [`runs/2026-12-05_P13/proposals/P13.ProportionalShare.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-05_P13/proposals/P13.ProportionalShare.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P13 · Proportional benefit sharing\n\nModel: a co-op of `n` members; member `j` contributes `c j ≥ 0`, with total `C = ∑ j, c j > 0`,\nand the co-op earns a value `V ≥ 0` measured in the same unit as the contributions. The\nproportional rule pays member `i` the share `share V c i = V * c i / C`.\n\n`Statement` (for every `n`, `c` with `0 ≤ c j`, `0 < ∑ j, c j`, and `0 ≤ V`):\n1. budget balance: `∑ i, share V c i = V`;\n2. monotone: if `c i ≤ c j` then `share V c i ≤ share V c j`;\n3. nobody loses: if `∑ j, c j ≤ V` then `c i ≤ share V c i` for every `i`.\n\nThis is the proportional rule of the cost- and surplus-sharing literature (Moulin). It is\narithmetic over real numbers only: the rule ignores need and any effort not counted in `c`, and\nno claim is made about any real co-op, payment scheme or social outcome.\n-/\n\nnamespace ViridisStatements.P13.ProportionalShare\n\n/-- Proportional share of member `i` in value `V` given contributions `c`. -/\nnoncomputable def share {n : ℕ} (V : ℝ) (c : Fin n → ℝ) (i : Fin n) : ℝ :=\n  V * c i / ∑ j, c j\n\n/-- **Proposed sealed target `P13.ProportionalShare`.** -/\ndef Statement : Prop :=\n  ∀ (n : ℕ) (c : Fin n → ℝ) (V : ℝ), (∀ j, 0 ≤ c j) → 0 < ∑ j, c j → 0 ≤ V →\n    -- 1. budget balance\n    (∑ i, share V c i = V) ∧\n    -- 2. monotone\n    (∀ i j, c i ≤ c j → share V c i ≤ share V c j) ∧\n    -- 3. nobody loses\n    (∑ j, c j ≤ V → ∀ i, c i ≤ share V c i)\n\n/-! ## Sanity checks -/\n\n/-- Witness: contributions `1` and `3` with `V = 8` give shares `2` and `6`. -/\nexample : share (n := 2) 8 ![1, 3] 0 = 2 ∧ share (n := 2) 8 ![1, 3] 1 = 6 := by\n  norm_num [share, Fin.sum_univ_two]\n\n/-- Witness: the shares add up to `V = 8` and each member gets back at least what they put in. -/\nexample : ∑ i, share (n := 2) 8 ![1, 3] i = 8 ∧\n    (1 : ℝ) ≤ share (n := 2) 8 ![1, 3] 0 ∧ (3 : ℝ) ≤ share (n := 2) 8 ![1, 3] 1 := by\n  norm_num [share, Fin.sum_univ_two]\n\n/-- Negative control: an equal split `V / n` of `V = 4.4` between contributions `1` and `3` pays\n`2.2` each, so the second member loses `0.8` even though `V ≥ C = 4`; part 3 fails for the equal\nsplit. -/\nexample : (4.4 : ℝ) / 2 = 2.2 ∧ (4 : ℝ) ≤ 4.4 ∧ (4.4 : ℝ) / 2 < 3 ∧ 3 - (4.4 : ℝ) / 2 = 0.8 := by\n  norm_num\n\n/-- The proportional rule passes the same case: `V = 4.4`, contributions `1` and `3` give shares\n`1.1` and `3.3`, each at least the contribution. -/\nexample : share (n := 2) 4.4 ![1, 3] 0 = 1.1 ∧ share (n := 2) 4.4 ![1, 3] 1 = 3.3 := by\n  norm_num [share, Fin.sum_univ_two]\n\n/-- Negative control for part 3's hypothesis: with `V = 2 < C = 4`, the member who put in `3`\ngets back only `1.5`. -/\nexample : share (n := 2) 2 ![1, 3] 1 < 3 := by\n  norm_num [share, Fin.sum_univ_two]\n\nend ViridisStatements.P13.ProportionalShare\n\n```\n</details>",
+  "created_at": "2026-12-05T02:52:33Z",
+  "created_by": "verify:47463508564",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P13",
+    "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+    "source_path": "runs/2026-12-05_P13/proposals/P13.ProportionalShare.lean",
+    "statement_id": "P13.ProportionalShare",
+    "task": "P13-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-050",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P13.ProportionalShare proposed by runs/2026-12-05_P13"
+}

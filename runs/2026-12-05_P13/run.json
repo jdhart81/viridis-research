@@ -1,0 +1,13 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P13",
+  "task": "P13-T001",
+  "title": "Commons and Fair Shares: Proposed Formal Statements for the Linear Public-Goods Dilemma and Proportional Benefit Sharing",
+  "abstract": "Community conservation, whether shared land or a carbon co-op, rests on two simple pieces of arithmetic. The first is the social dilemma: when each member's private return on a unit contributed to a common pool is below one, contributing less always pays the individual, yet everyone is better off if all contribute. The second is a sharing rule that pays out exactly what the co-op earns and leaves no member who joined worse off. We state both precisely as Lean 4 propositions over Mathlib, ready to be sealed as proof targets. P13.CommonsDilemma encodes the linear public-goods game of Isaac, Walker and Thomas with n >= 2 players, endowment e > 0 and multiplier 1 < r < n. It states the exact per-unit loss 1 - r/n from contributing, the strict gain from free-riding, and the payoffs r*e and e under full and zero contribution. P13.ProportionalShare encodes the proportional rule s_i = V*c_i/C. It states budget balance, monotonicity, and that every member breaks even when V >= C. Each module includes compiled sanity checks and negative controls. Those controls show that the dilemma disappears when r >= n, and that an equal split can leave a contributor with a loss even when the co-op makes a surplus. This paper proposes statements and proves nothing. Both results are textbook results, and a later proof would certify only the arithmetic of the model, not how real communities behave.",
+  "claims": [],
+  "proposals": [
+    {"statement_id": "P13.CommonsDilemma", "file": "proposals/P13.CommonsDilemma.lean", "rationale_file": "proposals/P13.CommonsDilemma.md"},
+    {"statement_id": "P13.ProportionalShare", "file": "proposals/P13.ProportionalShare.lean", "rationale_file": "proposals/P13.ProportionalShare.md"}
+  ],
+  "next_steps": "Once Justin seals the two statements: P13-T002 proves P13.CommonsDilemma and P13-T003 proves P13.ProportionalShare. A scratch check this session suggests both close with elementary tactics: for the dilemma, Finset.sum_update_of_mem plus Finset.add_sum_erase and Finset.sdiff_singleton_eq_erase for the sum change, then ring/nlinarith with r/n < 1 from div_lt_one; for sharing, Finset.sum_div, Finset.mul_sum and field_simp for part 1, div_le_div_of_nonneg_right for part 2, and le_div_iff0 with nlinarith for part 3. Then P13-T004 proposes P13.MatchingFix, building on the payoff definition. Frontier duty for M-IndependentRoutes is still open: no reachable public outcome data records success or failure of alternative corridor routes (see notes.md)."
+}

@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers,sort]{natbib}
+\usepackage{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  commentstyle=\color{gray},
+  morecomment=[l]{--},
+  inputencoding=utf8,
+  extendedchars=true,
+  literate=
+    {ℕ}{{$\mathbb{N}$}}1
+    {ℝ}{{$\mathbb{R}$}}1
+    {→}{{$\to$}}1
+    {∀}{{$\forall$}}1
+    {∑}{{$\sum$}}1
+    {∧}{{$\wedge$}}1
+    {≠}{{$\neq$}}1
+    {≤}{{$\le$}}1
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\title{Commons and Fair Shares: Proposed Formal Statements for the Linear Public-Goods Dilemma and Proportional Benefit Sharing}
+\author{Justin Hart\\Viridis LLC}
+\date{5 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Community conservation, whether shared land or a carbon co-op, rests on two simple pieces of
+arithmetic. The first is the social dilemma. When each member's private return on a unit
+contributed to a common pool is below one, contributing less always pays the individual, yet
+everyone is better off if all contribute. The second is a sharing rule that pays out exactly
+what the co-op earns and leaves no member who joined worse off. We state both precisely as
+Lean~4 propositions over Mathlib, ready to be sealed as proof targets. \texttt{P13.CommonsDilemma}
+encodes the linear public-goods game of Isaac, Walker and Thomas with $n\ge 2$ players,
+endowment $e>0$ and multiplier $1<r<n$. It states the exact per-unit loss $1-r/n$ from
+contributing, the strict gain from free-riding, and the payoffs $re$ and $e$ under full and
+zero contribution. \texttt{P13.ProportionalShare} encodes the proportional rule
+$s_i = V c_i/C$. It states budget balance, monotonicity, and that every member breaks even when
+$V\ge C$. Each module includes compiled sanity checks and negative controls. Those controls
+show that the dilemma disappears when $r\ge n$, and that an equal split can leave a
+contributor with a loss even when the co-op makes a surplus. This paper proposes statements
+and proves nothing. Both results are textbook results, and a later proof would certify only
+the arithmetic of the model, not how real communities behave.
+\end{abstract}
+
+\section{Introduction}
+When people share land, water or a carbon co-op, two questions come before any governance
+design. When does going it alone beat cooperating? And what sharing rule keeps every member
+whole? The first question is the commons dilemma, made famous by \citet{Hardin1968} and
+analysed as a collective-action problem by \citet{Olson1965}. Its standard experimental form is
+the linear public-goods game, or voluntary contribution mechanism, of
+\citet{IsaacWalkerThomas1984}. The second question is about how to share a surplus, and the
+proportional rule is the baseline in the axiomatic literature \citep{Moulin2002}.
+
+Project P13 of Viridis Research aims to pin down the formal core of both questions. It does
+this as machine-checkable statements, so that later claims (for example, that a matching
+subsidy fixes the dilemma) rest on an exact, agreed base. This first session (task P13-T001)
+does not prove anything. It drafts the two statements to be sealed. A sealed statement is a
+fixed target. Later sessions (P13-T002, P13-T003) will try to prove it exactly as written.
+
+The contribution of this paper is therefore the precise form of the two targets: which
+hypotheses they carry, what each conjunct says, which numerical checks and controls they come
+with, and what they deliberately leave out.
+
+\section{Background and related work}
+\paragraph{Public goods and free riding.}
+\citet{Olson1965} argued that rational individuals in large groups will not contribute to a
+collective good without selective incentives. \citet{Hardin1968} gave the commons metaphor.
+\citet{Ostrom1990} documented many communities that avoid the tragedy through institutions
+that the simplest model leaves out. In the laboratory, the linear public-goods game of
+\citet{IsaacWalkerThomas1984} pays each player $e-x_i+(r/n)\sum_j x_j$. The ratio $r/n$ is the
+marginal per-capita return. Behaviour in this game departs from the one-shot dominant strategy,
+and costly punishment can sustain near-full cooperation \citep{FehrGachter2000}. None of this
+behavioural evidence enters the statements below. They concern only the payoff arithmetic.
+
+\paragraph{Cost and surplus sharing.}
+\citet{Moulin2002} reviews the axiomatic theory of dividing a joint cost or surplus among
+agents who differ in their demands or contributions. Proportional sharing is the benchmark
+method there. Budget balance and monotonicity are among its basic properties.
+
+\section{Formal development}
+All definitions sit inside each statement's own namespace, and the modules import only Mathlib.
+Players and members are indexed by \texttt{Fin n}. Contributions, endowments and values are
+real numbers.
+
+\subsection{\texttt{P13.CommonsDilemma}}
+\begin{definition}
+For $n\in\mathbb{N}$, $r,e\in\mathbb{R}$, a profile $x:\{0,\dots,n-1\}\to\mathbb{R}$ and a player
+$i$, $\mathrm{payoff}_{r,e}(x,i) = e - x_i + \frac{r}{n}\sum_j x_j$.
+\end{definition}
+The statement quantifies over all $n\ge 2$ and all $1<r<n$, $0<e$, and asserts three parts.
+(1) \emph{Unit loss}: if $x$ is feasible ($0\le x_j\le e$) and $y$ differs from $x$ only in that
+$y_i=x_i+d$ with $d\ge 0$, then $\mathrm{payoff}(y,i)=\mathrm{payoff}(x,i)-d(1-r/n)$.
+(2) \emph{Free-riding pays}: if $x$ is feasible and $x_i>0$, then setting $x_i$ to $0$ strictly
+raises player $i$'s payoff.
+(3) \emph{Cooperation pays the group}: full contribution gives every player $re$, zero
+contribution gives every player $e$, and $e<re$.
+
+\begin{lstlisting}[language={},caption={The proposed statement \texttt{P13.CommonsDilemma} (excerpt of \texttt{proposals/P13.CommonsDilemma.lean}).}]
+noncomputable def payoff {n : ℕ} (r e : ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
+  e - x i + (r / n) * ∑ j, x j
+
+def Statement : Prop :=
+  ∀ (n : ℕ) (r e : ℝ), 2 ≤ n → 1 < r → r < n → 0 < e →
+    -- 1. unit loss
+    (∀ (x y : Fin n → ℝ) (i : Fin n) (d : ℝ), (∀ j, 0 ≤ x j ∧ x j ≤ e) → 0 ≤ d →
+        y i = x i + d → (∀ j, j ≠ i → y j = x j) →
+        payoff r e y i = payoff r e x i - d * (1 - r / n)) ∧
+    -- 2. free-riding pays
+    (∀ (x : Fin n → ℝ) (i : Fin n), (∀ j, 0 ≤ x j ∧ x j ≤ e) → 0 < x i →
+        payoff r e x i < payoff r e (Function.update x i 0) i) ∧
+    -- 3. cooperation pays the group
+    ((∀ i : Fin n, payoff r e (fun _ : Fin n => e) i = r * e) ∧
+      (∀ i : Fin n, payoff r e (fun _ : Fin n => 0) i = e) ∧
+      e < r * e)
+\end{lstlisting}
+
+\paragraph{Hand check.} Raising $x_i$ by $d$ raises $\sum_j x_j$ by $d$, so player $i$'s payoff
+changes by $-d+(r/n)d=-d(1-r/n)$. Since $0<r<n$, $1-r/n>0$. Part~2 is part~1 with $d=x_i$, read
+in reverse. Part~3 is $e-e+(r/n)\,ne=re$, $e-0+0=e$ and $re-e=(r-1)e>0$.
+
+\paragraph{Design choices.} Part~1 does not require the raised profile $y$ to stay feasible.
+The identity is algebraic, so this makes the statement slightly more general than the brief
+without changing its content. Part~2 uses Mathlib's \texttt{Function.update}, which is exactly
+``$x_i$ set to $0$, others unchanged''.
+
+\subsection{\texttt{P13.ProportionalShare}}
+\begin{definition}
+For $V\in\mathbb{R}$ and contributions $c$, $\mathrm{share}_V(c,i)=V c_i/\sum_j c_j$.
+\end{definition}
+For all $n$, all $c$ with $c_j\ge 0$ and $C=\sum_j c_j>0$, and all $V\ge 0$, the statement
+asserts:
+(1) \emph{budget balance}: $\sum_i \mathrm{share}_V(c,i)=V$;
+(2) \emph{monotone}: $c_i\le c_j \Rightarrow \mathrm{share}_V(c,i)\le\mathrm{share}_V(c,j)$;
+(3) \emph{nobody loses}: if $C\le V$ then $c_i\le\mathrm{share}_V(c,i)$ for all $i$.
+
+\begin{lstlisting}[language={},caption={The proposed statement \texttt{P13.ProportionalShare} (excerpt of \texttt{proposals/P13.ProportionalShare.lean}).}]
+noncomputable def share {n : ℕ} (V : ℝ) (c : Fin n → ℝ) (i : Fin n) : ℝ :=
+  V * c i / ∑ j, c j
+
+def Statement : Prop :=
+  ∀ (n : ℕ) (c : Fin n → ℝ) (V : ℝ), (∀ j, 0 ≤ c j) → 0 < ∑ j, c j → 0 ≤ V →
+    -- 1. budget balance
+    (∑ i, share V c i = V) ∧
+    -- 2. monotone
+    (∀ i j, c i ≤ c j → share V c i ≤ share V c j) ∧
+    -- 3. nobody loses
+    (∑ j, c j ≤ V → ∀ i, c i ≤ share V c i)
+\end{lstlisting}
+
+\paragraph{Hand check.} $\sum_i Vc_i/C = V C/C = V$ since $C\neq 0$.
+$\mathrm{share}_V(c,i)=(V/C)c_i$ with $V/C\ge 0$, so the rule is monotone.
+$\mathrm{share}_V(c,i)-c_i=c_i(V/C-1)\ge 0$ when $V\ge C>0$ and $c_i\ge 0$.
+
+\paragraph{Why each hypothesis is there.} Without $C>0$, Lean's convention $x/0=0$ would make
+budget balance false for $V>0$. Without $V\ge 0$, monotonicity reverses. Without $C\le V$, the
+member with the larger contribution can lose. With $V=2$ and $c=(1,3)$, that member gets
+$1.5<3$.
+
+\section{Results: sanity checks and negative controls}
+Both modules compile under the pinned toolchain (Lean v4.28.0 with the pinned Mathlib). The
+checks are \texttt{example}s closed by \texttt{norm\_num} or \texttt{simp}. Real arithmetic is not
+decidable by the kernel's \texttt{decide}, so these normalisation tactics play the role the
+brief gives to \texttt{decide}. Table~\ref{tab:checks} lists the checks.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Check & Value \\
+\midrule
+CommonsDilemma & $n=4,r=2,e=10$, all contribute & each gets $20$ \\
+CommonsDilemma & same, nobody contributes & each gets $10$ \\
+CommonsDilemma & player 0 free-rides on three contributors & $10+\tfrac{2}{4}\cdot 30=25>20$ \\
+CommonsDilemma & per-unit cost $1-r/n$ & $1/2$ \\
+CommonsDilemma & control $n=2,r=3,e=1$, drop contribution $1$ & payoff falls $3/2\to 1$ \\
+CommonsDilemma & control $n=2,r=n=2,e=1$ & payoff unchanged ($1$) \\
+\midrule
+ProportionalShare & $c=(1,3)$, $V=8$ & shares $(2,6)$, sum $8$ \\
+ProportionalShare & $c=(1,3)$, $V=4.4$ & shares $(1.1,3.3)$ \\
+ProportionalShare & control: equal split, $c=(1,3)$, $V=4.4$ & $2.2$ each; member 2 loses $0.8$ \\
+ProportionalShare & control: $V=2<C=4$ & member 2 gets $1.5<3$ \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls included as compiled \texttt{example}s.}
+\label{tab:checks}
+\end{table}
+
+The negative controls mark where each statement's hypotheses bind. If $r\ge n$, contributing no
+longer costs the individual, so the dilemma, and with it part~2 of
+\texttt{P13.CommonsDilemma}, needs $r<n$. An equal split $V/n$ also balances the budget and is
+trivially monotone, but it fails ``nobody loses''. That property is what separates the
+proportional rule from the equal split.
+
+We also ran simple probe tactics (\texttt{simp}, \texttt{norm\_num}, \texttt{aesop},
+\texttt{decide}, \texttt{trivial}, \texttt{tauto}, and \texttt{simp\_all}/\texttt{linarith} after
+unfolding) on each \texttt{Statement}. None of them closes either statement. A scratch
+consistency check outside the output package suggests both statements are provable with
+elementary tactics. We do not claim it as a proof here. Proofs are the job of P13-T002 and
+P13-T003.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Model, not behaviour.} Payoffs are money-like and linear, play is one-shot, and
+$r$ and $e$ are inputs. Real communities have trust, norms, repeated play, communication and
+sanctions \citep{Ostrom1990,FehrGachter2000}. A proof of \texttt{P13.CommonsDilemma} would not
+show that real people free-ride, nor that any co-op, governance rule or payment scheme works.
+\item \textbf{Common unit.} \texttt{P13.ProportionalShare} assumes contributions are measured
+in the same unit as $V$. It ignores need and any effort not counted in $c$, and it says
+nothing about losses, misreported contributions, timing or risk.
+\item \textbf{Not new.} Both statements are textbook results. Their value to the project is as
+exact, sealed foundations for the next rung (\texttt{P13.MatchingFix}).
+\item \textbf{Frontier duty.} This session was also asked to register a test plan for premise
+\texttt{M-IndependentRoutes} (project P6). We found no public outcome data reachable from the
+sandbox that records success or failure of alternative corridor routes between the same
+patches. The closest candidate, camera-trap counts at highway crossing structures, measures
+use, not route success, and its host refused our connection. So no plan was proposed (see the
+notes).
+\end{itemize}
+
+\section{Reproducibility}
+The two proposal modules are \texttt{proposals/P13.CommonsDilemma.lean} and
+\texttt{proposals/P13.ProportionalShare.lean}, each with a rationale file \texttt{.md}. They
+import only Mathlib and compile with \texttt{lean <file>} under toolchain
+\texttt{leanprover/lean4:v4.28.0} and Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. No data or analysis code is involved.
+
+\section{Next steps}
+Once the statements are sealed, P13-T002 and P13-T003 prove them. P13-T004 then proposes
+\texttt{P13.MatchingFix}, a per-unit match $m\ge 1-r/n$ that makes contributing pay for each
+member. It builds on the \texttt{payoff} definition proposed here.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-05 (P13-T001): first version. Drafted \texttt{P13.CommonsDilemma} and
+\texttt{P13.ProportionalShare} with sanity checks, negative controls and rationales. No prior
+runs.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

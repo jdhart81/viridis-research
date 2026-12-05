@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 35,
+  "merged_runs": 36,
   "problems": 0,
   "proven_statements": 18,
   "sealed_statements": 33,
@@ -1121,6 +1121,17 @@
    "run_dir": "runs/2026-12-04_P2",
    "task": "P2-T007",
    "title": "Re-certifying the Live Viridis OS Decision Kernels: Sealed-Statement Proposals for Symbiotic Surplus and Ecological-Thermodynamic Allocation"
+  },
+  {
+   "date": "2026-12-05",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "a807d668ab2138f937ae50b858043ee47fb3ec236ef70ac919bd04209861a0c2",
+   "paper_built": true,
+   "project": "P13",
+   "run_dir": "runs/2026-12-05_P13",
+   "task": "P13-T001",
+   "title": "Commons and Fair Shares: Proposed Formal Statements for the Linear Public-Goods Dilemma and Proportional Benefit Sharing"
   }
  ],
  "schema": "viridis-certified-index-v1",
