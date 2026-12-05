@@ -1,0 +1,14 @@
+{
+  "body_md": "Project P15, *Energy flow: trophic efficiency and the ceiling on food-chain length*, passes the standards gate: it is active, has a scope-and-novelty record note in `config/channels.json`, and takes over no existing Zenodo record. Its runs with a compiled paper and a non-trivial PROVEN or TESTED claim get their own Zenodo record and DOI at the weekly publication once this is approved. Opened by the engine (I29, A8).\n\nZenodo DOIs cannot be deleted.\n",
+  "created_at": "2026-12-05T20:54:34Z",
+  "created_by": "engine:auto-request",
+  "effect": {
+    "project": "P15",
+    "type": "zenodo_concept"
+  },
+  "id": "D-053",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Approve Zenodo records for project P15"
+}
