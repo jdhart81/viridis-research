@@ -199,6 +199,50 @@
       "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
       "task": "P12-T001"
     },
+    "P13.CommonsDilemma": {
+      "constant": "ViridisStatements.P13.CommonsDilemma.Statement",
+      "decision": "D-049",
+      "module": "ViridisStatements.P13.CommonsDilemma",
+      "path": "lean/ViridisStatements/P13/CommonsDilemma.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P13",
+      "sealed_at": "2026-12-05T08:26:37Z",
+      "sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+      "task": "P13-T001"
+    },
+    "P13.ProportionalShare": {
+      "constant": "ViridisStatements.P13.ProportionalShare.Statement",
+      "decision": "D-050",
+      "module": "ViridisStatements.P13.ProportionalShare",
+      "path": "lean/ViridisStatements/P13/ProportionalShare.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P13",
+      "sealed_at": "2026-12-05T08:26:37Z",
+      "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+      "task": "P13-T001"
+    },
     "P2.Afforestation": {
       "constant": "ViridisStatements.P2.Afforestation.Statement",
       "decision": "D-007",

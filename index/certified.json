@@ -4,7 +4,7 @@
   "merged_runs": 36,
   "problems": 0,
   "proven_statements": 18,
-  "sealed_statements": 33,
+  "sealed_statements": 35,
   "tested_claims": 3
  },
  "epistemic": {
@@ -16,7 +16,7 @@
    "statements": {
     "CONDITIONALLY_PROVED": 7,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 15
+    "UNRESOLVED": 17
    }
   },
   "frontier": {
@@ -133,6 +133,8 @@
     "P11.WaterBalance",
     "P12.PoolStoichiometry",
     "P12.StoichiometricCeiling",
+    "P13.CommonsDilemma",
+    "P13.ProportionalShare",
     "P2.DecisionInformationCapacity",
     "P2.EcologicalAllocation",
     "P2.MultiRingAlignment",
@@ -242,6 +244,22 @@
     "status": "UNRESOLVED"
    },
    "P12.StoichiometricCeiling": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P13.CommonsDilemma": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P13.ProportionalShare": {
     "formal": "UNPROVED",
     "premise_contradicted": false,
     "premises": null,
@@ -1285,6 +1303,32 @@
    "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
    "status": "SEALED_UNPROVEN",
    "task": "P12-T001"
+  },
+  "P13.CommonsDilemma": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P13.CommonsDilemma.Statement",
+   "decision": "D-049",
+   "path": "lean/ViridisStatements/P13/CommonsDilemma.lean",
+   "project": "P13",
+   "proof": null,
+   "sealed_at": "2026-12-05T08:26:37Z",
+   "sealed_by": "policy",
+   "sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+   "status": "SEALED_UNPROVEN",
+   "task": "P13-T001"
+  },
+  "P13.ProportionalShare": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P13.ProportionalShare.Statement",
+   "decision": "D-050",
+   "path": "lean/ViridisStatements/P13/ProportionalShare.lean",
+   "project": "P13",
+   "proof": null,
+   "sealed_at": "2026-12-05T08:26:37Z",
+   "sealed_by": "policy",
+   "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+   "status": "SEALED_UNPROVEN",
+   "task": "P13-T001"
   },
   "P2.Afforestation": {
    "closed_by_single_tactic": false,

@@ -1,0 +1,58 @@
+{
+  "answer": "yes",
+  "answered_at": "2026-12-05T08:26:37Z",
+  "author": "sealing-policy",
+  "authority": "policy",
+  "body": null,
+  "comment_id": null,
+  "comment_url": null,
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P13",
+    "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+    "source_path": "runs/2026-12-05_P13/proposals/P13.ProportionalShare.lean",
+    "statement_id": "P13.ProportionalShare",
+    "task": "P13-T001",
+    "type": "seal_statement"
+  },
+  "effect_result": {
+    "applied": true,
+    "sealed": "P13.ProportionalShare"
+  },
+  "gate": {
+    "checks": {
+      "G1_written_by_verifier": true,
+      "G2_not_trivial": true,
+      "G3_statement_set_by_task": true,
+      "G4_file_unchanged": true,
+      "G5_not_sealed": true
+    },
+    "probe_tactics": [
+      "aesop",
+      "decide",
+      "linarith",
+      "norm_num",
+      "omega",
+      "rfl",
+      "simp",
+      "simp_all",
+      "tauto",
+      "trivial"
+    ]
+  },
+  "id": "D-050",
+  "policy_decision": "D-018",
+  "recorded_at": "2026-12-05T08:26:38Z",
+  "schema": "viridis-decision-record-v1"
+}
