@@ -1,0 +1,19 @@
+{
+  "answer": "yes",
+  "answered_at": "2026-12-05T17:49:11Z",
+  "author": "jdhart81",
+  "body": "yes D-040",
+  "comment_id": 7442530802,
+  "comment_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7442530802",
+  "effect": {
+    "mode": "auto",
+    "type": "publication_policy"
+  },
+  "effect_result": {
+    "applied": true,
+    "publication": "auto"
+  },
+  "id": "D-040",
+  "recorded_at": "2026-12-05T17:49:36Z",
+  "schema": "viridis-decision-record-v1"
+}

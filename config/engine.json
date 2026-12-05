@@ -47,12 +47,22 @@
   },
   "owner_login": "jdhart81",
   "pauses": [],
+  "planner": {
+    "mode": "breadth",
+    "note": "Justin (2026-12-05): explore the topic nodes broadly and interconnected. Breadth floor, cross-domain exploration quota, exploit on label gain; picks still pass the C1-C6 gates (engine B1-B3). Set mode to rotation to go back.",
+    "since": "2026-12-05"
+  },
   "premise_review": {
     "enabled": true
   },
   "preregistration": {
     "auto": true,
     "frontier_duty": true
+  },
+  "publication": {
+    "decision": "D-040",
+    "mode": "auto",
+    "since": "2026-12-05T17:49:11Z"
   },
   "repository": "jdhart81/viridis-research",
   "sandbox": {
@@ -72,10 +82,5 @@
     "max_claims": 3,
     "memory_mb": 4096,
     "timeout_seconds": 900
-  },
-  "planner": {
-    "mode": "breadth",
-    "since": "2026-12-05",
-    "note": "Justin (2026-12-05): explore the topic nodes broadly and interconnected. Breadth floor, cross-domain exploration quota, exploit on label gain; picks still pass the C1-C6 gates (engine B1-B3). Set mode to rotation to go back."
   }
 }
