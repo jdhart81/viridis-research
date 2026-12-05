@@ -1,0 +1,68 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P13-T001",
+      "kind": "proposal",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "rung": "known",
+      "title": "Propose sealed statements for the commons dilemma and proportional sharing",
+      "produces": [
+        "P13.CommonsDilemma",
+        "P13.ProportionalShare"
+      ],
+      "links": [
+        "P3"
+      ],
+      "brief": "Draft 2 statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace. Include the sanity checks listed there as checked examples, and describe the negative control in the rationale. The rationale file lists every hypothesis and says what the statement does not settle."
+    },
+    {
+      "id": "P13-T002",
+      "kind": "formal",
+      "complete_when": "proven",
+      "depends_on": [
+        "P13-T001"
+      ],
+      "max_runs": 5,
+      "rung": "known",
+      "statement_id": "P13.CommonsDilemma",
+      "title": "Prove that contributing less pays each player while full contribution pays the group",
+      "brief": "Prove the sealed statement P13.CommonsDilemma. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names."
+    },
+    {
+      "id": "P13-T003",
+      "kind": "formal",
+      "complete_when": "proven",
+      "depends_on": [
+        "P13-T001"
+      ],
+      "max_runs": 5,
+      "rung": "known",
+      "statement_id": "P13.ProportionalShare",
+      "title": "Prove that proportional sharing balances the budget and leaves no member worse off",
+      "brief": "Prove the sealed statement P13.ProportionalShare. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names."
+    },
+    {
+      "id": "P13-T004",
+      "kind": "proposal",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P13-T002",
+        "P13-T003"
+      ],
+      "max_runs": 3,
+      "rung": "extension",
+      "title": "Propose a per-unit match that makes full contribution pay for each member",
+      "produces": [
+        "P13.MatchingFix"
+      ],
+      "links": [
+        "P3",
+        "P10"
+      ],
+      "brief": "Propose exactly one statement, P13.MatchingFix, as specified under 'Next rung' in inputs/context/STATEMENT_PROPOSAL.md. It must go beyond the sealed statements of this project, not restate them: import them from inputs/statements/ and build on them. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; if the result is already published, say so plainly and credit it (it is then an extension, not a new theorem). Include the sanity checks and describe the negative control. The rationale lists every hypothesis and says what the statement does not settle."
+    }
+  ]
+}
