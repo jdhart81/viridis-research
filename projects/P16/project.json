@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P16/README.md",
+    "projects/P16/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P16",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of survey design for measurement and verification: the probability of missing a present species after repeated visits, the number of visits needed for a stated confidence, and the posterior occupancy after non-detections, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Monitoring and detection: how many surveys before absence is believable"
+}

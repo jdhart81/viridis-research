@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P17/README.md",
+    "projects/P17/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P17",
+  "mode": "research",
+  "priority": 2,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core behind rewilding old-growth genetics: how fast heterozygosity drains from a small population, how one bottleneck caps effective population size, and how mixing seed sources protects diversity, each sealed under the standing sealing policy and proved under the pinned Lean toolchain. This is the genetic core of the Viridis mission.",
+  "title": "Old-growth genetics: diversity loss, effective size and seed-mix design"
+}

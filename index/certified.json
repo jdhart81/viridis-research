@@ -628,10 +628,45 @@
    "status": "active",
    "title": "Commons and fair shares: the formal core of community conservation"
   },
+  "P14": {
+   "priority": 3,
+   "status": "active",
+   "title": "Ecological information: biodiversity measured as information"
+  },
+  "P15": {
+   "priority": 3,
+   "status": "active",
+   "title": "Energy flow: trophic efficiency and the ceiling on food-chain length"
+  },
+  "P16": {
+   "priority": 3,
+   "status": "active",
+   "title": "Monitoring and detection: how many surveys before absence is believable"
+  },
+  "P17": {
+   "priority": 2,
+   "status": "active",
+   "title": "Old-growth genetics: diversity loss, effective size and seed-mix design"
+  },
+  "P18": {
+   "priority": 3,
+   "status": "active",
+   "title": "Climate shift: velocity, keeping pace and the summit trap"
+  },
+  "P19": {
+   "priority": 3,
+   "status": "active",
+   "title": "Disturbance risk: expected fire loss and when a fuel break pays"
+  },
   "P2": {
    "priority": 4,
    "status": "active",
    "title": "Re-certifying the live Viridis OS decision kernels"
+  },
+  "P20": {
+   "priority": 2,
+   "status": "active",
+   "title": "Site design: which parcels first under a budget"
   },
   "P3": {
    "priority": 1,

@@ -41,6 +41,13 @@ its tasks that are not done.
 | P11 | Catchment water | (none yet) | research | known, extension | none | known | 0/5 | 1 |
 | P12 | Forest carbon and nitrogen | Solar Wing | research | known, extension | none | known | 0/5 | 1 |
 | P13 | Commons and benefit-sharing | VergeCommon, community carbon co-ops | research | known, extension | none | known | 0/4 | 1 |
+| P14 | Ecological information | D-Score, EcoChain, OS biodiversity metrics | research | known, extension | none | known | 0/4 | 1 |
+| P15 | Energy flow | Thermodynamic economics, restoration targets | research | known, extension | none | known | 0/4 | 1 |
+| P16 | Monitoring and detection | MRV for credits, GSIP sampling, EcoChain | research | known, extension | none | known | 0/4 | 1 |
+| P17 | Old-growth genetics | Old-growth seed sourcing, Viridis mission | research | known, extension | none | known | 0/4 | 1 |
+| P18 | Climate shift | HDFM corridor direction, assisted migration | research | known, extension | none | known | 0/4 | 1 |
+| P19 | Disturbance risk | Trees Cannot Cut, fuel-break planning | research | known, extension | none | known | 0/4 | 1 |
+| P20 | Site design | Corridor Map parcel priority, land-trust offers | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 

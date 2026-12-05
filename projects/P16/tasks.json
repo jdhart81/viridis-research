@@ -1,0 +1,69 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P16-T001",
+      "kind": "proposal",
+      "rung": "known",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "title": "Propose sealed statements for chance of missing a present species and occupancy belief after non-detections",
+      "produces": [
+        "P16.DetectionMiss",
+        "P16.OccupancyPosterior"
+      ],
+      "links": [
+        "P10",
+        "P9"
+      ],
+      "brief": "Draft 2 statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace. Include the sanity checks listed there as checked examples, and describe the negative control in the rationale. The rationale file lists every hypothesis and says what the statement does not settle."
+    },
+    {
+      "id": "P16-T002",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P16-T001"
+      ],
+      "max_runs": 5,
+      "statement_id": "P16.DetectionMiss",
+      "title": "Prove chance of missing a present species",
+      "brief": "Prove the sealed statement P16.DetectionMiss. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names."
+    },
+    {
+      "id": "P16-T003",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P16-T001"
+      ],
+      "max_runs": 5,
+      "statement_id": "P16.OccupancyPosterior",
+      "title": "Prove occupancy belief after non-detections",
+      "brief": "Prove the sealed statement P16.OccupancyPosterior. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names."
+    },
+    {
+      "id": "P16-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P16-T002",
+        "P16-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose survey effort for a stated verification standard",
+      "produces": [
+        "P16.VerificationEffort"
+      ],
+      "links": [
+        "P10",
+        "P13"
+      ],
+      "brief": "Propose exactly one statement, P16.VerificationEffort, as specified under 'Next rung' in inputs/context/STATEMENT_PROPOSAL.md. It must go beyond the sealed statements of this project, not restate them: import them from inputs/statements/ and build on them. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; if the result is already published, say so plainly and credit it (it is then an extension, not a new theorem). Include the sanity checks and describe the negative control. The rationale lists every hypothesis and says what the statement does not settle."
+    }
+  ]
+}

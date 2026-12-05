@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P20/README.md",
+    "projects/P20/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P20",
+  "mode": "research",
+  "priority": 2,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of choosing where to act: species coverage by parcels has diminishing returns, and the best single parcel already covers a guaranteed share of what any k parcels can, the start of the greedy selection guarantee, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Site design: which parcels first under a budget"
+}
