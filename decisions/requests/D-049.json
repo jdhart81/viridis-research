@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-049",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-05T02:52:36Z",
+  "posted_comment_id": 7430618130,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7430618130",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P13.CommonsDilemma proposed by runs/2026-12-05_P13"
 }
