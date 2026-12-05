@@ -40,6 +40,7 @@ its tasks that are not done.
 | P10 | Carbon accounting | Viridis GHG Ledger | research | known, extension | none | known | 0/5 | 1 |
 | P11 | Catchment water | (none yet) | research | known, extension | none | known | 0/5 | 1 |
 | P12 | Forest carbon and nitrogen | Solar Wing | research | known, extension | none | known | 0/5 | 1 |
+| P13 | Commons and benefit-sharing | VergeCommon, community carbon co-ops | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 

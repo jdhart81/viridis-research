@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P13/README.md",
+    "projects/P13/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P13",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of the social side of community conservation: the linear public-goods dilemma behind shared land and carbon co-ops, and the proportional benefit-sharing rule that keeps every member whole, each sealed as a statement by Justin's decision and proved under the pinned Lean toolchain.",
+  "title": "Commons and fair shares: the formal core of community conservation"
+}
