@@ -7,8 +7,9 @@
     "type": "zenodo_concept"
   },
   "id": "D-065",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-05T20:54:47Z",
+  "posted_comment_id": 7445211116,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7445211116",
   "schema": "viridis-decision-request-v1",
   "title": "Approve Zenodo records for project P27"
 }

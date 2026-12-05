@@ -7,8 +7,9 @@
     "type": "zenodo_concept"
   },
   "id": "D-054",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-05T20:54:40Z",
+  "posted_comment_id": 7445209590,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7445209590",
   "schema": "viridis-decision-request-v1",
   "title": "Approve Zenodo records for project P16"
 }
