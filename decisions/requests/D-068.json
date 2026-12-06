@@ -6,8 +6,9 @@
     "type": "none"
   },
   "id": "D-068",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-06T20:55:41Z",
+  "posted_comment_id": 7464778585,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7464778585",
   "schema": "viridis-decision-request-v1",
   "title": "Release gate L1: nothing is released without a Lean proof"
 }
