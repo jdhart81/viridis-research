@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 36,
+  "merged_runs": 37,
   "problems": 0,
   "proven_statements": 18,
   "sealed_statements": 35,
@@ -1220,6 +1220,17 @@
    "run_dir": "runs/2026-12-05_P13",
    "task": "P13-T001",
    "title": "Commons and Fair Shares: Proposed Formal Statements for the Linear Public-Goods Dilemma and Proportional Benefit Sharing"
+  },
+  {
+   "date": "2026-12-06",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "372830596deee83527b27cbd51c4523e784f8058a17137353c9cb76bbcbb6c2b",
+   "paper_built": true,
+   "project": "P27",
+   "run_dir": "runs/2026-12-06_P27",
+   "task": "P27-T001",
+   "title": "The Compute-Regeneration Ledger, I: Proposed Sealed Statements for the Bit Budget of an Energy Floor and the Regenerative Investment That Offsets Compute"
   }
  ],
  "schema": "viridis-certified-index-v1",

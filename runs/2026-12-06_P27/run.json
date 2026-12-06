@@ -1,0 +1,13 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P27",
+  "task": "P27-T001",
+  "title": "The Compute-Regeneration Ledger, I: Proposed Sealed Statements for the Bit Budget of an Energy Floor and the Regenerative Investment That Offsets Compute",
+  "abstract": "Computation consumes energy, and energy used today usually emits carbon. Project P27 of the Viridis Research program builds a small, exact accounting that links the two. Given a stated energy floor per erased bit, it gives the number of bits an energy budget allows. Given a carbon intensity and a removal rate, it gives the minimum regenerative investment that makes a compute budget net-regenerative. This first paper proposes two statements in Lean 4 over Mathlib for sealing: P27.BitBudget (n*eps <= E implies n <= E/eps, the same over a power-time window, and doubling) and P27.NetRegenerative (rho*I >= c*E iff I >= I* = c*E/rho, with I* non-decreasing in E and non-increasing in rho). For each we state every hypothesis, check it by hand, add worked examples and negative controls checked in Lean (eps = 0 and rho = 0 break the statements), and say what it does not settle. Both are known, elementary results. Neither is proved here, and neither bears on the Intelligence Bound, which remains a conjecture. We also record why no field test was proposed this session for the premise that alternative corridor routes fail independently.",
+  "claims": [],
+  "proposals": [
+    {"statement_id": "P27.BitBudget", "file": "proposals/P27.BitBudget.lean", "rationale_file": "proposals/P27.BitBudget.md"},
+    {"statement_id": "P27.NetRegenerative", "file": "proposals/P27.NetRegenerative.lean", "rationale_file": "proposals/P27.NetRegenerative.md"}
+  ],
+  "next_steps": "Once sealed, P27-T002 proves P27.BitBudget (le_div_iff0 for parts 1-2, mul_div_assoc for part 3) and P27-T003 proves P27.NetRegenerative (div_le_iff0; div_le_div_of_nonneg_right; div_le_div_of_nonneg_left). Both should then get premise reviews (floor as an input; constant linear removal rate rho; constant carbon intensity c). Frontier duty for M-IndependentRoutes is still open: it needs public data with simultaneous success or failure of alternative routes between the same patches, and use counts at crossing structures do not decide it. Look for redundant-corridor or multi-route telemetry datasets before proposing a plan."
+}

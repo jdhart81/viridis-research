@@ -1,0 +1,30 @@
+{
+  "body_md": "The run [`runs/2026-12-06_P27`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-06_P27) (task P27-T001) proposes a new formal target `P27.NetRegenerative`.\n\n- File: [`runs/2026-12-06_P27/proposals/P27.NetRegenerative.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-06_P27/proposals/P27.NetRegenerative.lean), sha256 `c8c1a36c959e69d5981358bbb028ddc40398eb86b0e26c22d29fdf1fc6bbae60`\n- Rationale: [`runs/2026-12-06_P27/proposals/P27.NetRegenerative.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-06_P27/proposals/P27.NetRegenerative.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P27 · Regenerative investment that offsets compute\n\nModel: a compute budget uses energy `E ≥ 0` at carbon intensity `c ≥ 0`, so it emits `c * E`.\nA regenerative investment `I ≥ 0` removes `rho * I` at a removal rate `rho > 0` per unit\ninvested. The budget is *net-regenerative* when removals cover emissions, `c * E ≤ rho * I`.\nThe minimum investment is `istar c E rho = c * E / rho`.\n\n`Statement` (for all reals `E, c, rho, I` with `0 ≤ E`, `0 ≤ c`, `0 < rho`, `0 ≤ I`):\n1. threshold: `netRegenerative E c rho I ↔ istar c E rho ≤ I`;\n2. more energy needs no less investment: `E ≤ E' → istar c E rho ≤ istar c E' rho`;\n3. a better removal rate needs no more investment: `rho ≤ rho' → istar c E rho' ≤ istar c E rho`.\n\nThis is arithmetic of real division only. The carbon intensity `c` and the removal rate `rho` are\nmeasured inputs with their own uncertainty; no claim is made that any removal is real, permanent\nor additional (see P16, P26), or about the Intelligence Bound (Hart 2025).\n-/\n\nnamespace ViridisStatements.P27.NetRegenerative\n\n/-- A compute budget of energy `E` at carbon intensity `c` is net-regenerative under investment\n`I` with removal rate `rho` when removals `rho * I` cover emissions `c * E`. -/\ndef netRegenerative (E c rho I : ℝ) : Prop := c * E ≤ rho * I\n\n/-- The minimum regenerative investment that offsets emissions `c * E` at removal rate `rho`. -/\nnoncomputable def istar (c E rho : ℝ) : ℝ := c * E / rho\n\n/-- **Proposed sealed target `P27.NetRegenerative`.** -/\ndef Statement : Prop :=\n  ∀ (E c rho I : ℝ), 0 ≤ E → 0 ≤ c → 0 < rho → 0 ≤ I →\n    -- 1. net-regenerative exactly at or above the minimum investment\n    (netRegenerative E c rho I ↔ istar c E rho ≤ I) ∧\n    -- 2. the minimum investment rises with energy\n    (∀ E' : ℝ, E ≤ E' → istar c E rho ≤ istar c E' rho) ∧\n    -- 3. the minimum investment falls as the removal rate rises\n    (∀ rho' : ℝ, rho ≤ rho' → istar c E rho' ≤ istar c E rho)\n\n/-! ## Sanity checks -/\n\n/-- Worked example: `E = 1 GWh = 1000 MWh`, `c = 0.4 tCO2/MWh` (so `400 t`), `rho = 0.02 t` per\ndollar: the minimum investment is `20,000` dollars, which is net-regenerative, and `19,999` is not. -/\nexample : istar 0.4 1000 0.02 = 20000 ∧ netRegenerative 1000 0.4 0.02 20000 ∧\n    ¬ netRegenerative 1000 0.4 0.02 19999 := by\n  norm_num [istar, netRegenerative]\n\n/-- The same figure in exact integer units, checked by `decide`: `400 t` at `2 t` per hundred\ndollars is `20,000` dollars, `20,000` dollars removes `400 t`, and `19,999` removes less. -/\nexample : 400 * 100 / 2 = (20000 : ℕ) ∧ 400 * 100 ≤ 2 * (20000 : ℕ) ∧\n    ¬ (400 * 100 ≤ 2 * (19999 : ℕ)) := by\n  decide\n\n/-- Part 2 and 3 witnesses: doubling the energy doubles `istar`; doubling `rho` halves it. -/\nexample : istar 0.4 2000 0.02 = 40000 ∧ istar 0.4 1000 0.04 = 10000 := by\n  norm_num [istar]\n\n/-- Negative control: with `rho = 0` (an investment that removes nothing) no investment offsets\npositive emissions, yet Lean's junk value `istar 0.4 1000 0 = 0` would pass the threshold test,\nso part 1 fails without `0 < rho`. -/\nexample : (∀ I : ℝ, ¬ netRegenerative 1000 0.4 0 I) ∧ istar 0.4 1000 0 ≤ 0 ∧\n    ¬ netRegenerative 1000 0.4 0 0 := by\n  refine ⟨fun I => ?_, ?_, ?_⟩ <;> norm_num [istar, netRegenerative]\n\nend ViridisStatements.P27.NetRegenerative\n\n```\n</details>",
+  "created_at": "2026-12-06T02:16:03Z",
+  "created_by": "verify:47590489242",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P27",
+    "sha256": "c8c1a36c959e69d5981358bbb028ddc40398eb86b0e26c22d29fdf1fc6bbae60",
+    "source_path": "runs/2026-12-06_P27/proposals/P27.NetRegenerative.lean",
+    "statement_id": "P27.NetRegenerative",
+    "task": "P27-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-067",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P27.NetRegenerative proposed by runs/2026-12-06_P27"
+}

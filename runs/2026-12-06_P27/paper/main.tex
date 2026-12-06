@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinelanguage{lean}{
+  morekeywords={def,theorem,example,namespace,end,noncomputable,import,by,fun,let,have,show},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{language=lean,basicstyle=\ttfamily\footnotesize,columns=fullflexible,
+  keywordstyle=\color{blue!60!black}\bfseries,commentstyle=\color{green!40!black},
+  breaklines=true,frame=single,
+  literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {≤}{{$\le$}}1 {→}{{$\to$}}2
+           {↔}{{$\leftrightarrow$}}2 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {¬}{{$\neg$}}1
+           {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1 {₀}{{$_0$}}1
+           {⌊}{{$\lfloor$}}1 {⌋}{{$\rfloor$}}1 {≈}{{$\approx$}}1 {–}{{--}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{The Compute--Regeneration Ledger, I:\\ Proposed Sealed Statements for the Bit Budget of an Energy Floor\\ and the Regenerative Investment That Offsets Compute}
+\author{Justin Hart\\ Viridis LLC}
+\date{6 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Computation consumes energy, and energy used today usually emits carbon. Project P27 of the
+Viridis Research program builds a small, exact accounting that links the two. Given a
+stated energy floor per erased bit, it gives the number of bits an energy budget allows.
+Given a carbon intensity and a removal rate, it gives the minimum regenerative investment that
+makes a compute budget net-regenerative. This first paper of the project proposes two
+statements in Lean~4 over Mathlib for sealing: \texttt{P27.BitBudget} ($n\varepsilon\le E
+\Rightarrow n\le E/\varepsilon$, the same over a power--time window, and doubling) and
+\texttt{P27.NetRegenerative} ($\rho I\ge cE \iff I\ge I^\ast = cE/\rho$, with $I^\ast$
+non-decreasing in $E$ and non-increasing in $\rho$). For each we state every hypothesis, check
+it by hand, add worked examples and negative controls checked in Lean ($\varepsilon=0$ and
+$\rho=0$ break the statements), and say what it does not settle. Both are known, elementary
+results. Neither is proved in this paper, and neither bears on the Intelligence Bound, which
+remains a conjecture. We also record why we did not propose a field test this session for the
+premise that alternative corridor routes fail independently.
+\end{abstract}
+
+\section{Introduction}
+
+The question behind P27 is simple to ask: \emph{if computation should be matched by
+regenerative investment, how much is owed?} Answering it involves two separate steps. The first
+is physical: there is a proposed lower bound on the energy needed to erase a bit of
+information, the Landauer floor $k_BT\ln 2$ \citep{landauer1961,bennett1982}, which has been
+approached in the laboratory \citep{berut2012}. Taken as an input, a floor turns any energy
+budget into a ceiling on the number of bit erasures it can buy. The second is an accounting
+step. Energy at a given carbon intensity emits carbon, and an investment with a given removal
+rate removes carbon. The budget is \emph{net-regenerative} when removals cover emissions.
+
+Both steps are elementary arithmetic. The Viridis program still writes them as precise
+statements and checks proofs by machine, because the ledger feeds later and less elementary
+statements. An error in the bookkeeping at the bottom, such as a missing positivity hypothesis
+or a misplaced division by zero, would carry through everything above it. This paper is the
+proposal stage. It drafts the two \emph{statements} that later sessions must prove exactly as
+sealed. It proves nothing.
+
+\paragraph{Contributions.}
+(i) Two Lean modules, \texttt{ViridisStatements.P27.BitBudget} and
+\texttt{ViridisStatements.P27.NetRegenerative}, proposed for sealing, with definitions
+confined to each statement's own namespace; (ii) hand checks of each part; (iii) worked
+examples and negative controls written as Lean \texttt{example}s (some closed by
+\texttt{decide} on natural numbers, the rest by \texttt{norm\_num} over $\mathbb{R}$);
+(iv) rationale documents that list every hypothesis and what each statement leaves open.
+
+\section{Background and related work}
+
+\paragraph{The energy floor.} \citet{landauer1961} argued that logically irreversible
+operations require a minimum dissipation of order $kT$ per irreversible function, now usually
+stated as $k_BT\ln 2$ per erased bit. \citet{bennett1982} reviewed the thermodynamics of
+computation and showed that logically reversible computation evades the floor in principle.
+The floor therefore bounds \emph{erasures}, not computation in general. \citet{berut2012}
+measured heat dissipation approaching the Landauer bound in a colloidal-particle memory. At
+$T=300$\,K, $k_BT\ln2 \approx 1.380649\times10^{-23}\cdot300\cdot0.6931 \approx
+2.87\times10^{-21}$\,J.
+
+\paragraph{Real hardware.} \citet{koomey2011} documented that the electrical efficiency of
+computation doubled roughly every 1.5 years for six decades. Real devices still operate far
+above the floor; \citet{hart2025} puts current brains and GPUs about $10^{12}$--$10^{15}$
+times below the thermodynamic ceiling on learning rate.
+
+\paragraph{The Intelligence Bound.} \citet{hart2025} conjectures that the rate of creating
+intelligence is bounded by the smaller of a data term and a power term
+$P/(k_BT\ln2)$. P27 formalises only the bookkeeping around the power term. It
+does not prove, and is not evidence for, the Intelligence Bound.
+
+\paragraph{Formal setting.} All statements are written in Lean~4 (toolchain v4.28.0) over
+Mathlib \citep{mathlib2020}. Lean's division is total, with $x/0=0$. This convention is why
+positivity hypotheses on $\varepsilon$ and $\rho$ are mathematically necessary, not merely
+physically sensible (Section~\ref{sec:controls}).
+
+\section{The proposed statements}
+
+\subsection{\texttt{P27.BitBudget}}
+
+\begin{definition}
+$\mathrm{maxBits}(\varepsilon,E) = E/\varepsilon$.
+\end{definition}
+
+\begin{proposition}[proposed target, not proved here]
+For all real $\varepsilon,E,P,\tau$ with $\varepsilon>0$, $P\ge0$, $\tau\ge0$ and all $n\in\mathbb{N}$:
+(1) $n\varepsilon\le E \Rightarrow n\le E/\varepsilon$;
+(2) $n\varepsilon\le P\tau \Rightarrow n\le P\tau/\varepsilon$;
+(3) $(2E)/\varepsilon = 2(E/\varepsilon)$.
+\end{proposition}
+
+\emph{Hand check.} Multiplying by $\varepsilon>0$ preserves order, so (1) and (2) are each
+equivalent to their premise. (3) is associativity of multiplication by $\varepsilon^{-1}$ and
+holds for every $\varepsilon$. The hypotheses $P\ge0$ and $\tau\ge0$ are not needed by the
+argument. They are kept because the project specification lists them.
+
+\begin{lstlisting}
+noncomputable def maxBits (eps E : ℝ) : ℝ := E / eps
+
+def Statement : Prop :=
+  ∀ (eps E P tau : ℝ) (n : ℕ), 0 < eps → 0 ≤ P → 0 ≤ tau →
+    ((n : ℝ) * eps ≤ E → (n : ℝ) ≤ maxBits eps E) ∧
+    ((n : ℝ) * eps ≤ P * tau → (n : ℝ) ≤ maxBits eps (P * tau)) ∧
+    maxBits eps (2 * E) = 2 * maxBits eps E
+\end{lstlisting}
+
+\subsection{\texttt{P27.NetRegenerative}}
+
+\begin{definition}
+$\mathrm{netRegenerative}(E,c,\rho,I) :\iff cE\le\rho I$, and $I^\ast(c,E,\rho)=cE/\rho$.
+\end{definition}
+
+\begin{proposition}[proposed target, not proved here]
+For all real $E,c,\rho,I$ with $E\ge0$, $c\ge0$, $\rho>0$, $I\ge0$:
+(1) $cE\le\rho I \iff I^\ast\le I$;
+(2) $E\le E' \Rightarrow I^\ast(c,E,\rho)\le I^\ast(c,E',\rho)$;
+(3) $\rho\le\rho' \Rightarrow I^\ast(c,E,\rho')\le I^\ast(c,E,\rho)$.
+\end{proposition}
+
+\emph{Hand check.} (1) multiply by $\rho>0$. (2) $cE\le cE'$ since $c\ge0$, then divide by
+$\rho>0$. (3) the numerator $cE$ is non-negative and $0<\rho\le\rho'$, so the quotient does
+not increase. Part (2) needs $c\ge0$ and part (3) needs $cE\ge0$. Here $I\ge0$ is not used.
+
+\begin{lstlisting}
+def netRegenerative (E c rho I : ℝ) : Prop := c * E ≤ rho * I
+noncomputable def istar (c E rho : ℝ) : ℝ := c * E / rho
+
+def Statement : Prop :=
+  ∀ (E c rho I : ℝ), 0 ≤ E → 0 ≤ c → 0 < rho → 0 ≤ I →
+    (netRegenerative E c rho I ↔ istar c E rho ≤ I) ∧
+    (∀ E' : ℝ, E ≤ E' → istar c E rho ≤ istar c E' rho) ∧
+    (∀ rho' : ℝ, rho ≤ rho' → istar c E rho' ≤ istar c E rho)
+\end{lstlisting}
+
+\section{Results: sanity checks and negative controls}\label{sec:controls}
+
+All checks below are \texttt{example}s in the proposal modules, and both modules compile under
+the pinned toolchain. They are checks of the \emph{definitions}, not proofs of the statements.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Module & Check & Tactic \\ \midrule
+BitBudget & $3.4\times10^{20} < 1/(2.9\times10^{-21}) < 3.5\times10^{20}$ & \texttt{norm\_num}\\
+BitBudget & $\lfloor10^{22}/29\rfloor = 344827586206896551724$, tight & \texttt{decide}\\
+BitBudget & $\varepsilon=\tfrac14$, $P\tau=1$: bound $4$, and $4$ fits & \texttt{norm\_num}\\
+BitBudget & $\varepsilon=\tfrac12$: $E=3\mapsto6$, $E=6\mapsto12$ & \texttt{norm\_num}\\
+BitBudget & control $\varepsilon=0$: part (1) fails at $n=1$, $E=0$ & \texttt{norm\_num}\\
+NetRegen. & $E=1000$\,MWh, $c=0.4$, $\rho=0.02$: $I^\ast=20{,}000$; $19{,}999$ fails & \texttt{norm\_num}\\
+NetRegen. & integer form $400\cdot100/2=20000$ & \texttt{decide}\\
+NetRegen. & $2E\Rightarrow 2I^\ast$, $2\rho\Rightarrow I^\ast/2$ & \texttt{norm\_num}\\
+NetRegen. & control $\rho=0$: nothing offsets; part (1) fails at $I=0$ & \texttt{norm\_num}\\
+\bottomrule
+\end{tabular}
+\caption{Checked examples in the two proposal modules.}
+\end{table}
+
+\paragraph{A correction to the specification's figure.} The project specification describes
+the Landauer-scale example as ``at most $3.4\times10^{20}$ bit erasures'' per joule at
+$\varepsilon=2.9\times10^{-21}$\,J. The exact bound is $1/(2.9\times10^{-21})\approx
+3.448\times10^{20}$, so the figure is a truncation, and taken literally as an upper bound it
+is slightly too small. The module therefore brackets the value between $3.4\times10^{20}$ and
+$3.5\times10^{20}$ and checks the exact integer floor by \texttt{decide}.
+
+\paragraph{Negative controls.} With $\varepsilon=0$ the premise $n\cdot0\le E$ holds for every
+$n$ once $E\ge0$, so energy bounds nothing. Under $x/0=0$, part~(1) is then false ($1\le0$ fails).
+With $\rho=0$ no investment removes anything, so positive emissions are never offset, yet
+$I^\ast=cE/0=0$ would pass the threshold. Part~(1) of \texttt{NetRegenerative} is false at $I=0$.
+Both positivity hypotheses are therefore load-bearing.
+
+\begin{lstlisting}
+example : (∀ n : ℕ, (n : ℝ) * 0 ≤ 0) ∧ ¬ (((1 : ℕ) : ℝ) ≤ maxBits 0 0) := by
+  norm_num [maxBits]
+
+example : (∀ I : ℝ, ¬ netRegenerative 1000 0.4 0 I) ∧ istar 0.4 1000 0 ≤ 0 ∧
+    ¬ netRegenerative 1000 0.4 0 0 := by
+  refine ⟨fun I => ?_, ?_, ?_⟩ <;> norm_num [istar, netRegenerative]
+\end{lstlisting}
+
+\section{Relation to the ladder}
+
+Both statements sit on the \texttt{known} rung of P27; sessions P27-T002 and P27-T003 are to
+prove them. The \texttt{extension} rung, \texttt{P27.RegenerationPerBit} (P27-T004),
+combines them. If each erased bit costs at least $\varepsilon$ and each unit of energy emits
+$c$, then $n$ erasures owe at least $n c\varepsilon/\rho$ in regenerative investment. Real
+systems, which run far above the floor, owe proportionally more. That rung is accounting under
+a stated floor and does not prove the Intelligence Bound.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{The floor is an input.} P27 proves arithmetic, not physics. Nothing here shows
+  that any device obeys the Landauer floor, and reversible computation avoids erasure
+  \citep{bennett1982}. The statement counts erasures, not operations.
+\item \textbf{Removal rates are measured inputs with their own uncertainty.} The model treats
+  removal as linear in dollars with a constant rate $\rho$. It has no saturation, reversal or
+  lag, and it does not address whether removals are additional or permanent (projects P16 and P26).
+\item \textbf{Constant carbon intensity.} Real grids vary in time and place, and the choice of
+  attribution method is outside the model.
+\item \textbf{Narrow meaning of net-regenerative.} Only the carbon ledger is balanced; water,
+  land and materials are not modelled.
+\item \textbf{No proofs.} This paper proposes statements. Whether they are sealed, and whether
+  later proofs are accepted, is decided outside this paper.
+\item \textbf{Frontier duty not completed.} We were asked to propose a field test of the premise
+  \texttt{M-IndependentRoutes} (alternative corridor routes fail independently), on which
+  \texttt{P6.SerialParallel} rests. We did not find public outcome data that records joint
+  success or failure of alternative routes between the same patches, so we proposed no plan.
+  Section~\ref{sec:frontier} gives the reasons.
+\end{itemize}
+
+\section{Frontier duty: why no test plan for \texttt{M-IndependentRoutes}}\label{sec:frontier}
+
+A fair test of route independence needs repeated, simultaneous outcomes (success or failure) of
+two or more alternative routes between the same pair of patches. From these one can compare the
+observed joint failure rate with the product of the marginal failure rates. Our searches turned
+up camera-trap studies of wildlife crossing structures and fence crossings, and a global review
+of such studies. These record \emph{use} at a structure (detections), not route \emph{failure},
+and use depends on abundance and activity cycles that act on all structures at once. A
+correlation in use would therefore not decide the premise, and a lack of correlation would not
+either. We also could not fix a parser and decision rule without opening the files' schemas.
+We record this rather than register a test that could not decide the premise.
+
+\section{Reproducibility}
+
+The proposal modules are \texttt{proposals/P27.BitBudget.lean} and
+\texttt{proposals/P27.NetRegenerative.lean}, with rationales in the matching \texttt{.md}
+files. They import only \texttt{Mathlib} (commit \texttt{8f9d9cff6bd7}) and compile with
+\texttt{lean} under \texttt{leanprover/lean4:v4.28.0}. No data, code or random inputs are
+involved.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-06 (P27-T001): first version. Proposed \texttt{P27.BitBudget} and
+  \texttt{P27.NetRegenerative} with checked sanity examples and negative controls; noted that the
+  specification's ``at most $3.4\times10^{20}$'' is a truncation of $\approx3.45\times10^{20}$;
+  recorded why no test plan for \texttt{M-IndependentRoutes} was proposed.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

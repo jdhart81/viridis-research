@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 5.14,
+  "date": "2026-12-06",
+  "decision_requests": [
+    "D-066",
+    "D-067"
+  ],
+  "github": {
+    "event": "schedule",
+    "head_sha": "d0b6fa8e5410896716c6e8fcef542f188a7f63e2",
+    "run_attempt": 1,
+    "run_id": 47590489242,
+    "run_started_at": "2026-12-06T00:57:00Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/47590489242",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "372830596deee83527b27cbd51c4523e784f8058a17137353c9cb76bbcbb6c2b",
+  "paper_built": true,
+  "project": "P27",
+  "proposed_statements": [
+    "P27.BitBudget",
+    "P27.NetRegenerative"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-06_P27",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P27-T001",
+  "title": "The Compute-Regeneration Ledger, I: Proposed Sealed Statements for the Bit Budget of an Energy Floor and the Regenerative Investment That Offsets Compute",
+  "written_at": "2026-12-06T02:16:02Z",
+  "written_by": "verify",
+  "zip_sha256": "d213dc7cba70a1a1ac68367c8bf035aebd1673a9b2f4c3f957b72a43ac5862c9"
+}

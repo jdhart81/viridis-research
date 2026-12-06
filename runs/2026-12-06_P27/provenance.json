@@ -1,0 +1,72 @@
+{
+  "agent": {
+    "duration_api_ms": 290801,
+    "duration_ms": 308697,
+    "final_message": "I drafted both statements, `P27.BitBudget` and `P27.NetRegenerative`, and both compile under the pinned toolchain. The paper compiles with `latexmk -pdf`, and `run.json` and `notes.md` are current. Nothing is claimed as proved: `claims` is empty and the two drafts are listed only as proposals.\n\n**The two proposals** (each is a `.lean` module plus a `.md` rationale in `out/proposals/`):\n- **`P27.BitBudget`** defines `maxBits eps E := E / eps`. It states three parts: if n bits at eps each fit in energy E, then n ≤ E/eps; the same for power times time; and doubling the energy doubles the bound.\n- **`P27.NetRegenerative`** defines `netRegenerative` (removals cover emissions, c·E ≤ ρ·I) and `istar` (the minimum investment, c·E/ρ). It states three parts: the budget is net-regenerative exactly when I ≥ istar; istar rises with energy; and istar falls as the removal rate ρ rises.\n- **Hand checks:** I checked every part by hand before writing the Lean. To make sure both statements are actually true, I also proved them in a scratch folder outside `out/`. That is not part of the submission, but the lemmas that worked are listed in `notes.md` as hints for the sessions that will prove them (P27-T002 and P27-T003).\n- **Sanity checks:** each module has worked examples. The ones over whole numbers are closed by `decide`, such as the exact count of 344,827,586,206,896,551,724 bit erasures per joule and the $20,000 worked example. The ones over reals are closed by `norm_num`, because `decide` cannot handle real numbers.\n- **Negative controls:** both are checked as examples. With eps = 0 or ρ = 0, part 1 of each statement is false, because Lean defines x/0 = 0. So both \"greater than zero\" hypotheses are needed.\n\n**Error in the brief:** it says 1 J at eps = 2.9e-21 J allows \"at most 3.4e20\" erasures. The true figure is about 3.45e20, so 3.4e20 is not a valid upper bound. The module instead checks that the value lies between 3.4e20 and 3.5e20. The paper and the rationale both say this.\n\n**Choices left for Justin at sealing:** I kept three hypotheses the proofs never use (P ≥ 0, τ ≥ 0 and I ≥ 0) because the brief lists them. I did not add \"istar rises with carbon intensity c\", because the brief doesn't include it.\n\n**Frontier duty (test plan for `M-IndependentRoutes`): not done.** The public datasets I found record how often animals use crossing structures, not whether alternative routes succeed or fail together. Use at every structure rises and falls with animal numbers and activity, so it cannot decide whether route failures are independent. I also could not fix the analysis code without opening the data files. I proposed no plan and wrote down the reasons in `notes.md` and in a section of the paper.\n\n**Paper:** it cites only works I confirmed exist: Landauer 1961, Bennett 1982, Bérut et al. 2012, Koomey et al. 2011, Hart 2025 and the Mathlib paper, each with its DOI except Hart 2025, which is self-published on GitHub. It includes the Lean statements and the negative controls as code listings. I removed the LaTeX build files, so `out/` holds only files the contract allows, and the forbidden-word scan found nothing.\n\nSources:\n- [Landauer 1961, doi:10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183)\n- [Bennett 1982 (ADS)](https://ui.adsabs.harvard.edu/abs/1982IJTP...21..905B/abstract)\n- [Bérut et al. 2012](https://www.nature.com/articles/nature10872)\n- [Koomey et al. 2011](https://dl.acm.org/doi/10.1109/MAHC.2010.28)\n- [Hart 2025, Intelligence Bound code](https://github.com/jdhart81/viridis-llc-intelligence-bound)\n- [Mathlib, CPP 2020](https://dl.acm.org/doi/10.1145/3372885.3373824)\n- [Dryad crossing-structure review](https://datadryad.org/dataset/doi:10.5061/dryad.qz612jmp4)\n- [Dryad fence crossings](https://datadryad.org/dataset/doi:10.5061/dryad.n8pk0p2zs)\n- [Dryad Keim et al. 2019](https://datadryad.org/dataset/doi:10.5061/dryad.8s27g9f)",
+    "is_error": false,
+    "num_turns": 20,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "a64957b5-c5f1-4215-953c-5faec4a5bbec",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.7916607999999998,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 59489,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 59489,
+      "cache_read_input_tokens": 533304,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 32,
+      "iterations": [],
+      "output_tokens": 26545,
+      "output_tokens_details": {
+        "thinking_tokens": 3937
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 7
+    },
+    "bytes_down": 424131,
+    "bytes_up": 1660248,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "d0b6fa8e5410896716c6e8fcef542f188a7f63e2",
+    "run_attempt": 1,
+    "run_id": 47590489242,
+    "run_started_at": "2026-12-06T00:57:00Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/47590489242",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-06",
+    "prior_runs": [],
+    "project": "P27",
+    "run_started_at": "2026-12-06T00:57:00Z",
+    "task": "P27-T001",
+    "task_kind": "proposal"
+  },
+  "schema": "viridis-provenance-v1"
+}
