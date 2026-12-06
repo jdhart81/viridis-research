@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-067",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-06T02:16:07Z",
+  "posted_comment_id": 7449808980,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7449808980",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P27.NetRegenerative proposed by runs/2026-12-06_P27"
 }
