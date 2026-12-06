@@ -4,7 +4,7 @@
   "merged_runs": 37,
   "problems": 0,
   "proven_statements": 18,
-  "sealed_statements": 35,
+  "sealed_statements": 37,
   "tested_claims": 3
  },
  "epistemic": {
@@ -16,7 +16,7 @@
    "statements": {
     "CONDITIONALLY_PROVED": 7,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 17
+    "UNRESOLVED": 19
    }
   },
   "frontier": {
@@ -139,6 +139,8 @@
     "P2.EcologicalAllocation",
     "P2.MultiRingAlignment",
     "P2.SymbioticSurplus",
+    "P27.BitBudget",
+    "P27.NetRegenerative",
     "P7.SpeciesArea",
     "P8.LandEquivalentRatio",
     "P8.LightBudget",
@@ -399,6 +401,22 @@
     "reason": "proved from 1 premise(s) about the world that the proof does not establish",
     "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
+   },
+   "P27.BitBudget": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P27.NetRegenerative": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
    },
    "P3.CascadedRecovery": {
     "formal": "PROVED",
@@ -1582,6 +1600,32 @@
    "sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
    "status": "PROVEN",
    "task": "P2-T014"
+  },
+  "P27.BitBudget": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P27.BitBudget.Statement",
+   "decision": "D-066",
+   "path": "lean/ViridisStatements/P27/BitBudget.lean",
+   "project": "P27",
+   "proof": null,
+   "sealed_at": "2026-12-06T08:11:39Z",
+   "sealed_by": "policy",
+   "sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
+   "status": "SEALED_UNPROVEN",
+   "task": "P27-T001"
+  },
+  "P27.NetRegenerative": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P27.NetRegenerative.Statement",
+   "decision": "D-067",
+   "path": "lean/ViridisStatements/P27/NetRegenerative.lean",
+   "project": "P27",
+   "proof": null,
+   "sealed_at": "2026-12-06T08:11:39Z",
+   "sealed_by": "policy",
+   "sha256": "c8c1a36c959e69d5981358bbb028ddc40398eb86b0e26c22d29fdf1fc6bbae60",
+   "status": "SEALED_UNPROVEN",
+   "task": "P27-T001"
   },
   "P3.CascadedRecovery": {
    "closed_by_single_tactic": false,
