@@ -1,0 +1,13 @@
+{
+  "body_md": "**Release gate L1 (Justin D. Hart, 2026-12-06): nothing is released without a Lean proof.**\n\nA run is released on any public channel (the weekly GitHub release, a Zenodo record and DOI, the weekly LinkedIn post) only if its certification carries a **non-trivial PROVEN** claim: Lean compiled a proof of a sealed statement under the pinned toolchain, with only `propext`, `Classical.choice` and `Quot.sound`, and no `sorry`.\n\n- A TESTED (empirical) claim alone no longer qualifies. This supersedes the earlier rule that PROVEN *or* TESTED was enough for Zenodo and LinkedIn.\n- Every other run stays in this public record, labelled as the verifier labelled it, and is listed under `withheld` in `releases/<week>.json`. It is released in the week a run proves it.\n- Canon, ViridisOS and the site already take only Lean-proven kernels (AI-1); unchanged.\n- Implemented in jdhart81/viridis-engine#66 (`engine/weekly.py`, `engine/announce.py`, `docs/PUBLICATION_POLICY.md`), merged 2026-12-06.\n\nThis request records the rule as an owner decision. It has no machine effect: the engine already enforces it.\n",
+  "created_at": "2026-12-06T13:41:45Z",
+  "created_by": "pull-request",
+  "effect": {
+    "type": "none"
+  },
+  "id": "D-068",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Release gate L1: nothing is released without a Lean proof"
+}
