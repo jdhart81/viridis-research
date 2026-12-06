@@ -49,7 +49,7 @@
   "pauses": [],
   "planner": {
     "mode": "balanced",
-    "note": "Justin (2026-12-05): be thorough while searching widely; professional researchers; conjectures must be proven before they are called proven. 2 of 3 nights prove, 1 explores. Set mode to breadth to go back.",
+    "note": "Justin (2026-12-05): be thorough while searching widely; professional researchers; conjectures must be proven before they are called proven. No new topic or statement while any sealed statement waits for a proof: every night proves until the gate clears (a statement turns open after 3 failed attempts). Then breadth nights alternate cross-links and neglected topics. Set mode to breadth to go back.",
     "since": "2026-12-05"
   },
   "premise_review": {
