@@ -30,9 +30,9 @@ its tasks that are not done.
 |---|---|---|---|---|---|---|---|---|
 | P1 | Fire and landscape topology | Trees Cannot Cut | research | known, extension | extension | known | 4/5 | 0 |
 | P2 | Decision kernels (upkeep) | Viridis OS kernels | maintenance | known | known | known | 8/15 | 4 |
-| P3 | Circular economy | Byproduct Exchange, circular kernels | research | known | known | nothing queued | 5/5 | 0 |
+| P3 | Circular economy | Byproduct Exchange, circular kernels | research | known, extension | known | extension | 5/7 | 1 |
 | P4 | Wildfire (field data) | Trees Cannot Cut | research | field | field | nothing queued | 1/1 | 0 |
-| P5 | Intelligence Bound audit | Canon corrections | research | known | known | nothing queued | 3/3 | 0 |
+| P5 | Intelligence Bound audit | Canon corrections | research | known, extension | known | extension | 3/5 | 1 |
 | P6 | Habitat networks | HDFM | research | known, extension | known | extension | 4/6 | 1 |
 | P7 | Persistence thresholds | HDFM, restoration | research | known | known | known | 2/3 | 1 |
 | P8 | Agroforestry | Agroforestry Designer | research | known | none | known | 0/3 | 1 |
@@ -55,13 +55,18 @@ its tasks that are not done.
 | P25 | Evolution and adaptation | Seed sourcing, assisted migration | research | known, extension | none | known | 0/4 | 1 |
 | P26 | Conservation economics | Credit integrity, GHG Ledger, co-op payouts | research | known, extension | none | known | 0/4 | 1 |
 | P27 | Compute and regeneration | Viridis Security, agent fleet, regenerative investment | research | known, extension | none | known | 0/4 | 1 |
+| P28 | Wetland carbon | Peatland rewetting, GHG Ledger, credit integrity | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 
 - P1's only open task, P1-T001N, is a fallback that runs only if P1-T001 stalls. P1-T001 is done,
   so P1 has no live work.
 - P2 is maintenance: it re-certifies kernels that are already live and stays on the known rung.
-- P3, P4 and P5 have no queued work. Each needs its next rung written before it can run again.
+- P4 has no queued work: its next rung needs a new pre-registration. P3 and P5 got their extension
+  rung on 2026-12-06 (P3.ServiceMultiplier, P5.CumulativeHeadroom; see each project's
+  `context/EXTENSION.md`).
+- P28 (wetland carbon) was added on 2026-12-06 by the weekly topic scout. Rows other than P3, P5
+  and P28 still show the state of 2026-11-28.
 - P9 to P12 are new. Each has two known-rung statements to propose and prove, and an extension
   proposal queued behind them.
 
@@ -74,11 +79,11 @@ Notes on the table:
 - **The field rung has one project.** Only P4 tests a claim against real data. P9 (measured soil
   cores), P11 (gauged catchments) and P12 (fertilisation trials) each need a registered plan and
   public data before a field task can be queued.
-- **P3, P4 and P5 have no next rung.** P3 needs an extension of the circular-economy kernel, P4 a
-  new pre-registration (the 2026-11-20 note lists the fire data it needs), and P5 a decision on
-  whether the audit is finished.
-- **Domains with no project:** biodiversity monitoring (acoustic and camera-trap detection),
-  invasive species, and grassland and wetland carbon.
+- **P4 has no next rung.** It needs a new pre-registration (the 2026-11-20 note lists the fire
+  data it needs). P1 has finished its extension rung, so its next proposal must be `open` or
+  `field`; none is queued yet.
+- **Domains with no project:** grassland carbon. (Detection is covered by P16, invasive spread by
+  P24, and wetland and peatland carbon by P28 from 2026-12-06.)
 - **Zenodo for P9 to P12.** No approval requests or record notes were added for the new projects,
   to avoid decision IDs colliding with the nightly's. Until approved, their runs publish on GitHub
   only.

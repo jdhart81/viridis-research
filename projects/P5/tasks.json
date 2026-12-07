@@ -40,6 +40,42 @@
       "statement_id": "P5.CompensationUnderCeiling",
       "title": "Prove compensation in the interior and its limit under a power ceiling",
       "brief": "Prove the sealed statement P5.CompensationUnderCeiling. The paper corrects the reading of the theorem named no_finite_compensation: quote it from README.md, show that it proves finite compensation, and set out the four separate facts (interior, ceiling, divergence, complete loss) with a worked numerical example of each. State the economics plainly: along a level set of P*D the two inputs substitute for one another; D is essential (nothing replaces it at zero) but not non-substitutable in the interior, and it is a finite power ceiling that makes a loss of D uncompensable. State what is not shown: any behaviour of any agent, any measured D, any ecological claim."
+    },
+    {
+      "id": "P5-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P5-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose a sealed statement for the shared headroom of successive losses",
+      "produces": [
+        "P5.CumulativeHeadroom"
+      ],
+      "links": [
+        "P14",
+        "P27"
+      ],
+      "brief": "Draft one statement, in one module in proposals/, exactly as specified in the section 'P5.CumulativeHeadroom' of inputs/context/EXTENSION.md. It must go beyond the project's sealed known-rung statements: say in the rationale which sealed statement it builds on (P5.CompensationUnderCeiling, in inputs/statements/) and what it adds. Check each 'check before proposing' note by hand first. Mathlib only, every definition inside the statement's own namespace, no axiom, and do not import or copy any historical module. Include the sanity checks listed there as checked examples and describe the negative control in the rationale. State plainly that the Intelligence Bound remains a conjecture and that this is algebra about cap = P*D/C only. Do not propose anything that restates a sealed statement."
+    },
+    {
+      "id": "P5-T005",
+      "kind": "formal",
+      "rung": "extension",
+      "complete_when": "proven",
+      "depends_on": [
+        "P5-T004"
+      ],
+      "max_runs": 5,
+      "statement_id": "P5.CumulativeHeadroom",
+      "title": "Prove that successive losses draw on one shared headroom",
+      "links": [
+        "P14",
+        "P27"
+      ],
+      "brief": "Prove the sealed statement P5.CumulativeHeadroom. The paper states the telescoping identity, order independence, the shared headroom D*(1 - P/Pmax) and the equal-loss corollary with a worked example, and cites the run that proved P5.CompensationUnderCeiling. State what is not shown: anything about the Intelligence Bound as a physical claim (it remains a conjecture), any measured D or P, any behaviour of any agent, any ecological claim."
     }
   ]
 }

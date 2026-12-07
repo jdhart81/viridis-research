@@ -146,6 +146,12 @@
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P27 machine-checks the accounting that links computation to regeneration: the number of bit erasures an energy budget allows under a stated energy floor per bit, and the minimum regenerative investment I* = cE/rho that offsets a compute budget's emissions, with regeneration per bit as the extension. The floor (for example Landauer's k_B T ln 2) is an input, not something proved here. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. The Intelligence Bound remains a conjecture and is not proved or relied on. Nothing here certifies a removal rate, a carbon intensity, an offset or any computing system's energy use."
       },
+      "P28": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P28 machine-checks the accounting of peatland rewetting: the methane break-even m <= a/g at which rewetting a drained peatland gives a net CO2-equivalent benefit under a global warming potential g, and the switchover bound showing that a sustained methane flow with a finite atmospheric lifetime holds a bounded burden while avoided CO2 keeps accumulating, with the cost of delaying rewetting as the extension. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which treats avoided CO2 as permanent and methane as decaying with one lifetime; emission rates, GWPs, radiative efficiencies and the lifetime are inputs, not measurements made here. Nothing here certifies any peatland, rewetting project, emission factor or carbon credit."
+      },
       "P3": {
         "approved_by": "D-015",
         "concept_recid": null,

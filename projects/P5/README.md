@@ -63,3 +63,14 @@ part of this project.
 - **P5-T003** proves `P5.CompensationUnderCeiling`.
 
 The source files are quoted, not copied; their hashes identify the exact versions reviewed.
+
+## Next rung (from 2026-12-06)
+
+- **P5-T004** proposes `P5.CumulativeHeadroom` (rung `extension`, specified in
+  `context/EXTENSION.md`): successive losses of D, compensated one at a time, telescope to a single
+  loss, and under a power ceiling they all draw on one shared headroom D·(1 − P/Pmax), whatever their
+  order. It links P14 (D as information in the biota) and P27 (P as a power budget).
+- **P5-T005** proves it.
+
+This stays algebra about cap = P·D/C. The Intelligence Bound remains a conjecture and is not proved
+or relied on.

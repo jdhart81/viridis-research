@@ -1,0 +1,15 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P28/README.md",
+    "projects/P28/context/STATEMENT_PROPOSAL.md"
+  ],
+  "id": "P28",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of wetland and peatland carbon accounting: when rewetting a drained peatland gives a net climate benefit despite the methane it releases, and why a sustained methane flow is bounded in the atmosphere while avoided carbon dioxide keeps accumulating (the switchover time), each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Wetland carbon: rewetting, methane and the switchover time"
+}
