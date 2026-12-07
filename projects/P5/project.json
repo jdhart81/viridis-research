@@ -2,7 +2,8 @@
   "announceable": true,
   "context": [
     "projects/P5/README.md",
-    "projects/P5/context/STATEMENT_PROPOSAL.md"
+    "projects/P5/context/STATEMENT_PROPOSAL.md",
+    "projects/P5/context/EXTENSION.md"
   ],
   "id": "P5",
   "mode": "research",

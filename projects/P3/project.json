@@ -4,7 +4,8 @@
     "projects/P3/README.md",
     "projects/P3/context/SOURCES.sha256",
     "projects/P3/context/ReciprocityCorridor.lean",
-    "projects/P3/context/UsefulDissipatedWork.lean"
+    "projects/P3/context/UsefulDissipatedWork.lean",
+    "projects/P3/context/EXTENSION.md"
   ],
   "id": "P3",
   "mode": "research",

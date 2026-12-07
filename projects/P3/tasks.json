@@ -68,6 +68,42 @@
       "statement_id": "P3.CyclicSymbiosis",
       "title": "Prove the N-partner industrial-symbiosis condition",
       "brief": "Prove the sealed statement P3.CyclicSymbiosis. Port ideas from the two-partner proof in context/ReciprocityCorridor.lean (canon Run-128, doi:10.5281/zenodo.21971047). The paper states the cycle model and the product condition, shows the N = 2 case recovers the reciprocity corridor, and says what it does not settle: real costs, values, logistics or contracts."
+    },
+    {
+      "id": "P3-T006",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P3-T002"
+      ],
+      "max_runs": 3,
+      "title": "Propose a sealed statement for the service multiplier of a recovery loop",
+      "produces": [
+        "P3.ServiceMultiplier"
+      ],
+      "links": [
+        "P15",
+        "P26"
+      ],
+      "brief": "Draft one statement, in one module in proposals/, exactly as specified in the section 'P3.ServiceMultiplier' of inputs/context/EXTENSION.md. It must go beyond the project's sealed known-rung statements: say in the rationale which sealed statement it builds on (P3.LoopMassBalance, in inputs/statements/) and what it adds. Check each 'check before proposing' note by hand first. Mathlib only, every definition inside the statement's own namespace, no axiom. Include the sanity checks listed there as checked examples and describe the negative control in the rationale. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; credit the sources EXTENSION.md names. Do not propose anything that restates a sealed statement."
+    },
+    {
+      "id": "P3-T007",
+      "kind": "formal",
+      "rung": "extension",
+      "complete_when": "proven",
+      "depends_on": [
+        "P3-T006"
+      ],
+      "max_runs": 5,
+      "statement_id": "P3.ServiceMultiplier",
+      "title": "Prove the service multiplier of a recovery loop",
+      "links": [
+        "P15",
+        "P26"
+      ],
+      "brief": "Prove the sealed statement P3.ServiceMultiplier. The paper states the model, the closed form, the ceiling 1/(1 - r) and its agreement with P3.LoopMassBalance (cite that run), with the sanity checks from the proposal. Say plainly that a constant recovery fraction and a fixed cap on uses are assumptions, that r is a field input, and that no recovery rate, material or product is certified. Credit the sources EXTENSION.md names."
     }
   ]
 }

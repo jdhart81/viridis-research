@@ -28,3 +28,11 @@ Sources: the canon at github.com/jdhart81/viridis-canon, commit
 17a0702fca0850fd1650a83de8ab160b6901b4f4. `series/RC/PaperFormalization.lean` is copied as
 `context/ReciprocityCorridor.lean` and `series/UDWL/ViridisRun163.lean` as
 `context/UsefulDissipatedWork.lean`, with hashes in `context/SOURCES.sha256`.
+
+## Next rung (from 2026-12-06)
+
+With the four known-rung statements proved, P3-T006 proposes `P3.ServiceMultiplier` (rung
+`extension`, specified in `context/EXTENSION.md`): one unit of virgin material recovered at a
+fraction r per use delivers at most 1/(1 − r) units of service, exactly the demand served per unit of
+virgin input in P3.LoopMassBalance. P3-T007 proves it. It links P15 (a trophic chain is the same
+geometric sum) and P26 (what a recovered unit is worth), and certifies no recovery rate or material.
