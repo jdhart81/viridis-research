@@ -1,0 +1,29 @@
+{
+  "agent_minutes": 7.1,
+  "date": "2026-12-07",
+  "failure_category": "scope",
+  "github": {
+    "event": "schedule",
+    "head_sha": "b32d27331171c75f677cf2d997485a09eb8bd8a4",
+    "run_attempt": 1,
+    "run_id": 47727260523,
+    "run_started_at": "2026-12-07T01:10:32Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/47727260523",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": null,
+  "paper_built": false,
+  "project": "P7",
+  "proposed_statements": [],
+  "proven_statements": [],
+  "reason": "output contract violations: file type not allowed in plans/: plans/P7-LevinsMeanFieldColonisation/fixtures/supported/data/ECOG-04799.zip; file type not allowed in plans/: plans/P7-LevinsMeanFieldColonisation/fixtures/contradicted/data/ECOG-04799.zip",
+  "run_dir": null,
+  "schema": "viridis-outcome-v1",
+  "status": "FAILED",
+  "task": "P7-T003",
+  "written_at": "2026-12-07T01:52:05Z",
+  "written_by": "verify",
+  "zip_sha256": null
+}
