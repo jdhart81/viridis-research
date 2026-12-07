@@ -1,5 +1,5 @@
 {
-  "complete": false,
+  "complete": true,
   "errors": [],
   "github_release": {
     "reason": "no run this week has a non-trivial Lean PROVEN claim",
