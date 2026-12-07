@@ -1,0 +1,83 @@
+{
+  "complete": false,
+  "errors": [],
+  "github_release": {
+    "reason": "no run this week has a non-trivial Lean PROVEN claim",
+    "status": "skipped"
+  },
+  "linkedin": {
+    "reason": "skipped: no fresh lead",
+    "recent_leads": [
+      "New from Viridis Research: Re-certifying the Viridis OS Decision Kernels: A Lean Proof of the Harmonization Scalar-Price Welfare Core",
+      "New from Viridis Research: Loop Mass Balance for a Single-Material Recovery Loop: A Lean Proof",
+      "New from Viridis Research: Cyclic Industrial Symbiosis: A Lean Proof of the N-Partner Product Condition",
+      "New from Viridis Research: One spare corridor is the least price of surviving any single corridor loss: a note for corridor planners with a Lean proof"
+    ],
+    "status": "no_candidate",
+    "verdicts": {}
+  },
+  "runs": [
+    "runs/2026-11-30_P9",
+    "runs/2026-12-01_P8",
+    "runs/2026-12-02_P11",
+    "runs/2026-12-03_P12",
+    "runs/2026-12-04_P2",
+    "runs/2026-12-05_P13",
+    "runs/2026-12-06_P27"
+  ],
+  "schema": "viridis-week-v1",
+  "week": "2026-W49",
+  "withheld": {
+    "2026-11-30_P9": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-01_P8": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-02_P11": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-03_P12": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-04_P2": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-05_P13": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-06_P27": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)"
+  },
+  "zenodo": {
+    "2026-11-30_P9": {
+      "project": "P9",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-11-30_P9",
+      "status": "skipped"
+    },
+    "2026-12-01_P8": {
+      "project": "P8",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-01_P8",
+      "status": "skipped"
+    },
+    "2026-12-02_P11": {
+      "project": "P11",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-02_P11",
+      "status": "skipped"
+    },
+    "2026-12-03_P12": {
+      "project": "P12",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-03_P12",
+      "status": "skipped"
+    },
+    "2026-12-04_P2": {
+      "project": "P2",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-04_P2",
+      "status": "skipped"
+    },
+    "2026-12-05_P13": {
+      "project": "P13",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-05_P13",
+      "status": "skipped"
+    },
+    "2026-12-06_P27": {
+      "project": "P27",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-06_P27",
+      "status": "skipped"
+    }
+  }
+}
