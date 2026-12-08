@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-08",
+  "engine_sha": "0aeae6e5ae799d15689daf66b164361aad953d7c",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [
+      "P10-LevinsHydrillaDistance"
+    ],
+    "premise": "M-LevinsMeanField",
+    "result": "registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "be3d1d0f1690c15ea539ce87ae8fc3c28b83860bf107ed44e49e0a9da333e2c9",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P10.InventoryPartition",
+      "statement_sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
+      "text": "For every activity type with decidable equality, the inventory total sum_{i in s} a_i f_i equals the sum of its three scope totals for any scope map into Fin 3; it is additive over disjoint activity sets; it is non-negative when amounts and factors are non-negative on s and monotone in the factors when amounts are non-negative on s; and scaling every factor by a real u scales the total by u.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "be3d1d0f1690c15ea539ce87ae8fc3c28b83860bf107ed44e49e0a9da333e2c9",
+      "durations": {
+        "check": 12.032,
+        "compile": 11.814,
+        "replay": 12.83
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P10.InventoryPartition",
+      "statement_sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 8,
+  "plan_registrations": [
+    {
+      "detail": "registered 2026-12-08; a later night may run it; tests: M-LevinsMeanField",
+      "plan_id": "P10-LevinsHydrillaDistance",
+      "result": "registered"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P10.InventoryPartition"
+    }
+  ],
+  "project": "P10",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 2,
+    "entries": 4,
+    "resolved": [
+      "10.1145/3372885.3373824",
+      "10.5061/dryad.jsxksn0fn"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-08_P10",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P10-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

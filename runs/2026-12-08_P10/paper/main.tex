@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,
+  literate={∑}{{$\sum$}}1 {∈}{{$\in$}}1 {ℝ}{{$\mathbb{R}$}}1 {∀}{{$\forall$}}1
+           {∃}{{$\exists$}}1 {≤}{{$\le$}}1 {→}{{$\to$}}1 {∧}{{$\wedge$}}1 {ι}{{$\iota$}}1
+           {∪}{{$\cup$}}1 {·}{{$\cdot$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+
+\title{Inventory Arithmetic for Greenhouse-Gas Ledgers:\\
+A Lean Proof of the Scope Partition, Additivity, Monotonicity and Unit Scaling}
+\author{Justin Hart\\Viridis LLC}
+\date{8 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+A greenhouse-gas inventory is computed as activity amount times emission factor, summed over
+activities, and reported per scope. This short note for users of the Viridis GHG Ledger states
+the arithmetic that such totals rest on and gives a Lean~4 proof, over Mathlib, of the sealed
+statement \texttt{P10.InventoryPartition}. For any type of activities, the inventory total equals
+the sum of its three scope totals for any assignment of activities to scopes; it is additive over
+disjoint activity sets; with non-negative amounts it is non-negative when factors are
+non-negative and does not fall when any factor rises; and multiplying every factor by a unit
+conversion multiplies the total by the same number. A worked example (1000~kWh of grid
+electricity and 100~L of diesel, 670~kg CO$_2$e, split 270/400/0 across Scopes~1--3) and two
+negative controls show what the hypotheses are for. This is the accounting identity of the GHG
+Protocol, not new mathematics. It certifies no emission factor, no activity datum and no scope
+assignment: the Ledger's factor packs are inputs.
+\end{abstract}
+
+\section{Introduction}
+Corporate and national greenhouse-gas (GHG) inventories rest on a simple calculation. For each
+activity (kilowatt-hours bought, litres of fuel burnt), multiply the activity amount by an
+emission factor, and add the products. The GHG Protocol Corporate Standard~\citep{ghgprotocol2004}
+asks reporters to split the result into Scope~1 (direct emissions), Scope~2 (purchased energy)
+and Scope~3 (other indirect emissions). The Viridis GHG Ledger performs this computation and
+returns a total per scope, with an audit hash.
+
+A ledger user relies on several properties of that arithmetic without usually stating them. The
+scope totals add up to the grand total, whatever the scope assignment. Two disjoint business
+units can be summed. Raising a factor cannot lower a total built from non-negative amounts.
+Converting factors from kilograms to tonnes converts the total. Project P10 fixes these
+properties as an exact formal target and proves them by machine, so that the claim ``the Ledger's
+totals obey the accounting identity'' refers to a precise statement rather than an informal one.
+
+The previous session (P10-T001) proposed the statement, which was then sealed under the
+project's sealing policy. Tonight's session (P10-T002) gives a Lean proof of it.
+
+\paragraph{What this is and is not.} The result is arithmetic. It is the accounting identity
+the GHG Protocol already uses, together with elementary facts about finite sums. It says nothing
+about whether any emission factor is right, whether any activity amount was measured correctly,
+or whether any activity was assigned to the correct scope. The scope map in the statement is an
+arbitrary function, and the identity holds just as well for a wrong assignment as for a right one.
+The Ledger's factor packs are inputs to the arithmetic, not outputs of it.
+
+\section{Background and related work}
+The GHG Protocol~\citep{ghgprotocol2004} defines the three scopes and the activity-times-factor
+method used in its calculation tools. The 2006 IPCC Guidelines~\citep{ipcc2006uncertainty} treat
+uncertainty in inventories probabilistically, by analytic error propagation (Approach~1) or Monte
+Carlo simulation (Approach~2). The companion statement \texttt{P10.FactorInterval}, a later task,
+treats factor uncertainty as a deterministic worst case over bounded factors instead. The proof
+here uses the finite-sum library of Mathlib~\citep{mathlib2020}.
+
+\section{Formal development}
+\begin{definition}
+For a finite set $s$ of activities, amounts $a$ and factors $f$, the inventory total is
+$T(s,a,f)=\sum_{i\in s} a_i f_i$.
+\end{definition}
+
+\begin{theorem}[\texttt{P10.InventoryPartition}]\label{thm:main}
+For every type $\iota$ of activities with decidable equality, all finite $s,t\subseteq\iota$, and
+all real $a,f,f',u$:
+\begin{enumerate}
+\item (Scope partition) for every $\mathrm{scope}:\iota\to\{0,1,2\}$,
+  $T(s,a,f)=\sum_{j=0}^{2}T(\{i\in s:\mathrm{scope}(i)=j\},a,f)$;
+\item (Additivity) if $s\cap t=\emptyset$ then $T(s\cup t,a,f)=T(s,a,f)+T(t,a,f)$;
+\item (Sign and monotonicity) if $a_i\ge 0$ and $f_i\ge 0$ for $i\in s$ then $T(s,a,f)\ge 0$;
+  if $a_i\ge 0$ and $f_i\le f'_i$ for $i\in s$ then $T(s,a,f)\le T(s,a,f')$;
+\item (Unit scaling) $T(s,a,u f)=u\,T(s,a,f)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) The sets $\{i\in s:\mathrm{scope}(i)=j\}$ for $j=0,1,2$ partition $s$ into fibres of the map
+$\mathrm{scope}$, so the sum over $s$ is the sum of the sums over the fibres (Mathlib's
+\texttt{Finset.sum\_fiberwise\_of\_maps\_to}). (2) A sum over a disjoint union splits
+(\texttt{Finset.sum\_union}). (3) Each term $a_i f_i$ is non-negative, respectively
+$a_i f_i\le a_i f'_i$ since $a_i\ge 0$; sum the termwise inequalities
+(\texttt{Finset.sum\_nonneg}, \texttt{Finset.sum\_le\_sum}). (4) $a_i(u f_i)=u(a_i f_i)$ for
+each term, and $u$ factors out of the sum (\texttt{Finset.mul\_sum}).
+\end{proof}
+
+The sealed Lean statement and our proof follow. The proof imports only Mathlib and the sealed
+module, and the checker reports that it depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{lstlisting}[language={},caption={Sealed target \texttt{ViridisStatements.P10.InventoryPartition} (definitions only).}]
+def total {ι : Type} (s : Finset ι) (a f : ι → ℝ) : ℝ :=
+  ∑ i ∈ s, a i * f i
+
+def Statement : Prop :=
+  ∀ (ι : Type) [DecidableEq ι],
+    (∀ (s : Finset ι) (a f : ι → ℝ) (scope : ι → Fin 3),
+        total s a f = ∑ j : Fin 3, total (s.filter (fun i => scope i = j)) a f) ∧
+    (∀ (s t : Finset ι) (a f : ι → ℝ), Disjoint s t →
+        total (s ∪ t) a f = total s a f + total t a f) ∧
+    ((∀ (s : Finset ι) (a f : ι → ℝ), (∀ i ∈ s, 0 ≤ a i) → (∀ i ∈ s, 0 ≤ f i) →
+        0 ≤ total s a f) ∧
+      (∀ (s : Finset ι) (a f f' : ι → ℝ), (∀ i ∈ s, 0 ≤ a i) → (∀ i ∈ s, f i ≤ f' i) →
+        total s a f ≤ total s a f')) ∧
+    (∀ (s : Finset ι) (a f : ι → ℝ) (u : ℝ),
+        total s a (fun i => u * f i) = u * total s a f)
+\end{lstlisting}
+
+\begin{lstlisting}[language={},caption={Our proof, \texttt{proofs/P10.InventoryPartition.lean}.}]
+import Mathlib
+import ViridisStatements.P10.InventoryPartition
+
+namespace Candidate
+
+open ViridisStatements.P10.InventoryPartition
+
+/-- Scope partition: the total splits into the three scope totals. -/
+theorem scope_partition {ι : Type} [DecidableEq ι] (s : Finset ι) (a f : ι → ℝ)
+    (scope : ι → Fin 3) :
+    total s a f = ∑ j : Fin 3, total (s.filter (fun i => scope i = j)) a f := by
+  unfold total
+  exact (Finset.sum_fiberwise_of_maps_to (s := s) (t := Finset.univ) (g := scope)
+    (fun _ _ => Finset.mem_univ _) (fun i => a i * f i)).symm
+
+/-- Additivity over disjoint activity sets. -/
+theorem additivity {ι : Type} [DecidableEq ι] (s t : Finset ι) (a f : ι → ℝ)
+    (h : Disjoint s t) : total (s ∪ t) a f = total s a f + total t a f := by
+  unfold total
+  exact Finset.sum_union h
+
+/-- Nonnegative amounts and factors give a nonnegative total. -/
+theorem nonneg {ι : Type} (s : Finset ι) (a f : ι → ℝ)
+    (ha : ∀ i ∈ s, 0 ≤ a i) (hf : ∀ i ∈ s, 0 ≤ f i) : 0 ≤ total s a f := by
+  unfold total
+  exact Finset.sum_nonneg fun i hi => mul_nonneg (ha i hi) (hf i hi)
+
+/-- With nonnegative amounts, the total is monotone in the factors. -/
+theorem mono {ι : Type} (s : Finset ι) (a f f' : ι → ℝ)
+    (ha : ∀ i ∈ s, 0 ≤ a i) (hf : ∀ i ∈ s, f i ≤ f' i) : total s a f ≤ total s a f' := by
+  unfold total
+  exact Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hf i hi) (ha i hi)
+
+/-- Scaling every factor by `u` scales the total by `u`. -/
+theorem scaling {ι : Type} (s : Finset ι) (a f : ι → ℝ) (u : ℝ) :
+    total s a (fun i => u * f i) = u * total s a f := by
+  unfold total
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem main : ViridisStatements.P10.InventoryPartition.Statement := by
+  intro ι _
+  exact ⟨scope_partition, additivity, ⟨nonneg, mono⟩, scaling⟩
+
+end Candidate
+\end{lstlisting}
+
+\section{Results: worked example and controls}
+Table~\ref{tab:ex} shows the worked example carried in the sealed module, where it is checked by
+\texttt{norm\_num} and \texttt{simp}. By Theorem~\ref{thm:main}(1) the three scope totals sum to
+the grand total, $270+400+0=670$. By part~(4) with $u=1/1000$, converting the factors from
+kilograms to tonnes gives $0.67$~t.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrr}\toprule
+Activity & Amount & Factor (kg CO$_2$e/unit) & Emissions (kg) & Scope\\\midrule
+Grid electricity & 1000 kWh & 2/5 & 400 & 2\\
+Diesel & 100 L & 27/10 & 270 & 1\\\midrule
+Total & & & 670 & \\\bottomrule
+\end{tabular}
+\caption{Worked example from the sealed module. The factors are illustrative numbers chosen for
+the example, not values from any factor pack. Scope totals are 270 (Scope~1), 400 (Scope~2) and
+0 (Scope~3).}\label{tab:ex}
+\end{table}
+
+The sealed module also checks two negative controls, which show that the hypotheses cannot simply
+be dropped. (i) With a negative amount (a refund booked as $a=-1$), raising the factor from 1
+to 2 lowers the total from $-1$ to $-2$, so monotonicity needs $a\ge 0$. (ii) Counting the same
+activities in both $s$ and $t$ gives $T(s\cup t)=670$ but $T(s)+T(t)=1340$, so additivity needs
+disjointness. In ledger terms, the second control is the double count that occurs when two
+business units both book a shared activity; the queued extension P10-T004 addresses allocation of
+shared emissions.
+
+\paragraph{What ledger users can rely on.} If the Ledger computes each scope total as the
+filtered sum above, then the scope totals it returns add up to its grand total exactly (in exact
+arithmetic), whatever scope tags the user assigns. Merging the inventories of disjoint sites adds
+their totals. With non-negative amounts, using a higher factor never lowers a total. Changing the
+mass unit of every factor changes the total by the same ratio. Whether the Ledger's software
+implements these sums faithfully, and how floating-point rounding affects them, is not covered by
+the proof.
+
+\section{Limitations}
+The theorem concerns arithmetic only. It certifies no emission factor, activity datum, scope
+assignment, factor pack or reported inventory, and it does not check the Ledger's code. The scope
+map is arbitrary; the identity cannot distinguish a correct assignment from a wrong one. The
+statement uses exact real arithmetic, not floating point. Factor uncertainty is the subject of
+\texttt{P10.FactorInterval} (task P10-T003), which is not proved here. Market- versus
+location-based Scope~2 accounting, global-warming-potential conversion of individual gases and
+uncertainty in activity amounts are outside scope.
+
+\paragraph{Premise review.} We judge that the statement is pure mathematics about its own
+definitions: the module explicitly disclaims any claim about real factors, data or scope
+assignments, and the activity-times-factor form is the definition of an inventory under the GHG
+Protocol, not a model of nature. We therefore list no field premise for it.
+
+
+
+\paragraph{Frontier duty.} This session also proposed a test plan, outside the P10 arithmetic,
+for the modelling premise \texttt{M-LevinsMeanField} under the project~P7 habitat-threshold
+statement: that patch colonisation follows mean-field, global dispersal. The plan
+(\texttt{P10-LevinsHydrillaDistance}) asks, in public rock-pool survey data for the aquatic plant
+\emph{Hydrilla verticillata}~\citep{hydrilla2024data}, whether an empty pool's chance of being
+colonised depends on its distance to the nearest occupied pool within a survey round. The
+decision rule is fixed in advance. The data were not opened, and no verdict is reported here.
+
+\section{Reproducibility}
+The proof is \texttt{proofs/P10.InventoryPartition.lean}. It imports only Mathlib and the sealed
+module \texttt{ViridisStatements.P10.InventoryPartition} (sha256
+\texttt{84bb6f0f\ldots 931ff}) and is checked under toolchain \texttt{leanprover/lean4:v4.28.0}
+and Mathlib commit \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365} with
+\texttt{viridis-lean-check out/proofs/P10.InventoryPartition.lean P10.InventoryPartition}. No
+data or analysis code was used for the formal result.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-11-29 (P10-T001): first version. Proposed \texttt{P10.InventoryPartition} and
+\texttt{P10.FactorInterval}, with worked examples and negative controls.
+\item 2026-12-08 (P10-T002): Lean proof of the sealed \texttt{P10.InventoryPartition}; paper
+rewritten as a note for ledger users; premise review; frontier-duty report on
+\texttt{M-LevinsMeanField}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

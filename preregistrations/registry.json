@@ -1,5 +1,27 @@
 {
   "plans": {
+    "P10-LevinsHydrillaDistance": {
+      "code": {
+        "code/analyze.py": "fb3e72c6a59ab07deac29e6150e0e1e29e4bb64a318bba7b72f17afe2c2fdb81"
+      },
+      "data": {},
+      "entry": "code/analyze.py",
+      "hypothesis": "Within a survey round, the probability that an empty Hydrilla rock pool is colonised by its next survey does not depend on its distance to the nearest occupied pool (round fixed-effects logistic slope on log10(1+distance) is zero), as mean-field global dispersal requires.",
+      "outcome_inputs": {
+        "data/All_Data.csv": "https://zenodo.org/api/records/11403781/files/All_Data.csv/content"
+      },
+      "path": "preregistrations/P10-LevinsHydrillaDistance.md",
+      "project": "P10",
+      "registered_at": "2026-12-08",
+      "registered_by": "policy",
+      "run_dir": "runs/2026-12-08_P10",
+      "sha256": "619068a45b632dcedfcab9c1c7ce4343f4904ee3804885b4fa0dd65b5113d124",
+      "tests": [
+        "M-LevinsMeanField"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
+    },
     "P12-IndependentRoutesUnderpasses": {
       "code": {
         "code/test_independent_routes.py": "16e748619df88078f5f8e39dedf8ae6dbbe7e59bd07a661c64d468f46437e520"

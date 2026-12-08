@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 6.64,
+  "date": "2026-12-08",
+  "github": {
+    "event": "schedule",
+    "head_sha": "12d1d058d9fbfef3f96f307033f98f7d4c3b68f3",
+    "run_attempt": 1,
+    "run_id": 47976843039,
+    "run_started_at": "2026-12-08T03:11:31Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/47976843039",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P10.InventoryPartition",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "3fa20cafb7e7faaf25d6ab1e87607de42d8ed868b70fc1b84694a0c7d7ac5c96",
+  "paper_built": true,
+  "project": "P10",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P10.InventoryPartition"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-08_P10",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P10-T002",
+  "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: A Lean Proof of the Scope Partition, Additivity, Monotonicity and Unit Scaling",
+  "written_at": "2026-12-08T04:16:00Z",
+  "written_by": "verify",
+  "zip_sha256": "df54a6c85021623fb7d9a41c1d010b2b60089d89a75f4ffa9c3322ae1fbb8dee"
+}

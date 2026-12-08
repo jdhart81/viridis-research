@@ -1,0 +1,43 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P10",
+  "task": "P10-T002",
+  "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: A Lean Proof of the Scope Partition, Additivity, Monotonicity and Unit Scaling",
+  "abstract": "A greenhouse-gas inventory is computed as activity amount times emission factor, summed over activities, and reported per scope. This short note for users of the Viridis GHG Ledger states the arithmetic such totals rest on and gives a Lean 4 proof, over Mathlib, of the sealed statement P10.InventoryPartition. For any type of activities, the inventory total equals the sum of its three scope totals for any assignment of activities to scopes; it is additive over disjoint activity sets; with non-negative amounts it is non-negative when factors are non-negative and does not fall when any factor rises; and multiplying every factor by a unit conversion multiplies the total by the same number. A worked example (1000 kWh of grid electricity and 100 L of diesel, 670 kg CO2e, split 270/400/0 across Scopes 1-3) and two negative controls show what the hypotheses are for. This is the accounting identity of the GHG Protocol, not new mathematics. It certifies no emission factor, no activity datum and no scope assignment: the Ledger's factor packs are inputs.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P10.InventoryPartition",
+      "proof_file": "proofs/P10.InventoryPartition.lean",
+      "text": "For every activity type with decidable equality, the inventory total sum_{i in s} a_i f_i equals the sum of its three scope totals for any scope map into Fin 3; it is additive over disjoint activity sets; it is non-negative when amounts and factors are non-negative on s and monotone in the factors when amounts are non-negative on s; and scaling every factor by a real u scales the total by u."
+    }
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {
+      "statement_id": "P10.InventoryPartition",
+      "rationale": "The statement is pure arithmetic about its own definition of an inventory total (a finite sum of amount times factor). The module states that it certifies no emission factor, activity datum or scope assignment, and the activity-times-factor form is the GHG Protocol's definition of an inventory rather than a model of a natural process, so no field premise is involved.",
+      "premises": []
+    }
+  ],
+  "next_steps": "Run P10-T003: prove the sealed P10.FactorInterval (Finset.sum_le_sum with mul_le_mul_of_nonneg_left, Finset.sum_sub_distrib plus mul_sub, witnesses lo and hi for attainment). After both are PROVEN, P10-T004 may propose P10.SharedAllocation per context/EXTENSION.md. Frontier duty: plan P10-LevinsHydrillaDistance was proposed for M-LevinsMeanField; if it registers, a later night runs it.",
+  "plan_proposals": [
+    {
+      "plan_id": "P10-LevinsHydrillaDistance",
+      "hypothesis": "Within a survey round, the probability that an empty Hydrilla rock pool is colonised by its next survey does not depend on its distance to the nearest occupied pool (round fixed-effects logistic slope on log10(1+distance) is zero), as mean-field global dispersal requires.",
+      "tests": [
+        "M-LevinsMeanField"
+      ],
+      "entry": "code/analyze.py",
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict",
+      "outcome_inputs": [
+        {
+          "path": "data/All_Data.csv",
+          "url": "https://zenodo.org/api/records/11403781/files/All_Data.csv/content"
+        }
+      ]
+    }
+  ]
+}

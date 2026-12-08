@@ -1,4 +1,11 @@
 {
+  "pending_empty": {
+    "P10.InventoryPartition": {
+      "rationale": "The statement is pure arithmetic about its own definition of an inventory total (a finite sum of amount times factor). The module states that it certifies no emission factor, activity datum or scope assignment, and the activity-times-factor form is the GHG Protocol's definition of an inventory rather than a model of a natural process, so no field premise is involved.",
+      "run_dir": "runs/2026-12-08_P10",
+      "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff"
+    }
+  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
