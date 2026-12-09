@@ -1,22 +1,23 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 38,
+  "merged_runs": 39,
   "problems": 0,
-  "proven_statements": 19,
+  "proven_statements": 20,
   "sealed_statements": 37,
-  "tested_claims": 3
+  "tested_claims": 4
  },
  "epistemic": {
   "counts": {
    "claims": {
     "CONJECTURED": 18,
+    "EXPERIMENTALLY_FALSIFIED": 1,
     "UNRESOLVED": 8
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 8,
+    "CONDITIONALLY_PROVED": 9,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 18
+    "UNRESOLVED": 17
    }
   },
   "frontier": {
@@ -34,6 +35,17 @@
      "verdicts": {
       "INCONCLUSIVE": 1
      }
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-ConstantInputRate",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P9.SoilTurnover"
+     ],
+     "text": "The yearly carbon input I and the turnover fraction k of a site stay constant over the years the model is applied to, so the stock approaches I/k geometrically.",
+     "verdicts": {}
     },
     {
      "evidence": "UNTESTED",
@@ -71,16 +83,38 @@
      }
     },
     {
-     "evidence": "UNTESTED",
+     "evidence": "CONTRADICTED",
      "id": "M-LevinsMeanField",
      "kind": "modelling",
-     "open_plans": [
-      "P10-LevinsHydrillaDistance"
-     ],
+     "open_plans": [],
      "statements": [
       "P7.HabitatThreshold"
      ],
      "text": "The fraction of occupied patches changes at rate c*p*(h-p) - e*p, with constant positive colonisation rate c and extinction rate e that do not depend on occupancy, patch identity or position (identical patches and mean-field, global dispersal).",
+     "verdicts": {
+      "CONTRADICTED": 1
+     }
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-LinearEmissionFactor",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P10.InventoryPartition"
+     ],
+     "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-OnePoolFirstOrder",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P9.SoilTurnover"
+     ],
+     "text": "The soil organic carbon stock of a site behaves as a single well-mixed pool losing each year a fixed fraction k of its stock, so that its yearly change is I - kC.",
      "verdicts": {}
     },
     {
@@ -145,14 +179,12 @@
     "P7.SpeciesArea",
     "P8.LandEquivalentRatio",
     "P8.LightBudget",
-    "P9.EquivalentSoilMass",
-    "P9.SoilTurnover"
+    "P9.EquivalentSoilMass"
    ],
-   "unreviewed": [
-    "P10.InventoryPartition"
-   ]
+   "unreviewed": []
   },
   "plan_verdicts": {
+   "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
    "P12-IndependentRoutesUnderpasses": "runs/2026-12-04_P2",
    "P6-NucleationIslandSize": "runs/2026-11-26_P6"
   },
@@ -165,7 +197,7 @@
     "tests": [
      "M-LevinsMeanField"
     ],
-    "verdict_run": null
+    "verdict_run": "runs/2026-12-09_P9"
    },
    "P12-IndependentRoutesUnderpasses": {
     "hypothesis": "For a given species, weekly use of one road underpass is independent of weekly use of another underpass on the same road, so that at most 10% of underpass pairs show BH-significant dependence and the n-weighted mean phi coefficient is below 0.10 in magnitude.",
@@ -230,9 +262,17 @@
    "P10.InventoryPartition": {
     "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": "UNCLASSIFIED",
-    "reason": "proved; its premises have not been reviewed",
-    "reviewed_by": null,
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-LinearEmissionFactor",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
    },
    "P11.BudykoFu": {
@@ -528,13 +568,20 @@
    },
    "P7.HabitatThreshold": {
     "formal": "PROVED_CONDITIONAL",
-    "premise_contradicted": false,
+    "premise_contradicted": true,
     "premises": [
      {
-      "evidence": "UNTESTED",
+      "evidence": "CONTRADICTED",
       "id": "M-LevinsMeanField",
       "kind": "modelling",
-      "tested_by": [],
+      "tested_by": [
+       {
+        "claim_id": "C2",
+        "empirical": "CONTRADICTED",
+        "plan": "P10-LevinsHydrillaDistance",
+        "run_dir": "runs/2026-12-09_P9"
+       }
+      ],
       "text": "The fraction of occupied patches changes at rate c*p*(h-p) - e*p, with constant positive colonisation rate c and extinction rate e that do not depend on occupancy, patch identity or position (identical patches and mean-field, global dispersal)."
      },
      {
@@ -582,12 +629,27 @@
     "status": "UNRESOLVED"
    },
    "P9.SoilTurnover": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-ConstantInputRate",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "The yearly carbon input I and the turnover fraction k of a site stay constant over the years the model is applied to, so the stock approaches I/k geometrically."
+     },
+     {
+      "evidence": "UNTESTED",
+      "id": "M-OnePoolFirstOrder",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "The soil organic carbon stock of a site behaves as a single well-mixed pool losing each year a fixed fraction k of its stock, so that its yearly change is I - kC."
+     }
+    ],
+    "reason": "proved from 2 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    }
   },
   "tested_claims": [
@@ -630,6 +692,22 @@
     },
     "run_dir": "runs/2026-12-04_P2",
     "status": "UNRESOLVED"
+   },
+   {
+    "claim_id": "C2",
+    "date": "2026-12-09",
+    "empirical": "CONTRADICTED",
+    "preregistration": {
+     "hypothesis": "Within a survey round, the probability that an empty Hydrilla rock pool is colonised by its next survey does not depend on its distance to the nearest occupied pool (round fixed-effects logistic slope on log10(1+distance) is zero), as mean-field global dispersal requires.",
+     "plan": "P10-LevinsHydrillaDistance",
+     "registered_at": "2026-12-08",
+     "registered_by": "policy",
+     "sha256": "619068a45b632dcedfcab9c1c7ce4343f4904ee3804885b4fa0dd65b5113d124",
+     "verdict": "CONTRADICTED",
+     "verdict_file": "results/verdict.json"
+    },
+    "run_dir": "runs/2026-12-09_P9",
+    "status": "EXPERIMENTALLY_FALSIFIED"
    }
   ]
  },
@@ -795,7 +873,8 @@
   "P6.MinimalNetwork",
   "P6.SerialParallel",
   "P6.SingleFailureRobust",
-  "P7.HabitatThreshold"
+  "P7.HabitatThreshold",
+  "P9.SoilTurnover"
  ],
  "runs": [
   {
@@ -1282,6 +1361,20 @@
    "run_dir": "runs/2026-12-08_P10",
    "task": "P10-T002",
    "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: A Lean Proof of the Scope Partition, Additivity, Monotonicity and Unit Scaling"
+  },
+  {
+   "date": "2026-12-09",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1,
+    "TESTED": 1
+   },
+   "manifest_sha256": "9d7bdb6620009d8e3514caf31981000a8b39fe4f7df4ee57a9b0eb8e7ab66d3b",
+   "paper_built": true,
+   "project": "P9",
+   "run_dir": "runs/2026-12-09_P9",
+   "task": "P9-T002",
+   "title": "One-Pool Soil Carbon Turnover in Lean: Steady State, Geometric Approach and Sensitivity"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -1969,11 +2062,22 @@
    "decision": "D-031",
    "path": "lean/ViridisStatements/P9/SoilTurnover.lean",
    "project": "P9",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "9110331fa9d070c2115d630eb2625dcf3b59501400522284f454f7686963b7d0",
+    "claim_id": "C1",
+    "date": "2026-12-09",
+    "doi": null,
+    "run_dir": "runs/2026-12-09_P9"
+   },
    "sealed_at": "2026-11-30T08:59:57Z",
    "sealed_by": "policy",
    "sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P9-T001"
   }
  },
@@ -2010,6 +2114,17 @@
    "run_dir": "runs/2026-12-04_P2",
    "task": "P2-T007",
    "text": "Registered plan P12-IndependentRoutesUnderpasses (tests premise M-IndependentRoutes), run unchanged on the 20 Goldingay et al. (2022) underpass detection-history files (Zenodo 6622285): 32 eligible underpass pairs, BH-significant dependence in 15.6% of pairs, n-weighted mean phi 0.133; the frozen decision rule returns NOT_SUPPORTED (neither SUPPORTED nor CONTRADICTED). Three files were skipped by the frozen parser."
+  },
+  {
+   "claim_id": "C2",
+   "date": "2026-12-09",
+   "doi": null,
+   "entry": "code/analyze.py",
+   "pinned_inputs": 1,
+   "project": "P9",
+   "run_dir": "runs/2026-12-09_P9",
+   "task": "P9-T002",
+   "text": "Running the frozen analysis of preregistered plan P10-LevinsHydrillaDistance on the Hydrilla rock-pool data (Zenodo 11403781, All_Data.csv) gives verdict CONTRADICTED: within survey rounds, the odds that an empty pool is colonised by its next survey fall with distance to the nearest occupied pool (slope -1.35 per log10(1+distance m), 95% CI [-1.82, -0.88], odds ratio 0.26 per tenfold distance, LRT p = 1.1e-8; 3283 informative trials, 177 colonisations, 25 rounds). This bears against the global-dispersal clause of premise M-LevinsMeanField in this system."
   }
  ]
 }

@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-09",
+  "engine_sha": "f9d630524d256c79eb98146e9c11fc19e0553917",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "9110331fa9d070c2115d630eb2625dcf3b59501400522284f454f7686963b7d0",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P9.SoilTurnover",
+      "statement_sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d",
+      "text": "For all real k, I with 0 < k <= 1 and 0 <= I, in the yearly model step(C) = C + I - kC: (1) I/k is a fixed point; (2) after n years the gap to I/k equals (1-k)^n times the initial gap; (3) the absolute gap never exceeds the initial gap, and from C <= I/k the stocks rise each year and stay at most I/k; (4) I/k is strictly increasing in I and, for I > 0, strictly decreasing in k.",
+      "trivial": false
+    },
+    "C2": {
+      "entry": "code/analyze.py",
+      "epistemic": {
+        "empirical": "CONTRADICTED",
+        "formal": "NOT_APPLICABLE",
+        "preregistration": {
+          "hypothesis": "Within a survey round, the probability that an empty Hydrilla rock pool is colonised by its next survey does not depend on its distance to the nearest occupied pool (round fixed-effects logistic slope on log10(1+distance) is zero), as mean-field global dispersal requires.",
+          "plan": "P10-LevinsHydrillaDistance",
+          "registered_at": "2026-12-08",
+          "registered_by": "policy",
+          "sha256": "619068a45b632dcedfcab9c1c7ce4343f4904ee3804885b4fa0dd65b5113d124",
+          "verdict": "CONTRADICTED",
+          "verdict_file": "results/verdict.json"
+        },
+        "reason": "plan P10-LevinsHydrillaDistance, registered 2026-12-08, returned CONTRADICTED on re-executed, pinned data",
+        "schema": "viridis-epistemic-v1",
+        "status": "EXPERIMENTALLY_FALSIFIED"
+      },
+      "inputs": 1,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/analyze.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)",
+      "text": "Running the frozen analysis of preregistered plan P10-LevinsHydrillaDistance on the Hydrilla rock-pool data (Zenodo 11403781, All_Data.csv) gives verdict CONTRADICTED: within survey rounds, the odds that an empty pool is colonised by its next survey fall with distance to the nearest occupied pool (slope -1.35 per log10(1+distance m), 95% CI [-1.82, -0.88], odds ratio 0.26 per tenfold distance, LRT p = 1.1e-8; 3283 informative trials, 177 colonisations, 25 rounds). This bears against the global-dispersal clause of premise M-LevinsMeanField in this system."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "9110331fa9d070c2115d630eb2625dcf3b59501400522284f454f7686963b7d0",
+      "durations": {
+        "check": 96.024,
+        "compile": 110.925,
+        "replay": 79.326
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P9.SoilTurnover",
+      "statement_sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 10,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "2 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P9.SoilTurnover"
+    },
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P10.InventoryPartition"
+    }
+  ],
+  "project": "P9",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {
+    "C2": {
+      "claim_id": "C2",
+      "duration_s": 1.18,
+      "entry": "code/analyze.py",
+      "files": [
+        {
+          "claimed_sha256": "944e980b9993ba7b47d501e531b7df38c1fb908af4abb48016d4bff8e0d532d2",
+          "path": "results/verdict.json",
+          "produced_sha256": "944e980b9993ba7b47d501e531b7df38c1fb908af4abb48016d4bff8e0d532d2",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/All_Data.csv",
+          "sha256": "4d1d6386ab503bef51b174803f25bb91cb7940ad6ee664c1d5caf0958eaac930",
+          "url": "https://zenodo.org/api/records/11403781/files/All_Data.csv/content"
+        }
+      ],
+      "log_tail": "CONTRADICTED\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/analyze.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 6,
+    "entries": 7,
+    "resolved": [
+      "10.1093/besa/15.3.237",
+      "10.1145/3372885.3373824",
+      "10.2136/sssaj1987.03615995005100050015x",
+      "10.2307/1932179",
+      "10.4141/cjss95-075",
+      "10.5061/dryad.jsxksn0fn"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-09_P9",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P9-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

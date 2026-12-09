@@ -1,0 +1,18 @@
+{
+  "beta_log10_distance": -1.348874550531582,
+  "ci95": [
+    -1.8207681544559056,
+    -0.8769809466072583
+  ],
+  "colonisations": 177,
+  "data": "data/All_Data.csv",
+  "lrt_p": 1.1407884551795563e-08,
+  "lrt_stat": 32.5852223232946,
+  "odds_ratio_per_tenfold_distance": 0.25953218670262695,
+  "premise": "M-LevinsMeanField",
+  "rounds": 25,
+  "se": 0.24076646505972746,
+  "trials_informative": 3283,
+  "trials_total": 3399,
+  "verdict": "CONTRADICTED"
+}

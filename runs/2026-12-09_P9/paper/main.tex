@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,commentstyle=\color{gray}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{One-Pool Soil Carbon Turnover in Lean:\\ Steady State, Geometric Approach and Sensitivity}
+\author{Justin Hart\\Viridis LLC}
+\date{9 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Where is a soil's carbon stock heading under a steady practice, and how fast does it get there? In the classical yearly one-pool model $C' = C + I - kC$, with constant input $I\ge 0$ and turnover fraction $0<k\le 1$, the answer is the steady state $I/k$, approached geometrically. We give a Lean~4 proof, over Mathlib, of the sealed statement \texttt{P9.SoilTurnover}: $I/k$ is a fixed point of the yearly step; the gap to it after $n$ years is exactly $(1-k)^n$ times the initial gap; the gap never grows, and a stock at or below $I/k$ rises every year without passing it; and $I/k$ rises strictly with the input and, for positive input, falls strictly with the turnover rate. With $k=\tfrac12$ and $I=1$ the steady state is $2$ and the stocks from zero are $0,1,\tfrac32,\tfrac74,\dots$. The single pool with constant input and rate is an assumed model \citep{jenny1941,olson1963}, not a result. Real soils have several pools and changing inputs, and the theorem is silent on any value of $I$ or $k$. We also record premise reviews for \texttt{P9.SoilTurnover} and \texttt{P10.InventoryPartition}. Finally, we report the run of the preregistered plan \texttt{P10-LevinsHydrillaDistance}, whose frozen analysis returned CONTRADICTED: colonisation of empty \emph{Hydrilla} rock pools falls with distance to the nearest occupied pool, which goes against the global-dispersal clause of the Levins mean-field premise in that system.
+\end{abstract}
+
+\section{Introduction}
+Claims of soil-carbon sequestration feed into carbon credits and national inventories. Two pieces of arithmetic sit underneath many such claims. The first is the steady state of a turnover model: under constant input and first-order decomposition, the stock tends to the ratio of input to turnover rate, and the gap closes geometrically \citep{jenny1941,olson1963}. The second is the equivalent-soil-mass correction for changes in bulk density \citep{ellert1995}.
+
+Project P9 of the Viridis Research programme builds a machine-checked core for this arithmetic, for use by the Global Soil Intelligence Platform (GSIP). An earlier session (P9-T001) drafted both statements, and they have since been sealed. This paper reports P9-T002, a Lean proof of the first, \texttt{P9.SoilTurnover}. The question is not whether the result is true; it is a classical exercise. The question is whether the exact sealed formulation, with every hypothesis it carries, follows by a proof that a kernel can replay, and what such a proof does and does not license an accountant to say.
+
+The proof matters because of how the result is used. A soil-carbon project that changes practice, for example by adding residues or cover crops, changes $I$. The model then predicts a new ceiling $I/k$ and a rate $k$ at which the stock approaches it. Both numbers are routinely quoted. The arithmetic linking them should be beyond dispute, so that any dispute is about the model and its inputs, where it belongs.
+
+\section{Background and related work}
+Jenny's \emph{Factors of Soil Formation} \citep{jenny1941} introduced the quantitative view of soil properties as functions of state factors, including the balance of organic-matter accumulation and decomposition. Olson \citep{olson1963} formalised the balance between litter input and first-order decomposition and the approach to a steady-state store. The decomposition constant $k$ of litter studies is commonly attributed to his paper. Working models of soil organic matter are multi-pool. The CENTURY model, for instance, splits soil organic matter into active, slow and passive pools with turnover times from years to centuries, driven by temperature, moisture, texture and lignin content \citep{parton1987}. The one-pool model is therefore a deliberate simplification. Ellert and Bettany \citep{ellert1995} treated the companion question of equivalent soil mass, which is P9's second sealed statement (task P9-T003). The formal development uses Lean~4 and Mathlib \citep{mathlib2020}.
+
+\section{The model and the sealed statement}
+The sealed module \texttt{ViridisStatements.P9.SoilTurnover} defines one year of the model, the $n$-year stock and the candidate steady state:
+\[
+\mathrm{step}_{k,I}(C) = C + I - kC,\qquad \mathrm{stock}_{k,I}(n,C) = \mathrm{step}_{k,I}^{\,n}(C),\qquad \mathrm{steady}(k,I) = I/k .
+\]
+The statement is a conjunction of four parts, each for all real $k,I$ with $0<k\le 1$ and $0\le I$. Write $s = I/k$ and $C_n = \mathrm{stock}_{k,I}(n,C)$.
+
+\begin{theorem}[\texttt{P9.SoilTurnover}]\label{thm:main}
+Let $0<k\le1$ and $0\le I$. Then
+\begin{enumerate}
+\item (steady state) $\mathrm{step}_{k,I}(s) = s$;
+\item (closed form) $C_n - s = (1-k)^n (C - s)$ for all $n\in\mathbb{N}$ and $C\in\mathbb{R}$;
+\item (monotone approach) $|C_n - s| \le |C - s|$, and if $C\le s$ then $C_n\le C_{n+1}\le s$;
+\item (sensitivity) $I<I' \Rightarrow I/k < I'/k$, and if $0<I$ then $k<k' \Rightarrow I/k' < I/k$.
+\end{enumerate}
+\end{theorem}
+In ASCII transcription (\texttt{R} for $\mathbb{R}$, \texttt{<=} for $\le$, \texttt{/\textbackslash} for $\wedge$, \texttt{->} for $\to$), the sealed \texttt{Statement} reads:
+\begin{lstlisting}
+def Statement : Prop :=
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      step k I (steady k I) = steady k I) /\
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      forall (n : Nat) (C : R), stock k I n C - steady k I = (1 - k) ^ n * (C - steady k I)) /\
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      forall (n : Nat) (C : R),
+        |stock k I n C - steady k I| <= |C - steady k I| /\
+        (C <= steady k I ->
+          stock k I n C <= stock k I (n + 1) C /\ stock k I (n + 1) C <= steady k I)) /\
+  (forall k I : R, 0 < k -> k <= 1 -> 0 <= I ->
+      (forall I' : R, I < I' -> steady k I < steady k I') /\
+      (forall k' : R, k < k' -> 0 < I -> steady k' I < steady k I))
+\end{lstlisting}
+
+\section{Formal development}
+\subsection{Proof outline}
+The whole proof rests on one identity.
+\begin{lemma}[contraction]\label{lem:gap}
+For $k\ne 0$, $\mathrm{step}_{k,I}(C) - I/k = (1-k)(C - I/k)$.
+\end{lemma}
+\begin{proof}
+$C + I - kC - I/k = (1-k)C - (1-k)I/k$, since $I - I/k = -(1-k)I/k$.
+\end{proof}
+\noindent\emph{Part 1} is the lemma at $C = s$. \emph{Part 2} follows by induction on $n$, with $C$ generalised. Unfolding the iterate on the inside, $\mathrm{step}^{n+1}(C) = \mathrm{step}^{n}(\mathrm{step}(C))$, so the induction hypothesis applied to $\mathrm{step}(C)$ and then the lemma give $(1-k)^n(1-k)(C-s)$. \emph{Part 3}: since $0\le 1-k\le 1$ we have $0\le(1-k)^n\le1$, and the first claim follows from $|C_n - s| = (1-k)^n|C-s|$. Subtracting the closed forms at $n$ and $n+1$ gives $C_{n+1}-C_n = (1-k)^n k (s - C)$, which is nonnegative when $C\le s$, and $C_{n+1}-s = (1-k)^{n+1}(C-s)\le 0$. \emph{Part 4} is the strict monotonicity of division by a positive number in the numerator, and its strict antitonicity in a positive denominator for a positive numerator.
+
+\paragraph{Use of the hypotheses.} The hypothesis $0<k$ is used everywhere: Lean sets $x/0 = 0$, and the contraction identity needs $k\ne0$. The hypothesis $k\le 1$ is used only in part~3. The negative control in the sealed module ($k=2$, $I=1$: stocks $0,1,0$ around the steady state $\tfrac12$) shows that the monotone approach fails without it. The hypothesis $0\le I$ is never used: the arithmetic holds for any real input, and part~4b carries its own $0<I$.
+
+\subsection{The Lean proof}
+The candidate file \texttt{proofs/P9.SoilTurnover.lean} is reproduced below in ASCII transcription (\texttt{R} for $\mathbb{R}$, \texttt{<=} for $\le$, \texttt{<\ \ >} for anonymous-constructor brackets, \texttt{.} for the focusing dot, and \texttt{pow\_le\_one0} for the Mathlib lemma whose name ends in a subscript zero). It imports only Mathlib and the sealed module.
+\begin{lstlisting}
+namespace Candidate
+open ViridisStatements.P9.SoilTurnover
+
+lemma step_gap (k I C : R) (hk : 0 < k) :
+    step k I C - steady k I = (1 - k) * (C - steady k I) := by
+  unfold step steady
+  field_simp
+  ring
+
+lemma stock_gap (k I : R) (hk : 0 < k) :
+    forall (n : Nat) (C : R), stock k I n C - steady k I = (1 - k) ^ n * (C - steady k I) := by
+  intro n
+  induction n with
+  | zero => intro C; simp [stock]
+  | succ n ih =>
+    intro C
+    have h : stock k I (n + 1) C = stock k I n (step k I C) := by
+      simp only [stock, Function.iterate_succ_apply]
+    rw [h, ih, step_gap k I C hk]
+    ring
+
+theorem main : ViridisStatements.P9.SoilTurnover.Statement := by
+  refine <?_, ?_, ?_, ?_>
+  . intro k I hk _ _
+    have := step_gap k I (steady k I) hk
+    linarith [this]
+  . intro k I hk _ _
+    exact stock_gap k I hk
+  . intro k I hk hk1 _ n C
+    have h0 : 0 <= 1 - k := by linarith
+    have h1 : 1 - k <= 1 := by linarith
+    have hp0 : 0 <= (1 - k) ^ n := pow_nonneg h0 n
+    have hp1 : (1 - k) ^ n <= 1 := pow_le_one0 h0 h1
+    have gn := stock_gap k I hk n C
+    have gn1 := stock_gap k I hk (n + 1) C
+    refine <?_, ?_>
+    . rw [gn, abs_mul, abs_of_nonneg hp0]
+      exact mul_le_of_le_one_left (abs_nonneg _) hp1
+    . intro hC
+      have hd : C - steady k I <= 0 := by linarith
+      rw [pow_succ] at gn1
+      constructor
+      . have : stock k I (n + 1) C - stock k I n C
+            = (1 - k) ^ n * k * (steady k I - C) := by
+          linarith [gn, gn1]
+        have : 0 <= (1 - k) ^ n * k * (steady k I - C) :=
+          mul_nonneg (mul_nonneg hp0 hk.le) (by linarith)
+        linarith
+      . have : (1 - k) ^ n * (1 - k) * (C - steady k I) <= 0 :=
+          mul_nonpos_of_nonneg_of_nonpos (mul_nonneg hp0 h0) hd
+        linarith
+  . intro k I hk _ _
+    refine <?_, ?_>
+    . intro I' hI
+      unfold steady
+      exact div_lt_div_of_pos_right hI hk
+    . intro k' hk' hI
+      unfold steady
+      exact div_lt_div_of_pos_left hI hk hk'
+
+end Candidate
+\end{lstlisting}
+In the step $C_{n+1}-C_n = (1-k)^n k(s-C)$, \texttt{linarith} closes a goal that looks nonlinear. It succeeds because its preprocessing normalises polynomial expressions and treats the nonlinear monomials as atoms. In those atoms the identity is a linear combination of the closed forms at $n$ and $n+1$.
+
+\section{Results}
+\subsection{The proof}
+The file \texttt{proofs/P9.SoilTurnover.lean} passes all five stages of the project's local checker \texttt{viridis-\allowbreak lean-\allowbreak check}: denylist, compile, statement match, axioms and kernel replay. It depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The first attempt, following the sketch recorded by P9-T001, compiled. We did not need Aristotle. Whether the claim is labelled proven is decided by the verifier, not by this paper.
+
+\subsection{Worked example}
+Take $k=\tfrac12$ and $I=1$, the witness in the sealed module. The steady state is $s=2$. Starting from bare soil, $C_0=0$, the closed form gives $C_n = 2 - 2\cdot 2^{-n}$, as Table~\ref{tab:example} shows. Each year closes half of the remaining gap, and the stocks rise without passing $2$. Doubling the input to $I=2$ doubles the steady state to $4$. Raising the turnover to $k=1$ lowers it to $1$, reached in one year.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Year $n$ & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Stock $C_n$ & $0$ & $1$ & $\tfrac32$ & $\tfrac74$ & $\tfrac{15}{8}$\\
+Gap $C_n - 2$ & $-2$ & $-1$ & $-\tfrac12$ & $-\tfrac14$ & $-\tfrac18$\\
+\bottomrule
+\end{tabular}
+\caption{Worked example with $k=\tfrac12$, $I=1$, $C_0=0$ (arbitrary units of carbon per area).}
+\label{tab:example}
+\end{table}
+
+\subsection{Premise reviews}
+A proof shows what follows from a statement's hypotheses, not that they hold in nature. Tonight we reviewed the premises of two statements.
+
+For \texttt{P9.SoilTurnover} we list two modelling premises. Under \textbf{M-OnePoolFirstOrder}, the soil carbon of a site behaves as a single well-mixed pool losing a fixed fraction $k$ of its stock each year. Under \textbf{M-ConstantInputRate}, $I$ and $k$ stay constant over the years the model is applied to. Either can fail in the field. Multi-pool dynamics \citep{parton1987} make the apparent $k$ drift downward as the fast pools saturate, and inputs vary with weather and management.
+
+For \texttt{P10.InventoryPartition} (a GHG-inventory accounting identity), our reading differs from the single earlier review, which listed no premise. The four parts are pure finite-sum algebra, and the module certifies no factor or datum. But it presents $\sum_i a_i f_i$ as the identity that turns activity data into a real inventory, and that presumes each activity's emissions are proportional to its amount with a fixed factor. We list this as \textbf{M-LinearEmissionFactor}, because emissions that are nonlinear in the activity amount would contradict it.
+
+\subsection{Preregistered test of \texttt{M-LevinsMeanField} (project P10)}
+We ran the frozen analysis of plan \texttt{P10-LevinsHydrillaDistance}, registered on 8 December 2026, without changes. The plan tests the global-dispersal clause of the Levins metapopulation premise \citep{levins1969}: within a survey round, the chance that an empty patch is colonised should not depend on its position. Its data are surveys of \emph{Hydrilla verticillata} occupancy in riverine rock pools, 2017--2021 \citep{armstrong2024hydrilla}. The analysis fits a logistic model of colonisation with round fixed effects and a slope on $\log_{10}(1+\text{distance to the nearest occupied pool})$. Its decision rule was fixed before the data were opened.
+
+The verdict is \textbf{CONTRADICTED}. Over 3283 informative trials (177 colonisations, 25 rounds), the slope is $-1.35$ (95\% CI $[-1.82,-0.88]$), an odds ratio of $0.26$ per tenfold increase in one plus the distance. The likelihood-ratio statistic is $32.6$ ($p = 1.1\times10^{-8}$). This meets the plan's threshold (LRT $p<0.01$ and odds ratio below $2/3$). In this system, colonisation falls clearly with distance to occupied pools, which mean-field global dispersal excludes. The plan lists its own weaknesses: imperfect detection, dispersal by river floods, and a single system and connectivity measure. It also does not test the constancy of the extinction rate. The verdict bears on one clause of a premise in one system. It does not invalidate the arithmetic of any proved statement.
+
+\section{Limitations}\label{sec:lim}
+A proof of \texttt{P9.SoilTurnover} establishes the arithmetic of the model, not the model. The single pool with constant input and constant rate is an assumption \citep{jenny1941,olson1963}. Real soils have several pools with very different turnover times \citep{parton1987}. Inputs change from year to year, and decomposition depends on climate, texture and management. The theorem is silent on any value of $I$ or $k$: it neither supplies nor certifies them, and it says nothing about any measured stock, permanence period or credit. It concerns the yearly recursion only. In the continuous-time model $\dot C = I - kC$ the yearly contraction factor is $e^{-k}$, not $1-k$, and the two agree only for small $k$. The hypothesis $k\le1$ is a modelling restriction (no more than the whole stock can decompose in a year), and part~3 depends on it. The premise reviews are one reader's judgment, and the verifier records them. The Hydrilla test concerns a different project and a different premise, and its caveats are stated above.
+
+\section{Reproducibility}
+The proof is \texttt{proofs/P9.SoilTurnover.lean}. It targets the Lean toolchain \texttt{v4.28.0}, the Mathlib commit given below, and the sealed module \texttt{P9.SoilTurnover} (sha256 beginning \texttt{5c186657}). Check it with
+\begin{lstlisting}
+viridis-lean-check proofs/P9.SoilTurnover.lean P9.SoilTurnover
+\end{lstlisting}
+The full Mathlib commit is \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}.
+
+
+The preregistered analysis is \texttt{code/analyze.py}, copied unchanged from the frozen plan (sha256 \texttt{fb3e72c6\ldots db81}). It uses only the Python standard library. Its input \texttt{data/All\_Data.csv} was downloaded from \url{https://zenodo.org/api/records/11403781/files/All_Data.csv/content} and pinned in \texttt{data\_pins.json} (sha256 \texttt{4d1d6386\ldots a930}). Running \texttt{python3 code/analyze.py} from the package root with an empty \texttt{results/} writes \texttt{results/verdict.json}. Two runs gave byte-identical output.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-11-30 (P9-T001): first version. Drafted the statement modules \texttt{P9.SoilTurnover} and \texttt{P9.EquivalentSoilMass} with witnesses and negative controls, wrote the rationales, and recorded the frontier-duty finding for \texttt{M-HasteNeglect} (no public outcome data found).
+\item 2026-12-09 (P9-T002): retitled and refocused on the sealed \texttt{P9.SoilTurnover}. Added the Lean proof and its outline, a worked example, the premise reviews for \texttt{P9.SoilTurnover} and \texttt{P10.InventoryPartition}, and the run of preregistered plan \texttt{P10-LevinsHydrillaDistance} (verdict CONTRADICTED). Material on \texttt{P9.EquivalentSoilMass} is kept short pending P9-T003.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,43 @@
+{
+  "agent_minutes": 5.02,
+  "date": "2026-12-09",
+  "github": {
+    "event": "schedule",
+    "head_sha": "8007e38e36d674566dd35ab9b4beca7b31cc0dbb",
+    "run_attempt": 1,
+    "run_id": 48195129258,
+    "run_started_at": "2026-12-09T00:20:29Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/48195129258",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P9.SoilTurnover",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "9d7bdb6620009d8e3514caf31981000a8b39fe4f7df4ee57a9b0eb8e7ab66d3b",
+  "paper_built": true,
+  "project": "P9",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P9.SoilTurnover"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-09_P9",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P9-T002",
+  "title": "One-Pool Soil Carbon Turnover in Lean: Steady State, Geometric Approach and Sensitivity",
+  "written_at": "2026-12-09T01:26:10Z",
+  "written_by": "verify",
+  "zip_sha256": "eb1f32faf2bf38e76700516d2edd5e6cb2f35119fb5c9e0210074c2d220d8a3b"
+}

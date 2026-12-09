@@ -1,0 +1,60 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P9",
+ "task": "P9-T002",
+ "title": "One-Pool Soil Carbon Turnover in Lean: Steady State, Geometric Approach and Sensitivity",
+ "abstract": "We give a Lean 4 proof, over Mathlib, of the sealed statement P9.SoilTurnover. In the yearly one-pool soil-carbon model C' = C + I - kC with 0 < k <= 1 and I >= 0, the stock I/k is a fixed point; the gap to it after n years is exactly (1-k)^n times the initial gap; the gap never grows, and a stock at or below I/k rises every year without passing it; and I/k rises strictly with the input and, for positive input, falls strictly with the turnover rate. The proof rests on a one-line contraction identity and an induction on the iterate. With k = 1/2 and I = 1 the steady state is 2 and the stocks from zero are 0, 1, 3/2, 7/4, closing half the remaining gap each year. The single pool with constant input and rate is an assumed model (Jenny 1941; Olson 1963), not a result: real soils have several pools and changing inputs, and the theorem is silent on any value of I or k. We also record premise reviews for P9.SoilTurnover and P10.InventoryPartition, and report the run of the preregistered plan P10-LevinsHydrillaDistance, whose frozen analysis returned CONTRADICTED: colonisation of empty Hydrilla rock pools falls with distance to the nearest occupied pool (odds ratio 0.26 per tenfold distance, LRT p = 1.1e-8), against the global-dispersal clause of the Levins mean-field premise in that system.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P9.SoilTurnover",
+   "proof_file": "proofs/P9.SoilTurnover.lean",
+   "text": "For all real k, I with 0 < k <= 1 and 0 <= I, in the yearly model step(C) = C + I - kC: (1) I/k is a fixed point; (2) after n years the gap to I/k equals (1-k)^n times the initial gap; (3) the absolute gap never exceeds the initial gap, and from C <= I/k the stocks rise each year and stay at most I/k; (4) I/k is strictly increasing in I and, for I > 0, strictly decreasing in k."
+  },
+  {
+   "id": "C2",
+   "kind": "empirical",
+   "preregistration": "P10-LevinsHydrillaDistance",
+   "text": "Running the frozen analysis of preregistered plan P10-LevinsHydrillaDistance on the Hydrilla rock-pool data (Zenodo 11403781, All_Data.csv) gives verdict CONTRADICTED: within survey rounds, the odds that an empty pool is colonised by its next survey fall with distance to the nearest occupied pool (slope -1.35 per log10(1+distance m), 95% CI [-1.82, -0.88], odds ratio 0.26 per tenfold distance, LRT p = 1.1e-8; 3283 informative trials, 177 colonisations, 25 rounds). This bears against the global-dispersal clause of premise M-LevinsMeanField in this system.",
+   "evidence": [
+    "results/verdict.json",
+    "code/analyze.py"
+   ],
+   "reproduce": {
+    "entry": "code/analyze.py"
+   }
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P9.SoilTurnover",
+   "rationale": "The module ties the theorem to the carbon stock of real soils through the yearly one-pool recursion C' = C + I - kC with constant I and k (Jenny 1941; Olson 1963). The arithmetic is unconditional, but its reading as a statement about a site's soil carbon needs both the first-order single-pool form and the constancy of input and rate.",
+   "premises": [
+    {
+     "id": "M-OnePoolFirstOrder",
+     "kind": "modelling",
+     "text": "The soil organic carbon stock of a site behaves as a single well-mixed pool losing each year a fixed fraction k of its stock, so that its yearly change is I - kC."
+    },
+    {
+     "id": "M-ConstantInputRate",
+     "kind": "modelling",
+     "text": "The yearly carbon input I and the turnover fraction k of a site stay constant over the years the model is applied to, so the stock approaches I/k geometrically."
+    }
+   ]
+  },
+  {
+   "statement_id": "P10.InventoryPartition",
+   "rationale": "The four parts are finite-sum algebra about the module's own definition, and the module certifies no factor or datum. But it presents the sum of amount times factor as the accounting identity that turns activity data into a real GHG inventory, which assumes each activity's emissions are proportional to its amount with a fixed factor. Being unsure, I list that premise; the earlier review listed none.",
+   "premises": [
+    {
+     "id": "M-LinearEmissionFactor",
+     "kind": "modelling",
+     "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+    }
+   ]
+  }
+ ],
+ "next_steps": "P9-T003: prove P9.EquivalentSoilMass (ring for part 1; signs of c1*d*(rho1-rho0) via mul_pos, mul_eq_zero and nlinarith for parts 2 and 3). Then P9-T004: propose P9.Reversal per EXTENSION.md, restating step and the closed form self-contained (step_gap and stock_gap from tonight's proof transfer directly). P10: the Hydrilla plan returned CONTRADICTED for the global-dispersal clause of M-LevinsMeanField; statements resting on it (P7.HabitatThreshold) should say so."
+}

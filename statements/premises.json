@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P10.InventoryPartition": {
-      "rationale": "The statement is pure arithmetic about its own definition of an inventory total (a finite sum of amount times factor). The module states that it certifies no emission factor, activity datum or scope assignment, and the activity-times-factor form is the GHG Protocol's definition of an inventory rather than a model of a natural process, so no field premise is involved.",
-      "run_dir": "runs/2026-12-08_P10",
-      "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -31,6 +24,22 @@
       "runs": [],
       "sha256": "800bd9b9fec5033192b40a9d02dae8abf5c15195b3e2b6f2a1c438a7ab08c734",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
+    },
+    "P10.InventoryPartition": {
+      "premises": [
+        {
+          "id": "M-LinearEmissionFactor",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+        }
+      ],
+      "rationale": "The four parts are finite-sum algebra about the module's own definition, and the module certifies no factor or datum. But it presents the sum of amount times factor as the accounting identity that turns activity data into a real GHG inventory, which assumes each activity's emissions are proportional to its amount with a fixed factor. Being unsure, I list that premise; the earlier review listed none.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-09_P9"
+      ],
+      "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff"
     },
     "P2.Afforestation": {
       "premises": [
@@ -224,6 +233,28 @@
         "runs/2026-11-28_P7"
       ],
       "sha256": "378845bc63602cb8290b25faa64b3dbff5b76cabcc6e2f33706a1551f6b431e8"
+    },
+    "P9.SoilTurnover": {
+      "premises": [
+        {
+          "id": "M-ConstantInputRate",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "The yearly carbon input I and the turnover fraction k of a site stay constant over the years the model is applied to, so the stock approaches I/k geometrically."
+        },
+        {
+          "id": "M-OnePoolFirstOrder",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "The soil organic carbon stock of a site behaves as a single well-mixed pool losing each year a fixed fraction k of its stock, so that its yearly change is I - kC."
+        }
+      ],
+      "rationale": "The module ties the theorem to the carbon stock of real soils through the yearly one-pool recursion C' = C + I - kC with constant I and k (Jenny 1941; Olson 1963). The arithmetic is unconditional, but its reading as a statement about a site's soil carbon needs both the first-order single-pool form and the constancy of input and rate.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-09_P9"
+      ],
+      "sha256": "5c1866574106f51028a343f9a7e8ea4cfd544faa933417c17ba66dd86cf7ac0d"
     }
   }
 }
