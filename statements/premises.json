@@ -1,4 +1,11 @@
 {
+  "pending_empty": {
+    "P8.LandEquivalentRatio": {
+      "rationale": "The module is accounting over real numbers about its own definitions (LER = sum Y_i/M_i, componentwise matching allocations) and states that it makes no claim about any real yield, about yields being measured under comparable management, or about the value of a mixture. The mosaic part is a hypothesis-conditional identity (Y_i = w_i M_i is assumed, not asserted of any field), so no functional form is imposed on nature.",
+      "run_dir": "runs/2026-12-10_P8",
+      "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083"
+    }
+  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {

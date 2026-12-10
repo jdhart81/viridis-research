@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 6.06,
+  "date": "2026-12-10",
+  "github": {
+    "event": "schedule",
+    "head_sha": "489e35a762f97775577c6189737dbb28bbf38af9",
+    "run_attempt": 1,
+    "run_id": 48473388771,
+    "run_started_at": "2026-12-10T04:37:48Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/48473388771",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P8.LandEquivalentRatio",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "d6a9dd901ebfcefda2188e7491c57136facab40e36d886d02790c5bb9ac7743c",
+  "paper_built": true,
+  "project": "P8",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P8.LandEquivalentRatio"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-10_P8",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P8-T002",
+  "title": "The land equivalent ratio is the least matching sole-crop area: a Lean proof, with the shared light budget as the next target",
+  "written_at": "2026-12-10T05:26:11Z",
+  "written_by": "verify",
+  "zip_sha256": "1e8f55ab930f767213b2d680e3f8e30e787725b8173ca19b0351fff7a6c82591"
+}

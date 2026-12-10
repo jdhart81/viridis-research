@@ -86,6 +86,28 @@
       ],
       "verdict_file": "results/verdict.json",
       "verdict_key": "verdict"
+    },
+    "P8-SOCConstantInput": {
+      "code": {
+        "code/test_constant_input.py": "f5b3576fbf2f33eaeed94b768951413f8e968c4bc3533a2e1f0606282cf89b24"
+      },
+      "data": {},
+      "entry": "code/test_constant_input.py",
+      "hypothesis": "In each constant-management treatment (RE, RR, RR+CC, CM) of the 65-year Longs Tours experiment, yearly mean topsoil SOC content follows a single geometric approach to one steady state, and a model with one shift of steady state is not strongly preferred (dBIC > 10) in at least half of the treatments.",
+      "outcome_inputs": {
+        "data/SOC_content_data.csv": "https://zenodo.org/api/records/15609417/files/SOC_content_data.csv/content"
+      },
+      "path": "preregistrations/P8-SOCConstantInput.md",
+      "project": "P8",
+      "registered_at": "2026-12-10",
+      "registered_by": "policy",
+      "run_dir": "runs/2026-12-10_P8",
+      "sha256": "d8d74f8bfe9b2d2ed3c9f8e0b55cf2089ede960ccc9941798f94dafe1e281c8e",
+      "tests": [
+        "M-ConstantInputRate"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
     }
   },
   "schema": "viridis-preregistrations-v1"

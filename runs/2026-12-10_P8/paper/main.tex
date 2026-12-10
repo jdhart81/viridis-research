@@ -1,0 +1,394 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  breaklines=true,frame=single,rulecolor=\color{gray},
+  commentstyle=\color{gray},morecomment=[l]{--},
+  literate={ι}{{$\iota$}}1 {ℝ}{{$\mathbb{R}$}}1 {→}{{$\to$}}2 {∀}{{$\forall$}}1
+           {∈}{{$\in$}}1 {∑}{{$\sum$}}1 {∧}{{$\wedge$}}1 {≤}{{$\le$}}1
+           {₀}{{$_0$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {←}{{$\leftarrow$}}2
+           {·}{{$\cdot$}}1}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+
+\title{The land equivalent ratio is the least matching sole-crop area: a Lean proof, with the shared light budget as the next target}
+\author{Justin Hart, Viridis LLC}
+\date{10 December 2026}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\begin{abstract}
+Mixed tree--crop systems are usually judged against separate sole-crop plots with two
+calculations. The land equivalent ratio (LER) measures how much sole-crop land would be needed to
+match the mixture. The Beer--Lambert light budget shows how a tree layer and the crop beneath it
+share incoming light. Both were sealed as Lean~4 statements in project P8. In this session we give
+a Lean proof of the first, \texttt{P8.LandEquivalentRatio}, under the pinned toolchain and
+Mathlib. With sole-crop yields $M_i>0$ and mixture yields $Y_i\ge0$ per unit area,
+$\mathrm{LER}=\sum_i Y_i/M_i$ is exactly the least total sole-crop area of any allocation that
+matches the mixture component by component, and the allocation $a_i=Y_i/M_i$ attains it. A
+no-interaction mosaic of sole crops on shares summing to one has LER $=1$. When LER $>1$ the saved
+land fraction $1-1/\mathrm{LER}$ lies strictly between $0$ and $1$ and equals
+$(\mathrm{LER}-1)/\mathrm{LER}$. If no component out-yields its sole crop, LER is at most the
+number of components. The worked example $M=(4,2)$, $Y=(3,1)$ gives LER $=5/4$ and a land
+saving of $1/5$. The proof is short: each part reduces to a termwise inequality or identity
+between ratios, summed over a finite set. The result settles an accounting question only. It says
+nothing about any yield, value, labour or risk, and LER above one does not mean the mixture is
+worth more. We also propose a test, fixed in advance, of the premise that soil carbon
+input and turnover rate stay constant (on which the earlier statement \texttt{P9.SoilTurnover}
+rests), against public long-term data we have not opened.
+\end{abstract}
+
+\section{Introduction}
+
+Agroforestry and intercropping are promoted for producing more from the same land than separate
+plots would \citep{MeadWilley1980}. Two calculations carry most of that argument. The first is
+the \emph{land equivalent ratio}: if component $i$ yields $M_i$ per unit area as a sole crop and
+$Y_i$ per unit area in the mixture, then
+\[
+  \mathrm{LER} = \sum_i \frac{Y_i}{M_i},
+\]
+and a value above one is read as a land saving. The second is the \emph{light budget} of a tree
+canopy above a crop. With Beer--Lambert interception \citep{MonsiSaeki2005}, a layer with
+extinction coefficient $k$ and leaf area index $L$ transmits $e^{-kL}$ of the light reaching it,
+and the question is how incident light splits between trees, crop and ground.
+
+Both calculations are elementary, but they are reported, compared and combined in assessments
+whose conclusions depend on them being read correctly. The question we address is narrow: what
+exactly does this accounting guarantee, under which hypotheses, and can a machine check it? The
+first session of P8 (P8-T001) drafted both statements, and both were then sealed unchanged as
+exact targets. This session (P8-T002) gives a Lean proof of the first. The second
+(\texttt{P8.LightBudget}) is task P8-T003.
+
+What the proof settles is this: the usual reading of LER, ``the relative land area under sole
+crops needed to give the yields of the mixture'' \citep{MeadWilley1980}, is not just a
+convention. The sum of ratios is the optimum of a small covering problem. The proof also shows
+that a mosaic without interaction scores exactly one, so a value above one cannot come from
+splitting land alone. It does not settle anything about real yields, real canopies or the value
+of any system. A proof shows that the accounting follows from its definitions. It does not show
+that the inputs were measured well or that a stand behaves as the model says.
+
+\section{Background and related work}
+
+\paragraph{Land equivalent ratio.} \citet{MeadWilley1980} set out the LER as the relative land
+area under sole crops required to produce the yields achieved in the mixture. Their reading,
+``least sole-crop land that matches the mixture'', is what the first part of the statement makes
+formal. LER is a land index only. It does not weigh the components by value, and it depends on
+how the sole-crop references are chosen and managed.
+
+\paragraph{Canopy light.} \citet{MonsiSaeki2005} (an English translation of their 1953 paper)
+described light attenuation in plant stands by a Beer--Lambert law, $I=I_0e^{-KF}$, with
+extinction coefficient $K$ and cumulative leaf area index $F$. For two stacked uniform layers the
+light reaching the lower layer is the transmission of the upper layer, which gives the budget
+identity of the second statement.
+
+\paragraph{Formal statements.} The statements are written in Lean~4 against Mathlib
+\citep{mathlib2020}, using only finite sums, real division and the real exponential. They sit in
+the Viridis Research programme beside \texttt{P2.Afforestation}, which covers tree establishment
+and carbon. P8 covers what a mixture gains or loses in land and light.
+
+\section{Formal development}
+
+\subsection{\texttt{P8.LandEquivalentRatio}: statement}
+
+Components are indexed by a finite set $s$; $M,Y:\iota\to\mathbb{R}$. The statement is a
+conjunction of four parts, each over every index type and assuming $0<M_i$ and $0\le Y_i$ for
+$i\in s$.
+
+\begin{theorem}[\texttt{P8.LandEquivalentRatio}; Lean proof in Section~\ref{sec:proof}]\label{prop:ler}
+Let $\mathrm{LER}=\sum_{i\in s}Y_i/M_i$.
+\begin{enumerate}
+\item (Least matching land) If $Y_i\le a_iM_i$ for all $i\in s$ then $\mathrm{LER}\le\sum_{i\in s}a_i$;
+  and $a_i=Y_i/M_i$ satisfies $Y_i\le a_iM_i$ with $\sum_i a_i=\mathrm{LER}$.
+\item (Mosaic null) If $\sum_{i\in s}w_i=1$ and $Y_i=w_iM_i$ for all $i\in s$, then $\mathrm{LER}=1$.
+\item (Land saving) If $\mathrm{LER}>1$ then $0<1-1/\mathrm{LER}<1$ and
+  $1-1/\mathrm{LER}=(\mathrm{LER}-1)/\mathrm{LER}$.
+\item (Ceiling) If $Y_i\le M_i$ for all $i\in s$ then $\mathrm{LER}\le|s|$.
+\end{enumerate}
+\end{theorem}
+
+The sealed Lean text is:
+
+\begin{lstlisting}
+noncomputable def ler {ι : Type} (s : Finset ι) (M Y : ι → ℝ) : ℝ := ∑ i ∈ s, Y i / M i
+
+def Statement : Prop :=
+  -- 1. least matching land
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      (∀ a : ι → ℝ, (∀ i ∈ s, Y i ≤ a i * M i) → ler s M Y ≤ ∑ i ∈ s, a i) ∧
+      ((∀ i ∈ s, Y i ≤ (Y i / M i) * M i) ∧ ∑ i ∈ s, Y i / M i = ler s M Y)) ∧
+  -- 2. mosaic null
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      ∀ w : ι → ℝ, ∑ i ∈ s, w i = 1 → (∀ i ∈ s, Y i = w i * M i) → ler s M Y = 1) ∧
+  -- 3. land saving
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      1 < ler s M Y →
+        0 < 1 - 1 / ler s M Y ∧ 1 - 1 / ler s M Y < 1 ∧
+        1 - 1 / ler s M Y = (ler s M Y - 1) / ler s M Y) ∧
+  -- 4. ceiling
+  (∀ (ι : Type) (s : Finset ι) (M Y : ι → ℝ),
+      (∀ i ∈ s, 0 < M i) → (∀ i ∈ s, 0 ≤ Y i) →
+      (∀ i ∈ s, Y i ≤ M i) → ler s M Y ≤ s.card)
+\end{lstlisting}
+
+\subsection{Proof}\label{sec:proof}
+
+\paragraph{Mathematical argument.} \emph{Part 1.} Since $M_i>0$, $Y_i\le a_iM_i$ is equivalent
+to $Y_i/M_i\le a_i$. Summing over $s$ gives $\mathrm{LER}\le\sum_i a_i$. No sign condition on
+$a_i$ is needed. For the attaining allocation, $(Y_i/M_i)M_i=Y_i$ because $M_i\neq0$, and the
+sum of the $a_i$ is LER by definition. \emph{Part 2.} $Y_i/M_i=w_iM_i/M_i=w_i$, so
+$\mathrm{LER}=\sum_i w_i=1$. \emph{Part 3.} Write $L=\mathrm{LER}>1$. Then $0<1/L<1$, which gives
+$0<1-1/L<1$, and $1-1/L=(L-1)/L$ because $L\neq0$. Only $L>1$ is used here, not the yields.
+\emph{Part 4.} $Y_i\le M_i$ and $M_i>0$ give $Y_i/M_i\le1$, and summing gives $\mathrm{LER}\le|s|$.
+The hypothesis $0\le Y_i$ is never used. It keeps the statement within the physical domain.
+
+\paragraph{Lean proof.} The submitted file \texttt{proofs/P8.LandEquivalentRatio.lean} follows
+the argument with one helper lemma per part. It uses Mathlib's \texttt{Finset.sum\_le\_sum},
+\texttt{Finset.sum\_congr}, \texttt{div\_le\_iff\textsubscript{0}}, \texttt{div\_le\_one},
+\texttt{div\_lt\_one}, \texttt{div\_mul\_cancel\textsubscript{0}},
+\texttt{mul\_div\_cancel\_right\textsubscript{0}} and \texttt{field\_simp}. The second conjunct
+of part~1, $\sum_i Y_i/M_i=\mathrm{LER}$, holds by \texttt{rfl}. The complete file is:
+
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P8.LandEquivalentRatio
+
+namespace Candidate
+
+open ViridisStatements.P8.LandEquivalentRatio
+
+/-- Part 1: any matching allocation uses at least `ler` units of land. -/
+theorem least_matching {ι : Type} (s : Finset ι) (M Y : ι → ℝ)
+    (hM : ∀ i ∈ s, 0 < M i) (a : ι → ℝ) (ha : ∀ i ∈ s, Y i ≤ a i * M i) :
+    ler s M Y ≤ ∑ i ∈ s, a i := by
+  unfold ler
+  refine Finset.sum_le_sum fun i hi => ?_
+  rw [div_le_iff₀ (hM i hi)]
+  exact ha i hi
+
+/-- Part 1: the allocation `Y i / M i` matches with equality. -/
+theorem canonical_matches {ι : Type} (s : Finset ι) (M Y : ι → ℝ)
+    (hM : ∀ i ∈ s, 0 < M i) : ∀ i ∈ s, Y i ≤ (Y i / M i) * M i := by
+  intro i hi
+  rw [div_mul_cancel₀ _ (hM i hi).ne']
+
+/-- Part 2: a non-interacting mosaic has `ler = 1`. -/
+theorem mosaic_null {ι : Type} (s : Finset ι) (M Y : ι → ℝ)
+    (hM : ∀ i ∈ s, 0 < M i) (w : ι → ℝ) (hw : ∑ i ∈ s, w i = 1)
+    (hY : ∀ i ∈ s, Y i = w i * M i) : ler s M Y = 1 := by
+  unfold ler
+  rw [← hw]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  rw [hY i hi, mul_div_cancel_right₀ _ (hM i hi).ne']
+
+/-- Part 3: land saving `1 - 1/L` for `L > 1`. -/
+theorem land_saving (L : ℝ) (hL : 1 < L) :
+    0 < 1 - 1 / L ∧ 1 - 1 / L < 1 ∧ 1 - 1 / L = (L - 1) / L := by
+  have hL0 : 0 < L := by linarith
+  refine ⟨?_, ?_, ?_⟩
+  · have : 1 / L < 1 := by rw [div_lt_one hL0]; exact hL
+    linarith
+  · have : 0 < 1 / L := by positivity
+    linarith
+  · field_simp
+
+/-- Part 4: without overyielding, `ler ≤ card`. -/
+theorem ceiling {ι : Type} (s : Finset ι) (M Y : ι → ℝ)
+    (hM : ∀ i ∈ s, 0 < M i) (hYM : ∀ i ∈ s, Y i ≤ M i) : ler s M Y ≤ s.card := by
+  unfold ler
+  have h : ∑ i ∈ s, Y i / M i ≤ ∑ _i ∈ s, (1 : ℝ) :=
+    Finset.sum_le_sum fun i hi => (div_le_one (hM i hi)).mpr (hYM i hi)
+  simpa using h
+
+theorem main : ViridisStatements.P8.LandEquivalentRatio.Statement := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro ι s M Y hM _hY
+    exact ⟨fun a ha => least_matching s M Y hM a ha, canonical_matches s M Y hM, rfl⟩
+  · intro ι s M Y hM _hY w hw hYw
+    exact mosaic_null s M Y hM w hw hYw
+  · intro ι s M Y _hM _hY hL
+    exact land_saving _ hL
+  · intro ι s M Y hM _hY hYM
+    exact ceiling s M Y hM hYM
+
+end Candidate
+\end{lstlisting}
+
+\subsection{\texttt{P8.LightBudget} (sealed; next target, P8-T003)}
+
+For real $k_t,L_t,k_c,L_c$ let $\tau=e^{-k_tL_t}$, $\sigma=e^{-k_cL_c}$, tree interception
+$1-\tau$, crop interception under trees $\tau(1-\sigma)$, crop interception alone $1-\sigma$ and
+total $T=(1-\tau)+\tau(1-\sigma)$.
+
+\begin{proposition}[sealed, not yet proved]\label{prop:light}
+For all $k_t,L_t,k_c,L_c\ge0$:
+\begin{enumerate}
+\item (Budget identity) $T=1-e^{-(k_tL_t+k_cL_c)}$.
+\item (Bounds) $0\le1-\tau$, $0\le\tau(1-\sigma)$, $T<1$, $1-\tau\le T$ and $1-\sigma\le T$.
+\item (Shading) the crop's interception under the trees equals $\tau$ times its interception
+  alone, $1-\sigma$, and so is at most $1-\sigma$.
+\item (More tree leaf area) If $L_t\le L_t'$, the crop's interception with $L_t'$ is at most that
+  with $L_t$, and the total with $L_t'$ is at least that with $L_t$.
+\end{enumerate}
+\end{proposition}
+
+Again we checked the algebra by hand. $(1-\tau)+\tau(1-\sigma)=1-\tau\sigma$ and
+$\tau\sigma=e^{-(k_tL_t+k_cL_c)}$. Non-negative optical depths give $0<\tau,\sigma\le1$, and then
+$\tau\sigma\le\tau$, $\tau\sigma\le\sigma$ and $\tau\sigma>0$ give the bounds. Raising $L_t$
+lowers $\tau$ when $k_t\ge0$. The Lean text is:
+
+\begin{lstlisting}
+noncomputable def tau (kt Lt : ℝ) : ℝ := Real.exp (-(kt * Lt))
+
+noncomputable def sigma (kc Lc : ℝ) : ℝ := Real.exp (-(kc * Lc))
+
+noncomputable def treeI (kt Lt : ℝ) : ℝ := 1 - tau kt Lt
+
+noncomputable def cropUnder (kt Lt kc Lc : ℝ) : ℝ := tau kt Lt * (1 - sigma kc Lc)
+
+noncomputable def cropAlone (kc Lc : ℝ) : ℝ := 1 - sigma kc Lc
+
+noncomputable def total (kt Lt kc Lc : ℝ) : ℝ := treeI kt Lt + cropUnder kt Lt kc Lc
+
+def Statement : Prop :=
+  -- 1. budget identity
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      total kt Lt kc Lc = 1 - Real.exp (-(kt * Lt + kc * Lc))) ∧
+  -- 2. bounds
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      0 ≤ treeI kt Lt ∧ 0 ≤ cropUnder kt Lt kc Lc ∧ total kt Lt kc Lc < 1 ∧
+      treeI kt Lt ≤ total kt Lt kc Lc ∧ cropAlone kc Lc ≤ total kt Lt kc Lc) ∧
+  -- 3. shading
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      cropUnder kt Lt kc Lc = tau kt Lt * cropAlone kc Lc ∧
+      cropUnder kt Lt kc Lc ≤ cropAlone kc Lc) ∧
+  -- 4. more tree leaf area
+  (∀ kt Lt kc Lc : ℝ, 0 ≤ kt → 0 ≤ Lt → 0 ≤ kc → 0 ≤ Lc →
+      ∀ Lt' : ℝ, Lt ≤ Lt' →
+        cropUnder kt Lt' kc Lc ≤ cropUnder kt Lt kc Lc ∧
+        total kt Lt kc Lc ≤ total kt Lt' kc Lc)
+\end{lstlisting}
+
+\section{Results}
+
+\paragraph{The proof.} The candidate file passes all five stages of the local checker
+\texttt{viridis-lean-check} (denylist, compilation, statement match, axioms, kernel replay). Its
+axioms are only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It
+compiled on the first attempt, as the satisfiability check of P8-T001 had suggested. The label
+on the certification page is the verifier's, not ours.
+
+\paragraph{Worked example.} With $M=(4,2)$ and $Y=(3,1)$, $\mathrm{LER}=3/4+1/2=5/4$. The
+allocation $(3/4,1/2)$ of sole-crop land matches the mixture with equality in each component and
+uses $5/4$ units. By part~1 no matching allocation uses less: for instance $(1/2,1/2)$ uses one
+unit but fails, since $3>\tfrac12\cdot4$. The land saving is
+$1-1/(5/4)=1/5=(5/4-1)/(5/4)$. So one hectare of this mixture yields what $1.25$\,ha of sole crops
+would, and a farm switching from sole crops to this mixture could produce the same two yields on
+$80\%$ of the land. These numbers are illustrative inputs, not measurements. Table~\ref{tab:controls}
+lists all the sanity checks and negative controls in the sealed module.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Check & Outcome \\
+\midrule
+LER & $M=(4,2)$, $Y=(3,1)$ & LER $=5/4$, saving $=1/5=(\mathrm{LER}-1)/\mathrm{LER}$ \\
+LER & allocation $(3/4,1/2)$ vs.\ $(1/2,1/2)$ & first matches; second fails ($3>2$) \\
+LER & mosaic $w=(1/2,1/2)$ & LER $=1$ \\
+LER & negative control: $Y=M$, $w=(1,1)$ & $\sum w=2$, LER $=2\neq1$ (also attains ceiling) \\
+LER & negative control: $Y=(8,2)$, $M=(4,2)$ & LER $=3>|s|=2$ \\
+Light & $k_tL_t=0$ & $\tau=1$, tree share $0$, crop under $=$ crop alone \\
+Light & all depths $0$ & total $=0=1-e^{0}$ \\
+Light & negative control: $k_t=-1$, $L_t=1$ & tree share $=1-e<0$ \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls, each checked as a Lean \texttt{example} in the
+sealed modules (from P8-T001).}
+\label{tab:controls}
+\end{table}
+
+\paragraph{What it settles and what it does not.} The result settles that LER is exactly the
+least sole-crop land that matches the mixture component by component, that a mosaic with no
+interaction has LER exactly one, that the land-saving fraction is well defined and in $(0,1)$
+whenever LER exceeds one, and that LER can exceed the number of components only if some
+component out-yields its own sole crop. It does not settle any yield, value, labour, timing or
+risk question. In particular, LER above one does \emph{not} say the mixture is worth more. A
+mixture can save land and still earn less, if it shifts production toward a component of lower
+value or needs more labour. The matching notion is componentwise: it does not allow one product
+to substitute for another.
+
+\section{Limitations}
+
+The statements are accounting identities, and their hypotheses carry the modelling.
+\begin{itemize}
+\item LER compares land only. It ignores value, labour, risk, timing and which component a grower
+  wants, so LER $>1$ does not mean that a mixture is better. Yields are field inputs and must be
+  measured per unit area under the same management. The statement does not choose the sole-crop
+  reference and does not treat estimation error, so the proof says nothing about the uncertainty
+  of an estimated LER. Tree components that yield over years, and area--time versions of the
+  index, are outside it.
+\item The light budget assumes two horizontally uniform layers with the trees wholly above the
+  crop, and Beer--Lambert interception. Alley, row and scattered-tree systems are not uniform.
+  Clumping, leaf angle, direct versus diffuse light and scattering are not modelled. $k$ and $L$
+  are field inputs. Interception is not growth or yield. That statement is not yet proved.
+\item The sanity checks are point examples, not a search for counterexamples.
+\end{itemize}
+
+\section{Testing a premise of an earlier statement}
+
+Each session is asked to fix in advance a test of an untested premise behind a proved statement.
+Tonight's premise was \texttt{M-ConstantInputRate}: the yearly carbon input $I$ and turnover
+fraction $k$ of a site stay constant, so the soil stock approaches $I/k$ geometrically (the
+one-pool model behind \texttt{P9.SoilTurnover}). We wrote a plan, \texttt{P8-SOCConstantInput},
+against topsoil SOC content from the 65-year ``Longs Tours'' experiment in Belgium
+\citep{Sail2025,SailData2025}. We read only the record's column documentation
+(\texttt{Metadata.csv}), not the outcome file. For each treatment whose organic-matter
+management never changed (residue export, residue return, residue return with cover crops,
+cattle manure), the plan fits the one-pool geometric approach to the yearly plot means. It
+compares that fit with a model in which the steady state shifts once. The verdict is CONTRADICTED
+if the shift model is strongly preferred ($\Delta\mathrm{BIC}>10$) in at least half of the
+treatments. It is SUPPORTED if it is strongly preferred in none and $\Delta\mathrm{BIC}\le2$ in at
+least three quarters, and NOT\_SUPPORTED otherwise. On made-up fixtures the code returns
+SUPPORTED and CONTRADICTED as intended. The plan has not been run. If the verifier registers it,
+it is run on a later night. A one-pool fit can also fail because soils have several carbon pools,
+and the plan says so.
+
+\section{Reproducibility}
+
+The package contains \texttt{proofs/P8.LandEquivalentRatio.lean}. To check it, run
+\texttt{viridis-lean-check proofs/P8.LandEquivalentRatio.lean P8.LandEquivalentRatio}, or compile
+it with \texttt{lean} under \texttt{leanprover/lean4:v4.28.0}, with \texttt{LEAN\_PATH}
+containing Mathlib commit\\ \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365} and the sealed
+module \texttt{ViridisStatements.P8.LandEquivalentRatio} (source SHA-256
+\texttt{62a6153a\ldots d67083}). The proof needs no data or network. The proposed test plan is
+in \texttt{plans/P8-SOCConstantInput/}: Python standard library only, with two fixtures. The paper
+compiles with \texttt{latexmk -pdf}.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-12-01 (P8-T001): first version. Drafted \texttt{P8.LandEquivalentRatio} and
+  \texttt{P8.LightBudget}, with worked examples and negative controls checked in Lean. Recorded
+  why no test plan for the independent-links premise was proposed.
+\item 2026-12-10 (P8-T002): both statements sealed unchanged. Added a Lean proof of
+  \texttt{P8.LandEquivalentRatio} with its mathematical argument and worked example. Rewrote the
+  title, abstract and introduction. Light budget section kept as the next target. Replaced the
+  independent-links duty paragraph with a test plan for \texttt{M-ConstantInputRate}; the
+  independent-links duty remains described in the P8-T001 notebook.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

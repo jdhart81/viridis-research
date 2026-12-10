@@ -1,0 +1,42 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P8",
+  "task": "P8-T002",
+  "title": "The land equivalent ratio is the least matching sole-crop area: a Lean proof, with the shared light budget as the next target",
+  "abstract": "Mixed tree-crop systems are usually judged against separate sole-crop plots with two calculations. The land equivalent ratio (LER) measures how much sole-crop land would be needed to match the mixture. The Beer-Lambert light budget shows how a tree layer and the crop beneath it share incoming light. Both were sealed as Lean 4 statements in project P8. In this session we give a Lean proof of the first, P8.LandEquivalentRatio, under the pinned toolchain and Mathlib. With sole-crop yields M_i>0 and mixture yields Y_i>=0 per unit area, LER=\\sum_i Y_i/M_i is exactly the least total sole-crop area of any allocation that matches the mixture component by component, and the allocation a_i=Y_i/M_i attains it. A no-interaction mosaic of sole crops on shares summing to one has LER =1. When LER >1 the saved land fraction 1-1/LER lies strictly between 0 and 1 and equals (LER-1)/LER. If no component out-yields its sole crop, LER is at most the number of components. The worked example M=(4,2), Y=(3,1) gives LER =5/4 and a land saving of 1/5. The proof is short: each part reduces to a termwise inequality or identity between ratios, summed over a finite set. The result settles an accounting question only. It says nothing about any yield, value, labour or risk, and LER above one does not mean the mixture is worth more. We also propose a test, fixed in advance, of the premise that soil carbon input and turnover rate stay constant (on which the earlier statement P9.SoilTurnover rests), against public long-term data we have not opened.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P8.LandEquivalentRatio",
+      "proof_file": "proofs/P8.LandEquivalentRatio.lean",
+      "text": "For sole-crop yields M_i > 0 and mixture yields Y_i >= 0, LER = sum Y_i/M_i is the least total sole-crop area of any allocation matching the mixture component by component (attained by a_i = Y_i/M_i); a no-interaction mosaic with shares summing to 1 has LER = 1; LER > 1 gives a saved land fraction 1 - 1/LER strictly between 0 and 1 equal to (LER-1)/LER; and if no component out-yields its sole crop, LER is at most the number of components."
+    }
+  ],
+  "next_steps": "P8-T003: prove the sealed P8.LightBudget (key lemma total = 1 - tau*sigma via Real.exp_add; bounds from Real.exp_pos and Real.exp_le_one_iff; monotonicity from Real.exp_le_exp with nlinarith/mul_le_mul). Check the verifier's decision on plan P8-SOCConstantInput (M-ConstantInputRate); if registered, a later night runs it unchanged. The independent-links (M-IndependentLinks) duty from P8-T001 is still open (see the 2026-12-01 notes). Possible later rung: area-time LER or a partial-cover/row light model, as proposals.",
+  "premise_reviews": [
+    {
+      "statement_id": "P8.LandEquivalentRatio",
+      "rationale": "The module is accounting over real numbers about its own definitions (LER = sum Y_i/M_i, componentwise matching allocations) and states that it makes no claim about any real yield, about yields being measured under comparable management, or about the value of a mixture. The mosaic part is a hypothesis-conditional identity (Y_i = w_i M_i is assumed, not asserted of any field), so no functional form is imposed on nature.",
+      "premises": []
+    }
+  ],
+  "plan_proposals": [
+    {
+      "plan_id": "P8-SOCConstantInput",
+      "hypothesis": "In each constant-management treatment (RE, RR, RR+CC, CM) of the 65-year Longs Tours experiment, yearly mean topsoil SOC content follows a single geometric approach to one steady state, and a model with one shift of steady state is not strongly preferred (dBIC > 10) in at least half of the treatments.",
+      "tests": [
+        "M-ConstantInputRate"
+      ],
+      "entry": "code/test_constant_input.py",
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict",
+      "outcome_inputs": [
+        {
+          "path": "data/SOC_content_data.csv",
+          "url": "https://zenodo.org/api/records/15609417/files/SOC_content_data.csv/content"
+        }
+      ]
+    }
+  ]
+}

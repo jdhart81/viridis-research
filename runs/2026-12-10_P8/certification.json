@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-10",
+  "engine_sha": "93383b1a0b60473560428842097d1eaaa15434b8",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [
+      "P8-SOCConstantInput"
+    ],
+    "premise": "M-ConstantInputRate",
+    "result": "registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "18e76c4ab275b8a0ca3a65a1fb2fe943388dbc5743aac93bbdfaa221660c9e59",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P8.LandEquivalentRatio",
+      "statement_sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083",
+      "text": "For sole-crop yields M_i > 0 and mixture yields Y_i >= 0, LER = sum Y_i/M_i is the least total sole-crop area of any allocation matching the mixture component by component (attained by a_i = Y_i/M_i); a no-interaction mosaic with shares summing to 1 has LER = 1; LER > 1 gives a saved land fraction 1 - 1/LER strictly between 0 and 1 equal to (LER-1)/LER; and if no component out-yields its sole crop, LER is at most the number of components.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "18e76c4ab275b8a0ca3a65a1fb2fe943388dbc5743aac93bbdfaa221660c9e59",
+      "durations": {
+        "check": 10.957,
+        "compile": 10.605,
+        "replay": 11.661
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P8.LandEquivalentRatio",
+      "statement_sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 11,
+  "plan_registrations": [
+    {
+      "detail": "registered 2026-12-10; a later night may run it; tests: M-ConstantInputRate",
+      "plan_id": "P8-SOCConstantInput",
+      "result": "registered"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P8.LandEquivalentRatio"
+    }
+  ],
+  "project": "P8",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 5,
+    "entries": 5,
+    "resolved": [
+      "10.1016/j.eja.2025.127709",
+      "10.1017/S0014479700010978",
+      "10.1093/aob/mci052",
+      "10.1145/3372885.3373824",
+      "10.5281/zenodo.15609417"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-10_P8",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P8-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

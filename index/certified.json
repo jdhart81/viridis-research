@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 39,
+  "merged_runs": 40,
   "problems": 0,
-  "proven_statements": 20,
+  "proven_statements": 21,
   "sealed_statements": 37,
   "tested_claims": 4
  },
@@ -15,9 +15,9 @@
     "UNRESOLVED": 8
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 9,
+    "CONDITIONALLY_PROVED": 10,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 17
+    "UNRESOLVED": 16
    }
   },
   "frontier": {
@@ -40,7 +40,9 @@
      "evidence": "UNTESTED",
      "id": "M-ConstantInputRate",
      "kind": "modelling",
-     "open_plans": [],
+     "open_plans": [
+      "P8-SOCConstantInput"
+     ],
      "statements": [
       "P9.SoilTurnover"
      ],
@@ -177,11 +179,12 @@
     "P27.BitBudget",
     "P27.NetRegenerative",
     "P7.SpeciesArea",
-    "P8.LandEquivalentRatio",
     "P8.LightBudget",
     "P9.EquivalentSoilMass"
    ],
-   "unreviewed": []
+   "unreviewed": [
+    "P8.LandEquivalentRatio"
+   ]
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
@@ -218,12 +221,23 @@
      "M-Nucleation"
     ],
     "verdict_run": "runs/2026-11-26_P6"
+   },
+   "P8-SOCConstantInput": {
+    "hypothesis": "In each constant-management treatment (RE, RR, RR+CC, CM) of the 65-year Longs Tours experiment, yearly mean topsoil SOC content follows a single geometric approach to one steady state, and a model with one shift of steady state is not strongly preferred (dBIC > 10) in at least half of the treatments.",
+    "project": "P8",
+    "registered_at": "2026-12-10",
+    "registered_by": "policy",
+    "tests": [
+     "M-ConstantInputRate"
+    ],
+    "verdict_run": null
    }
   },
   "registered_plans": [
    "P10-LevinsHydrillaDistance",
    "P12-IndependentRoutesUnderpasses",
-   "P6-NucleationIslandSize"
+   "P6-NucleationIslandSize",
+   "P8-SOCConstantInput"
   ],
   "schema": "viridis-epistemic-v1",
   "statements": {
@@ -605,12 +619,12 @@
     "status": "UNRESOLVED"
    },
    "P8.LandEquivalentRatio": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
+    "premises": "UNCLASSIFIED",
+    "reason": "proved; its premises have not been reviewed",
     "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "status": "CONDITIONALLY_PROVED"
    },
    "P8.LightBudget": {
     "formal": "UNPROVED",
@@ -874,6 +888,7 @@
   "P6.SerialParallel",
   "P6.SingleFailureRobust",
   "P7.HabitatThreshold",
+  "P8.LandEquivalentRatio",
   "P9.SoilTurnover"
  ],
  "runs": [
@@ -1375,6 +1390,19 @@
    "run_dir": "runs/2026-12-09_P9",
    "task": "P9-T002",
    "title": "One-Pool Soil Carbon Turnover in Lean: Steady State, Geometric Approach and Sensitivity"
+  },
+  {
+   "date": "2026-12-10",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "d6a9dd901ebfcefda2188e7491c57136facab40e36d886d02790c5bb9ac7743c",
+   "paper_built": true,
+   "project": "P8",
+   "run_dir": "runs/2026-12-10_P8",
+   "task": "P8-T002",
+   "title": "The land equivalent ratio is the least matching sole-crop area: a Lean proof, with the shared light budget as the next target"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2023,11 +2051,22 @@
    "decision": "D-041",
    "path": "lean/ViridisStatements/P8/LandEquivalentRatio.lean",
    "project": "P8",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "18e76c4ab275b8a0ca3a65a1fb2fe943388dbc5743aac93bbdfaa221660c9e59",
+    "claim_id": "C1",
+    "date": "2026-12-10",
+    "doi": null,
+    "run_dir": "runs/2026-12-10_P8"
+   },
    "sealed_at": "2026-12-01T19:31:19Z",
    "sealed_by": "policy",
    "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P8-T001"
   },
   "P8.LightBudget": {

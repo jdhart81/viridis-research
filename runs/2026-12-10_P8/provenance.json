@@ -1,0 +1,75 @@
+{
+  "agent": {
+    "duration_api_ms": 271629,
+    "duration_ms": 363709,
+    "final_message": "I've written a Lean proof of the sealed statement `P8.LandEquivalentRatio`, and it passes all five stages of `viridis-lean-check` on the first attempt. Its only axioms are `propext`, `Classical.choice` and `Quot.sound`. Whether it is labelled PROVEN is up to the verifier.\n\n**The proof** (`out/proofs/P8.LandEquivalentRatio.lean`) has one short helper lemma for each of the four parts:\n1. **Least matching land:** with positive sole-crop yields, each component's matching condition becomes a ratio bound, and summing gives the result. The allocation `a_i = Y_i/M_i` attains the minimum exactly.\n2. **Mosaic null:** each ratio `Y_i/M_i` reduces to its share `w_i`, and the shares sum to 1.\n3. **Land saving:** this uses only `1 < ler` (that is, LER > 1).\n4. **Ceiling:** each ratio is at most 1, so the sum is at most the number of components.\n\nThe hypothesis that mixture yields are non-negative is never used.\n\n**The paper** (`out/paper/main.tex`) extends the 1 December version. It is retitled and has a new abstract and introduction. It gives the sealed theorem, the written proof and the full Lean listing. It works through the LER = 5/4 example with its 1/5 land saving, and credits Mead and Willey 1980. It says plainly what the result settles and what it does not: it says nothing about yields, value, labour or risk, and LER above 1 does not mean the mixture is worth more. The light-budget statement stays in as the next target, and there is a changelog. It compiles with `latexmk -pdf`, with no warnings.\n\n**Premise review:** I listed no premises, because the module is pure accounting and states that it makes no claim about real systems. An empty list only counts if a second run reaches the same conclusion independently.\n\n**Frontier duty (M-ConstantInputRate):** I proposed a test plan, `out/plans/P8-SOCConstantInput/`.\n- **Data:** topsoil soil-carbon measurements from 1959 to 2021 in Sail et al. (2025), Zenodo record 15609417. To learn the column layout I read only the record's column documentation file. I did not download the measurements themselves.\n- **Test:** for each of the four treatments whose management never changed, it compares a single geometric approach to one steady state against a model where the steady state shifts once.\n- **Decision rule:** CONTRADICTED if the shift model is strongly preferred (ΔBIC > 10) in at least half of those treatments. SUPPORTED if it is strongly preferred in none and ΔBIC ≤ 2 in at least three quarters. NOT_SUPPORTED otherwise, and NOT_ESTIMABLE if fewer than three treatments have enough years.\n- **Fixtures:** on the two made-up datasets the code returns SUPPORTED and CONTRADICTED as intended.\n- **Caveat:** a failed fit could also mean the soil has several carbon pools, not that the input or turnover rate changed. `PLAN.md` says so.\n\n`run.json` and `notes.md` are up to date. I didn't submit anything to Aristotle and none of its jobs were pending. Next session: prove `P8.LightBudget` (task P8-T003).\n\nSources:\n- [Zenodo record 15609417](https://zenodo.org/records/15609417)\n- [Sail et al. 2025, CRA-W page](https://www.cra.wallonie.be/en/soil-organic-carbon-stocks-and-dynamics-under-contrasting-organic-matter-management-practices-results-from-a-65-year-old-experiment-in-belgium)\n- [SSRN preprint](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4689656)",
+    "is_error": false,
+    "num_turns": 23,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "69c33e47-4925-4cad-ab9d-7ebb440884dc",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.5452464,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 69159,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 69159,
+      "cache_read_input_tokens": 840654,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 40,
+      "iterations": [],
+      "output_tokens": 27985,
+      "output_tokens_details": {
+        "thinking_tokens": 5015
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 6,
+      "zenodo.org": 2
+    },
+    "bytes_down": 340654,
+    "bytes_up": 2530684,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "489e35a762f97775577c6189737dbb28bbf38af9",
+    "run_attempt": 1,
+    "run_id": 48473388771,
+    "run_started_at": "2026-12-10T04:37:48Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/48473388771",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-10",
+    "prior_runs": [
+      "runs/2026-12-01_P8"
+    ],
+    "project": "P8",
+    "run_started_at": "2026-12-10T04:37:48Z",
+    "task": "P8-T002",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}
