@@ -1,0 +1,30 @@
+{
+  "answer": "settled",
+  "answered_at": "2026-12-10T03:39:36Z",
+  "author": "rule-A2",
+  "authority": "rule",
+  "body": null,
+  "comment_id": null,
+  "comment_url": null,
+  "effect": {
+    "type": "none"
+  },
+  "effect_result": {
+    "applied": false,
+    "reason": "no machine effect to apply"
+  },
+  "gate": {
+    "checks": {
+      "A2_effect_is_none": true,
+      "A2_no_owner_hold": true,
+      "A2_posted_24h_ago": true
+    },
+    "hours_since_posted": 78.73
+  },
+  "id": "D-068",
+  "recorded_at": "2026-12-10T03:39:37Z",
+  "rollback": "comment `hold D-068` on the Decisions issue",
+  "rule": "A2",
+  "schema": "viridis-decision-record-v1",
+  "settled_by": "settled by rule A2"
+}
