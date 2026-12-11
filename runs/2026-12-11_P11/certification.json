@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-11",
+  "engine_sha": "86bc607a49cc3f3ad3af1751a71ddba46a856fe4",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "6ee1497366be4e4ee0da4595530ee852972bcc6e0f7c855faedd935a167e75ce",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P11.WaterBalance",
+      "statement_sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+      "text": "For all real sequences P, E, Q, S with S(i+1) = S(i) + P(i) - E(i) - Q(i) and every n: S(n) - S(0) equals the sum over i < n of P(i) - E(i) - Q(i); if S(n) = S(0) then the sum of Q equals the sum of P minus the sum of E; if S(0) <= S(n) and E(i) >= 0 for i < n then the sum of Q is at most the sum of P; and if additionally the sum of P is positive, the ratio of the sums is at most 1.",
+      "trivial": false
+    },
+    "C2": {
+      "entry": "code/test_constant_input.py",
+      "epistemic": {
+        "empirical": "SUPPORTED",
+        "formal": "NOT_APPLICABLE",
+        "preregistration": {
+          "hypothesis": "In each constant-management treatment (RE, RR, RR+CC, CM) of the 65-year Longs Tours experiment, yearly mean topsoil SOC content follows a single geometric approach to one steady state, and a model with one shift of steady state is not strongly preferred (dBIC > 10) in at least half of the treatments.",
+          "plan": "P8-SOCConstantInput",
+          "registered_at": "2026-12-10",
+          "registered_by": "policy",
+          "sha256": "d8d74f8bfe9b2d2ed3c9f8e0b55cf2089ede960ccc9941798f94dafe1e281c8e",
+          "verdict": "SUPPORTED",
+          "verdict_file": "results/verdict.json"
+        },
+        "reason": "plan P8-SOCConstantInput, registered 2026-12-10, returned SUPPORTED on re-executed, pinned data",
+        "schema": "viridis-epistemic-v1",
+        "status": "EMPIRICALLY_SUPPORTED"
+      },
+      "inputs": 1,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/test_constant_input.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)",
+      "text": "The pre-registered analysis P8-SOCConstantInput, run unchanged on SOC_content_data.csv (Zenodo 15609417; Longs Tours trial, Belgium, 1959-2021), returns SUPPORTED for premise M-ConstantInputRate: in all 4 constant-management treatments (RE, RR, RR+CC, CM), a one-shift steady-state model is not strongly preferred over a single geometric approach (dBIC = -3.93, -3.93, -4.33, 0.46; none above 10, all at most 2)."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "6ee1497366be4e4ee0da4595530ee852972bcc6e0f7c855faedd935a167e75ce",
+      "durations": {
+        "check": 10.909,
+        "compile": 11.474,
+        "replay": 11.92
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P11.WaterBalance",
+      "statement_sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 10,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P8.LandEquivalentRatio"
+    },
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P11.WaterBalance"
+    }
+  ],
+  "project": "P11",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {
+    "C2": {
+      "claim_id": "C2",
+      "duration_s": 6.602,
+      "entry": "code/test_constant_input.py",
+      "files": [
+        {
+          "claimed_sha256": "f06da252cc90e551119686f4e57d2e7afb03d381863937d6629a279a5d1b3e2c",
+          "path": "results/verdict.json",
+          "produced_sha256": "f06da252cc90e551119686f4e57d2e7afb03d381863937d6629a279a5d1b3e2c",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/SOC_content_data.csv",
+          "sha256": "f0b13c4e62b29bb1b4eeb1708d69ded6b943ea9541cf855f612980f87fc1d4d7",
+          "url": "https://zenodo.org/api/records/15609417/files/SOC_content_data.csv/content"
+        }
+      ],
+      "log_tail": "SUPPORTED\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/test_constant_input.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 6,
+    "entries": 8,
+    "resolved": [
+      "10.1007/978-3-030-79876-5_37",
+      "10.1016/j.eja.2025.127709",
+      "10.1017/S0014479700010978",
+      "10.1029/2003WR002710",
+      "10.1145/3372885.3373824",
+      "10.5281/zenodo.15609417"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-11_P11",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P11-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

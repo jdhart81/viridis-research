@@ -1,0 +1,80 @@
+{
+  "n_eligible": 4,
+  "n_no_shift": 4,
+  "n_strong_shift": 0,
+  "per_treatment": {
+    "CM": {
+      "dBIC": 0.4554,
+      "first_year": 1959,
+      "last_year": 2021,
+      "n_years": 53,
+      "one_pool": {
+        "r": 0.94,
+        "rss": 17.592948
+      },
+      "shift": {
+        "r": 0.0,
+        "rss": 15.015503,
+        "tau": 1970
+      }
+    },
+    "RE": {
+      "dBIC": -3.927,
+      "first_year": 1959,
+      "last_year": 2021,
+      "n_years": 53,
+      "one_pool": {
+        "r": 0.21,
+        "rss": 14.406741
+      },
+      "shift": {
+        "r": 0.125,
+        "rss": 13.356042,
+        "tau": 2008
+      }
+    },
+    "RR": {
+      "dBIC": -3.9322,
+      "first_year": 1959,
+      "last_year": 2021,
+      "n_years": 52,
+      "one_pool": {
+        "r": 0.605,
+        "rss": 14.153285
+      },
+      "shift": {
+        "r": 0.375,
+        "rss": 13.112871,
+        "tau": 2008
+      }
+    },
+    "RR+CC": {
+      "dBIC": -4.3344,
+      "first_year": 1959,
+      "last_year": 2021,
+      "n_years": 53,
+      "one_pool": {
+        "r": 0.84,
+        "rss": 18.675191
+      },
+      "shift": {
+        "r": 0.0,
+        "rss": 17.446785,
+        "tau": 1970
+      }
+    }
+  },
+  "premise": "M-ConstantInputRate",
+  "rule": {
+    "min_years": 8,
+    "strong": 10.0,
+    "treatments": [
+      "RE",
+      "RR",
+      "RR+CC",
+      "CM"
+    ],
+    "weak": 2.0
+  },
+  "verdict": "SUPPORTED"
+}

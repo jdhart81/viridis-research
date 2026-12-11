@@ -1,0 +1,43 @@
+{
+  "agent_minutes": 4.61,
+  "date": "2026-12-11",
+  "github": {
+    "event": "schedule",
+    "head_sha": "489e35a762f97775577c6189737dbb28bbf38af9",
+    "run_attempt": 1,
+    "run_id": 48679853037,
+    "run_started_at": "2026-12-11T00:14:56Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/48679853037",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P11.WaterBalance",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "ca7ed404bc2a55c5025183d61db18a0ed0116b25f30171498750020e59c60f5e",
+  "paper_built": true,
+  "project": "P11",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P11.WaterBalance"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-11_P11",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P11-T002",
+  "title": "A Lean proof of the telescoping catchment water balance and its runoff bound",
+  "written_at": "2026-12-11T01:02:39Z",
+  "written_by": "verify",
+  "zip_sha256": "043dfe0a06fa73f716a5018d558dc10a8e92f97bad44f6ce351af375bfdec764"
+}

@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P8.LandEquivalentRatio": {
-      "rationale": "The module is accounting over real numbers about its own definitions (LER = sum Y_i/M_i, componentwise matching allocations) and states that it makes no claim about any real yield, about yields being measured under comparable management, or about the value of a mixture. The mosaic part is a hypothesis-conditional identity (Y_i = w_i M_i is assumed, not asserted of any field), so no functional form is imposed on nature.",
-      "run_dir": "runs/2026-12-10_P8",
-      "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -47,6 +40,22 @@
         "runs/2026-12-09_P9"
       ],
       "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff"
+    },
+    "P11.WaterBalance": {
+      "premises": [
+        {
+          "id": "M-ClosedCatchment",
+          "kind": "physical",
+          "tested_by": [],
+          "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+        }
+      ],
+      "rationale": "Parts 1-4 are mathematics about the recursion. The module ties the recursion to a catchment by reading it as conservation of water, and that reading holds only if no flux crosses the boundary except P, E and the gauged runoff Q. Deep groundwater flow past the gauge, inter-basin transfers and abstraction all break the reading.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-11_P11"
+      ],
+      "sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c"
     },
     "P2.Afforestation": {
       "premises": [
@@ -240,6 +249,22 @@
         "runs/2026-11-28_P7"
       ],
       "sha256": "378845bc63602cb8290b25faa64b3dbff5b76cabcc6e2f33706a1551f6b431e8"
+    },
+    "P8.LandEquivalentRatio": {
+      "premises": [
+        {
+          "id": "M-ProportionalSoleYield",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "A sole crop grown on area a yields a times its per-unit-area sole yield M, with M measured on trial plots and unchanged at the scale of the land being compared (no scale, edge or density effects)."
+        }
+      ],
+      "rationale": "The module disclaims any claim about real yields, and every part is algebra on its definitions. But its readings of 'matching land' (part 1) and 'land fraction saved' (part 3) as land a farmer would actually need assume that sole-crop output scales in proportion to the area planted, at a constant per-area yield M_i. This is a modelling premise that the field can violate through scale, edge or density effects, so I list it.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-11_P11"
+      ],
+      "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083"
     },
     "P9.SoilTurnover": {
       "premises": [

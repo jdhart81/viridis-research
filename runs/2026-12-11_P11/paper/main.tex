@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{green!40!black},
+  morekeywords={def,theorem,example,namespace,end,import,noncomputable,by,fun,open,have,intro,exact,refine,rw,induction,with,zero,succ,linarith,ring,simp},
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  extendedchars=true,
+  literate=
+    {φ}{{$\varphi$}}1
+    {∑}{{$\sum$}}1
+    {≤}{{$\le$}}1
+    {∈}{{$\in$}}1
+    {ℝ}{{$\mathbb{R}$}}1
+    {ℕ}{{$\mathbb{N}$}}1
+    {→}{{$\to$}}1
+    {←}{{$\leftarrow$}}1
+    {∀}{{$\forall$}}1
+    {∧}{{$\wedge$}}1
+    {⟨}{{$\langle$}}1
+    {⟩}{{$\rangle$}}1
+    {·}{{$\cdot$}}1
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\title{A Formal Core for Catchment Water:\\
+A Lean Proof of the Telescoping Water Balance and Its Runoff Bound}
+\author{Justin Hart\\Viridis LLC}
+\date{11 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every catchment hydrology estimate has to balance a water budget. Project P11 of Viridis
+Research builds a machine-checked kernel of that budget and of the Budyko limits on long-term
+evaporation. We give a Lean~4 proof, over Mathlib, of the sealed statement
+\texttt{P11.WaterBalance}. For real sequences of precipitation $P$, evaporation $E$, runoff $Q$
+and storage $S$ obeying the storage recursion $S_{i+1}=S_i+P_i-E_i-Q_i$, the statement asserts
+four things over any horizon $n$. The storage change telescopes to the summed net flux. When
+storage closes, total runoff equals total precipitation minus total evaporation. When storage
+does not fall and evaporation is non-negative, total runoff is at most total precipitation. Under
+the same conditions and positive total precipitation, the runoff ratio is at most~$1$. The proof
+has three short lemmas and uses only the standard axioms. The result is an accounting identity:
+it estimates no term of the balance. It describes a real catchment only if the catchment is a
+closed control volume. Its runoff bound needs storage not to fall: a catchment drawing down
+groundwater or ice can yield more runoff than its precipitation. We work through a three-period
+example and a negative control. In addition, we review the premises of two statements and run a
+pre-registered test of a soil-carbon premise from project P8. Its fixed decision rule returns
+\emph{supported}, with limited power. The previous version of this paper proposed the
+statements \texttt{P11.WaterBalance} and \texttt{P11.BudykoFu}; its material is kept in
+condensed form.
+\end{abstract}
+
+\section{Introduction}
+
+Forest cover is among the main reasons catchments differ in how much of their rain they return
+as streamflow. Any claim about that effect rests on two pieces of mathematics that are easy to
+take for granted. The first is the water balance: precipitation, evaporation, runoff and storage
+change must add up. The second is the Budyko envelope: a catchment's long-term evaporative
+fraction $E/P$ cannot exceed the water supply ($E\le P$) or the energy supply ($E\le E_0$). Fu's
+one-parameter curve is a widely used closed form inside this envelope
+\citep{fu1981,zhang2004}.
+
+Project P11 builds a machine-checked kernel of these facts. The first session (P11-T001)
+proposed two statements, which have since been sealed. This session (P11-T002) proves the
+first of them, \texttt{P11.WaterBalance}. The question is narrow: does the summed form of the
+water balance, which hydrologists use whenever they write $E\approx P-Q$ over a long period,
+follow from the period-by-period recursion with exactly the stated side conditions, and no
+others? It matters because the kernel's later results, including the Budyko bounds and any
+comparison of catchments, use the summed form. A proof makes the side conditions explicit: the
+closure $\sum Q=\sum P-\sum E$ needs storage to return to its starting value, and the runoff
+bound needs storage not to fall and evaporation to be non-negative. It needs nothing else, and
+in particular no sign condition on $P$ or $Q$.
+
+We say plainly what the result is not. It is an accounting identity and its direct
+consequences. It estimates no term of the balance and makes no claim about any measured
+precipitation, evaporation, runoff or storage. It describes a real catchment only to the extent
+that the catchment is a closed control volume (Section~\ref{sec:premises}).
+
+\section{Background and related work}
+
+\paragraph{The catchment water balance.} Over a period, a catchment's storage (soil water,
+groundwater, snow, surface water) changes by precipitation minus evaporation minus runoff,
+provided no other flux crosses its boundary. Summed over many periods, the storage change is the
+sum of the period balances. Over long averages the storage term is often taken as negligible,
+which gives $E\approx P-Q$. This approximation underlies most applications of the Budyko
+framework.
+
+\paragraph{The Budyko framework.} \citet{budyko1974} organised long-term catchment water
+balances by the aridity index $\varphi=E_0/P$. In this view the evaporative fraction $E/P$ is
+bounded by the supply limit $1$ and the energy limit $\varphi$, and tends to them in the arid
+and humid extremes respectively. \citet{fu1981} derived the one-parameter family
+$F(\varphi,w)=1+\varphi-(1+\varphi^{w})^{1/w}$, $w\ge1$, and \citet{zhang2004} analysed this form
+and its parameter $w$. The sealed statement \texttt{P11.BudykoFu} (to be proved in P11-T003)
+states that $0\le F\le\min(1,\varphi)$ for $\varphi\ge0$ and $w\ge1$, with $F=0$ at $w=1$.
+
+\paragraph{Formal tools.} The development is in Lean~4 \citep{lean4} over Mathlib
+\citep{mathlib2020}, with toolchain \texttt{v4.28.0} and the pinned Mathlib commit
+\texttt{8f9d9cf}. It uses only \texttt{Finset.sum} over \texttt{Finset.range}, real
+arithmetic and real division.
+
+\section{Formal development}
+
+\begin{definition}[Balance]
+For $P,E,Q,S:\mathbb{N}\to\mathbb{R}$ (precipitation, evaporation, runoff and storage per
+period, all in one unit, e.g.\ mm over the catchment), \emph{Balance} holds if
+$S_{i+1}=S_i+P_i-E_i-Q_i$ for every $i$. This is the storage recursion.
+\end{definition}
+
+\begin{theorem}[\texttt{P11.WaterBalance}]\label{thm:wb}
+If Balance holds then for every $n\in\mathbb{N}$, with all sums over $i\in\{0,\dots,n-1\}$:
+\begin{enumerate}
+\item (telescoping) $S_n-S_0=\sum(P_i-E_i-Q_i)$;
+\item (closure) if $S_n=S_0$ then $\sum Q_i=\sum P_i-\sum E_i$;
+\item (runoff bound) if $S_0\le S_n$ and $E_i\ge0$ for all $i<n$, then $\sum Q_i\le\sum P_i$;
+\item (runoff ratio) under the hypotheses of (3) and $\sum P_i>0$,
+$\bigl(\sum Q_i\bigr)/\bigl(\sum P_i\bigr)\le1$.
+\end{enumerate}
+\end{theorem}
+
+The sealed Lean text is:
+\begin{lstlisting}[caption={The sealed statement (excerpt of \texttt{ViridisStatements/P11/WaterBalance.lean}, sha256 \texttt{ae3985ee\ldots}).}]
+def Balance (P E Q S : ℕ → ℝ) : Prop :=
+  ∀ i : ℕ, S (i + 1) = S i + P i - E i - Q i
+
+def Statement : Prop :=
+  ∀ (P E Q S : ℕ → ℝ), Balance P E Q S → ∀ n : ℕ,
+    (S n - S 0 = ∑ i ∈ Finset.range n, (P i - E i - Q i)) ∧
+    (S n = S 0 →
+      ∑ i ∈ Finset.range n, Q i =
+        ∑ i ∈ Finset.range n, P i - ∑ i ∈ Finset.range n, E i) ∧
+    (S 0 ≤ S n → (∀ i < n, 0 ≤ E i) →
+      ∑ i ∈ Finset.range n, Q i ≤ ∑ i ∈ Finset.range n, P i) ∧
+    (S 0 ≤ S n → (∀ i < n, 0 ≤ E i) → 0 < ∑ i ∈ Finset.range n, P i →
+      (∑ i ∈ Finset.range n, Q i) / (∑ i ∈ Finset.range n, P i) ≤ 1)
+\end{lstlisting}
+
+\subsection{Proof}
+
+\begin{lemma}[storage recursion telescopes]\label{lem:tel}
+Under Balance, $S_n-S_0=\sum_{i<n}(P_i-E_i-Q_i)$ for every $n$.
+\end{lemma}
+\begin{proof}
+Induction on $n$. For $n=0$ both sides are $0$. For the step,
+$\sum_{i<k+1}(\cdot)=\sum_{i<k}(\cdot)+(P_k-E_k-Q_k)=(S_k-S_0)+(P_k-E_k-Q_k)$ by the induction
+hypothesis. By Balance at $k$ this equals $S_{k+1}-S_0$.
+\end{proof}
+
+\begin{lemma}[split form]\label{lem:split}
+Under Balance, $S_n-S_0=\sum P_i-\sum E_i-\sum Q_i$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:tel} and linearity of the finite sum, applied twice.
+\end{proof}
+
+\begin{lemma}[runoff bound]\label{lem:bound}
+Under Balance, if $S_0\le S_n$ and $E_i\ge0$ for $i<n$, then $\sum Q_i\le\sum P_i$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:split},
+$\sum P_i-\sum Q_i=(S_n-S_0)+\sum E_i\ge0$, since both terms are non-negative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wb}]
+Part~(1) is Lemma~\ref{lem:tel}. Part~(2): if $S_n=S_0$, Lemma~\ref{lem:split} gives
+$0=\sum P-\sum E-\sum Q$. Part~(3) is Lemma~\ref{lem:bound}. Part~(4): for $\sum P>0$,
+$\sum Q/\sum P\le1$ is equivalent to $\sum Q\le\sum P$, which is Lemma~\ref{lem:bound}.
+\end{proof}
+
+The proof shows that the theorem needs less than the statement assumes. No sign condition on
+$P$ or $Q$ is used, and part~(3) needs only $\sum E_i\ge0$, not $E_i\ge0$ for each $i$. The
+pointwise hypothesis is the one a hydrologist would state, and the sealed form keeps it.
+
+\subsection{The Lean proof}
+
+The complete candidate file follows. \texttt{viridis-lean-check} passes it at all five stages
+(denylist, compilation, statement match, axioms, kernel replay), and its axioms are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The verifier's
+certification page in front of this paper reports the label it awards.
+
+\begin{lstlisting}[caption={\texttt{proofs/P11.WaterBalance.lean}.}]
+import Mathlib
+import ViridisStatements.P11.WaterBalance
+
+namespace Candidate
+
+open ViridisStatements.P11.WaterBalance
+
+theorem telescope (P E Q S : ℕ → ℝ) (h : Balance P E Q S) (n : ℕ) :
+    S n - S 0 = ∑ i ∈ Finset.range n, (P i - E i - Q i) := by
+  induction n with
+  | zero => simp
+  | succ k ih =>
+    rw [Finset.sum_range_succ, ← ih, h k]
+    ring
+
+theorem split (P E Q S : ℕ → ℝ) (h : Balance P E Q S) (n : ℕ) :
+    S n - S 0 = ∑ i ∈ Finset.range n, P i - ∑ i ∈ Finset.range n, E i
+      - ∑ i ∈ Finset.range n, Q i := by
+  rw [telescope P E Q S h n, Finset.sum_sub_distrib, Finset.sum_sub_distrib]
+
+theorem runoff_le (P E Q S : ℕ → ℝ) (h : Balance P E Q S) (n : ℕ)
+    (hS : S 0 ≤ S n) (hE : ∀ i < n, 0 ≤ E i) :
+    ∑ i ∈ Finset.range n, Q i ≤ ∑ i ∈ Finset.range n, P i := by
+  have hs := split P E Q S h n
+  have hEsum : 0 ≤ ∑ i ∈ Finset.range n, E i :=
+    Finset.sum_nonneg fun i hi => hE i (Finset.mem_range.mp hi)
+  linarith
+
+theorem main : ViridisStatements.P11.WaterBalance.Statement := by
+  intro P E Q S h n
+  refine ⟨telescope P E Q S h n, ?_, runoff_le P E Q S h n, ?_⟩
+  · intro hS
+    have hs := split P E Q S h n
+    linarith
+  · intro hS hE hP
+    rw [div_le_one hP]
+    exact runoff_le P E Q S h n hS hE
+
+end Candidate
+\end{lstlisting}
+
+\subsection{Worked example and negative control}
+
+\begin{example}[closure]
+Take three periods with $P=(10,8,6)$, $E=(4,4,4)$, $Q=(5,4,3)$ and $S_0=20$ (mm). The
+recursion gives storage $20\to21\to21\to20$, so $S_3=S_0$. Part~(1): $S_3-S_0=0=(10-4-5)+
+(8-4-4)+(6-4-3)=1+0-1$. Part~(2): $\sum Q=12=24-12=\sum P-\sum E$. Part~(4): the runoff ratio is
+$12/24=1/2$. The sealed module checks this example in Lean, over the integers by
+\texttt{decide} and over the reals as an instance of Balance.
+\end{example}
+
+\begin{example}[the storage hypothesis cannot be dropped]
+Take $S_0=10$, $P_0=5$, $E_0=0$ and $Q_0=8$. Then $S_1=7<S_0$ and the one-period runoff $8$
+exceeds the precipitation $5$. Storage fell, so hypothesis~(3) fails, and so does the
+conclusion. This is the arithmetic of a catchment draining its groundwater or glaciers. Over
+such a period, runoff ratios above~$1$ are physically possible and are not a sign of
+measurement error.
+\end{example}
+
+\section{Premises and what the result does not settle}\label{sec:premises}
+
+Theorem~\ref{thm:wb} is mathematics about the recursion. What connects it to a catchment is
+the reading of the recursion as conservation of water, which holds only if no flux crosses the
+boundary other than $P$, $E$ and the gauged $Q$. We record this as the physical premise
+\emph{M-ClosedCatchment}: there is no inter-basin transfer, no groundwater flow past the gauge
+and no abstraction. Field studies of real catchments can violate it. Where it fails, the theorem
+still holds of the numbers, but its $Q$ is not the river's discharge. The theorem also says
+nothing about how well $P$, $E$, $Q$ or $S$ are measured. Measurement errors propagate through
+the identity unchanged, and the closure $\sum Q=\sum P-\sum E$ holds only when storage truly
+returns to its start, which is rarely known exactly.
+
+\section{Results}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Parts & Status after this session \\
+\midrule
+\texttt{P11.WaterBalance} & 4 & sealed; Lean proof submitted (passes the local check) \\
+\texttt{P11.BudykoFu} & 4 & sealed; proof deferred to P11-T003 \\
+\bottomrule
+\end{tabular}
+\caption{Status of the P11 statements. The label for \texttt{P11.WaterBalance} is awarded by
+the verifier.}
+\end{table}
+
+The proof closed on the first attempt along the route the previous session sketched. No
+automated prover (Aristotle) was needed.
+
+\subsection{Premise reviews}
+After the main task we read two sealed modules for what they assume about the world.
+\begin{itemize}
+\item \texttt{P11.WaterBalance}: one physical premise, M-ClosedCatchment
+(Section~\ref{sec:premises}).
+\item \texttt{P8.LandEquivalentRatio} (the land equivalent ratio of \citet{meadwilley1980}): the
+module disclaims any claim about real yields, and its parts are algebra. Its readings of
+``matching land'' and ``land fraction saved'' as land a farmer would need still assume that a
+sole crop on area $a$ yields $a\,M_i$, with the per-area yield $M_i$ measured on trial plots and
+unchanged at the scale of comparison. We list this as the modelling premise
+M-ProportionalSoleYield. An earlier review found no premise. We record our differing reading
+under the rule to list a premise when unsure.
+\end{itemize}
+
+\subsection{A pre-registered test of a soil-carbon premise}
+The engine asked this session to run the registered plan \texttt{P8-SOCConstantInput}. It tests
+premise M-ConstantInputRate (a soil's yearly carbon input and turnover fraction are constant, so
+its stock approaches $I/k$ geometrically), which underlies the statement
+\texttt{P9.SoilTurnover}. The plan was frozen on 2026-12-10. We copied its code unchanged
+(sha256 matches the registration). We downloaded the outcome file \texttt{SOC\_content\_data.csv}
+from Zenodo record 15609417 \citep{sail2025data}: topsoil SOC content per plot in the ``Longs
+Tours'' trial, Belgium, 1959--2021 \citep{sail2025}. We then ran the entry script. For each of the
+four treatments with unchanged organic-matter management, the script fits a single geometric
+approach (3 parameters) and a model with one shift of steady state (5 parameters), and compares
+them by $\Delta\mathrm{BIC}$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Treatment & sampling years & one-pool $r$ & $\Delta$BIC & strong shift ($>10$)? \\
+\midrule
+RE & 53 & 0.21 & $-3.93$ & no \\
+RR & 52 & 0.605 & $-3.93$ & no \\
+RR+CC & 53 & 0.84 & $-4.33$ & no \\
+CM & 53 & 0.94 & $0.46$ & no \\
+\bottomrule
+\end{tabular}
+\caption{Output of the pre-registered analysis (\texttt{results/verdict.json}). The decision
+rule fixed in advance gives \textbf{SUPPORTED}: no treatment has $\Delta$BIC$>10$, and all four
+have $\Delta$BIC$\le2$.}
+\end{table}
+
+We report the verdict as the script gives it, and we read it narrowly. It means that the data
+do not strongly prefer a shifted steady state over the single geometric form at this
+threshold. It does not show that inputs and turnover were constant. Three cautions apply.
+Several series are close to steady over the record (small fitted $r$), which leaves the test
+little leverage. The BIC threshold of~$10$ is conservative. The source study reports that
+changes in N fertilisation significantly affected SOC storage \citep{sail2025}, using a
+different analysis that we did not re-examine.
+
+\section{Limitations}
+
+The water balance is in discrete time with a closed boundary. Continuous-time balances,
+uncertain terms and open boundaries (leakage, transfers, abstraction) are out of scope. A later
+statement could add an explicit leakage term, so that the closed-catchment premise becomes a
+hypothesis. The theorem is classical, and its value here is that the kernel's later results can
+build on a version that has been checked mechanically, not that it is new. The Budyko bounds
+remain unproved until P11-T003. The soil-carbon test has the limited power described above.
+
+\section{Reproducibility}
+
+\begin{itemize}
+\item \texttt{proofs/P11.WaterBalance.lean} is the Lean proof. Check it with
+\texttt{viridis-lean-check proofs/P11.WaterBalance.lean P11.WaterBalance} under the toolchain
+\texttt{leanprover/lean4:v4.28.0} and the Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}.
+\item \texttt{code/test\_constant\_input.py} is the frozen plan code (standard-library
+Python). \texttt{data/SOC\_content\_data.csv} is the outcome file. \texttt{data\_pins.json}
+gives its URL and SHA-256 (\texttt{f0b13c4e\ldots d4d7}). \texttt{results/verdict.json} is the
+verdict. To reproduce, run \texttt{python3 code/test\_constant\_input.py} from the output
+folder; it takes about 7\,s.
+\end{itemize}
+
+\section*{Changelog}
+\sloppy
+\begin{itemize}
+\item 2026-12-02 (P11-T001): first version. Proposed the statements
+\texttt{P11.WaterBalance} and \texttt{P11.BudykoFu}, and recorded why no test plan was
+registered for the corridor premise of independent link crossings
+(\texttt{M-IndependentLinks}).
+\item 2026-12-11 (P11-T002): gave a Lean proof of the sealed \texttt{P11.WaterBalance}, with
+lemmas, a worked example and a negative control. Condensed the proposal material. Added premise
+reviews of \texttt{P11.WaterBalance} and \texttt{P8.LandEquivalentRatio}. Ran the
+pre-registered test \texttt{P8-SOCConstantInput} (verdict: supported).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

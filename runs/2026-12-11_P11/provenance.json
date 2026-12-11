@@ -1,0 +1,75 @@
+{
+  "agent": {
+    "duration_api_ms": 176885,
+    "duration_ms": 276640,
+    "final_message": "I've written a proof of `P11.WaterBalance`, and it passes all five local checks in `viridis-lean-check` with only the three allowed axioms. Only the verifier can award PROVEN. I also ran the registered soil-carbon test, which came back **SUPPORTED**.\n\n**The proof** (`out/proofs/P11.WaterBalance.lean`) has three short lemmas and worked on the first attempt, so I didn't use Aristotle:\n- **Telescoping:** proved by induction on the number of periods.\n- **Split:** the telescoped sum is broken into separate totals for precipitation, evaporation and runoff.\n- **Runoff bound:** total evaporation is non-negative, so runoff can't exceed precipitation.\n\nThe closure and the runoff ratio follow directly from these. The proof never uses non-negative precipitation or runoff. The runoff bound only needs total evaporation to be non-negative, not every period's value.\n\n**The paper** (`out/paper/main.tex`) builds on the 2026-12-02 version and compiles cleanly with `latexmk -pdf`. As the brief asked, it states plainly that the balance is an accounting identity that estimates no term, and that the runoff bound needs storage not to fall. It includes the worked example (storage goes 20 → 21 → 21 → 20, runoff 12 = 24 − 12) and the negative control (runoff 8 exceeds precipitation 5 when storage falls). The full Lean listing and a changelog are in it too.\n\n**Premise reviews** (in `run.json`):\n- **`P11.WaterBalance`:** one physical premise, M-ClosedCatchment. The recursion only describes a real catchment if no water crosses its boundary other than precipitation, evaporation and gauged runoff (no transfers between basins, no groundwater flow past the gauge, no extraction).\n- **`P8.LandEquivalentRatio`:** one modelling premise, M-ProportionalSoleYield. Reading the ratio as land actually saved assumes a single crop's yield grows in proportion to its area. This differs from the earlier review, which found no premise; I listed it because the rules say to list a premise when unsure.\n\n**Soil-carbon test (P8-SOCConstantInput):** I copied the code unchanged (its hash matches the registration), downloaded the Zenodo file and pinned its hash, and ran the script. In all four treatments with unchanged management, a model with one shift in steady state is not strongly preferred over a single smooth approach (dBIC = −3.93, −3.93, −4.33, 0.46). A second run from scratch gave an identical `verdict.json`. The paper and notes read the verdict narrowly, for three reasons:\n- Several of the series barely change over the record, so the test has little power to detect a shift.\n- The threshold for a \"strong\" shift (dBIC > 10) is conservative.\n- The source study reports that changes in nitrogen fertilisation did significantly affect soil carbon, using a different analysis that I didn't re-examine.\n\nEverything in `out/` is on the allowed list, with no hidden files or symlinks. The next session should start on P11-T003 (proving `P11.BudykoFu`); `run.json` records the suggested route.\n\nSources:\n- [Zenodo 15609417](https://zenodo.org/records/15609417)\n- [Sail et al. 2025, *European Journal of Agronomy*](https://www.sciencedirect.com/science/article/pii/S1161030125002059)\n- [Mead & Willey 1980, *Experimental Agriculture*](https://www.cambridge.org/core/journals/experimental-agriculture/article/abs/concept-of-a-land-equivalent-ratio-and-advantages-in-yields-from-intercropping/836E585AC6E04B4DD94F6C2305A26B07)",
+    "is_error": false,
+    "num_turns": 18,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "89f66a5b-68d3-4bf1-af49-c84704e53a11",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.1612282,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 60388,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 60388,
+      "cache_read_input_tokens": 598005,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 32,
+      "iterations": [],
+      "output_tokens": 18755,
+      "output_tokens_details": {
+        "thinking_tokens": 1407
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 6,
+      "zenodo.org": 2
+    },
+    "bytes_down": 355298,
+    "bytes_up": 1743901,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "489e35a762f97775577c6189737dbb28bbf38af9",
+    "run_attempt": 1,
+    "run_id": 48679853037,
+    "run_started_at": "2026-12-11T00:14:56Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/48679853037",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-11",
+    "prior_runs": [
+      "runs/2026-12-02_P11"
+    ],
+    "project": "P11",
+    "run_started_at": "2026-12-11T00:14:56Z",
+    "task": "P11-T002",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

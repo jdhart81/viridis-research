@@ -1,0 +1,10 @@
+{
+  "inputs": [
+    {
+      "path": "data/SOC_content_data.csv",
+      "sha256": "f0b13c4e62b29bb1b4eeb1708d69ded6b943ea9541cf855f612980f87fc1d4d7",
+      "url": "https://zenodo.org/api/records/15609417/files/SOC_content_data.csv/content"
+    }
+  ],
+  "schema": "viridis-data-pins-v1"
+}

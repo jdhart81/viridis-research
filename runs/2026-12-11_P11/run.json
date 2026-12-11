@@ -1,0 +1,42 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P11",
+  "task": "P11-T002",
+  "title": "A Lean proof of the telescoping catchment water balance and its runoff bound",
+  "abstract": "We give a Lean 4 proof, over Mathlib, of the sealed statement P11.WaterBalance. For real sequences of precipitation P, evaporation E, runoff Q and storage S obeying the storage recursion S(i+1) = S(i) + P(i) - E(i) - Q(i), the statement asserts four things over any horizon n. (1) The storage change S(n) - S(0) telescopes to the summed net flux. (2) When storage closes, total runoff equals total precipitation minus total evaporation. (3) When storage does not fall and evaporation is non-negative, total runoff is at most total precipitation. (4) Under the same conditions and positive total precipitation, the runoff ratio is at most 1. The proof has three short lemmas: induction on the horizon, distribution of the sum, and a non-negativity bound. It uses only the standard axioms. The balance is an accounting identity: it estimates no term, and it describes a real catchment only if the catchment is a closed control volume (no inter-basin transfer, leakage past the gauge or abstraction). The runoff bound needs storage not to fall: a catchment drawing down groundwater or ice can yield more runoff than it receives as precipitation. We work through a three-period example and a negative control. After the main task, we review the premises of P8.LandEquivalentRatio and P11.WaterBalance. We also run the pre-registered test P8-SOCConstantInput on the 1959-2021 Longs Tours soil carbon series. Its fixed decision rule returns SUPPORTED: no constant-management treatment shows strong evidence (dBIC > 10) of a shifted steady state. The test has limited power, and the verdict does not show that carbon inputs and turnover were constant.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P11.WaterBalance",
+      "proof_file": "proofs/P11.WaterBalance.lean",
+      "text": "For all real sequences P, E, Q, S with S(i+1) = S(i) + P(i) - E(i) - Q(i) and every n: S(n) - S(0) equals the sum over i < n of P(i) - E(i) - Q(i); if S(n) = S(0) then the sum of Q equals the sum of P minus the sum of E; if S(0) <= S(n) and E(i) >= 0 for i < n then the sum of Q is at most the sum of P; and if additionally the sum of P is positive, the ratio of the sums is at most 1."
+    },
+    {
+      "id": "C2",
+      "kind": "empirical",
+      "text": "The pre-registered analysis P8-SOCConstantInput, run unchanged on SOC_content_data.csv (Zenodo 15609417; Longs Tours trial, Belgium, 1959-2021), returns SUPPORTED for premise M-ConstantInputRate: in all 4 constant-management treatments (RE, RR, RR+CC, CM), a one-shift steady-state model is not strongly preferred over a single geometric approach (dBIC = -3.93, -3.93, -4.33, 0.46; none above 10, all at most 2).",
+      "evidence": ["results/verdict.json", "code/test_constant_input.py"],
+      "reproduce": {"entry": "code/test_constant_input.py"},
+      "preregistration": "P8-SOCConstantInput"
+    }
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {
+      "statement_id": "P8.LandEquivalentRatio",
+      "rationale": "The module disclaims any claim about real yields, and every part is algebra on its definitions. But its readings of 'matching land' (part 1) and 'land fraction saved' (part 3) as land a farmer would actually need assume that sole-crop output scales in proportion to the area planted, at a constant per-area yield M_i. This is a modelling premise that the field can violate through scale, edge or density effects, so I list it.",
+      "premises": [
+        {"id": "M-ProportionalSoleYield", "kind": "modelling", "text": "A sole crop grown on area a yields a times its per-unit-area sole yield M, with M measured on trial plots and unchanged at the scale of the land being compared (no scale, edge or density effects)."}
+      ]
+    },
+    {
+      "statement_id": "P11.WaterBalance",
+      "rationale": "Parts 1-4 are mathematics about the recursion. The module ties the recursion to a catchment by reading it as conservation of water, and that reading holds only if no flux crosses the boundary except P, E and the gauged runoff Q. Deep groundwater flow past the gauge, inter-basin transfers and abstraction all break the reading.",
+      "premises": [
+        {"id": "M-ClosedCatchment", "kind": "physical", "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."}
+      ]
+    }
+  ],
+  "next_steps": "Run P11-T003: prove P11.BudykoFu. Use Real.rpow_add_rpow_le_add with a = 1 for non-negativity, Real.one_le_rpow for the energy limit, Real.rpow_le_rpow with Real.rpow_mul and Real.rpow_one for the supply limit, and simp at w = 1. Then P11-T004 (propose P11.BudykoMonotone). A later extension could add an explicit leakage term to the balance, so that the closed-catchment premise M-ClosedCatchment becomes a stated hypothesis. The frontier test for M-IndependentLinks is still open (see the 2026-12-02 notes)."
+}
