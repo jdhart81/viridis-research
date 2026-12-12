@@ -81,6 +81,17 @@ def is_within(path: Path, root: Path) -> bool:
         return False
 
 
+def outcome_files(root: Path) -> list[Path]:
+    """Every outcome file in the record, oldest first: one per night under ``outcomes/`` and one per
+    add-in under ``addins/`` (I32). Within a date the night comes first, then that date's add-ins."""
+    found = []
+    for rank, name in enumerate(("outcomes", "addins")):
+        directory = root / name
+        if directory.is_dir():
+            found.extend((path.stem[:10], rank, path.name, path) for path in directory.glob("*.json"))
+    return [path for *_, path in sorted(found, key=lambda item: item[:3])]
+
+
 def log(msg: str) -> None:
     print(f"[viridis] {msg}", file=sys.stderr, flush=True)
 
