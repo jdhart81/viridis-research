@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any
 
 from . import epistemic
-from .util import RECORD_ROOT, log
+from .util import RECORD_ROOT, log, outcome_files
 
 INDEX_REL = "index/certified.json"
 SCHEMA = "viridis-certified-index-v1"
@@ -120,12 +120,11 @@ def build(root: Path = RECORD_ROOT) -> dict[str, Any]:
 
     runs: list[dict[str, Any]] = []
     tested: list[dict[str, Any]] = []
-    outcome_dir = root / "outcomes"
-    for path in sorted(outcome_dir.glob("*.json")) if outcome_dir.is_dir() else []:
+    for path in outcome_files(root):                      # nights and add-ins (I32)
         try:
             o = _read(path)
         except (OSError, ValueError):
-            problems.append(f"outcomes/{path.name}: unreadable")
+            problems.append(f"{path.parent.name}/{path.name}: unreadable")
             continue
         if not isinstance(o, dict) or o.get("status") != "MERGED" or not isinstance(o.get("run_dir"), str):
             continue
