@@ -1,0 +1,54 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P12",
+ "task": "P12-T002",
+ "title": "The Stoichiometric Ceiling on Forest Carbon Gain: A Lean Proof for a Carbon-Nitrogen Accounting Kernel",
+ "abstract": "Any claim that delivering nitrogen to a forest adds carbon first needs a bookkeeping kernel: how much carbon a unit of nitrogen can carry, when added nitrogen raises carbon gain, and when it gives nothing because another limit binds. We model carbon gain as G = min(Cpot, r*N) for a fixed carbon-to-nitrogen (C:N) ratio r > 0, available nitrogen N >= 0 and a carbon potential Cpot >= 0 set by other limits (Liebig's law of the minimum with two limits). We give a Lean 4 proof, over Mathlib, of the sealed statement P12.StoichiometricCeiling: the gain never exceeds r*N or Cpot; adding nitrogen d >= 0 raises it by at least 0 and at most r*d; while growth stays nitrogen-limited it rises by exactly r*d; and once the carbon potential binds, added nitrogen gives nothing. A worked example (r = 30, N = 2, Cpot = 100) shows both regimes and the kink between them. The result is arithmetic about the model. A fixed C:N ratio and a sharp minimum are assumptions; real stands adjust their ratios and respond to several limits at once, and the result says nothing about any value of r, N or the carbon potential, or about any delivery or carbon outcome.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P12.StoichiometricCeiling",
+   "proof_file": "proofs/P12.StoichiometricCeiling.lean",
+   "text": "For gain(r,N,Cpot) = min(Cpot, r*N) and all reals r > 0, N >= 0, Cpot >= 0, d >= 0: gain <= r*N and gain <= Cpot; 0 <= gain(r,N+d,Cpot) - gain(r,N,Cpot) <= r*d; if r*(N+d) <= Cpot the difference is exactly r*d; if Cpot <= r*N then gain(r,N+d,Cpot) = gain(r,N,Cpot)."
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P12.StoichiometricCeiling",
+   "rationale": "The theorem is arithmetic about min, but the module ties it to forests through a model: new biomass is built at one fixed C:N ratio, and carbon gain is the sharp minimum of a nitrogen-supported gain and a carbon potential set by other limits. Either form can fail in the field (flexible tissue stoichiometry, co-limitation).",
+   "premises": [
+    {
+     "id": "M-FixedCN",
+     "kind": "empirical",
+     "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+    },
+    {
+     "id": "M-LiebigMin",
+     "kind": "modelling",
+     "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+    }
+   ]
+  }
+ ],
+ "next_steps": "P12-T003: prove P12.PoolStoichiometry (Finset.mul_sum + Finset.sum_le_sum for the bound; for the transfer, Finset.sum_sub_distrib, pull out lo then hi with Finset.add_sum_erase, remaining terms vanish by Function.update_apply). Then P12-T004 (DeliveryNetBenefit proposal). Frontier duty for M-Nucleation: see notes.md. A later night may run P12-NucleationIslandSize if the verifier registers it.",
+ "plan_proposals": [
+  {
+   "plan_id": "P12-NucleationIslandSize",
+   "hypothesis": "Within restoration sites in southern Costa Rica, the per-capita net change (2007 to 2013) of live woody recruits in large (12x12 m) planted tree islands exceeds that in small (4x4 m) islands, as the nucleation free energy G = -dmu*n + a*sigma*n^(2/3) requires; a median paired difference <= 0 contradicts it.",
+   "tests": [
+    "M-Nucleation"
+   ],
+   "entry": "code/test_nucleation.py",
+   "verdict_file": "results/verdict.json",
+   "verdict_key": "verdict",
+   "outcome_inputs": [
+    {
+     "path": "data/tree_recruits-2007-2013.csv",
+     "url": "https://zenodo.org/api/records/4731126/files/tree_recruits-2007-2013.csv/content"
+    }
+   ]
+  }
+ ]
+}

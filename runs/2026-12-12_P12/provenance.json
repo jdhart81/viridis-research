@@ -1,0 +1,77 @@
+{
+  "agent": {
+    "duration_api_ms": 242764,
+    "duration_ms": 513917,
+    "final_message": "I proved the sealed statement `P12.StoichiometricCeiling`. On `out/proofs/P12.StoichiometricCeiling.lean`, `viridis-lean-check` returns `PASSED`, and the proof depends only on `propext`, `Classical.choice` and `Quot.sound`. Only the verifier can award PROVEN.\n\n**The proof.** It splits on which limit binds and uses three facts about `min`: it is at most either input, it is monotone, and it is 1-Lipschitz. One side finding: the proof never uses `0 ≤ N` or `0 ≤ Cpot`, and it only needs `r ≥ 0`, not `r > 0`. So the four results hold on a wider domain than the sealed statement says. Only `d ≥ 0` is essential. The paper and notes say this.\n\n**Test plan for `M-Nucleation`** (in `out/plans/P12-NucleationIslandSize/`, also listed in `run.json`):\n- **Data:** the public 2007–2013 recruit census from the Costa Rica tree-island experiment (Zahawi/Holl, CC0, Zenodo record 4731126). Dryad, where the data was first deposited, is blocked by the proxy. I read only the record's metadata and the ReadMe; the outcome file was not opened.\n- **Prediction:** under the nucleation model a larger cluster always has a stronger per-tree drive to grow. So large islands (12×12 m) should gain recruits per capita at least as fast as small ones (4×4 m) at the same site.\n- **Rule:** the plan is CONTRADICTED if the median difference between large and small islands is ≤ 0. It is SUPPORTED if the median is > 0 and a one-sided exact Wilcoxon test gives p < 0.05, and NOT_SUPPORTED otherwise.\n- **Fixtures:** both made-up fixtures give the intended verdicts when I run them locally.\n- **Weak point:** larger islands also attract more birds, so a SUPPORTED result would fit nucleation without singling it out. Only a contradiction would be informative.\n\n**Other outputs:**\n- **`run.json`:** one formal claim, plus a premise review listing two assumptions: a fixed C:N ratio (`M-FixedCN`) and a sharp minimum (`M-LiebigMin`).\n- **Paper:** I extended the earlier paper with the proof, a worked example table (r = 30, N = 2, Cpot = 100) and the plan. It also adds two references whose details I confirmed through Crossref and a changelog entry. It states that the result is silent on any value of r, N or Cpot. It compiles cleanly with `latexmk -pdf`.\n- **Notes and announcement:** `notes.md` is up to date, and `announcement.md` is 514 characters.\n\nI did not use Aristotle, and the earlier run left no pending Aristotle jobs. The companion statement `P12.PoolStoichiometry` is still unproved; it is the next task (P12-T003).\n\nSources:\n- [Zahawi et al. 2013, Testing applied nucleation (J. Appl. Ecol.)](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2664.12014)\n- [Dryad doi:10.7291/D11681](https://datadryad.org/dataset/doi:10.7291/D11681) (mirrored as Zenodo record 4731126)\n- [Dryad doi:10.5061/dryad.s7h44j1gc](https://datadryad.org/dataset/doi:10.5061/dryad.s7h44j1gc)",
+    "is_error": false,
+    "num_turns": 27,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "224cb705-8f51-47eb-9f40-0bf96186f0c7",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.4190856000000005,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 70675,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 70675,
+      "cache_read_input_tokens": 1186608,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 52,
+      "iterations": [],
+      "output_tokens": 26490,
+      "output_tokens_details": {
+        "thinking_tokens": 5286
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 4,
+      "api.crossref.org": 3,
+      "zenodo.org": 9
+    },
+    "bytes_down": 949136,
+    "bytes_up": 3534731,
+    "denied": {
+      "datadryad.org (not on the allowlist)": 1,
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "eb0586317cff080bc1a00d44d6c1f92191e42c90",
+    "run_attempt": 1,
+    "run_id": 48906616500,
+    "run_started_at": "2026-12-12T00:33:22Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/48906616500",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-12",
+    "prior_runs": [
+      "runs/2026-12-03_P12"
+    ],
+    "project": "P12",
+    "run_started_at": "2026-12-12T00:33:22Z",
+    "task": "P12-T002",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

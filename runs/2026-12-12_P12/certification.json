@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-12",
+  "engine_sha": "e78dc308c77fbb59b7617bcae93fcd3a142ff842",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [
+      "P12-NucleationIslandSize"
+    ],
+    "premise": "M-Nucleation",
+    "result": "registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P12.StoichiometricCeiling",
+      "statement_sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "text": "For gain(r,N,Cpot) = min(Cpot, r*N) and all reals r > 0, N >= 0, Cpot >= 0, d >= 0: gain <= r*N and gain <= Cpot; 0 <= gain(r,N+d,Cpot) - gain(r,N,Cpot) <= r*d; if r*(N+d) <= Cpot the difference is exactly r*d; if Cpot <= r*N then gain(r,N+d,Cpot) = gain(r,N,Cpot).",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d",
+      "durations": {
+        "check": 13.868,
+        "compile": 17.878,
+        "replay": 15.519
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P12.StoichiometricCeiling",
+      "statement_sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [
+    {
+      "detail": "registered 2026-12-12; a later night may run it; tests: M-Nucleation",
+      "plan_id": "P12-NucleationIslandSize",
+      "result": "registered"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "2 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P12.StoichiometricCeiling"
+    }
+  ],
+  "project": "P12",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 7,
+    "entries": 8,
+    "resolved": [
+      "10.1002/ece3.9075",
+      "10.1007/BF00002772",
+      "10.1111/1365-2664.12014",
+      "10.1111/1365-2664.13684",
+      "10.1145/3372885.3373824",
+      "10.1641/0006-3568(2004)054[0731:PNLOER]2.0.CO;2",
+      "10.1890/04-1748"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-12_P12",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P12-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

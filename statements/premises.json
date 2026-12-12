@@ -57,6 +57,28 @@
       ],
       "sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c"
     },
+    "P12.StoichiometricCeiling": {
+      "premises": [
+        {
+          "id": "M-FixedCN",
+          "kind": "empirical",
+          "tested_by": [],
+          "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+        },
+        {
+          "id": "M-LiebigMin",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+        }
+      ],
+      "rationale": "The theorem is arithmetic about min, but the module ties it to forests through a model: new biomass is built at one fixed C:N ratio, and carbon gain is the sharp minimum of a nitrogen-supported gain and a carbon potential set by other limits. Either form can fail in the field (flexible tissue stoichiometry, co-limitation).",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-12_P12"
+      ],
+      "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197"
+    },
     "P2.Afforestation": {
       "premises": [
         {

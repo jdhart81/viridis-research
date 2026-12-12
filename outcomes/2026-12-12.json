@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 8.57,
+  "date": "2026-12-12",
+  "github": {
+    "event": "schedule",
+    "head_sha": "eb0586317cff080bc1a00d44d6c1f92191e42c90",
+    "run_attempt": 1,
+    "run_id": 48906616500,
+    "run_started_at": "2026-12-12T00:33:22Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/48906616500",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P12.StoichiometricCeiling",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "20f16923a1fa5cefd0a3c732afbb6169690e192e2ddcad22fd97bacf58fa197e",
+  "paper_built": true,
+  "project": "P12",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P12.StoichiometricCeiling"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-12_P12",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P12-T002",
+  "title": "The Stoichiometric Ceiling on Forest Carbon Gain: A Lean Proof for a Carbon-Nitrogen Accounting Kernel",
+  "written_at": "2026-12-12T01:52:06Z",
+  "written_by": "verify",
+  "zip_sha256": "c69d3c1305b9634317f3cf2cf85224bfc3f6dca79530a7b86b62f093180b529b"
+}

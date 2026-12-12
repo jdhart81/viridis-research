@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 41,
+  "merged_runs": 42,
   "problems": 0,
-  "proven_statements": 22,
+  "proven_statements": 23,
   "sealed_statements": 37,
   "tested_claims": 5
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 8
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 11,
+    "CONDITIONALLY_PROVED": 12,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 15
+    "UNRESOLVED": 14
    }
   },
   "frontier": {
@@ -27,7 +27,9 @@
      "evidence": "UNTESTED",
      "id": "M-Nucleation",
      "kind": "modelling",
-     "open_plans": [],
+     "open_plans": [
+      "P12-NucleationIslandSize"
+     ],
      "statements": [
       "P2.Afforestation",
       "P2.Restoration"
@@ -46,6 +48,17 @@
       "P11.WaterBalance"
      ],
      "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-FixedCN",
+     "kind": "empirical",
+     "open_plans": [],
+     "statements": [
+      "P12.StoichiometricCeiling"
+     ],
+     "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes.",
      "verdicts": {}
     },
     {
@@ -95,6 +108,17 @@
      "verdicts": {
       "CONTRADICTED": 1
      }
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-LiebigMin",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P12.StoichiometricCeiling"
+     ],
+     "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation.",
+     "verdicts": {}
     },
     {
      "evidence": "UNTESTED",
@@ -178,7 +202,6 @@
     "P10.FactorInterval",
     "P11.BudykoFu",
     "P12.PoolStoichiometry",
-    "P12.StoichiometricCeiling",
     "P13.CommonsDilemma",
     "P13.ProportionalShare",
     "P2.DecisionInformationCapacity",
@@ -220,6 +243,16 @@
     ],
     "verdict_run": "runs/2026-12-04_P2"
    },
+   "P12-NucleationIslandSize": {
+    "hypothesis": "Within restoration sites in southern Costa Rica, the per-capita net change (2007 to 2013) of live woody recruits in large (12x12 m) planted tree islands exceeds that in small (4x4 m) islands, as the nucleation free energy G = -dmu*n + a*sigma*n^(2/3) requires; a median paired difference <= 0 contradicts it.",
+    "project": "P12",
+    "registered_at": "2026-12-12",
+    "registered_by": "policy",
+    "tests": [
+     "M-Nucleation"
+    ],
+    "verdict_run": null
+   },
    "P6-NucleationIslandSize": {
     "hypothesis": "In planted tree islands on former pasture in southern Costa Rica, the per-m^2 density of naturally established tree seedlings alive at the 2013 census increases with island size (4x4 < 8x8 < 12x12 m), as the n^(2/3) surface penalty of M-Nucleation implies; significantly lower density in large than small islands contradicts it.",
     "project": "P6",
@@ -244,6 +277,7 @@
   "registered_plans": [
    "P10-LevinsHydrillaDistance",
    "P12-IndependentRoutesUnderpasses",
+   "P12-NucleationIslandSize",
    "P6-NucleationIslandSize",
    "P8-SOCConstantInput"
   ],
@@ -330,12 +364,27 @@
     "status": "UNRESOLVED"
    },
    "P12.StoichiometricCeiling": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-FixedCN",
+      "kind": "empirical",
+      "tested_by": [],
+      "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes."
+     },
+     {
+      "evidence": "UNTESTED",
+      "id": "M-LiebigMin",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "A stand's carbon gain equals the minimum of r times available nitrogen and a carbon potential set by the other limits, so it rises one-for-one (times r) with nitrogen until a sharp kink and is flat beyond it, with no co-limitation."
+     }
+    ],
+    "reason": "proved from 2 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P13.CommonsDilemma": {
     "formal": "UNPROVED",
@@ -921,6 +970,7 @@
   "P1.Insertion",
   "P10.InventoryPartition",
   "P11.WaterBalance",
+  "P12.StoichiometricCeiling",
   "P2.Afforestation",
   "P2.CarbonContinuity",
   "P2.Harmonization",
@@ -1465,6 +1515,19 @@
    "run_dir": "runs/2026-12-11_P11",
    "task": "P11-T002",
    "title": "A Lean proof of the telescoping catchment water balance and its runoff bound"
+  },
+  {
+   "date": "2026-12-12",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "20f16923a1fa5cefd0a3c732afbb6169690e192e2ddcad22fd97bacf58fa197e",
+   "paper_built": true,
+   "project": "P12",
+   "run_dir": "runs/2026-12-12_P12",
+   "task": "P12-T002",
+   "title": "The Stoichiometric Ceiling on Forest Carbon Gain: A Lean Proof for a Carbon-Nitrogen Accounting Kernel"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -1634,11 +1697,22 @@
    "decision": "D-045",
    "path": "lean/ViridisStatements/P12/StoichiometricCeiling.lean",
    "project": "P12",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "f1c20b7fbeb6e8bff9497066051bc6a037d747f50373299251158fcbe385ba0d",
+    "claim_id": "C1",
+    "date": "2026-12-12",
+    "doi": null,
+    "run_dir": "runs/2026-12-12_P12"
+   },
    "sealed_at": "2026-12-03T08:16:14Z",
    "sealed_by": "policy",
    "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P12-T001"
   },
   "P13.CommonsDilemma": {
