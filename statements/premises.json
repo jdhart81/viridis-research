@@ -167,6 +167,22 @@
       "sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
     },
+    "P29.LikeForLikeCover": {
+      "premises": [
+        {
+          "id": "M-ClassBasinEquivalence",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+        }
+      ],
+      "rationale": "The statement is bookkeeping about its own definitions and the module says it certifies no site or reading. Its only tie to a real system is the reading of 'like for like' as same basin and no lower condition class, which is listed as a modelling premise.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-12_P29a49020690968"
+      ],
+      "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178"
+    },
     "P3.CascadedRecovery": {
       "premises": [],
       "rationale": "Bounds on a product of fractions in [0,1], where each stage's fraction is defined as the share of what reaches it. The module says it makes no claim about any real recovery rate or material.",

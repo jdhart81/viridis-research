@@ -1,0 +1,454 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinestyle{lean}{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  commentstyle=\color{gray},
+  morecomment=[l]{--},
+  morekeywords={induction,intro,have,show,omega,rw,simp,unfold,obtain,refine,exact,structure,where,theorem,example,namespace,end,match,with,let,if,then,else,fun,by,abbrev,instance},
+  keywordstyle=\bfseries,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate={ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}2 {≤}{{$\le$}}1
+           {∈}{{$\in$}}1 {≠}{{$\ne$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+           {∑}{{$\sum$}}1 {×}{{$\times$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {←}{{$\leftarrow$}}2 {·}{{$\cdot$}}1 {¬}{{$\neg$}}1
+}
+
+\newtheorem{proposition}{Sealed statement}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{The Standing Ledger: Like-for-Like Cover and Double Entry,\\ with a Lean Proof under the Pinned Toolchain}
+\author{Justin Hart, Viridis LLC}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Accounts that record only flows can show a gain while the standing stock that produced it is run
+down. The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the
+books. Each node has a recognised level that rises only after a gain has persisted. A node that
+falls below its recognised level carries a shortfall, and gain elsewhere may cover that shortfall
+only like for like: inside one basin, from no lower condition class, and never for a node that
+cannot be rebuilt within a restoration horizon. An earlier session drafted two Lean~4 statement
+modules, which have since been sealed unchanged. This paper gives a Lean proof, under Lean~4.28.0
+and the pinned Mathlib, of the sealed statement \texttt{P29.LikeForLikeCover}. It has five parts:
+pair conservation for one cover, no overspend and no over-cover, like for like over any history of
+attempts, no cover ever for an irreversible node, and double entry (total gain assigned out and
+total cover applied over the first $n$ nodes change by the same amount). The proof is an induction
+over the list of attempts. It rests on two one-step facts: an attempt never changes a class, basin
+or replacement time, and it changes a node's cover only when that node is the target of an
+accepted cover from a different node. Sums are handled by a single lemma about replacing one entry
+of a finite sum. The results are elementary facts about a bookkeeping rule. They say nothing about
+any site, reading or ecosystem. The companion statement \texttt{P29.StandingRatchet} is not proved
+here. We also re-ran the registered test plan P12-NucleationIslandSize unchanged. It again returned
+\textsc{not\_estimable}, because its frozen code looks for a column \texttt{Treat} that the
+published file names \texttt{Trt}. That verdict bears on nothing in the premise it was meant to test.
+\end{abstract}
+
+\section{Introduction}
+
+Flow accounts record what a site yields in a period: timber cut, carbon taken up, credits issued.
+They do not record whether the standing stock that produced the flow was kept. A woodland can be
+thinned, replanted, and booked as a gain, even though the woodland that stands at the end is
+poorer than the one at the start. The \emph{Standing Ledger} is a rule meant to close that gap
+for one quantity, a node's standing ecological complexity, in whole units. The rule makes three
+commitments:
+\begin{enumerate}
+\item the level a node is credited with (its \emph{recognised level}) never falls below its
+  baseline and rises only after a gain has persisted for a fixed number of periods, so a
+  drawdown followed by a repair earns nothing;
+\item a node standing below its recognised level carries a \emph{shortfall}, and gain from
+  another node may \emph{cover} it only like for like (same basin, no lower condition class)
+  and never when the damaged node cannot be replaced within a restoration horizon;
+\item every unit of cover applied is matched by a unit of gain assigned out, so cover is never
+  created from nothing.
+\end{enumerate}
+Each commitment is a property of a simple recursion. Each can fail if the recursion is coded
+carelessly, for example if a period with no reading is allowed to carry an old high reading
+forward, or if attempts are processed in an order that lets a lower class slip through. The
+question for this project (P29) is whether these properties can be stated exactly enough to be
+checked by machine for every history, not only on test vectors.
+
+The first session (P29-T001) drafted the exact Lean statements. Both have since been sealed
+without change. This session (P29-T003) proves the second, \texttt{P29.LikeForLikeCover}, which
+covers commitments~2 and~3. Section~\ref{sec:proof} gives the argument and the key Lean lemmas.
+The ratchet (\texttt{P29.StandingRatchet}, commitment~1) is the subject of P29-T002 and is not
+proved here.
+
+\paragraph{What this settles and what it does not.} A proof settles the mathematics of the model
+only. It does not show that any real population, landscape or programme behaves as the ledger
+describes, that any Viridis product or plan works, or any field outcome. Readings, baselines,
+condition classes, basins, replacement times and horizons are inputs the statement takes as given
+and does not check. Five classes and a basin boundary are a coarse stand-in for ecological
+equivalence. Recognised gain, cover and shortfall are complexity units, not prices, claims or
+instruments.
+
+\section{Background and related work}
+
+The idea that some natural capital has no substitute, which the cover rule puts into practice, is
+from ecological economics. \citet{ekins2003} give a framework for identifying \emph{critical
+natural capital} under \emph{strong sustainability}, where losses of critical stocks cannot be
+offset by gains in other forms of capital. \citet{dalyfarley2011} survey the same distinction.
+The Standing Ledger encodes a coarse version of it. Condition classes and basins stand in for
+ecological equivalence, and a replacement time beyond a horizon marks a node as irreplaceable.
+
+The rule and a proof in the Lean~4 core library (Lean~4.36, no Mathlib) come from the open
+viridis-eco-funding repository (\texttt{proofs/StandingLedger.lean}, Hart 2026, \emph{The
+Standing Ledger}, working paper). This project brings the rule into the Viridis record under the
+pinned toolchain (Lean~4.28.0 with Mathlib~\citep{mathlib2020}), so that a sealed statement and an
+independently checked proof can be certified. The results are elementary facts about a
+bookkeeping rule and are not claimed as new mathematics. The proof given here follows the same
+route as the core-only proof (induction over the history, with one-step invariants), but was
+written afresh for Lean~4.28.0 and Mathlib, where the sums are \texttt{Finset.range} sums rather
+than recursive functions.
+
+\section{Formal development}
+
+Both modules use only natural numbers, lists and options. All subtraction is truncated
+subtraction on $\mathbb{N}$, and the definitions rely on that where noted. Each definition lives
+in the statement's own namespace.
+
+\subsection{The ratchet with persistence}
+
+A node is a record $(h, w, x, \mathit{win})$: high-water mark, recognised level, latest
+effective reading, and window of the most recent effective readings (newest first). From a
+baseline $b$ the node starts at $(b, b, b, [b])$. One period with persistence parameter $V$,
+optional ceiling $\mathit{cap}$ and optional reading $r$ computes:
+\[
+x' = \begin{cases} \min(x, w) & r = \text{none},\\ v & r = \text{some } v,\ \mathit{cap} = \text{none},\\
+\min(v, h + c) & r = \text{some } v,\ \mathit{cap} = \text{some } c,\end{cases}
+\qquad \mathit{win}' = \operatorname{take}_{V+1}(x' :: \mathit{win}),
+\]
+\[
+w' = \begin{cases}\max(w, \min \mathit{win}') & |\mathit{win}'| = V + 1,\\ w & \text{otherwise},\end{cases}
+\qquad h' = \max(h, x').
+\]
+A history \texttt{run V cap b rs} folds this step over a list of readings.
+
+\begin{proposition}[\texttt{P29.StandingRatchet}]
+For all $V$, $\mathit{cap}$, $b$ and readings $\mathit{rs}$:
+(1) $b \le w \le h$ after the run;
+(2) if every reading $v$ in $\mathit{rs}$ satisfies $v \le b$, then $w = h = b$;
+(3) for any node and reading, if one step raises $w$, the new window has $V+1$ entries and each
+is at least the new $w$;
+(4) for any node and reading, if the new window has $V+1$ entries, its minimum is at most the
+new $w$;
+(5) with $\mathit{cap} = \text{some } c$, $h \le b + |\mathit{rs}|\,c$.
+\end{proposition}
+
+\begin{lstlisting}[style=lean,caption={The sealed ratchet statement (excerpt of \texttt{P29.StandingRatchet}); not proved in this paper.}]
+def step (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ) : Node :=
+  let x' := effReading n cap r
+  let win' := (x' :: n.win).take (V + 1)
+  { h := max n.h x'
+    w := if win'.length = V + 1 then max n.w (listMin win') else n.w
+    x := x'
+    win := win' }
+
+def Statement : Prop :=
+  (∀ (V : ℕ) (cap : Option ℕ) (b : ℕ) (rs : List (Option ℕ)),
+    b ≤ (run V cap b rs).w ∧ (run V cap b rs).w ≤ (run V cap b rs).h) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (b : ℕ) (rs : List (Option ℕ)),
+    (∀ v : ℕ, some v ∈ rs → v ≤ b) →
+      (run V cap b rs).w = b ∧ (run V cap b rs).h = b) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ),
+    n.w < (step V cap n r).w →
+      (step V cap n r).win.length = V + 1 ∧
+        ∀ y ∈ (step V cap n r).win, (step V cap n r).w ≤ y) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ),
+    (step V cap n r).win.length = V + 1 →
+      listMin (step V cap n r).win ≤ (step V cap n r).w) ∧
+  (∀ (V c b : ℕ) (rs : List (Option ℕ)),
+    (run V (some c) b rs).h ≤ b + rs.length * c)
+\end{lstlisting}
+
+Parts~3 and~4 are stated for an arbitrary node, not only for nodes reached by a run. They are
+therefore one-step facts that hold for any state the ledger might be resumed from. Part~3 alone
+would also hold for a rule that never recognises anything. Part~4 rules that out.
+
+\subsection{Like-for-like cover}
+
+An account is a record $(w, x, \mathit{base}, \mathit{cls}, \mathit{basin}, \mathit{repl},
+\mathit{cover}, \mathit{out})$. With reserve $r$ in basis points, define
+$\mathrm{gain} = w \mathbin{\dot-} \mathit{base}$,
+$\mathrm{reserve} = \lfloor \mathrm{gain}\cdot r / 10000 \rfloor$,
+$\mathrm{assignable} = \mathrm{gain} \mathbin{\dot-} \mathrm{reserve} \mathbin{\dot-} \mathit{out}$,
+$\mathrm{shortfall} = w \mathbin{\dot-} x$, and
+$\mathrm{openOb} = \mathrm{shortfall} \mathbin{\dot-} \mathit{cover}$.
+A cover of $\mathit{amt}$ from $s$ to $d$ under horizon $H$ is accepted when $s$ and $d$ share a
+basin, $d.\mathit{cls} \le s.\mathit{cls}$, $d.\mathit{repl} \le H$, $0 < \mathit{amt}$,
+$\mathit{amt} \le \mathrm{assignable}(s)$ and $\mathit{amt} \le \mathrm{openOb}(d)$. An accepted
+cover adds $\mathit{amt}$ to $s.\mathit{out}$ and $d.\mathit{cover}$. A ledger is a map
+$\mathbb{N} \to$ \texttt{Acct}. An attempt $(i, j, \mathit{amt})$ with $i \ne j$ applies the
+cover to accounts $i$ and $j$. Self-cover is ignored.
+
+\begin{proposition}[\texttt{P29.LikeForLikeCover}]
+For all $H$ and $r$:
+(1) for one cover, source $\mathit{out}$ after plus target $\mathit{cover}$ before equals source
+$\mathit{out}$ before plus target $\mathit{cover}$ after;
+(2) one cover keeps $\mathit{out} \le \mathrm{gain} \mathbin{\dot-} \mathrm{reserve}$ and
+$\mathit{cover} \le \mathrm{shortfall}$ if they held before;
+(3) if every node $i \ne j$ is of lower class than $j$ or in another basin, no list of attempts
+changes $j$'s cover;
+(4) if $H < j.\mathit{repl}$, no list of attempts changes $j$'s cover;
+(5) for attempts among nodes below $n$, the sums over the first $n$ nodes satisfy
+$\Sigma\mathit{out}' + \Sigma\mathit{cover} = \Sigma\mathit{out} + \Sigma\mathit{cover}'$.
+\end{proposition}
+
+\begin{lstlisting}[style=lean,caption={The sealed cover statement (excerpt of \texttt{P29.LikeForLikeCover}).}]
+def coverOK (H r : ℕ) (s d : Acct) (amt : ℕ) : Prop :=
+  s.basin = d.basin ∧ d.cls ≤ s.cls ∧ d.repl ≤ H ∧ 0 < amt ∧
+    amt ≤ assignable r s ∧ amt ≤ openOb d
+
+def sumOut (L : Ledger) (n : ℕ) : ℕ := ∑ k ∈ Finset.range n, (L k).out
+
+def Statement : Prop :=
+  ∀ H r : ℕ,
+    (∀ (s d : Acct) (amt : ℕ),
+      (applyCover H r s d amt).1.out + d.cover = s.out + (applyCover H r s d amt).2.cover) ∧
+    (∀ (s d : Acct) (amt : ℕ),
+      (s.out ≤ gain s - reserve r s → (applyCover H r s d amt).1.out ≤ gain s - reserve r s) ∧
+      (d.cover ≤ shortfall d → (applyCover H r s d amt).2.cover ≤ shortfall d)) ∧
+    (∀ (ts : List (ℕ × ℕ × ℕ)) (L : Ledger) (j : ℕ),
+      (∀ i, i ≠ j → (L i).cls < (L j).cls ∨ (L i).basin ≠ (L j).basin) →
+        (attempts H r L ts j).cover = (L j).cover) ∧
+    (∀ (ts : List (ℕ × ℕ × ℕ)) (L : Ledger) (j : ℕ),
+      H < (L j).repl → (attempts H r L ts j).cover = (L j).cover) ∧
+    (∀ (n : ℕ) (ts : List (ℕ × ℕ × ℕ)) (L : Ledger),
+      (∀ t ∈ ts, t.1 < n ∧ t.2.1 < n) →
+        sumOut (attempts H r L ts) n + sumCover L n = sumOut L n + sumCover (attempts H r L ts) n)
+\end{lstlisting}
+
+The hypotheses of parts~3 and~4 are stated on the starting ledger. They carry through any history
+because an attempt changes only the source's \texttt{out} and the target's \texttt{cover}, never a
+class, basin or replacement time. Part~5 is stated additively so that no truncated subtraction
+appears. Without its range hypothesis it can fail: an accepted attempt from node $n$ to node $0$
+adds to the cover total over the first $n$ nodes but not to the out total.
+
+\section{The proof of \texttt{P29.LikeForLikeCover}}
+\label{sec:proof}
+
+The candidate file \texttt{proofs/P29.LikeForLikeCover.lean} imports Mathlib and the sealed
+module and proves \texttt{Candidate.main : ViridisStatements.P29.LikeForLikeCover.Statement}. It
+uses only the tactics \texttt{unfold}, \texttt{split\_ifs}, \texttt{simp}, \texttt{omega} and
+structural induction on lists. We describe the argument part by part.
+
+\paragraph{Parts 1 and 2 (one cover).} Unfold \texttt{applyCover} and split on whether
+\texttt{coverOK} holds. If it fails, both accounts are returned unchanged and the claims are
+immediate. If it holds, the source's \texttt{out} and the target's \texttt{cover} both rise by
+$\mathit{amt}$, which gives part~1. For part~2, \texttt{coverOK} supplies
+$\mathit{amt} \le \mathrm{gain} \mathbin{\dot-} \mathrm{reserve} \mathbin{\dot-} \mathit{out}$ and
+$\mathit{amt} \le \mathrm{shortfall} \mathbin{\dot-} \mathit{cover}$. With the hypothesis
+$\mathit{out} \le \mathrm{gain} \mathbin{\dot-} \mathrm{reserve}$ (resp.\ $\mathit{cover} \le
+\mathrm{shortfall}$), the truncated subtraction is exact and \texttt{omega} closes the goal. The
+hypothesis is needed: without it, the truncated bound is $0$, an accepted cover is impossible
+anyway, and the claim reduces to the hypothesis itself.
+
+\paragraph{Two one-step facts.} Write $L' = \texttt{attempt}\ H\ r\ L\ (i, j, \mathit{amt})$.
+\begin{enumerate}
+\item (\texttt{attempt\_static}) For every $k$, $L'_k$ has the same class, basin and replacement
+  time as $L_k$. Only \texttt{out} and \texttt{cover} are ever rewritten.
+\item (\texttt{attempt\_cover}) If $L'_k.\mathit{cover} \ne L_k.\mathit{cover}$, then $k = j$,
+  $i \ne j$, and \texttt{coverOK} holds for $(L_i, L_j, \mathit{amt})$. If $k \ne j$, either $k$
+  is the source (whose \texttt{cover} \texttt{applyCover} never touches) or $k$ is untouched. If
+  $k = j$ but the cover was refused, nothing changes.
+\end{enumerate}
+
+\paragraph{Parts 3 and 4 (any history).} Induct on the list of attempts, generalising the ledger.
+For $t :: \mathit{ts}$, \texttt{attempts} first applies $t$ and then folds $\mathit{ts}$ over the
+result. By fact~1, the hypothesis of part~3 (every other node is of lower class or in another
+basin) and the hypothesis of part~4 ($H < \mathit{repl}_j$) hold for the intermediate ledger, so
+the induction hypothesis says the remaining attempts keep $j$'s cover at its intermediate value.
+That value equals the starting value: otherwise fact~2 gives an accepted cover from some $i \ne j$
+into $j$, and \texttt{coverOK} then requires the same basin and $\mathit{cls}_j \le
+\mathit{cls}_i$ (contradicting part~3's hypothesis), or $\mathit{repl}_j \le H$ (contradicting
+part~4's).
+
+\paragraph{Part 5 (double entry).} The single lemma about sums is \texttt{sum\_upd}: for any
+$f : \texttt{Acct} \to \mathbb{N}$ and $i < n$,
+\[
+\textstyle\sum_{k<n} f(\texttt{upd}\ L\ i\ a\ k) + f(L_i) = \sum_{k<n} f(L_k) + f(a),
+\]
+proved by splitting off the $i$th term with \texttt{Finset.add\_sum\_erase} and noting that the
+remaining terms agree. A non-self attempt is two updates, the source first and then the target.
+Since $i \ne j$, the target's entry after the first update is still $L_j$. Applying
+\texttt{sum\_upd} twice to \texttt{out} and twice to \texttt{cover}, and using that
+\texttt{applyCover} leaves the source's \texttt{cover} and the target's \texttt{out} alone,
+gives four linear equations. Together with part~1, \texttt{omega} derives the one-step identity
+$\Sigma\mathit{out}(L') + \Sigma\mathit{cover}(L) = \Sigma\mathit{out}(L) +
+\Sigma\mathit{cover}(L')$. Self-attempts leave $L$ unchanged. Induction over the list then chains
+the one-step identities, again by \texttt{omega}. The range hypothesis is used exactly where
+\texttt{sum\_upd} needs $i < n$.
+
+\begin{lstlisting}[style=lean,caption={Key lemmas of the candidate proof (excerpt of \texttt{out/proofs/P29.LikeForLikeCover.lean}; tactic bodies of the first two elided).}]
+theorem attempt_static (H r : ℕ) (L : Ledger) (t : ℕ × ℕ × ℕ) (k : ℕ) :
+    (attempt H r L t k).cls = (L k).cls ∧ (attempt H r L t k).basin = (L k).basin ∧
+      (attempt H r L t k).repl = (L k).repl
+
+theorem attempt_cover (H r : ℕ) (L : Ledger) (t : ℕ × ℕ × ℕ) (j : ℕ)
+    (hch : (attempt H r L t j).cover ≠ (L j).cover) :
+    t.2.1 = j ∧ t.1 ≠ j ∧ coverOK H r (L t.1) (L j) t.2.2
+
+theorem irreversible (H r : ℕ) (ts : List (ℕ × ℕ × ℕ)) :
+    ∀ (L : Ledger) (j : ℕ), H < (L j).repl → (attempts H r L ts j).cover = (L j).cover := by
+  induction ts with
+  | nil => intro L j _; rfl
+  | cons t ts ih =>
+    intro L j hL
+    have hL' : H < (attempt H r L t j).repl := by
+      rw [(attempt_static H r L t j).2.2]; exact hL
+    have h1 := ih (attempt H r L t) j hL'
+    show (attempts H r (attempt H r L t) ts j).cover = (L j).cover
+    rw [h1]
+    by_contra hne
+    obtain ⟨-, -, hc⟩ := attempt_cover H r L t j hne
+    obtain ⟨-, -, hrep, -⟩ := hc
+    omega
+
+theorem sum_upd (f : Acct → ℕ) (L : Ledger) (i : ℕ) (a : Acct) (n : ℕ) (hi : i < n) :
+    (∑ k ∈ Finset.range n, f (upd L i a k)) + f (L i) =
+      (∑ k ∈ Finset.range n, f (L k)) + f a := by
+  have hm : i ∈ Finset.range n := Finset.mem_range.mpr hi
+  rw [← Finset.add_sum_erase _ _ hm, ← Finset.add_sum_erase _ (fun k => f (L k)) hm]
+  have hrest : (∑ k ∈ (Finset.range n).erase i, f (upd L i a k)) =
+      ∑ k ∈ (Finset.range n).erase i, f (L k) := by
+    apply Finset.sum_congr rfl
+    intro k hk
+    have : k ≠ i := Finset.ne_of_mem_erase hk
+    simp [upd, this]
+  rw [hrest]
+  simp only [upd, if_true]
+  omega
+
+theorem main : ViridisStatements.P29.LikeForLikeCover.Statement := by
+  intro H r
+  refine ⟨pair_conservation H r, fun s d amt => ⟨no_overspend H r s d amt,
+    no_overcover H r s d amt⟩, fun ts L j h => like_for_like H r ts L j h,
+    fun ts L j h => irreversible H r ts L j h, fun n ts L h => double_entry H r n ts L h⟩
+\end{lstlisting}
+
+\section{Results}
+
+\paragraph{The proof checks locally.} Running \texttt{viridis-lean-check} on the candidate file
+gives \texttt{PASSED} on all five local stages (denylist, compile, statement match, axioms, kernel
+replay), with axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Only the
+verifier awards a label, and its certification page records the result. The first attempt failed
+on three small points, each a goal shape rather than a gap in the argument: an impossible case
+($\neg(j = j)$) that \texttt{simp} left open and \texttt{simp\_all} closes, an \texttt{if True}
+that needed \texttt{if\_true}, and lambda terms that \texttt{omega} reads as atoms until they are
+beta-reduced with \texttt{dsimp only}. The second attempt passed. Checking takes about 15 seconds.
+Aristotle was not used.
+
+\paragraph{Sanity checks of the sealed module.} The sealed module carries the sanity checks and
+negative controls drafted with the proposal. Each is an \texttt{example} closed by \texttt{decide},
+and the module compiles. We restate them because they show that the statement is not vacuous.
+
+\paragraph{Ratchet witnesses.} Table~\ref{tab:ratchet} lists $(h, w, x)$ after each test history.
+The module also checks that, after readings $120$ and none with $V=1$ and $b=100$, $w$ is still
+$100$, because the empty period reads as $\min(120, 100)$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$V$ & cap & $b$ & readings & $(h, w, x)$\\
+\midrule
+2 & none & 100 & 110, 120, 130, 130, 130 & (130, 130, 130)\\
+1 & none & 100 & 40, 70, 100, 100, 100 & (100, 100, 100)\\
+2 & none & 100 & 150, 100, 100, 100 & (150, 100, 100)\\
+1 & 10 & 100 & 500, 500, 500 & (130, 120, 130)\\
+1 & none & 100 & 120, none, none, 120, 120 & (120, 120, 120)\\
+\bottomrule
+\end{tabular}
+\caption{Ratchet sanity checks, each checked by \texttt{decide} in the module.}
+\label{tab:ratchet}
+\end{table}
+
+\paragraph{Cover witnesses.} With $H = 50$ and $r = 1000$, accounts are written
+$(w, x, \mathit{base}, \mathit{cls}, \mathit{basin}, \mathit{repl})$, with nothing assigned or
+covered. A cover of 40 from $(200,200,100,3,1,10)$ to $(100,60,100,3,1,10)$ is accepted, giving
+$(\mathit{out}, \mathit{cover}) = (40, 40)$. Each of the following is refused, giving $(0, 0)$:
+source class 2 against target class 5; source in basin 2; target replacement time 300; amount 91
+against assignable gain 90 (the target's open obligation is set to 200, so this check isolates the
+gain limit); and amount 41 against open obligation 40.
+
+\paragraph{Negative controls.} Part~2 of the ratchet fails without its hypothesis: with $V=1$,
+$b=100$ and readings $120, 120$, the gain persists and $w = 120$. Part~3 of the cover statement
+fails without its hypothesis: in a two-node ledger built from the first cover witness, the
+attempt $(0, 1, 40)$ moves node~1's cover from 0 to 40, while out and cover totals over the two
+nodes both equal 40. Both are checked by \texttt{decide} in the modules.
+
+\paragraph{Registered test plan P12-NucleationIslandSize, second run.} This plan was registered
+to test premise M-Nucleation (statements P2.Afforestation and P2.Restoration) against the
+tree-recruit data of \citet{zahawi2013}. As the first registered plan in the queue, it was run
+again tonight under the same protocol. We copied the frozen script unchanged (SHA-256
+\texttt{ac63823f\ldots 1c94}, matching the registration), downloaded the outcome file from its
+registered Zenodo URL (SHA-256 \texttt{b35a35bb\ldots d861f}, identical to the previous night's
+download and pinned in \texttt{data\_pins.json}), and ran it from an empty \texttt{results/}. The
+verdict is again \textsc{not\_estimable}, with the note ``no header row with Site, Treat, Isz''.
+The file's header begins \texttt{Site,Trt,Isz,FQ,\ldots}, and the frozen script requires a column
+named \texttt{Treat}, so it stops before reading any data. A second run from an empty
+\texttt{results/} gave a byte-identical verdict file. This verdict comes from a defect in the
+plan's code, not from the field data, and it is neither evidence for nor evidence against
+M-Nucleation. We did not change the analysis. Running it again on later nights will give the same
+outcome until the plan is re-registered with the header fixed.
+
+\section{Limitations}
+
+The statement concerns finite sums and list folds on natural numbers. It takes readings,
+baselines, condition classes, basins, replacement times, the horizon and the reserve as given
+inputs and checks none of them. ``Like for like'' means only ``same basin and no lower class'',
+a coarse stand-in for ecological equivalence. Five classes and a basin boundary cannot capture how
+two sites actually differ. Recognised level, gain, cover and shortfall are complexity units, not
+prices, claims or instruments. The proof says nothing about any site, any reading, or any
+arrangement in which cover carries money.
+
+Some features of the statement are narrower than the prose rule. Part~2 is a one-step fact; its
+preservation over a whole history follows from the same argument but is not part of the sealed
+statement. Part~3's hypothesis quantifies over \emph{all} other nodes of an infinite ledger, so it
+is a strong condition. Part~5 needs every attempt to stay inside the first $n$ nodes. An accepted
+attempt from node $n$ into node $0$ breaks the balance over the first $n$ nodes. The ratchet,
+\texttt{P29.StandingRatchet}, is not proved here, so the claim that damage followed by repair earns
+nothing is not established by this paper. The P12 test ran but could not be evaluated, for the
+reason given above.
+
+\section{Reproducibility}
+
+The candidate proof is \texttt{out/proofs/P29.LikeForLikeCover.lean}. It is checked with
+\texttt{viridis-lean-check out/proofs/P29.LikeForLikeCover.lean P29.LikeForLikeCover} under
+\texttt{leanprover/lean4:v4.28.0} and Mathlib \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}.
+The sealed statement source has SHA-256 \texttt{317d16f0\ldots 3178}. The proof imports only Mathlib
+and the sealed module and uses no forbidden construct. The P12 analysis is reproduced by running
+\texttt{python3 code/test\_nucleation.py} from \texttt{out/}, with the input file pinned in
+\texttt{out/data\_pins.json}. It writes \texttt{results/verdict.json}.
+
+\section{Changelog}
+
+\begin{itemize}
+\item 2026-12-12 (P29-T001): first version. Drafted \texttt{P29.StandingRatchet} and
+  \texttt{P29.LikeForLikeCover} with sanity checks and negative controls. Ran registered plan
+  P12-NucleationIslandSize, which gave \textsc{not\_estimable} because of a header-name mismatch
+  in the frozen code.
+\item 2026-12-12 (P29-T003): both statements sealed unchanged. Added a Lean proof of
+  \texttt{P29.LikeForLikeCover} (Section~\ref{sec:proof}). Re-ran P12-NucleationIslandSize, again
+  \textsc{not\_estimable} for the same reason. Retitled the paper and revised the abstract,
+  introduction, results, limitations and reproducibility sections.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

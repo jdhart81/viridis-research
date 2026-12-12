@@ -1,11 +1,11 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 44,
+  "merged_runs": 45,
   "problems": 0,
-  "proven_statements": 24,
+  "proven_statements": 25,
   "sealed_statements": 39,
-  "tested_claims": 7
+  "tested_claims": 8
  },
  "epistemic": {
   "counts": {
@@ -13,12 +13,12 @@
     "CONJECTURED": 18,
     "EMPIRICALLY_SUPPORTED": 1,
     "EXPERIMENTALLY_FALSIFIED": 1,
-    "UNRESOLVED": 10
+    "UNRESOLVED": 11
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 13,
+    "CONDITIONALLY_PROVED": 14,
     "FORMALLY_PROVED": 11,
-    "UNRESOLVED": 15
+    "UNRESOLVED": 14
    }
   },
   "frontier": {
@@ -38,6 +38,17 @@
      "verdicts": {
       "INCONCLUSIVE": 1
      }
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-ClassBasinEquivalence",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P29.LikeForLikeCover"
+     ],
+     "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value.",
+     "verdicts": {}
     },
     {
      "evidence": "UNTESTED",
@@ -210,7 +221,6 @@
     "P2.SymbioticSurplus",
     "P27.BitBudget",
     "P27.NetRegenerative",
-    "P29.LikeForLikeCover",
     "P7.SpeciesArea",
     "P8.LightBudget",
     "P9.EquivalentSoilMass"
@@ -555,12 +565,20 @@
     "status": "UNRESOLVED"
    },
    "P29.LikeForLikeCover": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-ClassBasinEquivalence",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P29.StandingRatchet": {
     "formal": "PROVED_CONDITIONAL",
@@ -853,6 +871,14 @@
     "preregistration": null,
     "run_dir": "runs/2026-12-12_P29a49020653945",
     "status": "UNRESOLVED"
+   },
+   {
+    "claim_id": "C2",
+    "date": "2026-12-12",
+    "empirical": "REPRODUCED",
+    "preregistration": null,
+    "run_dir": "runs/2026-12-12_P29a49020690968",
+    "status": "UNRESOLVED"
    }
   ]
  },
@@ -1016,6 +1042,7 @@
   "P2.Harmonization",
   "P2.Restoration",
   "P2.Tempo",
+  "P29.LikeForLikeCover",
   "P29.StandingRatchet",
   "P3.CascadedRecovery",
   "P3.CyclicSymbiosis",
@@ -1596,6 +1623,20 @@
    "run_dir": "runs/2026-12-12_P29a49020653945",
    "task": "P29-T002",
    "title": "The Standing Ledger: A Lean Proof of the Persistence Ratchet"
+  },
+  {
+   "date": "2026-12-12",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1,
+    "TESTED": 1
+   },
+   "manifest_sha256": "31ee4f384f611d365b08b5ad4d9ef4c33b73d910cf30cd4dd8f42ef77c6d75af",
+   "paper_built": true,
+   "project": "P29",
+   "run_dir": "runs/2026-12-12_P29a49020690968",
+   "task": "P29-T003",
+   "title": "The Standing Ledger: Like-for-Like Cover and Double Entry, with a Lean Proof under the Pinned Toolchain"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2013,11 +2054,22 @@
    "decision": "D-071",
    "path": "lean/ViridisStatements/P29/LikeForLikeCover.lean",
    "project": "P29",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "9a3e4fd509b943a2690d65a8769340a256e03f6ffb083b012ccace445fd048fe",
+    "claim_id": "C1",
+    "date": "2026-12-12",
+    "doi": null,
+    "run_dir": "runs/2026-12-12_P29a49020690968"
+   },
    "sealed_at": "2026-12-12T20:08:37Z",
    "sealed_by": "policy",
    "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P29-T001"
   },
   "P29.StandingRatchet": {
@@ -2449,6 +2501,17 @@
    "run_dir": "runs/2026-12-12_P29a49020653945",
    "task": "P29-T002",
    "text": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file (sha256 b35a35bb...d861f), returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation."
+  },
+  {
+   "claim_id": "C2",
+   "date": "2026-12-12",
+   "doi": null,
+   "entry": "code/test_nucleation.py",
+   "pinned_inputs": 1,
+   "project": "P29",
+   "run_dir": "runs/2026-12-12_P29a49020690968",
+   "task": "P29-T003",
+   "text": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation."
   }
  ]
 }

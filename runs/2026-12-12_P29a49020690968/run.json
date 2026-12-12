@@ -1,0 +1,35 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P29",
+  "task": "P29-T003",
+  "title": "The Standing Ledger: Like-for-Like Cover and Double Entry, with a Lean Proof under the Pinned Toolchain",
+  "abstract": "Accounts that record only flows can show a gain while the standing stock that produced it is run down. The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the books. A node below its recognised level carries a shortfall, and gain elsewhere may cover that shortfall only like for like: inside one basin, from no lower condition class, and never for a node that cannot be rebuilt within a restoration horizon. This paper gives a Lean proof, under Lean 4.28.0 and the pinned Mathlib, of the sealed statement P29.LikeForLikeCover. It has five parts: pair conservation for one cover, no overspend and no over-cover, like for like over any history of attempts, no cover ever for an irreversible node, and double entry (total gain assigned out and total cover applied over the first n nodes change by the same amount). The proof is an induction over the list of attempts. It rests on two one-step facts: an attempt never changes a class, basin or replacement time, and it changes a node's cover only when that node is the target of an accepted cover from a different node. Sums are handled by one lemma about replacing an entry of a finite sum. The results are elementary facts about a bookkeeping rule and say nothing about any site, reading or ecosystem. The companion statement P29.StandingRatchet is not proved here. We also re-ran the registered test plan P12-NucleationIslandSize unchanged. It again returned NOT_ESTIMABLE, because its frozen code looks for a column 'Treat' that the published file names 'Trt'. That verdict bears on nothing in the premise it was meant to test.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P29.LikeForLikeCover",
+      "proof_file": "proofs/P29.LikeForLikeCover.lean",
+      "text": "For every horizon H and reserve r: one cover conserves units between source and target; one cover never pushes a source's out above its gain net of reserve, or a target's cover above its shortfall, if they were not above before; over any list of attempts, a node whose every other node is of lower class or in another basin keeps exactly its cover, and so does a node whose replacement time exceeds H; and for attempts among the first n nodes, total out and total cover over those nodes change by the same amount."
+    },
+    {
+      "id": "C2",
+      "kind": "empirical",
+      "text": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+      "evidence": ["results/verdict.json", "code/test_nucleation.py"],
+      "reproduce": {"entry": "code/test_nucleation.py"},
+      "preregistration": "P12-NucleationIslandSize"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "statement_id": "P29.LikeForLikeCover",
+      "rationale": "The statement is bookkeeping about its own definitions and the module says it certifies no site or reading. Its only tie to a real system is the reading of 'like for like' as same basin and no lower condition class, which is listed as a modelling premise.",
+      "premises": [
+        {"id": "M-ClassBasinEquivalence", "kind": "modelling", "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."}
+      ]
+    }
+  ],
+  "proposals": [],
+  "next_steps": "P29-T002: prove P29.StandingRatchet (route from context/StandingLedger.lean: listMin_le_of_mem, window lemmas via List.take_succ_cons, step_ok invariant w <= h, induction over readings). Then P29-T004 proposes P29.RedundancyBounds. Plan P12-NucleationIslandSize needs re-registration by its owner with a 'Trt' header alias; re-running it unchanged will keep giving NOT_ESTIMABLE."
+}

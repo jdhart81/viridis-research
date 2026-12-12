@@ -1,0 +1,46 @@
+{
+  "addin": {
+    "run_id": "49020690968"
+  },
+  "agent_minutes": 4.84,
+  "date": "2026-12-12",
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49020690968,
+    "run_started_at": "2026-12-12T20:11:20Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49020690968",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P29.LikeForLikeCover",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "31ee4f384f611d365b08b5ad4d9ef4c33b73d910cf30cd4dd8f42ef77c6d75af",
+  "paper_built": true,
+  "project": "P29",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P29.LikeForLikeCover"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-12_P29a49020690968",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P29-T003",
+  "title": "The Standing Ledger: Like-for-Like Cover and Double Entry, with a Lean Proof under the Pinned Toolchain",
+  "written_at": "2026-12-12T21:44:21Z",
+  "written_by": "verify",
+  "zip_sha256": "84525486037a0b3b166dd7b0b7c0eec3130daf733bb4dc4feec773773093ac4d"
+}
