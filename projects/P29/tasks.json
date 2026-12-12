@@ -1,0 +1,61 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P29-T001",
+      "kind": "proposal",
+      "rung": "known",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "title": "Propose sealed statements for the ratchet with persistence and for like-for-like cover",
+      "produces": [
+        "P29.StandingRatchet",
+        "P29.LikeForLikeCover"
+      ],
+      "brief": "Draft 2 statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace. inputs/context/StandingLedger.lean holds the same definitions and proofs checked under a newer Lean with the core library only; use it as a guide, not as a file to import, and expect names and tactics to differ under the pinned toolchain. Include the sanity checks listed there as checked examples, and describe the negative control in the rationale. The rationale file lists every hypothesis and says what the statement does not settle."
+    },
+    {
+      "id": "P29-T002",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P29-T001"
+      ],
+      "max_runs": 5,
+      "statement_id": "P29.StandingRatchet",
+      "title": "Prove the ratchet with persistence",
+      "brief": "Prove the sealed statement P29.StandingRatchet. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. inputs/context/StandingLedger.lean proves the same parts under a newer Lean with the core library only; it is a guide to the argument (induction over the history, with the node invariant w <= h), not a proof to copy."
+    },
+    {
+      "id": "P29-T003",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P29-T001"
+      ],
+      "max_runs": 5,
+      "statement_id": "P29.LikeForLikeCover",
+      "title": "Prove like-for-like cover and double entry",
+      "brief": "Prove the sealed statement P29.LikeForLikeCover. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. inputs/context/StandingLedger.lean proves the same parts under a newer Lean with the core library only; it is a guide to the argument (induction over the history, with the node invariant w <= h), not a proof to copy."
+    },
+    {
+      "id": "P29-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P29-T002",
+        "P29-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose bounds for complexity net of spatial redundancy",
+      "produces": [
+        "P29.RedundancyBounds"
+      ],
+      "brief": "Propose exactly one statement, P29.RedundancyBounds, as specified under 'Next rung' in inputs/context/STATEMENT_PROPOSAL.md. It must go beyond the sealed statements of this project, not restate them. Before writing the Lean, search the literature you can reach on similarity-sensitive diversity and record in the rationale what you found, with citations; if the result is already published, say so plainly and credit it (it is then an extension, not a new theorem). Do not claim that the measure never falls when a patch is inserted: that is open, and the rationale must say so. Include the sanity checks and describe the negative control. The rationale lists every hypothesis and says what the statement does not settle."
+    }
+  ]
+}
