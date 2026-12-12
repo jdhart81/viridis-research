@@ -1,0 +1,16 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P29/README.md",
+    "projects/P29/context/STATEMENT_PROPOSAL.md",
+    "projects/P29/context/StandingLedger.lean"
+  ],
+  "id": "P29",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of the Standing Ledger, an accounting rule that keeps standing ecological complexity on the books: a recognised level that only rises after a gain has persisted, so that damage followed by repair earns nothing, and a cover rule under which gain can answer for a shortfall only like for like, inside one basin, and never for a node that cannot be rebuilt, with total gain assigned equal to total cover applied. Each part is sealed as a statement under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "The Standing Ledger: ratchet, persistence and like-for-like cover"
+}
