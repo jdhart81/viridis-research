@@ -485,6 +485,50 @@
       "sha256": "c8c1a36c959e69d5981358bbb028ddc40398eb86b0e26c22d29fdf1fc6bbae60",
       "task": "P27-T001"
     },
+    "P29.LikeForLikeCover": {
+      "constant": "ViridisStatements.P29.LikeForLikeCover.Statement",
+      "decision": "D-071",
+      "module": "ViridisStatements.P29.LikeForLikeCover",
+      "path": "lean/ViridisStatements/P29/LikeForLikeCover.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P29",
+      "sealed_at": "2026-12-12T20:08:37Z",
+      "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178",
+      "task": "P29-T001"
+    },
+    "P29.StandingRatchet": {
+      "constant": "ViridisStatements.P29.StandingRatchet.Statement",
+      "decision": "D-070",
+      "module": "ViridisStatements.P29.StandingRatchet",
+      "path": "lean/ViridisStatements/P29/StandingRatchet.lean",
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "project": "P29",
+      "sealed_at": "2026-12-12T20:08:37Z",
+      "sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b",
+      "task": "P29-T001"
+    },
     "P3.CascadedRecovery": {
       "constant": "ViridisStatements.P3.CascadedRecovery.Statement",
       "decision": "D-012",
