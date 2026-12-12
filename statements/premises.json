@@ -1,4 +1,11 @@
 {
+  "pending_empty": {
+    "P29.StandingRatchet": {
+      "rationale": "The sealed module is a statement about a bookkeeping recursion on natural numbers and says explicitly that it makes no claim that any reading is true, about any ecosystem, or about any measure of complexity; readings, baselines, V and the ceiling are inputs taken as given. No functional form of nature is assumed, so no field premise is listed.",
+      "run_dir": "runs/2026-12-12_P29a49020653945",
+      "sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b"
+    }
+  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {

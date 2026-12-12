@@ -1,0 +1,46 @@
+{
+  "addin": {
+    "run_id": "49020653945"
+  },
+  "agent_minutes": 3.29,
+  "date": "2026-12-12",
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49020653945,
+    "run_started_at": "2026-12-12T20:10:58Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49020653945",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P29.StandingRatchet",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "20e6fa97ffe6263d7902caff13c62a0fce53ad6b6f0b0b245d25b8e60d97f976",
+  "paper_built": true,
+  "project": "P29",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P29.StandingRatchet"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-12_P29a49020653945",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P29-T002",
+  "title": "The Standing Ledger: A Lean Proof of the Persistence Ratchet",
+  "written_at": "2026-12-12T21:21:36Z",
+  "written_by": "verify",
+  "zip_sha256": "b5eb915b4091d95f3f93e2d75b0bc90d7776f479af2c9ab871c33ba952cc979e"
+}

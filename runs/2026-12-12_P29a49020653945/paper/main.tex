@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinestyle{lean}{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  commentstyle=\color{gray},
+  morecomment=[l]{--},
+  morekeywords={def,structure,where,theorem,example,namespace,end,match,with,let,if,then,else,fun,by,abbrev,instance},
+  keywordstyle=\bfseries,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate={ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}2 {≤}{{$\le$}}1
+           {∈}{{$\in$}}1 {≠}{{$\ne$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+           {∑}{{$\sum$}}1 {×}{{$\times$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {⊢}{{$\vdash$}}1 {·}{{$\cdot$}}1
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{The Standing Ledger: A Lean Proof of the Persistence Ratchet}
+\author{Justin Hart, Viridis LLC}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Accounts that record only flows can show a gain while the standing stock that produced it is run
+down. The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the
+books. Each node has a recognised level that rises only after a gain has persisted, and gain
+elsewhere may cover a shortfall only like for like. The previous version of this paper drafted two
+Lean~4 statement modules, and both have since been sealed. Here we give a Lean proof of the first,
+\texttt{P29.StandingRatchet}, under the pinned toolchain (Lean~4.28.0 with Mathlib). The statement
+has five parts. (1) After any history from baseline $b$, the recognised level $w$ and high-water
+mark $h$ satisfy $b \le w \le h$. (2) If no reading exceeds the baseline, then $w = h = b$ whatever
+the path, so degrading a node and restoring it earns nothing. (3) A rise in $w$ needs a full
+window of $V+1$ effective readings, each at or above the new level. (4) The minimum of a full
+window is always recognised. (5) With a ceiling of $c$ per period, $h \le b + tc$ after $t$
+periods. The proof is an induction over the history that carries the node invariant
+$w \le h$, together with two list lemmas about the window minimum. It is about 150 lines. The
+statement is elementary and concerns a bookkeeping recursion, not any ecosystem. The cover rule
+(\texttt{P29.LikeForLikeCover}) is left to a later task. We also reran the registered test plan
+P12-NucleationIslandSize. Its frozen script again returned \textsc{not\_estimable}, because it
+looks for a column header (\texttt{Treat}) that the published file names \texttt{Trt}, so the
+verdict bears on nothing in the premise it was meant to test.
+\end{abstract}
+
+\section{Introduction}
+
+Flow accounts record what a site yields in a period: timber cut, carbon taken up, credits issued.
+They do not record whether the standing stock that produced the flow was kept. A woodland can be
+thinned, replanted, and booked as a gain, even though the woodland that stands at the end is
+poorer than the one at the start. The \emph{Standing Ledger} is a rule meant to close that gap
+for one quantity, a node's standing ecological complexity, in whole units. The rule makes three
+commitments:
+\begin{enumerate}
+\item the level a node is credited with (its \emph{recognised level}) never falls below its
+  baseline and rises only after a gain has persisted for a fixed number of periods, so a
+  drawdown followed by a repair earns nothing;
+\item a node standing below its recognised level carries a \emph{shortfall}, and gain from
+  another node may \emph{cover} it only like for like (same basin, no lower condition class)
+  and never when the damaged node cannot be replaced within a restoration horizon;
+\item every unit of cover applied is matched by a unit of gain assigned out, so cover is never
+  created from nothing.
+\end{enumerate}
+Each commitment is a property of a simple recursion. Each can fail if the recursion is coded
+carelessly. For example, a period with no reading might carry an old high reading forward, or a
+spike might be recognised before it has persisted. The question for this project (P29) is whether
+these properties can be stated exactly and checked by machine for every history, not only on test
+vectors.
+
+The first task (P29-T001) drafted the exact statements. Tonight's task (P29-T002) proves the first
+of them, the ratchet with persistence (commitment~1). The cover rule (commitments~2 and~3) is
+task P29-T003.
+
+\paragraph{What this settles and what it does not.} The proof settles that the ratchet recursion,
+exactly as sealed, has the five properties for every persistence window $V$, every ceiling
+setting, every baseline and every finite history of readings, including missing readings. It
+does not settle that any reading is true, that the recursion describes any ecosystem, or that any
+measure of complexity is the right one. Readings, baselines, $V$ and the ceiling are inputs the
+statement takes as given and does not check. Recognised levels are complexity units, not prices,
+claims or instruments. The results are elementary facts about a bookkeeping rule and are not
+claimed as new mathematics.
+
+\section{Background and related work}
+
+The idea that some natural capital has no substitute, which the cover rule puts into practice, is
+from ecological economics. \citet{ekins2003} give a framework for identifying \emph{critical
+natural capital} under \emph{strong sustainability}, where losses of critical stocks cannot be
+offset by gains in other forms of capital. \citet{dalyfarley2011} survey the same distinction.
+The ratchet proved here is the part of the ledger that keeps the stock itself on the books: a
+node's recognised level is a running record of what has actually stood, for long enough, on the
+ground.
+
+The rule and a proof in the Lean~4 core library (Lean~4.36, no Mathlib) come from the
+viridis-eco-funding repository (\texttt{proofs/StandingLedger.lean}; Hart 2026, \emph{The Standing
+Ledger}, working paper). That proof was the guide to the argument here: induction over the history
+with the node invariant $w \le h$. The sealed statement differs from it in small ways (the field
+order of a node, a single two-argument match in the effective reading, and Mathlib's $\mathbb{N}$),
+so the proof below was written against the sealed module and checked under the pinned toolchain
+(Lean~4.28.0 with Mathlib~\citep{mathlib2020}).
+
+\section{The model}
+
+A node is a record $(h, w, x, \mathit{win})$: high-water mark, recognised level, latest
+effective reading, and window of the most recent effective readings (newest first). From a
+baseline $b$ the node starts at $(b, b, b, [b])$. One period with persistence parameter $V$,
+optional ceiling $\mathit{cap}$ and optional reading $r$ computes:
+\[
+x' = \begin{cases} \min(x, w) & r = \text{none},\\ v & r = \text{some } v,\ \mathit{cap} = \text{none},\\
+\min(v, h + c) & r = \text{some } v,\ \mathit{cap} = \text{some } c,\end{cases}
+\qquad \mathit{win}' = \operatorname{take}_{V+1}(x' :: \mathit{win}),
+\]
+\[
+w' = \begin{cases}\max(w, \min \mathit{win}') & |\mathit{win}'| = V + 1,\\ w & \text{otherwise},\end{cases}
+\qquad h' = \max(h, x').
+\]
+Here $\min$ of a list is \texttt{listMin}, with the junk value $0$ for the empty list; the window
+is never empty after a step, since it always contains $x'$. A history \texttt{run V cap b rs}
+folds this step over a list of readings, oldest first.
+
+\begin{theorem}[\texttt{P29.StandingRatchet}]\label{thm:main}
+For all $V$, $\mathit{cap}$, $b$ and readings $\mathit{rs}$:
+(1) $b \le w \le h$ after the run;
+(2) if every reading $v$ in $\mathit{rs}$ satisfies $v \le b$, then $w = h = b$;
+(3) for any node and reading, if one step raises $w$, the new window has $V+1$ entries and each
+is at least the new $w$;
+(4) for any node and reading, if the new window has $V+1$ entries, its minimum is at most the
+new $w$;
+(5) with $\mathit{cap} = \text{some } c$, $h \le b + |\mathit{rs}|\,c$.
+\end{theorem}
+
+Parts~3 and~4 are stated for an arbitrary node, not only for nodes reached by a run, so they are
+one-step facts that hold for any state the ledger might be resumed from. Part~3 alone would also
+hold for a rule that never recognises anything. Part~4 rules that out.
+
+\begin{lstlisting}[style=lean,caption={The sealed step and statement (excerpt of the sealed module \texttt{P29.StandingRatchet}).}]
+def step (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ) : Node :=
+  let x' := effReading n cap r
+  let win' := (x' :: n.win).take (V + 1)
+  { h := max n.h x'
+    w := if win'.length = V + 1 then max n.w (listMin win') else n.w
+    x := x'
+    win := win' }
+
+def Statement : Prop :=
+  (∀ (V : ℕ) (cap : Option ℕ) (b : ℕ) (rs : List (Option ℕ)),
+    b ≤ (run V cap b rs).w ∧ (run V cap b rs).w ≤ (run V cap b rs).h) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (b : ℕ) (rs : List (Option ℕ)),
+    (∀ v : ℕ, some v ∈ rs → v ≤ b) →
+      (run V cap b rs).w = b ∧ (run V cap b rs).h = b) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ),
+    n.w < (step V cap n r).w →
+      (step V cap n r).win.length = V + 1 ∧
+        ∀ y ∈ (step V cap n r).win, (step V cap n r).w ≤ y) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ),
+    (step V cap n r).win.length = V + 1 →
+      listMin (step V cap n r).win ≤ (step V cap n r).w) ∧
+  (∀ (V c b : ℕ) (rs : List (Option ℕ)),
+    (run V (some c) b rs).h ≤ b + rs.length * c)
+\end{lstlisting}
+
+\section{The proof}
+
+We give a Lean proof of Theorem~\ref{thm:main}. The argument in words is as follows.
+
+\begin{lemma}[window minimum]\label{lem:min}
+For every list $l$ and $y \in l$, $\mathtt{listMin}\,l \le y$. In particular, the minimum of
+$\operatorname{take}_{V+1}(x' :: l)$ is at most $x'$, since $x'$ is its head.
+\end{lemma}
+\begin{proof}
+Induction on $l$, following the three equations of \texttt{listMin}. The second claim uses
+$\operatorname{take}_{V+1}(x' :: l) = x' :: \operatorname{take}_V\,l$.
+\end{proof}
+
+\begin{lemma}[one step]\label{lem:step}
+For every node $n$ and reading $r$: (a) $w \le w'$; (b) $w' \le \max(w, x')$; (c) if $w \le h$ then
+$w' \le h'$; (d) if $w \le h$ and $\mathit{cap} = \text{some } c$ then $h' \le h + c$.
+\end{lemma}
+\begin{proof}
+(a) and (b) follow by splitting on whether the window is full, using Lemma~\ref{lem:min} for (b).
+(c) follows from (b) and $x' \le h' = \max(h, x')$. For (d): with no reading,
+$x' = \min(x, w) \le w \le h$; with a reading, $x' = \min(v, h + c) \le h + c$. Either way
+$h' = \max(h, x') \le h + c$. This is the one place where the invariant $w \le h$ is needed for
+the ceiling.
+\end{proof}
+
+\noindent\emph{Part 1.} By induction over the history, generalised over the starting node:
+$w \le h$ is preserved (Lemma~\ref{lem:step}c) and $w$ never falls (Lemma~\ref{lem:step}a). The
+initial node has $w = h = b$.
+
+\noindent\emph{Part 2.} By induction, carrying the invariant $w = b$, $h = b$, $x \le b$. Under
+it the effective reading is at most $b$ in every case: no reading gives $\min(x, w) \le b$; a
+reading gives $v \le b$; a clipped reading gives $\min(v, h + c) \le v \le b$. Then the window
+minimum is at most $x' \le b$ (Lemma~\ref{lem:min}), so $w' = \max(b, \cdot) = b$, and
+$h' = \max(b, x') = b$.
+
+\noindent\emph{Part 3.} The level rises only in the full-window branch, where
+$w' = \max(w, m)$ with $m$ the window minimum. Since $w < w'$, we have $w' = m$, and $m \le y$ for
+every $y$ in the window by Lemma~\ref{lem:min}.
+
+\noindent\emph{Part 4.} In the full-window branch $w' = \max(w, m) \ge m$.
+
+\noindent\emph{Part 5.} By induction, generalised over any starting node with $w \le h$:
+Lemma~\ref{lem:step}d bounds each step by $c$, and Lemma~\ref{lem:step}c keeps the invariant.
+
+\begin{lstlisting}[style=lean,caption={Key lemmas of \texttt{out/proofs/P29.StandingRatchet.lean} (excerpt).}]
+theorem step_ok (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ) (hn : n.w ≤ n.h) :
+    (step V cap n r).w ≤ (step V cap n r).h := by
+  have := step_backed V cap n r
+  rw [step_h]; omega
+
+theorem part3 (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ)
+    (hrise : n.w < (step V cap n r).w) :
+    (step V cap n r).win.length = V + 1 ∧ ∀ y ∈ (step V cap n r).win, (step V cap n r).w ≤ y := by
+  rw [step_w] at hrise
+  split_ifs at hrise with hlen
+  · refine ⟨by rw [step_win]; exact hlen, ?_⟩
+    intro y hy
+    rw [step_win] at hy
+    rw [step_w, if_pos hlen]
+    have := listMin_le_of_mem _ y hy
+    omega
+  · omega
+
+theorem step_ceiling (V c : ℕ) (n : Node) (r : Option ℕ) (hn : n.w ≤ n.h) :
+    (step V (some c) n r).h ≤ n.h + c := by
+  rw [step_h]
+  cases r with
+  | none => simp only [effReading]; omega
+  | some v => simp only [effReading]; omega
+
+theorem main : ViridisStatements.P29.StandingRatchet.Statement :=
+  ⟨part1, part2, part3, part4, part5⟩
+\end{lstlisting}
+
+A practical point: the fields of \texttt{step} are exposed through four \texttt{rfl} lemmas
+(\texttt{step\_h}, \texttt{step\_w}, \texttt{step\_x}, \texttt{step\_win}), which are rewritten
+before \texttt{split\_ifs} and \texttt{omega}. This avoids unfolding the \texttt{let} bindings by
+hand.
+
+\section{Results}
+
+\paragraph{The proof checks.} The candidate file \texttt{out/proofs/P29.StandingRatchet.lean}
+passed all five stages of the local checker (\texttt{viridis-lean-check}: denylist, compile,
+statement match, axioms, kernel replay) on its first attempt, in about 40 seconds. It depends only
+on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The verifier's own run is
+reported on the certification page.
+
+\paragraph{Sanity checks from the proposal.} The sealed module carries these witnesses, each closed
+by \texttt{decide} when the module compiles (Table~\ref{tab:ratchet}). They agree with the
+theorem: row~2 is an instance of part~2; row~3 shows a spike entering $h$ but not $w$, as
+part~3 requires; row~4 respects part~5 ($130 \le 100 + 3 \cdot 10$). The module also checks that
+after readings $120$ and none with $V=1$ and $b=100$, $w$ is still $100$, because the empty period
+reads as $\min(120, 100)$. As a negative control for part~2, with readings $120, 120$ ($V=1$,
+$b=100$) the gain persists and $w = 120$, so the hypothesis of part~2 is needed.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$V$ & cap & $b$ & readings & $(h, w, x)$\\
+\midrule
+2 & none & 100 & 110, 120, 130, 130, 130 & (130, 130, 130)\\
+1 & none & 100 & 40, 70, 100, 100, 100 & (100, 100, 100)\\
+2 & none & 100 & 150, 100, 100, 100 & (150, 100, 100)\\
+1 & 10 & 100 & 500, 500, 500 & (130, 120, 130)\\
+1 & none & 100 & 120, none, none, 120, 120 & (120, 120, 120)\\
+\bottomrule
+\end{tabular}
+\caption{Ratchet sanity checks, each checked by \texttt{decide} in the sealed module.}
+\label{tab:ratchet}
+\end{table}
+
+\paragraph{Registered test plan P12-NucleationIslandSize.} This plan was registered to test premise
+M-Nucleation (statements P2.Afforestation and P2.Restoration) against the tree-recruit data of
+\citet{zahawi2013}. We copied the frozen script unchanged (SHA-256 \texttt{ac63823f\ldots},
+matching the registration), downloaded the outcome file from its registered URL (SHA-256
+\texttt{b35a35bb\ldots d861f}, pinned in \texttt{data\_pins.json}; the same bytes as the previous
+run's download), and ran it from an empty \texttt{results/}. The verdict is
+\textsc{not\_estimable}, with the note ``no header row with Site, Treat, Isz''. The file's header
+row reads \texttt{Site,Trt,Isz,\ldots}, and the frozen script requires a column named
+\texttt{Treat}, so it stops before reading any data. This repeats the previous run's result. It
+comes from a defect in the plan's code, not from the field data, and is neither evidence for nor
+evidence against M-Nucleation. We did not change the analysis. The plan needs a corrected
+re-registration before it can test anything.
+
+\section{Limitations}
+
+The theorem concerns a recursion on natural numbers. It takes readings, baselines, the
+persistence window and the ceiling as given inputs and checks none of them. That a period with no
+reading recognises nothing is a design choice the ratchet encodes, not a finding. Parts~3 and~4
+are one-step facts. A ``full window'' means $V+1$ effective readings, and missing periods count as
+readings of $\min(x, w)$, so persistence is measured in periods, not in observations. The ceiling
+bounds the high-water mark, not the truth of the readings. The statement says nothing about any
+site, any reading, or any arrangement in which recognised levels carry money. The cover rule
+(\texttt{P29.LikeForLikeCover}) is not proved here. The P12 test ran but could not be evaluated,
+for the reason given above.
+
+\section{Reproducibility}
+
+The proof is \texttt{out/proofs/P29.StandingRatchet.lean}. It imports only Mathlib and the sealed
+module \texttt{ViridisStatements.P29.StandingRatchet} (SHA-256 \texttt{22fa411f\ldots 7c5b}). It
+checks with \texttt{viridis-lean-check out/proofs/P29.StandingRatchet.lean P29.StandingRatchet}
+under \texttt{leanprover/lean4:v4.28.0} and Mathlib \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}.
+The P12 analysis is reproduced by running \texttt{python3 code/test\_nucleation.py} from
+\texttt{out/}, with the input file pinned in \texttt{out/data\_pins.json}. It writes
+\texttt{results/verdict.json}.
+
+\section{Changelog}
+
+\begin{itemize}
+\item 2026-12-12 (P29-T001): first version. Drafted \texttt{P29.StandingRatchet} and
+  \texttt{P29.LikeForLikeCover} with sanity checks and negative controls. Ran registered plan
+  P12-NucleationIslandSize, which gave \textsc{not\_estimable} because of a header-name mismatch
+  in the frozen code.
+\item 2026-12-12 (P29-T002): both statements now sealed. Added a Lean proof of
+  \texttt{P29.StandingRatchet} (all five parts) and rewrote the paper around it; the cover
+  statement is summarised in the introduction and left to P29-T003. Reran plan
+  P12-NucleationIslandSize, with the same \textsc{not\_estimable} result.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

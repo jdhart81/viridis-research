@@ -1,0 +1,75 @@
+{
+  "agent": {
+    "duration_api_ms": 131765,
+    "duration_ms": 197276,
+    "final_message": "I've written a Lean proof of `P29.StandingRatchet`, and `viridis-lean-check` reports **PASSED** on all five stages. It uses only the three allowed axioms (`propext`, `Classical.choice`, `Quot.sound`). The verifier still has to award PROVEN itself.\n\n**The proof** (`out/proofs/P29.StandingRatchet.lean`, 146 lines) follows the guide's argument: induction over the history while keeping the recognised level at or below the high-water mark (w ≤ h). It is written against the sealed module, which differs from the guide in small ways: the fields come in a different order, the effective-reading match is structured differently, and it uses Mathlib's natural numbers. It rests on two lemmas about the window minimum and four one-line lemmas that expose the fields of `step`. Those let each step close with `split_ifs` and `omega`. The ceiling bound (part 5) needs w ≤ h to hold in a period with no reading.\n\n**Registered plan P12-NucleationIslandSize:** I ran the frozen code unchanged on the downloaded file. The verdict is **NOT_ESTIMABLE**, the same as last night. The script looks for a column named `Treat`, but the published file's column is `Trt`, so no data were analysed. The downloaded file's hash matches the previous download. I did not change the analysis. Rerunning the plan is pointless until its owner re-registers it with a fix for the column name.\n\n**Deliverables in `out/`:**\n- **Paper:** rebuilt from the previous version as a proof paper. It covers the model, the theorem, the lemmas and proof, a Lean excerpt, the sanity-check table, what is and isn't settled, the P12 result and a changelog. It compiles with `latexmk` with no warnings.\n- **`run.json`:** a formal claim for the proof and an empirical claim tied to the P12 plan.\n- **Premise review:** it lists no premises, because the sealed module says it makes no claim about real systems. An empty list only counts once a second run reaches the same review independently.\n- **Also present:** `notes.md`, `announcement.md`, `data_pins.json`, the code, the data and the verdict file.\n\nNo Aristotle jobs were pending or needed. Next session: prove `P29.LikeForLikeCover` (task P29-T003).",
+    "is_error": false,
+    "num_turns": 16,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "cb4e743a-6a61-455d-afb7-01cc11506edd",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 0.9170702,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 59890,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 59890,
+      "cache_read_input_tokens": 510451,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 30,
+      "iterations": [],
+      "output_tokens": 16787,
+      "output_tokens_details": {
+        "thinking_tokens": 705
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 4,
+      "zenodo.org": 1
+    },
+    "bytes_down": 519073,
+    "bytes_up": 1541716,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49020653945,
+    "run_started_at": "2026-12-12T20:10:58Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49020653945",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-12",
+    "prior_runs": [
+      "runs/2026-12-12_P29a49010241305"
+    ],
+    "project": "P29",
+    "run_started_at": "2026-12-12T20:10:58Z",
+    "task": "P29-T002",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

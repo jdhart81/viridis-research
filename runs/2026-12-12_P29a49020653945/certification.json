@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-12",
+  "engine_sha": "787bb4af01e13bf261e16d410081b329d4b2435c",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "4d659c54901ae69c0c387653d6c14ab22e2ab8ac33ecba5130b46d3b73af9be4",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P29.StandingRatchet",
+      "statement_sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b",
+      "text": "For the Standing Ledger ratchet recursion as sealed, for every persistence window V, ceiling setting, baseline b and finite history of (possibly missing) readings: b <= w <= h after the run; if no reading exceeds b then w = h = b; a one-step rise in w requires a full window of V+1 effective readings all at or above the new w; the minimum of a full window is always recognised; and with a ceiling c per period, h <= b + t*c after t periods.",
+      "trivial": false
+    },
+    "C2": {
+      "entry": "code/test_nucleation.py",
+      "epistemic": {
+        "empirical": "REPRODUCED",
+        "formal": "NOT_APPLICABLE",
+        "reason": "the computation reproduces; no registered verdict (plan P12-NucleationIslandSize was not registered before the run's date)",
+        "schema": "viridis-epistemic-v1",
+        "status": "UNRESOLVED"
+      },
+      "inputs": 1,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/test_nucleation.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)",
+      "text": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file (sha256 b35a35bb...d861f), returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "4d659c54901ae69c0c387653d6c14ab22e2ab8ac33ecba5130b46d3b73af9be4",
+      "durations": {
+        "check": 10.711,
+        "compile": 12.773,
+        "replay": 13.089
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P29.StandingRatchet",
+      "statement_sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P29.StandingRatchet"
+    }
+  ],
+  "project": "P29",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {
+    "C2": {
+      "claim_id": "C2",
+      "duration_s": 0.669,
+      "entry": "code/test_nucleation.py",
+      "files": [
+        {
+          "claimed_sha256": "9184629e7ece61cb1612dedf74e6c0f579ab0d1b388fbd7f7933e9969ee76df3",
+          "path": "results/verdict.json",
+          "produced_sha256": "9184629e7ece61cb1612dedf74e6c0f579ab0d1b388fbd7f7933e9969ee76df3",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/tree_recruits-2007-2013.csv",
+          "sha256": "b35a35bbb5c89f3a717dbee677e96f45655177054b4aff8603783cd517fd861f",
+          "url": "https://zenodo.org/api/records/4731126/files/tree_recruits-2007-2013.csv/content"
+        }
+      ],
+      "log_tail": "NOT_ESTIMABLE\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/test_nucleation.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 3,
+    "entries": 4,
+    "resolved": [
+      "10.1016/S0921-8009(02)00272-0",
+      "10.1111/1365-2664.12014",
+      "10.1145/3372885.3373824"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-12_P29a49020653945",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P29-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

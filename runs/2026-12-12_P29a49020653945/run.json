@@ -1,0 +1,38 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P29",
+ "task": "P29-T002",
+ "title": "The Standing Ledger: A Lean Proof of the Persistence Ratchet",
+ "abstract": "Accounts that record only flows can show a gain while the standing stock that produced it is run down. The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the books. Each node has a recognised level that rises only after a gain has persisted, and gain elsewhere may cover a shortfall only like for like. The previous version of this paper drafted two Lean 4 statement modules, and both have since been sealed. Here we give a Lean proof of the first, P29.StandingRatchet, under the pinned toolchain (Lean 4.28.0 with Mathlib). The statement has five parts. (1) After any history from baseline b, the recognised level w and high-water mark h satisfy b <= w <= h. (2) If no reading exceeds the baseline, then w = h = b whatever the path, so degrading a node and restoring it earns nothing. (3) A rise in w needs a full window of V+1 effective readings, each at or above the new level. (4) The minimum of a full window is always recognised. (5) With a ceiling of c per period, h <= b + tc after t periods. The proof is an induction over the history that carries the node invariant w <= h, together with two list lemmas about the window minimum. It is about 150 lines. The statement is elementary and concerns a bookkeeping recursion, not any ecosystem. The cover rule (P29.LikeForLikeCover) is left to a later task. We also reran the registered test plan P12-NucleationIslandSize. Its frozen script again returned NOT_ESTIMABLE, because it looks for a column header (Treat) that the published file names Trt, so the verdict bears on nothing in the premise it was meant to test.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P29.StandingRatchet",
+   "proof_file": "proofs/P29.StandingRatchet.lean",
+   "text": "For the Standing Ledger ratchet recursion as sealed, for every persistence window V, ceiling setting, baseline b and finite history of (possibly missing) readings: b <= w <= h after the run; if no reading exceeds b then w = h = b; a one-step rise in w requires a full window of V+1 effective readings all at or above the new w; the minimum of a full window is always recognised; and with a ceiling c per period, h <= b + t*c after t periods."
+  },
+  {
+   "id": "C2",
+   "kind": "empirical",
+   "text": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file (sha256 b35a35bb...d861f), returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+   "evidence": [
+    "results/verdict.json",
+    "code/test_nucleation.py"
+   ],
+   "reproduce": {
+    "entry": "code/test_nucleation.py"
+   },
+   "preregistration": "P12-NucleationIslandSize"
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P29.StandingRatchet",
+   "rationale": "The sealed module is a statement about a bookkeeping recursion on natural numbers and says explicitly that it makes no claim that any reading is true, about any ecosystem, or about any measure of complexity; readings, baselines, V and the ceiling are inputs taken as given. No functional form of nature is assumed, so no field premise is listed.",
+   "premises": []
+  }
+ ],
+ "next_steps": "P29-T003: prove P29.LikeForLikeCover. The T001 notes give the route (static-field lemmas for applyCover/attempt, a refused lemma via simp [applyCover, h], attempt_cover, and Finset.add_sum_erase for the sums under upd); re-check against the sealed module. Then P29-T004 proposes P29.RedundancyBounds. Plan P12-NucleationIslandSize has now returned NOT_ESTIMABLE twice for the same header defect (Treat vs Trt); it should be withdrawn and re-registered with a header alias by its owner rather than rerun."
+}
