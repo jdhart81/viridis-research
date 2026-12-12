@@ -56,6 +56,7 @@ its tasks that are not done.
 | P26 | Conservation economics | Credit integrity, GHG Ledger, co-op payouts | research | known, extension | none | known | 0/4 | 1 |
 | P27 | Compute and regeneration | Viridis Security, agent fleet, regenerative investment | research | known, extension | none | known | 0/4 | 1 |
 | P28 | Wetland carbon | Peatland rewetting, GHG Ledger, credit integrity | research | known, extension | none | known | 0/4 | 1 |
+| P29 | Thermodynamic economics (Standing Ledger) | Standing Ledger, viridis-eco-funding, nature disclosure pack | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 
@@ -65,8 +66,9 @@ Notes on the table:
 - P4 has no queued work: its next rung needs a new pre-registration. P3 and P5 got their extension
   rung on 2026-12-06 (P3.ServiceMultiplier, P5.CumulativeHeadroom; see each project's
   `context/EXTENSION.md`).
-- P28 (wetland carbon) was added on 2026-12-06 by the weekly topic scout. Rows other than P3, P5
-  and P28 still show the state of 2026-11-28.
+- P28 (wetland carbon) was added on 2026-12-06 by the weekly topic scout. P29 (the Standing Ledger)
+  was added on 2026-12-12 by the owner as outside research and runs as add-ins (engine I32) as well
+  as in the nightly rotation. Rows other than P3, P5, P28 and P29 still show the state of 2026-11-28.
 - P9 to P12 are new. Each has two known-rung statements to propose and prove, and an extension
   proposal queued behind them.
 
