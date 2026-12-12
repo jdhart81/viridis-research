@@ -1,0 +1,35 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P29",
+ "task": "P29-T001",
+ "title": "The Standing Ledger: Proposed Sealed Statements for a Persistence Ratchet and for Like-for-Like Cover",
+ "abstract": "Accounts that record only flows can show a gain while the standing stock that produced it is run down. The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the books. Each node has a recognised level that rises only after a gain has persisted. A node that falls below its recognised level carries a shortfall, and gain elsewhere may cover that shortfall only like for like: inside one basin, from no lower condition class, and never for a node that cannot be rebuilt within a restoration horizon. This paper drafts two Lean 4 statement modules over Mathlib to be sealed as exact targets. P29.StandingRatchet states five properties of the ratchet recursion: baseline bounds, no gain from degrade-then-restore, persistence, completeness, and a per-period ceiling. P29.LikeForLikeCover states five properties of cover: pair conservation, no overspend or over-cover, like for like over any history, irreversibles over any history, and double entry. Both modules compile under the pinned toolchain, and their witnesses and negative controls are checked by decide. We made sure the statements are not false as drafted by writing scratch proofs that are not submitted. The proofs are the work of later tasks. The statements are elementary and concern a bookkeeping rule, not any ecosystem. We also ran the registered test plan P12-NucleationIslandSize. Its frozen script returned not_estimable because the frozen script looks for a column header (Treat) that the published file names Trt. That verdict bears on nothing in the premise it was meant to test.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "empirical",
+   "text": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation.",
+   "evidence": [
+    "results/verdict.json",
+    "code/test_nucleation.py"
+   ],
+   "reproduce": {
+    "entry": "code/test_nucleation.py"
+   },
+   "preregistration": "P12-NucleationIslandSize"
+  }
+ ],
+ "proposals": [
+  {
+   "statement_id": "P29.StandingRatchet",
+   "file": "proposals/P29.StandingRatchet.lean",
+   "rationale_file": "proposals/P29.StandingRatchet.md"
+  },
+  {
+   "statement_id": "P29.LikeForLikeCover",
+   "file": "proposals/P29.LikeForLikeCover.lean",
+   "rationale_file": "proposals/P29.LikeForLikeCover.md"
+  }
+ ],
+ "next_steps": "Once both proposals are sealed, P29-T002 and P29-T003 can prove them. A scratch proof of each was written tonight under the pinned toolchain to confirm the drafts are provable: port the core-only proof in context/StandingLedger.lean (helper lemmas listMin_le_of_mem, winMin_le_x via List.take_succ_cons, step_ok invariant w<=h; for cover, static-field lemmas for applyCover/attempt, attempt_cover, and a Finset.add_sum_erase lemma for sums under upd). The sealed module may differ, so re-check against it. Separately, plan P12-NucleationIslandSize needs a corrected re-registration: its find_header requires 'treat' but the Zenodo file uses 'Trt'."
+}

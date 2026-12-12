@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinestyle{lean}{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  commentstyle=\color{gray},
+  morecomment=[l]{--},
+  morekeywords={def,structure,where,theorem,example,namespace,end,match,with,let,if,then,else,fun,by,abbrev,instance},
+  keywordstyle=\bfseries,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate={ℕ}{{$\mathbb{N}$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}2 {≤}{{$\le$}}1
+           {∈}{{$\in$}}1 {≠}{{$\ne$}}1 {∧}{{$\wedge$}}1 {∨}{{$\vee$}}1
+           {∑}{{$\sum$}}1 {×}{{$\times$}}1
+}
+
+\newtheorem{proposition}{Proposed statement}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{The Standing Ledger: Proposed Sealed Statements for a Persistence Ratchet\\ and for Like-for-Like Cover}
+\author{Justin Hart, Viridis LLC}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Accounts that record only flows can show a gain while the standing stock that produced it is run
+down. The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the
+books. Each node has a recognised level that rises only after a gain has persisted. A node that
+falls below its recognised level carries a shortfall, and gain elsewhere may cover that shortfall
+only like for like: inside one basin, from no lower condition class, and never for a node that
+cannot be rebuilt within a restoration horizon. This paper drafts two Lean~4 statement modules
+over Mathlib to be sealed as exact targets. \texttt{P29.StandingRatchet} states five properties
+of the ratchet recursion: baseline bounds, no gain from degrade-then-restore, persistence,
+completeness, and a per-period ceiling. \texttt{P29.LikeForLikeCover} states five properties of
+cover: pair conservation, no overspend or over-cover, like for like over any history,
+irreversibles over any history, and double entry. Both modules compile under the pinned
+toolchain, and their witnesses and negative controls are checked by \texttt{decide}. We made sure
+the statements are not false as drafted by writing scratch proofs that are not submitted. The
+proofs are the work of later tasks. The statements are elementary and concern a bookkeeping rule,
+not any ecosystem. We also ran the registered test plan P12-NucleationIslandSize. Its frozen
+script returned \textsc{not\_estimable} because the frozen script looks for a column header
+(\texttt{Treat}) that the published file names \texttt{Trt}. That verdict bears on nothing in
+the premise it was meant to test.
+\end{abstract}
+
+\section{Introduction}
+
+Flow accounts record what a site yields in a period: timber cut, carbon taken up, credits issued.
+They do not record whether the standing stock that produced the flow was kept. A woodland can be
+thinned, replanted, and booked as a gain, even though the woodland that stands at the end is
+poorer than the one at the start. The \emph{Standing Ledger} is a rule meant to close that gap
+for one quantity, a node's standing ecological complexity, in whole units. The rule makes three
+commitments:
+\begin{enumerate}
+\item the level a node is credited with (its \emph{recognised level}) never falls below its
+  baseline and rises only after a gain has persisted for a fixed number of periods, so a
+  drawdown followed by a repair earns nothing;
+\item a node standing below its recognised level carries a \emph{shortfall}, and gain from
+  another node may \emph{cover} it only like for like (same basin, no lower condition class)
+  and never when the damaged node cannot be replaced within a restoration horizon;
+\item every unit of cover applied is matched by a unit of gain assigned out, so cover is never
+  created from nothing.
+\end{enumerate}
+Each commitment is a property of a simple recursion. Each can fail if the recursion is coded
+carelessly, for example if a period with no reading is allowed to carry an old high reading
+forward, or if attempts are processed in an order that lets a lower class slip through. The
+question for this project (P29) is whether these properties can be stated exactly enough to be
+checked by machine for every history, not only on test vectors.
+
+Tonight's task, P29-T001, is the first step. It drafts the exact Lean statements that later
+tasks will prove: P29-T002 proves the ratchet and P29-T003 proves the cover rule. A statement
+proposal has to get the target right. If it is too weak, it certifies little. If it is false, it
+cannot be proved. If it is too easy, the probe tactics close it and it carries no information.
+
+\section{Background and related work}
+
+The idea that some natural capital has no substitute, which the cover rule puts into practice, is
+from ecological economics. \citet{ekins2003} give a framework for identifying \emph{critical
+natural capital} under \emph{strong sustainability}, where losses of critical stocks cannot be
+offset by gains in other forms of capital. \citet{dalyfarley2011} survey the same distinction.
+The Standing Ledger encodes a coarse version of it. Condition classes and basins stand in for
+ecological equivalence, and a replacement time beyond a horizon marks a node as irreplaceable.
+
+The rule and a proof in the Lean~4 core library (Lean~4.36, no Mathlib) come from the
+viridis-eco-funding repository (\texttt{proofs/StandingLedger.lean}, Hart 2026, \emph{The
+Standing Ledger}, working paper). This project brings the rule into the Viridis record under the
+pinned toolchain (Lean~4.28.0 with Mathlib~\citep{mathlib2020}), so that a sealed statement and an
+independently checked proof can be certified. The results are elementary facts about a
+bookkeeping rule and are not claimed as new mathematics.
+
+\section{Formal development}
+
+Both modules use only natural numbers, lists and options. All subtraction is truncated
+subtraction on $\mathbb{N}$, and the definitions rely on that where noted. Each definition lives
+in the statement's own namespace.
+
+\subsection{The ratchet with persistence}
+
+A node is a record $(h, w, x, \mathit{win})$: high-water mark, recognised level, latest
+effective reading, and window of the most recent effective readings (newest first). From a
+baseline $b$ the node starts at $(b, b, b, [b])$. One period with persistence parameter $V$,
+optional ceiling $\mathit{cap}$ and optional reading $r$ computes:
+\[
+x' = \begin{cases} \min(x, w) & r = \text{none},\\ v & r = \text{some } v,\ \mathit{cap} = \text{none},\\
+\min(v, h + c) & r = \text{some } v,\ \mathit{cap} = \text{some } c,\end{cases}
+\qquad \mathit{win}' = \operatorname{take}_{V+1}(x' :: \mathit{win}),
+\]
+\[
+w' = \begin{cases}\max(w, \min \mathit{win}') & |\mathit{win}'| = V + 1,\\ w & \text{otherwise},\end{cases}
+\qquad h' = \max(h, x').
+\]
+A history \texttt{run V cap b rs} folds this step over a list of readings.
+
+\begin{proposition}[\texttt{P29.StandingRatchet}]
+For all $V$, $\mathit{cap}$, $b$ and readings $\mathit{rs}$:
+(1) $b \le w \le h$ after the run;
+(2) if every reading $v$ in $\mathit{rs}$ satisfies $v \le b$, then $w = h = b$;
+(3) for any node and reading, if one step raises $w$, the new window has $V+1$ entries and each
+is at least the new $w$;
+(4) for any node and reading, if the new window has $V+1$ entries, its minimum is at most the
+new $w$;
+(5) with $\mathit{cap} = \text{some } c$, $h \le b + |\mathit{rs}|\,c$.
+\end{proposition}
+
+\begin{lstlisting}[style=lean,caption={The ratchet statement as proposed (excerpt of \texttt{out/proposals/P29.StandingRatchet.lean}).}]
+def step (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ) : Node :=
+  let x' := effReading n cap r
+  let win' := (x' :: n.win).take (V + 1)
+  { h := max n.h x'
+    w := if win'.length = V + 1 then max n.w (listMin win') else n.w
+    x := x'
+    win := win' }
+
+def Statement : Prop :=
+  (∀ (V : ℕ) (cap : Option ℕ) (b : ℕ) (rs : List (Option ℕ)),
+    b ≤ (run V cap b rs).w ∧ (run V cap b rs).w ≤ (run V cap b rs).h) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (b : ℕ) (rs : List (Option ℕ)),
+    (∀ v : ℕ, some v ∈ rs → v ≤ b) →
+      (run V cap b rs).w = b ∧ (run V cap b rs).h = b) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ),
+    n.w < (step V cap n r).w →
+      (step V cap n r).win.length = V + 1 ∧
+        ∀ y ∈ (step V cap n r).win, (step V cap n r).w ≤ y) ∧
+  (∀ (V : ℕ) (cap : Option ℕ) (n : Node) (r : Option ℕ),
+    (step V cap n r).win.length = V + 1 →
+      listMin (step V cap n r).win ≤ (step V cap n r).w) ∧
+  (∀ (V c b : ℕ) (rs : List (Option ℕ)),
+    (run V (some c) b rs).h ≤ b + rs.length * c)
+\end{lstlisting}
+
+Parts~3 and~4 are stated for an arbitrary node, not only for nodes reached by a run. They are
+therefore one-step facts that hold for any state the ledger might be resumed from. Part~3 alone
+would also hold for a rule that never recognises anything. Part~4 rules that out.
+
+\subsection{Like-for-like cover}
+
+An account is a record $(w, x, \mathit{base}, \mathit{cls}, \mathit{basin}, \mathit{repl},
+\mathit{cover}, \mathit{out})$. With reserve $r$ in basis points, define
+$\mathrm{gain} = w \mathbin{\dot-} \mathit{base}$,
+$\mathrm{reserve} = \lfloor \mathrm{gain}\cdot r / 10000 \rfloor$,
+$\mathrm{assignable} = \mathrm{gain} \mathbin{\dot-} \mathrm{reserve} \mathbin{\dot-} \mathit{out}$,
+$\mathrm{shortfall} = w \mathbin{\dot-} x$, and
+$\mathrm{openOb} = \mathrm{shortfall} \mathbin{\dot-} \mathit{cover}$.
+A cover of $\mathit{amt}$ from $s$ to $d$ under horizon $H$ is accepted when $s$ and $d$ share a
+basin, $d.\mathit{cls} \le s.\mathit{cls}$, $d.\mathit{repl} \le H$, $0 < \mathit{amt}$,
+$\mathit{amt} \le \mathrm{assignable}(s)$ and $\mathit{amt} \le \mathrm{openOb}(d)$. An accepted
+cover adds $\mathit{amt}$ to $s.\mathit{out}$ and $d.\mathit{cover}$. A ledger is a map
+$\mathbb{N} \to$ \texttt{Acct}. An attempt $(i, j, \mathit{amt})$ with $i \ne j$ applies the
+cover to accounts $i$ and $j$. Self-cover is ignored.
+
+\begin{proposition}[\texttt{P29.LikeForLikeCover}]
+For all $H$ and $r$:
+(1) for one cover, source $\mathit{out}$ after plus target $\mathit{cover}$ before equals source
+$\mathit{out}$ before plus target $\mathit{cover}$ after;
+(2) one cover keeps $\mathit{out} \le \mathrm{gain} \mathbin{\dot-} \mathrm{reserve}$ and
+$\mathit{cover} \le \mathrm{shortfall}$ if they held before;
+(3) if every node $i \ne j$ is of lower class than $j$ or in another basin, no list of attempts
+changes $j$'s cover;
+(4) if $H < j.\mathit{repl}$, no list of attempts changes $j$'s cover;
+(5) for attempts among nodes below $n$, the sums over the first $n$ nodes satisfy
+$\Sigma\mathit{out}' + \Sigma\mathit{cover} = \Sigma\mathit{out} + \Sigma\mathit{cover}'$.
+\end{proposition}
+
+\begin{lstlisting}[style=lean,caption={The cover statement as proposed (excerpt of \texttt{out/proposals/P29.LikeForLikeCover.lean}).}]
+def coverOK (H r : ℕ) (s d : Acct) (amt : ℕ) : Prop :=
+  s.basin = d.basin ∧ d.cls ≤ s.cls ∧ d.repl ≤ H ∧ 0 < amt ∧
+    amt ≤ assignable r s ∧ amt ≤ openOb d
+
+def sumOut (L : Ledger) (n : ℕ) : ℕ := ∑ k ∈ Finset.range n, (L k).out
+
+def Statement : Prop :=
+  ∀ H r : ℕ,
+    (∀ (s d : Acct) (amt : ℕ),
+      (applyCover H r s d amt).1.out + d.cover = s.out + (applyCover H r s d amt).2.cover) ∧
+    (∀ (s d : Acct) (amt : ℕ),
+      (s.out ≤ gain s - reserve r s → (applyCover H r s d amt).1.out ≤ gain s - reserve r s) ∧
+      (d.cover ≤ shortfall d → (applyCover H r s d amt).2.cover ≤ shortfall d)) ∧
+    (∀ (ts : List (ℕ × ℕ × ℕ)) (L : Ledger) (j : ℕ),
+      (∀ i, i ≠ j → (L i).cls < (L j).cls ∨ (L i).basin ≠ (L j).basin) →
+        (attempts H r L ts j).cover = (L j).cover) ∧
+    (∀ (ts : List (ℕ × ℕ × ℕ)) (L : Ledger) (j : ℕ),
+      H < (L j).repl → (attempts H r L ts j).cover = (L j).cover) ∧
+    (∀ (n : ℕ) (ts : List (ℕ × ℕ × ℕ)) (L : Ledger),
+      (∀ t ∈ ts, t.1 < n ∧ t.2.1 < n) →
+        sumOut (attempts H r L ts) n + sumCover L n = sumOut L n + sumCover (attempts H r L ts) n)
+\end{lstlisting}
+
+The hypotheses of parts~3 and~4 are stated on the starting ledger. They carry through any history
+because an attempt changes only the source's \texttt{out} and the target's \texttt{cover}, never a
+class, basin or replacement time. Part~5 is stated additively so that no truncated subtraction
+appears. Without its range hypothesis it can fail: an accepted attempt from node $n$ to node $0$
+adds to the cover total over the first $n$ nodes but not to the out total.
+
+\section{Results}
+
+\paragraph{Both modules compile.} With Lean~4.28.0 and the pinned Mathlib, each proposal compiles
+without errors or warnings. Every sanity check is an \texttt{example} closed by \texttt{decide}.
+
+\paragraph{Ratchet witnesses.} Table~\ref{tab:ratchet} lists $(h, w, x)$ after each test history.
+The module also checks that, after readings $120$ and none with $V=1$ and $b=100$, $w$ is still
+$100$, because the empty period reads as $\min(120, 100)$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccll@{}}
+\toprule
+$V$ & cap & $b$ & readings & $(h, w, x)$\\
+\midrule
+2 & none & 100 & 110, 120, 130, 130, 130 & (130, 130, 130)\\
+1 & none & 100 & 40, 70, 100, 100, 100 & (100, 100, 100)\\
+2 & none & 100 & 150, 100, 100, 100 & (150, 100, 100)\\
+1 & 10 & 100 & 500, 500, 500 & (130, 120, 130)\\
+1 & none & 100 & 120, none, none, 120, 120 & (120, 120, 120)\\
+\bottomrule
+\end{tabular}
+\caption{Ratchet sanity checks, each checked by \texttt{decide} in the module.}
+\label{tab:ratchet}
+\end{table}
+
+\paragraph{Cover witnesses.} With $H = 50$ and $r = 1000$, accounts are written
+$(w, x, \mathit{base}, \mathit{cls}, \mathit{basin}, \mathit{repl})$, with nothing assigned or
+covered. A cover of 40 from $(200,200,100,3,1,10)$ to $(100,60,100,3,1,10)$ is accepted, giving
+$(\mathit{out}, \mathit{cover}) = (40, 40)$. Each of the following is refused, giving $(0, 0)$:
+source class 2 against target class 5; source in basin 2; target replacement time 300; amount 91
+against assignable gain 90 (the target's open obligation is set to 200, so this check isolates the
+gain limit); and amount 41 against open obligation 40.
+
+\paragraph{Negative controls.} Part~2 of the ratchet fails without its hypothesis: with $V=1$,
+$b=100$ and readings $120, 120$, the gain persists and $w = 120$. Part~3 of the cover statement
+fails without its hypothesis: in a two-node ledger built from the first cover witness, the
+attempt $(0, 1, 40)$ moves node~1's cover from 0 to 40, while out and cover totals over the two
+nodes both equal 40. Both are checked by \texttt{decide} in the modules.
+
+\paragraph{The proposals are not false as drafted, and simple tactics do not close them.} To guard
+against proposing an unprovable target, we wrote scratch Lean proofs of both statements under the
+pinned toolchain, adapted from the core-only proof. They compiled. They are not submitted, and we
+make no claim on them here: the proofs belong to P29-T002 and P29-T003, which will be checked
+independently. We also tried \texttt{simp [Statement]}, \texttt{aesop}, \texttt{omega},
+\texttt{decide} and a \texttt{simp\_all} unfolding the main definitions on each statement. None
+closed either one.
+
+\paragraph{Registered test plan P12-NucleationIslandSize.} This plan was registered on an earlier
+night to test premise M-Nucleation (statements P2.Afforestation and P2.Restoration) against the
+tree-recruit data of \citet{zahawi2013}. We copied the frozen script unchanged, downloaded the
+outcome file from its registered URL (SHA-256
+\texttt{b35a35bb\ldots d861f}, pinned in \texttt{data\_pins.json}), and ran it. The verdict is
+\textsc{not\_estimable}, with the note ``no header row with Site, Treat, Isz''. The file's header
+row reads \texttt{Site,Trt,Isz,\ldots}. The frozen script requires a column named \texttt{Treat}
+(case-insensitive), so it stops before reading any data. Under the plan's decision rule,
+\textsc{not\_estimable} is the correct outcome for an unparsable file. This verdict therefore comes
+from a defect in the plan's code, not from the field data, and it is neither evidence for nor
+evidence against M-Nucleation. We did not change the analysis.
+
+\section{Limitations}
+
+The statements concern recursions on natural numbers. They take readings, baselines, condition
+classes, basins, replacement times, the persistence window, the ceiling, the horizon and the
+reserve as given inputs and check none of them. That a period with no reading recognises nothing
+is a design choice the ratchet encodes, not a finding. ``Like for like'' means only ``same basin
+and no lower class'', a coarse stand-in for ecological equivalence. Five classes and a basin
+boundary cannot capture how two sites actually differ. Recognised level, gain, cover and shortfall
+are complexity units, not prices, claims or instruments. The statements say nothing about any
+site, any reading, or any arrangement in which cover carries money. No proof of either statement
+is claimed in this paper. Whether the drafted statements are the right targets is a judgement that
+human review must confirm before sealing. The P12 test ran but could not be evaluated, for the
+reason given above.
+
+\section{Reproducibility}
+
+The proposals are \texttt{out/proposals/P29.StandingRatchet.lean} and
+\texttt{out/proposals/P29.LikeForLikeCover.lean}, with rationales in the matching \texttt{.md}
+files. Each compiles with \texttt{lean <file>} under \texttt{leanprover/lean4:v4.28.0} and Mathlib
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. Each imports only Mathlib, uses no forbidden
+construct, and closes every sanity check with \texttt{decide}. The P12 analysis is reproduced by
+running \texttt{python3 code/test\_nucleation.py} from \texttt{out/}, with the input file pinned
+in \texttt{out/data\_pins.json}. It writes \texttt{results/verdict.json}.
+
+\section{Changelog}
+
+\begin{itemize}
+\item 2026-12-12 (P29-T001): first version. Drafted \texttt{P29.StandingRatchet} and
+  \texttt{P29.LikeForLikeCover} with sanity checks and negative controls. Ran registered plan
+  P12-NucleationIslandSize, which gave \textsc{not\_estimable} because of a header-name mismatch
+  in the frozen code.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

@@ -1,11 +1,11 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 42,
+  "merged_runs": 43,
   "problems": 0,
   "proven_statements": 23,
   "sealed_statements": 37,
-  "tested_claims": 5
+  "tested_claims": 6
  },
  "epistemic": {
   "counts": {
@@ -13,7 +13,7 @@
     "CONJECTURED": 18,
     "EMPIRICALLY_SUPPORTED": 1,
     "EXPERIMENTALLY_FALSIFIED": 1,
-    "UNRESOLVED": 8
+    "UNRESOLVED": 9
    },
    "statements": {
     "CONDITIONALLY_PROVED": 12,
@@ -818,6 +818,14 @@
     },
     "run_dir": "runs/2026-12-11_P11",
     "status": "EMPIRICALLY_SUPPORTED"
+   },
+   {
+    "claim_id": "C1",
+    "date": "2026-12-12",
+    "empirical": "REPRODUCED",
+    "preregistration": null,
+    "run_dir": "runs/2026-12-12_P29a49010241305",
+    "status": "UNRESOLVED"
    }
   ]
  },
@@ -1533,6 +1541,19 @@
    "run_dir": "runs/2026-12-12_P12",
    "task": "P12-T002",
    "title": "The Stoichiometric Ceiling on Forest Carbon Gain: A Lean Proof for a Carbon-Nitrogen Accounting Kernel"
+  },
+  {
+   "date": "2026-12-12",
+   "doi": null,
+   "labels": {
+    "TESTED": 1
+   },
+   "manifest_sha256": "3fb7a59d38d429187a4d3e77036808fbf49dbdacbc1f0b08399a69f4be6a29cb",
+   "paper_built": true,
+   "project": "P29",
+   "run_dir": "runs/2026-12-12_P29a49010241305",
+   "task": "P29-T001",
+   "title": "The Standing Ledger: Proposed Sealed Statements for a Persistence Ratchet and for Like-for-Like Cover"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2327,6 +2348,17 @@
    "run_dir": "runs/2026-12-11_P11",
    "task": "P11-T002",
    "text": "The pre-registered analysis P8-SOCConstantInput, run unchanged on SOC_content_data.csv (Zenodo 15609417; Longs Tours trial, Belgium, 1959-2021), returns SUPPORTED for premise M-ConstantInputRate: in all 4 constant-management treatments (RE, RR, RR+CC, CM), a one-shift steady-state model is not strongly preferred over a single geometric approach (dBIC = -3.93, -3.93, -4.33, 0.46; none above 10, all at most 2)."
+  },
+  {
+   "claim_id": "C1",
+   "date": "2026-12-12",
+   "doi": null,
+   "entry": "code/test_nucleation.py",
+   "pinned_inputs": 1,
+   "project": "P29",
+   "run_dir": "runs/2026-12-12_P29a49010241305",
+   "task": "P29-T001",
+   "text": "Registered plan P12-NucleationIslandSize, run unchanged on the downloaded Zahawi et al. tree-recruit file, returns NOT_ESTIMABLE: the frozen script requires a column named 'Treat' but the file's header names it 'Trt', so no data were analysed and the verdict bears on nothing in premise M-Nucleation."
   }
  ]
 }

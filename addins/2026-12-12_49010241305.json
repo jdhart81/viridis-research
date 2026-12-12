@@ -1,0 +1,45 @@
+{
+  "addin": {
+    "run_id": "49010241305"
+  },
+  "agent_minutes": 9.5,
+  "date": "2026-12-12",
+  "decision_requests": [
+    "D-070",
+    "D-071"
+  ],
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49010241305,
+    "run_started_at": "2026-12-12T18:29:29Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49010241305",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "3fb7a59d38d429187a4d3e77036808fbf49dbdacbc1f0b08399a69f4be6a29cb",
+  "paper_built": true,
+  "project": "P29",
+  "proposed_statements": [
+    "P29.LikeForLikeCover",
+    "P29.StandingRatchet"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-12_P29a49010241305",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P29-T001",
+  "title": "The Standing Ledger: Proposed Sealed Statements for a Persistence Ratchet and for Like-for-Like Cover",
+  "written_at": "2026-12-12T19:23:20Z",
+  "written_by": "verify",
+  "zip_sha256": "b2bf303a8b8027d93c8e9ac815b0cdbf62671498453c40f9380708592e7b7ccf"
+}
