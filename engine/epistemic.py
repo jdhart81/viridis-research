@@ -51,7 +51,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .util import sha256_file
+from .util import outcome_files, sha256_file
 
 SCHEMA = "viridis-epistemic-v1"
 PREMISES_REL = "statements/premises.json"
@@ -205,8 +205,7 @@ def plan_problem(plan_id: Any, plans: dict[str, Any], root: Path) -> str | None:
 
 def verdict_of_record(root: Path, plan_id: str) -> str | None:
     """E9. The merged run that already carries a verdict under this plan, if any (earliest first)."""
-    outcomes = root / "outcomes"
-    for path in sorted(outcomes.glob("*.json")) if outcomes.is_dir() else []:
+    for path in outcome_files(root):                      # nights and add-ins (I32)
         try:
             o = _read(path)
             if o.get("status") != "MERGED" or not isinstance(o.get("run_dir"), str):
