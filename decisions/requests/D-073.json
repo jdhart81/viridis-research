@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-073",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-13T13:54:01Z",
+  "posted_comment_id": 7673536427,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7673536427",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P29.RedundancyBounds proposed by runs/2026-12-13_P29a49113462452"
 }
