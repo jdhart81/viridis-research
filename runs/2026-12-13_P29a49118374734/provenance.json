@@ -1,0 +1,76 @@
+{
+  "agent": {
+    "duration_api_ms": 264560,
+    "duration_ms": 382620,
+    "final_message": "I've written the `P29.KindSeparatedCover` proposal, and the module compiles cleanly under the pinned toolchain. No proof is claimed.\n\n**The statement** (`out/proposals/P29.KindSeparatedCover.lean`)\n- It imports only Mathlib, and every definition sits in its own namespace.\n- It extends the sealed cover rule in two ways: each account gains a `kind` field (0 ecological, any other code economic), and the cover condition gains the disjunction `(d.kind ≠ 0 ∨ s.kind = 0)`.\n- It has the four parts from the spec:\n  1. A single attempt from an economic source to an ecological target changes nothing.\n  2. An ecological node whose only eligible neighbours are economic keeps exactly the cover it had, over any history.\n  3. No attempt changes any node's kind.\n  4. Total gain assigned out and total cover applied still balance.\n- It doesn't repeat the sealed rule's other four parts. Part 4 is repeated on purpose, because the new cover condition means the sealed balance result doesn't carry over by itself.\n\n**Checks**\n- I checked both \"check before proposing\" notes by hand: an attempt only touches `out` and `cover`, and in part 2 every attempt into the ecological node fails the kind, class or basin condition.\n- The module includes the four sanity checks from the spec, plus a check that any nonzero kind code counts as economic and a three-node history. All are closed by `decide`.\n- There are two negative controls. The ecological-to-economic cover is accepted, so part 1 needs its hypothesis. Making the neighbouring node ecological lets its cover through, so part 2 needs its hypothesis.\n- My first history example was wrong: a class mismatch blocked the cover I meant to show. I fixed it before the module compiled cleanly.\n- None of the ten simple tactics the verifier uses (`simp`, `aesop`, `omega`, `decide` and the rest) closes the statement.\n- A scratch proof adapted from the earlier `LikeForLikeCover` proof compiles in `/tmp`, so the statement isn't false. It is not in `out/`. The next steps in `run.json` and `notes.md` sketch it for P29-T006.\n\n**Rationale** (`.md`): it lists every hypothesis and states that the rule is one-directional by design, so ecological gain may still cover an economic shortfall. It also covers what the statement doesn't settle: kind is an unchecked input, whoever keeps the ledger could re-code or split accounts, and \"like for like\" remains a coarse stand-in. It credits rule L5 of viridis-eco-funding 0.4.0.\n\n**Frontier duty (M-Nucleation):** I didn't propose a test plan. A repeat search turned up the same sources as the last run. One file is already opened and its island-size result is published, one dataset has no island-size code, and the seed-rain data doesn't measure whether planted clusters shrink or grow. The details are in `notes.md`.\n\n**Paper:** I extended the prior paper with a new section (Lean listing and checks table), two newly confirmed references ([Bull et al. 2013](https://www.cambridge.org/core/journals/oryx/article/biodiversity-offsets-in-theory-and-practice/EDBF70717C273662B6D8EE0876370095) and [Neumayer 2013](https://econpapers.repec.org/RePEc:elg:eebook:14993)), and updates to the frontier-duty, limitations, reproducibility and changelog sections. It builds with `latexmk -pdf` in a scratch copy with no undefined references.\n\n**`run.json`:** it has no claims, lists the one proposal, and includes one premise review of `P29.LikeForLikeCover` that reuses the existing `M-ClassBasinEquivalence` premise.\n\n`out/` holds only files allowed by the output contract.\n\nSources:\n- [Bull et al. 2013, Oryx](https://www.cambridge.org/core/journals/oryx/article/biodiversity-offsets-in-theory-and-practice/EDBF70717C273662B6D8EE0876370095)\n- [Neumayer, Weak versus Strong Sustainability (RePEc)](https://econpapers.repec.org/RePEc:elg:eebook:14993)\n- [Zahawi et al. data, Dryad](https://datadryad.org/dataset/doi%253A10.7291%252FD11681)\n- [Seed-rain data, NSF PAR](https://par.nsf.gov/biblio/10677798)",
+    "is_error": false,
+    "num_turns": 28,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "f22c0998-64d4-460f-bc8d-3cf0518011b3",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.7499088000000003,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 82203,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 82203,
+      "cache_read_input_tokens": 1229624,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 48,
+      "iterations": [],
+      "output_tokens": 29131,
+      "output_tokens_details": {
+        "thinking_tokens": 2248
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 5
+    },
+    "bytes_down": 309696,
+    "bytes_up": 3587279,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49118374734,
+    "run_started_at": "2026-12-13T13:57:17Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49118374734",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-13",
+    "prior_runs": [
+      "runs/2026-12-13_P29a49113462452",
+      "runs/2026-12-12_P29a49020690968",
+      "runs/2026-12-12_P29a49020653945"
+    ],
+    "project": "P29",
+    "run_started_at": "2026-12-13T13:57:17Z",
+    "task": "P29-T005",
+    "task_kind": "proposal"
+  },
+  "schema": "viridis-provenance-v1"
+}

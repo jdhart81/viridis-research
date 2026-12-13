@@ -1,0 +1,29 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P29",
+  "task": "P29-T005",
+  "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, Redundancy Bounds, and a Proposed Kind-Separated Cover Rule",
+  "abstract": "The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the books. A node's recognised level rises only after a gain has persisted, and a shortfall may be covered only like for like: inside one basin, from no lower condition class, and never for an irreplaceable node. Earlier sessions gave Lean proofs of the sealed statements P29.StandingRatchet and P29.LikeForLikeCover, and proposed P29.RedundancyBounds. The economy and the ecology share one ledger, but they are not interchangeable. This session proposes P29.KindSeparatedCover, which brings rule L5 of viridis-eco-funding 0.4.0 under the pinned toolchain. Each account gains a kind code (0 ecological, any other code economic). A cover is accepted only if, in addition to the like-for-like conditions, the target is economic or the source is ecological. The proposed statement has four parts, for every horizon and reserve rate: a single attempt from an economic source to an ecological target changes nothing; an ecological node whose every other node is economic, of a lower class, or in another basin keeps exactly its cover over any history; no attempt changes any node's kind; and total gain assigned and total cover applied still move together. The rule is one-directional by design: ecological gain may still answer for an economic shortfall. Sanity checks and negative controls are evaluated by decide. Kind is an input the statement does not check, and the statement certifies bookkeeping only. No proof of the proposal is claimed.",
+  "claims": [],
+  "proposals": [
+    {
+      "statement_id": "P29.KindSeparatedCover",
+      "file": "proposals/P29.KindSeparatedCover.lean",
+      "rationale_file": "proposals/P29.KindSeparatedCover.md"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "statement_id": "P29.LikeForLikeCover",
+      "rationale": "Independent review. The module is bookkeeping over natural numbers, and it states that classes, basins and replacement times are inputs it does not check. However, its meaning as an accounting rule rests on reading 'same basin and no lower class' as ecological equivalence: cover is only meaningful if such gain restores equivalent value. That is a modelling assumption that a field study could contradict, so it is listed.",
+      "premises": [
+        {
+          "id": "M-ClassBasinEquivalence",
+          "kind": "modelling",
+          "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+        }
+      ]
+    }
+  ],
+  "next_steps": "If P29.KindSeparatedCover is sealed, prove it (P29-T006). Adapt the T003 proof of P29.LikeForLikeCover: extend attempt_static to include kind (it gives part 3 by induction); prove part 1 by unfolding applyCover and refuting the kind disjunct; for part 2, induct on ts as in like_for_like, with a three-way case split on the hypothesis (kind conjunct, class, basin). Part 4 is the T003 double-entry proof verbatim (sum_upd, attempt_double_entry). A scratch proof along exactly this route compiled tonight in about 20 s but is not in the output. Frontier duty for M-Nucleation: no unopened island-size-resolved data found again; the P12-NucleationIslandSize plan owner should re-register with a Trt header alias."
+}

@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 47,
+  "merged_runs": 48,
   "problems": 0,
   "proven_statements": 26,
   "sealed_statements": 39,
@@ -1706,6 +1706,17 @@
    "run_dir": "runs/2026-12-13_P29a49113462452",
    "task": "P29-T004",
    "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, and Proposed Bounds for Complexity Net of Spatial Redundancy"
+  },
+  {
+   "date": "2026-12-13",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "782e39d4bd01d29788088300b0d90da80c146ec24e9cfc8b05e094f4d95498ea",
+   "paper_built": true,
+   "project": "P29",
+   "run_dir": "runs/2026-12-13_P29a49118374734",
+   "task": "P29-T005",
+   "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, Redundancy Bounds, and a Proposed Kind-Separated Cover Rule"
   }
  ],
  "schema": "viridis-certified-index-v1",
