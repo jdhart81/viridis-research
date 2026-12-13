@@ -2,7 +2,7 @@
 
 P29 gives a formal core to an accounting rule. Accounts that record only flows can show a gain while the standing stock that produced it is run down. The Standing Ledger keeps the stock on the books: each node (a woodland, a wetland, a farm) has a recognised level of complexity that rises only after a gain has persisted, and a node that falls below its recognised level carries a shortfall. Gain elsewhere may cover a shortfall only like for like. P29 states those rules exactly, in whole units, and proves them for every history.
 
-The rule arose outside the nightly engine, in the open viridis-eco-funding repository (`proofs/StandingLedger.lean`, checked there with Lean 4.36 and the core library only; a copy is in `context/`). P29 brings it into the record under the pinned toolchain so that it can be certified here.
+The rule arose outside the nightly engine, in the open viridis-eco-funding repository (`proofs/StandingLedger.lean`, checked there with Lean 4.36 and the core library only; a copy of the 0.4.0 version, which adds the kind rule, is in `context/`). P29 brings it into the record under the pinned toolchain so that it can be certified here.
 
 Planned statements (drafted by P29-T001, sealed under the standing sealing policy, D-018):
 
@@ -18,6 +18,7 @@ A PROVEN label here certifies the mathematics of the model only. It never certif
 
 - Rung `known`: P29-T001 proposes, P29-T002 and P29-T003 prove the two statements above.
 - Rung `extension`: P29-T004 proposes `P29.RedundancyBounds` (bounds for complexity net of spatial redundancy), only after both proofs are in.
+- Rung `extension`: P29-T005 proposes and P29-T006 proves `P29.KindSeparatedCover` (economic gain never covers an ecological shortfall), the rule added as L5 in viridis-eco-funding 0.4.0.
 
 ## Tasks
 
@@ -25,3 +26,5 @@ A PROVEN label here certifies the mathematics of the model only. It never certif
 - **P29-T002** proves `P29.StandingRatchet`.
 - **P29-T003** proves `P29.LikeForLikeCover`.
 - **P29-T004** proposes `P29.RedundancyBounds` (next rung).
+- **P29-T005** proposes `P29.KindSeparatedCover`: the economy and the ecology share one ledger, but economic gain never answers for an ecological shortfall (ecological gain may still answer for an economic one under the other rules).
+- **P29-T006** proves `P29.KindSeparatedCover`.
