@@ -56,6 +56,34 @@
         "P29.RedundancyBounds"
       ],
       "brief": "Propose exactly one statement, P29.RedundancyBounds, as specified under 'Next rung' in inputs/context/STATEMENT_PROPOSAL.md. It must go beyond the sealed statements of this project, not restate them. Before writing the Lean, search the literature you can reach on similarity-sensitive diversity and record in the rationale what you found, with citations; if the result is already published, say so plainly and credit it (it is then an extension, not a new theorem). Do not claim that the measure never falls when a patch is inserted: that is open, and the rationale must say so. Include the sanity checks and describe the negative control. The rationale lists every hypothesis and says what the statement does not settle."
+    },
+    {
+      "id": "P29-T005",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P29-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose the kind-separated cover rule: economic gain never covers an ecological shortfall",
+      "produces": [
+        "P29.KindSeparatedCover"
+      ],
+      "brief": "Propose exactly one statement, P29.KindSeparatedCover, as specified under 'Third rung' in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first. It must extend the sealed P29.LikeForLikeCover, not restate it. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace, and write the kind condition as a disjunction. inputs/context/StandingLedger.lean (viridis-eco-funding 0.4.0) proves the same rule under a newer Lean with the core library only; use it as a guide, not as a file to import. Include the sanity checks as checked examples and describe the negative control in the rationale. The rationale lists every hypothesis, says the rule is one-directional by design, and says what the statement does not settle."
+    },
+    {
+      "id": "P29-T006",
+      "kind": "formal",
+      "rung": "extension",
+      "complete_when": "proven",
+      "depends_on": [
+        "P29-T005"
+      ],
+      "max_runs": 5,
+      "statement_id": "P29.KindSeparatedCover",
+      "title": "Prove the kind-separated cover rule",
+      "brief": "Prove the sealed statement P29.KindSeparatedCover. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit viridis-eco-funding 0.4.0 rule L5 as the source. inputs/context/StandingLedger.lean proves the same parts under a newer Lean with the core library only (theorem economic_cannot_cover_ecological and like_for_like_forever); it is a guide to the argument (induction over the history, with kind, class, basin and replacement time fixed by every attempt), not a proof to copy."
     }
   ]
 }

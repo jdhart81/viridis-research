@@ -110,3 +110,48 @@ open, and counterexamples exist for similarity data that no set of compositions 
 literature on similarity-sensitive diversity (Leinster and Cobbold 2012) in the rationale and say whether the
 bounds are already implied there. Say plainly that the measure is a diagnostic and is not part of any
 certified score.
+
+## Third rung: P29.KindSeparatedCover (P29-T005 proposes, P29-T006 proves; rung extension)
+
+The economy and the ecology are accounted on one ledger, but they are not interchangeable: economic gain
+must never answer for an ecological shortfall. viridis-eco-funding 0.4.0 adds this as rule L5 and proves it in
+`context/StandingLedger.lean` (theorem `economic_cannot_cover_ecological` and the third disjunct of
+`like_for_like_forever`). This statement brings it into the record. It must extend P29.LikeForLikeCover, not
+restate it.
+
+Definitions. As in P29.LikeForLikeCover, with two changes, all inside the statement's own namespace:
+
+- Acct gains a field kind : ℕ (0 ecological, any other code economic).
+- coverOK (H r : ℕ) (s d : Acct) (amt : ℕ) : Prop := (d.kind ≠ 0 ∨ s.kind = 0) ∧ s.basin = d.basin ∧
+  d.cls ≤ s.cls ∧ d.repl ≤ H ∧ 0 < amt ∧ amt ≤ assignable r s ∧ amt ≤ openOb d (decidable). Write the kind
+  condition as this disjunction, not as an implication.
+
+applyCover, upd, attempt, attempts, sumOut and sumCover are defined exactly as before over the new Acct.
+
+Statement: a conjunction of four parts, each for all H and r.
+
+1. One attempt. For all s, d, amt: if d.kind = 0 and s.kind ≠ 0 then applyCover H r s d amt = (s, d).
+2. Over any history. For all ts, L and j: if (L j).kind = 0 and for every i ≠ j either (L i).kind ≠ 0, or
+   (L i).cls < (L j).cls, or (L i).basin ≠ (L j).basin, then (attempts H r L ts j).cover = (L j).cover.
+   (An ecological node whose only eligible neighbours are economic keeps exactly the cover it had.)
+3. Kind is fixed. For all ts, L and k: (attempts H r L ts k).kind = (L k).kind.
+4. Double entry still holds. For all n, ts and L: if t.1 < n and t.2.1 < n for every t ∈ ts, then
+   sumOut (attempts H r L ts) n + sumCover L n = sumOut L n + sumCover (attempts H r L ts) n.
+
+Check before proposing: an attempt changes only `out` of the source and `cover` of the target, so kind, class,
+basin and replacement time are the same after any history (part 3), which is what lets the hypothesis of part 2
+carry through the induction on ts. In part 2, an attempt with target j either has source j (no change), or a
+source i ≠ j that fails the kind condition, the class condition or the basin condition, so coverOK is false.
+
+Sanity checks to include, as (source.out, target.cover) after one attempt with H = 50, r = 1000, both accounts
+starting with cover = out = 0, written as (w, x, base, cls, basin, repl, kind): source
+(200, 200, 100, 3, 1, 10, 0) and target (100, 60, 100, 3, 1, 10, 0), amount 40, give (40, 40); source
+(200, 200, 100, 5, 1, 10, 1) and that target give (0, 0) (economic gain, higher class, refused); source
+(200, 200, 100, 3, 1, 10, 0) and target (100, 60, 100, 3, 1, 10, 1) give (40, 40) (ecological gain may answer
+for an economic shortfall); source and target both of kind 1 give (40, 40). Negative control to describe: part 1
+fails without its hypothesis (the third check is an accepted cover across kinds).
+
+The rationale must say that kind is an input the statement does not check; that the rule is one-directional by
+design (ecological gain may still cover an economic shortfall under the other rules); and that the statement
+certifies the bookkeeping, not that any economic reading measures complexity or that any economy behaves as the
+ledger describes. Credit the source rule: viridis-eco-funding 0.4.0, rule L5.
