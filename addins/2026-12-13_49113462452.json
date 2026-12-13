@@ -1,0 +1,38 @@
+{
+  "addin": {
+    "run_id": "49113462452"
+  },
+  "agent_minutes": 10.29,
+  "date": "2026-12-13",
+  "decision_requests": [
+    "D-073"
+  ],
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49113462452,
+    "run_started_at": "2026-12-13T13:08:30Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49113462452",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "47b83a3f98d0977cbabee01bf561006c5a000cf7a9148399f1fa0ba972f457f8",
+  "paper_built": true,
+  "project": "P29",
+  "proposed_statements": [
+    "P29.RedundancyBounds"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-13_P29a49113462452",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P29-T004",
+  "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, and Proposed Bounds for Complexity Net of Spatial Redundancy",
+  "written_at": "2026-12-13T13:53:57Z",
+  "written_by": "verify",
+  "zip_sha256": "ec17eef44c883c05aac8f8c98d02489e3e27cd5d4158d10b768fb8473d4d85fe"
+}

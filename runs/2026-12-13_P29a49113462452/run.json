@@ -1,0 +1,17 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P29",
+  "task": "P29-T004",
+  "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, and Proposed Bounds for Complexity Net of Spatial Redundancy",
+  "abstract": "The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the books: a recognised level that rises only after gain persists, and cover of shortfalls only like for like. Earlier sessions sealed and gave Lean proofs of P29.StandingRatchet and P29.LikeForLikeCover. This session adds the next rung. The ledger's complexity score multiplies a site-level score by area, so identical patches count twice. We propose a redundancy-discounted total, distinct(n) = sum over i<n of k_i (1 - max_{j<i} s_ij), for patches in a fixed order with nonnegative weights and similarities in [0,1]. We also propose a statement, P29.RedundancyBounds, with five parts: the total is at most the undiscounted sum; it is at least the first patch's weight; an exact copy adds nothing; with no similarity nothing is discounted; and appending a patch at the end never lowers the total. These are elementary analogues of properties already published for similarity-sensitive diversity (Leinster and Cobbold 2012; Weitzman 1992), credited as such. Sanity checks and negative controls are evaluated by the Lean kernel over the rationals. Whether the total can fall when a patch is inserted earlier in the order, for similarities that real compositions could produce, is open; for arbitrary similarity data it can fall, and we give an example. The measure is a diagnostic and is not part of any certified score. No proof of the proposal is claimed.",
+  "claims": [],
+  "proposals": [
+    {"statement_id": "P29.RedundancyBounds", "file": "proposals/P29.RedundancyBounds.lean", "rationale_file": "proposals/P29.RedundancyBounds.md"}
+  ],
+  "premise_reviews": [
+    {"statement_id": "P29.StandingRatchet",
+     "rationale": "Independent second review. The module is a recursion over natural numbers and lists about its own definitions (high-water mark, recognised level, window). It states that readings, baselines, V and the ceiling are inputs it does not check, and that it makes no claim that any reading is true, about any ecosystem, or about any measure of complexity. No model of a real system enters the statement, so no premise is listed.",
+     "premises": []}
+  ],
+  "next_steps": "If P29.RedundancyBounds is sealed, prove it. A scratch route (not submitted) uses lemmas that the running maximum maxPrev lies in [0,1] under the hypotheses, reaches 1 when an exact copy exists, and stays 0 when all similarities vanish; then novelty is in [0,1] and parts (a), (b), (e) follow term by term with Finset.sum_le_sum and sum_range_succ. Next rung candidate: insertion monotonicity of distinct when similarities come from compositions under a fixed symmetric index (open). Frontier duty: no unopened island-size-resolved data was found for M-Nucleation; the P12-NucleationIslandSize plan owner should re-register it with a Trt header alias."
+}
