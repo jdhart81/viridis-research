@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P29.StandingRatchet": {
-      "rationale": "The sealed module is a statement about a bookkeeping recursion on natural numbers and says explicitly that it makes no claim that any reading is true, about any ecosystem, or about any measure of complexity; readings, baselines, V and the ceiling are inputs taken as given. No functional form of nature is assumed, so no field premise is listed.",
-      "run_dir": "runs/2026-12-12_P29a49020653945",
-      "sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -122,6 +115,22 @@
       "sha256": "a5a6e8c63205b865da0df0c302f1926b48d1874ce1310053da6c1ae3104ffded",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
     },
+    "P2.DecisionInformationCapacity": {
+      "premises": [
+        {
+          "id": "P-LandauerLearning",
+          "kind": "physical",
+          "tested_by": [],
+          "text": "A real decision process acquiring predictive information at rate I (in the module's units) at temperature T dissipates power of at least I*kB*T*ln 2."
+        }
+      ],
+      "rationale": "Parts 2 and 3 and the thermodynamic half of part 1 are conditional on the Landauer inequality P >= rate*kB*T*ln 2, which the module explicitly takes as a hypothesis. The kernel applies the bound to declared decision processes (monitoring programmes, models, organisms), so its thermodynamic verdict is only meaningful for real processes if they dissipate at least kB*T*ln 2 per unit of predictive information gained, a physical claim the module does not establish. The data part and the definitions are pure information theory and carry no premise.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-13_P2"
+      ],
+      "sha256": "6cacf42553cfce79999becc6a7a15f64ef9171da65aada4a5385f7e18336e377"
+    },
     "P2.Harmonization": {
       "premises": [
         {
@@ -182,6 +191,16 @@
         "runs/2026-12-12_P29a49020690968"
       ],
       "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178"
+    },
+    "P29.StandingRatchet": {
+      "premises": [],
+      "rationale": "The sealed module is a statement about a bookkeeping recursion on natural numbers and says explicitly that it makes no claim that any reading is true, about any ecosystem, or about any measure of complexity; readings, baselines, V and the ceiling are inputs taken as given. No functional form of nature is assumed, so no field premise is listed. | The module defines a natural-number recursion (high-water mark, recognised level, window of effective readings) and proves bounds, persistence, completeness and a ceiling about that recursion. Readings, baseline, V and the ceiling are inputs taken as given, and the module states it makes no claim that any reading is true, about any ecosystem, or about any measure of complexity. It is pure mathematics about its own definitions, so I list no premise.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-12_P29a49020653945",
+        "runs/2026-12-13_P2"
+      ],
+      "sha256": "22fa411f3e75fc1118704cbbbbb6e65f6b54a016617cff300bff652e983a7c5b"
     },
     "P3.CascadedRecovery": {
       "premises": [],

@@ -1,0 +1,27 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P2",
+  "task": "P2-T009",
+  "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Conditional Intelligence Bound behind the Decision-Information Capacity Kernel",
+  "abstract": "This revision of the P2 re-certification program is the re-certification note for the Decision-information capacity kernel of Viridis OS. The kernel is an audit: given a declared decision process, power budget P and temperature T, it checks a claimed rate of predictive-information gain against the ceiling min(rho*B, P/(kB*T*ln 2)). We give a Lean proof, under Lean v4.28.0 and a pinned Mathlib, of the sealed statement P2.DecisionInformationCapacity, a port of the archived canon proofs (Lean 4.24) of the core bound, its thermodynamic part, the Landauer dissipation step and the data part rate <= rho*B. The conditional bound settles that if a process pair satisfies the Landauer inequality P >= rate*kB*T*ln 2, has finite bandwidth and richness at most one, its rate lies under both ceilings; the data part needs no physical hypothesis. The Landauer limit is a hypothesis the theorem assumes and does not prove; without some such hypothesis the bound is false (project P5). The kernel compares declared numbers with the bound and measures nothing. A Lean proof of the statement, once the verifier accepts it, certifies the mathematics the kernel applies and not any field input or ecological outcome. The port needed six local edits for renamed or deprecated Mathlib lemmas and replaced automation. Separately, the preregistered P12 nucleation test on Costa Rican tree-island recruit data returned NOT_ESTIMABLE because the data file names its treatment column Trt, not the Treat the plan expected; this bears on neither the premise nor any P2 kernel.",
+  "claims": [
+    {"id": "C1", "kind": "formal", "statement_id": "P2.DecisionInformationCapacity",
+     "proof_file": "proofs/P2.DecisionInformationCapacity.lean",
+     "text": "Lean proof of the conditional Intelligence Bound as sealed: (1) under a probability measure, kB,T>0, the Landauer hypothesis P >= rate*kB*T*ln 2, finite observation bandwidth B and predictive richness rho <= 1, the intelligence creation rate is at most min(rho*B, P/(kB*T*ln 2)); (2) under kB,T>0 and the Landauer hypothesis alone, rate <= P/(kB*T*ln 2); (3) an erasure-rate Landauer floor with erasure rate >= rate gives P >= rate*kB*T*ln 2; (4) under a probability measure with B and rho finite, rate <= rho*B. The Landauer limit is a hypothesis, not proved."},
+    {"id": "C2", "kind": "empirical", "preregistration": "P12-NucleationIslandSize",
+     "text": "The registered P12-NucleationIslandSize analysis, run unchanged on the registered Zenodo file tree_recruits-2007-2013.csv, returns NOT_ESTIMABLE: the file's treatment column is headed 'Trt' and the frozen parser requires 'Treat', so no header row is found. This verdict says nothing about the nucleation premise.",
+     "evidence": ["results/verdict.json", "code/test_nucleation.py"],
+     "reproduce": {"entry": "code/test_nucleation.py"}}
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {"statement_id": "P29.StandingRatchet",
+     "rationale": "The module defines a natural-number recursion (high-water mark, recognised level, window of effective readings) and proves bounds, persistence, completeness and a ceiling about that recursion. Readings, baseline, V and the ceiling are inputs taken as given, and the module states it makes no claim that any reading is true, about any ecosystem, or about any measure of complexity. It is pure mathematics about its own definitions, so I list no premise.",
+     "premises": []},
+    {"statement_id": "P2.DecisionInformationCapacity",
+     "rationale": "Parts 2 and 3 and the thermodynamic half of part 1 are conditional on the Landauer inequality P >= rate*kB*T*ln 2, which the module explicitly takes as a hypothesis. The kernel applies the bound to declared decision processes (monitoring programmes, models, organisms), so its thermodynamic verdict is only meaningful for real processes if they dissipate at least kB*T*ln 2 per unit of predictive information gained, a physical claim the module does not establish. The data part and the definitions are pure information theory and carry no premise.",
+     "premises": [{"id": "P-LandauerLearning", "kind": "physical",
+       "text": "A real decision process acquiring predictive information at rate I (in the module's units) at temperature T dissipates power of at least I*kB*T*ln 2."}]}
+  ],
+  "next_steps": "1) Confirm the verifier's label for P2.DecisionInformationCapacity; if PROVEN, the next second-wave proof targets are P2.MultiRingAlignment and P2.SymbioticSurplus (proposed 2026-11-22 and 2026-12-04; check whether sealed). Canon proofs ported verbatim with few edits here, so expect similar effort. 2) The P12-NucleationIslandSize plan cannot ever leave NOT_ESTIMABLE on this file because its parser requires a 'Treat' column while the file uses 'Trt'; a P12 session should register a corrected plan (accept 'Trt') before anyone computes the answer. Island rows exist (Trt=I, Isz S/M/L). 3) Kernel documentation should state that rates are in nats while kB*T*ln 2 is the per-bit Landauer energy. 4) Premise P-LandauerLearning (new id) underlies the thermodynamic ceiling; consider whether any public calorimetry/learning-machine dataset could test it."
+}

@@ -1,0 +1,43 @@
+{
+  "agent_minutes": 6.44,
+  "date": "2026-12-13",
+  "github": {
+    "event": "schedule",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49071375254,
+    "run_started_at": "2026-12-13T05:23:28Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49071375254",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P2.DecisionInformationCapacity",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "f838d867430d6d8ac8f4c568c9782125fa5af855e0a1e1f8c9c3d32b1def18f9",
+  "paper_built": true,
+  "project": "P2",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P2.DecisionInformationCapacity"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-13_P2",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P2-T009",
+  "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Conditional Intelligence Bound behind the Decision-Information Capacity Kernel",
+  "written_at": "2026-12-13T06:09:58Z",
+  "written_by": "verify",
+  "zip_sha256": "0a156b981470926af69297950e35a1fa5ca85489f428589a1cddd7e7e8d597c9"
+}
