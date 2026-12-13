@@ -4,7 +4,7 @@
   "merged_runs": 48,
   "problems": 0,
   "proven_statements": 26,
-  "sealed_statements": 39,
+  "sealed_statements": 41,
   "tested_claims": 9
  },
  "epistemic": {
@@ -18,7 +18,7 @@
    "statements": {
     "CONDITIONALLY_PROVED": 14,
     "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 13
+    "UNRESOLVED": 15
    }
   },
   "frontier": {
@@ -229,6 +229,8 @@
     "P2.SymbioticSurplus",
     "P27.BitBudget",
     "P27.NetRegenerative",
+    "P29.KindSeparatedCover",
+    "P29.RedundancyBounds",
     "P7.SpeciesArea",
     "P8.LightBudget",
     "P9.EquivalentSoilMass"
@@ -591,6 +593,14 @@
     "reviewed_by": null,
     "status": "UNRESOLVED"
    },
+   "P29.KindSeparatedCover": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
    "P29.LikeForLikeCover": {
     "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
@@ -606,6 +616,14 @@
     "reason": "proved from 1 premise(s) about the world that the proof does not establish",
     "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
+   },
+   "P29.RedundancyBounds": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
    },
    "P29.StandingRatchet": {
     "formal": "PROVED",
@@ -2139,6 +2157,19 @@
    "status": "SEALED_UNPROVEN",
    "task": "P27-T001"
   },
+  "P29.KindSeparatedCover": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P29.KindSeparatedCover.Statement",
+   "decision": "D-074",
+   "path": "lean/ViridisStatements/P29/KindSeparatedCover.lean",
+   "project": "P29",
+   "proof": null,
+   "sealed_at": "2026-12-13T15:27:56Z",
+   "sealed_by": "policy",
+   "sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082",
+   "status": "SEALED_UNPROVEN",
+   "task": "P29-T005"
+  },
   "P29.LikeForLikeCover": {
    "closed_by_single_tactic": false,
    "constant": "ViridisStatements.P29.LikeForLikeCover.Statement",
@@ -2162,6 +2193,19 @@
    "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178",
    "status": "PROVEN",
    "task": "P29-T001"
+  },
+  "P29.RedundancyBounds": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P29.RedundancyBounds.Statement",
+   "decision": "D-073",
+   "path": "lean/ViridisStatements/P29/RedundancyBounds.lean",
+   "project": "P29",
+   "proof": null,
+   "sealed_at": "2026-12-13T15:27:56Z",
+   "sealed_by": "policy",
+   "sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65",
+   "status": "SEALED_UNPROVEN",
+   "task": "P29-T004"
   },
   "P29.StandingRatchet": {
    "closed_by_single_tactic": false,

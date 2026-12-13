@@ -1,0 +1,58 @@
+{
+  "answer": "yes",
+  "answered_at": "2026-12-13T15:27:56Z",
+  "author": "sealing-policy",
+  "authority": "policy",
+  "body": null,
+  "comment_id": null,
+  "comment_url": null,
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P29",
+    "sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65",
+    "source_path": "runs/2026-12-13_P29a49113462452/proposals/P29.RedundancyBounds.lean",
+    "statement_id": "P29.RedundancyBounds",
+    "task": "P29-T004",
+    "type": "seal_statement"
+  },
+  "effect_result": {
+    "applied": true,
+    "sealed": "P29.RedundancyBounds"
+  },
+  "gate": {
+    "checks": {
+      "G1_written_by_verifier": true,
+      "G2_not_trivial": true,
+      "G3_statement_set_by_task": true,
+      "G4_file_unchanged": true,
+      "G5_not_sealed": true
+    },
+    "probe_tactics": [
+      "aesop",
+      "decide",
+      "linarith",
+      "norm_num",
+      "omega",
+      "rfl",
+      "simp",
+      "simp_all",
+      "tauto",
+      "trivial"
+    ]
+  },
+  "id": "D-073",
+  "policy_decision": "D-018",
+  "recorded_at": "2026-12-13T15:27:57Z",
+  "schema": "viridis-decision-record-v1"
+}
