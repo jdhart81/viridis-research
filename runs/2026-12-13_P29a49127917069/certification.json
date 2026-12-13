@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-13",
+  "engine_sha": "792025bda7ab4e114ac0725c5ea5cadcc6ae9a6a",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-Nucleation",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "0b0605d9e2af22e3de3bd2d959d8cd6e7d1bbc4414a93db95a5ecf8ed5f5f0b4",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P29.KindSeparatedCover",
+      "statement_sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082",
+      "text": "For all horizons H and reserve rates r: (1) a cover attempt from an economic source to an ecological target leaves both accounts unchanged; (2) over any finite list of attempts, an ecological node j such that every other node is economic, of lower class than j, or in another basin keeps exactly its starting cover; (3) no list of attempts changes any node's kind code; (4) if every attempt stays among nodes 0..n-1, total gain assigned out and total cover applied over those nodes change by the same amount.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "0b0605d9e2af22e3de3bd2d959d8cd6e7d1bbc4414a93db95a5ecf8ed5f5f0b4",
+      "durations": {
+        "check": 10.355,
+        "compile": 11.56,
+        "replay": 14.375
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P29.KindSeparatedCover",
+      "statement_sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 22,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P29.KindSeparatedCover"
+    }
+  ],
+  "project": "P29",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 9,
+    "entries": 11,
+    "resolved": [
+      "10.1007/BF02426650",
+      "10.1016/0040-5809(82)90004-1",
+      "10.1016/S0921-8009(02)00272-0",
+      "10.1017/S003060531200172X",
+      "10.1111/1365-2664.12014",
+      "10.1145/3372885.3373824",
+      "10.1890/10-2402.1",
+      "10.2307/2118476",
+      "10.3390/e18030088"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-13_P29a49127917069",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P29-T006",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

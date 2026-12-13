@@ -1,0 +1,76 @@
+{
+  "agent": {
+    "duration_api_ms": 126909,
+    "duration_ms": 313103,
+    "final_message": "I've written a Lean proof of the sealed statement `P29.KindSeparatedCover`, and `viridis-lean-check` reports **PASSED** on all five stages. It uses only the three allowed axioms (`propext`, `Classical.choice`, `Quot.sound`). Only the verifier can label it PROVEN.\n\n**How the proof works.** I adapted the earlier P29-T003 proof of `LikeForLikeCover` rather than copying the context file. The first draft passed, and the check took about three minutes. Aristotle wasn't needed.\n- **Part 1:** if the target is ecological and the source economic, the kind condition fails, so the cover attempt changes nothing.\n- **Part 3:** one attempt never changes any node's kind, class or basin. Induction over the history then gives \"kind is fixed\".\n- **Part 2:** induction over the history. Because kind, class and basin never change, the hypothesis still holds after each step. Any attempt that changed the ecological node's cover would need a source that is ecological, in the same basin and of no lower class, and the hypothesis rules that out.\n- **Part 4 (double entry):** the T003 argument works unchanged, because it never looks inside the cover condition.\n\n**Paper.** I extended the T005 paper:\n- a new section with the proof and its key lemmas in a listings block;\n- the kind section now describes a sealed statement rather than a proposal, credits viridis-eco-funding 0.4.0 rule L5, and says what the proof settles and what it does not (the bookkeeping only, not whether kind codes or substitutability match anything real);\n- updated results, limitations, reproducibility and changelog sections.\n\nIt compiles with `latexmk -pdf`.\n\n**Test plan for M-Nucleation (tonight's first deliverable).** I didn't propose one, and I didn't run a fresh search either. I relied on the T004 and T005 searches. The only file that could decide it (Zahawi et al. 2013) has already been opened by this project and is the outcome file of the registered plan P12-NucleationIslandSize. `notes.md` explains this under \"Frontier duty\".\n\n**Premise review.** I filed one in `run.json`, reusing `M-ClassBasinEquivalence`. I left out the rule that economic gain never covers ecological loss. It is a policy choice rather than a claim a field study could contradict.\n\nThe output folder holds `run.json`, `notes.md`, `paper/main.tex`, `paper/refs.bib` and `proofs/P29.KindSeparatedCover.lean`, and nothing else.",
+    "is_error": false,
+    "num_turns": 14,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "555ff0ac-6143-4dfe-a91d-4c9d255b3733",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 0.8730934000000001,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 58157,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 58157,
+      "cache_read_input_tokens": 440267,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 26,
+      "iterations": [],
+      "output_tokens": 15984,
+      "output_tokens_details": {
+        "thinking_tokens": 1241
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 4
+    },
+    "bytes_down": 125415,
+    "bytes_up": 1351800,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49127917069,
+    "run_started_at": "2026-12-13T15:28:41Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49127917069",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-13",
+    "prior_runs": [
+      "runs/2026-12-13_P29a49118374734",
+      "runs/2026-12-13_P29a49113462452",
+      "runs/2026-12-12_P29a49020690968"
+    ],
+    "project": "P29",
+    "run_started_at": "2026-12-13T15:28:41Z",
+    "task": "P29-T006",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

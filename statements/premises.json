@@ -176,6 +176,22 @@
       "sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
     },
+    "P29.KindSeparatedCover": {
+      "premises": [
+        {
+          "id": "M-ClassBasinEquivalence",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value."
+        }
+      ],
+      "rationale": "The module is bookkeeping over natural numbers and states that kinds, classes, basins, replacement times and readings are unchecked inputs. Its meaning as an accounting rule, however, still rests on cover between ecological nodes of the same basin and no lower class restoring equivalent value, the same assumption as P29.LikeForLikeCover, so that premise is reused. The kind rule itself (economic gain never substitutes for ecological loss) is a normative choice of strong sustainability rather than a claim about nature, so it is noted here but not listed as a field premise.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-13_P29a49127917069"
+      ],
+      "sha256": "2dff91bf019c1ad8d596a21ea23049571fcb37b5dc03e2ce62551e85ff733082"
+    },
     "P29.LikeForLikeCover": {
       "premises": [
         {

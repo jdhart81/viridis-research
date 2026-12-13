@@ -1,0 +1,42 @@
+{
+  "addin": {
+    "run_id": "49127917069"
+  },
+  "agent_minutes": 5.22,
+  "date": "2026-12-13",
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "20875144ed47cf792b0d9db514bf43f739a26dbb",
+    "run_attempt": 1,
+    "run_id": 49127917069,
+    "run_started_at": "2026-12-13T15:28:41Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49127917069",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P29.KindSeparatedCover",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "50319e6714f02d7184e506d2c99747392550afc155eb4e4b1f8763bdb2dcd509",
+  "paper_built": true,
+  "project": "P29",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P29.KindSeparatedCover"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-13_P29a49127917069",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P29-T006",
+  "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, Redundancy Bounds, and Kind-Separated Cover",
+  "written_at": "2026-12-13T16:20:18Z",
+  "written_by": "verify",
+  "zip_sha256": "fa1893a3d60ee7652f20ca1f9e86f86897116b8e0e723170bbb9ff19283583fc"
+}
