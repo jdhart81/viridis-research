@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-074",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-13T15:15:03Z",
+  "posted_comment_id": 7674809576,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-7674809576",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P29.KindSeparatedCover proposed by runs/2026-12-13_P29a49118374734"
 }
