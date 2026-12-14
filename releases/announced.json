@@ -4,7 +4,8 @@
     "proven:P2.Harmonization",
     "proven:P3.LoopMassBalance",
     "proven:P3.CyclicSymbiosis",
-    "proven:P6.SingleFailureRobust"
+    "proven:P6.SingleFailureRobust",
+    "proven:P9.SoilTurnover"
   ],
   "schema": "viridis-announced-v1"
 }

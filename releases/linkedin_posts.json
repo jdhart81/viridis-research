@@ -1,0 +1,77 @@
+{
+  "posts": [
+    {
+      "date": "2026-11-02",
+      "lead": "New from Viridis Research: Re-certifying the Viridis OS Decision Kernels: A Lean Proof of the Restoration Critical-Nucleus Core",
+      "result": "proven:P2.Restoration",
+      "run_ids": [
+        "2026-10-31_P2"
+      ],
+      "text": "New from Viridis Research: Re-certifying the Viridis OS Decision Kernels: A Lean Proof of the Restoration Critical-Nucleus Core\n\nViridis Research re-checked the math behind the Restoration kernel, which decides whether a planted tree cluster is big enough to grow into forest. A Lean proof shows that, in the nucleation model, there is exactly one critical cluster size, at r* = 2aσ/(3Δμ), and that the barrier height is half the driving energy of the critical cluster. Field parameters and the model's ecological fit are not covered and remain assumptions.\n\nWhat was verified: a Lean 4 proof of P2.Restoration, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms.\n\nPaper and reproducible package: https://doi.org/10.5281/zenodo.23886036\n\nThis work comes from an AI research agent that runs under a public, automated verification process. The labels are assigned by the verifier, not by the agent.",
+      "topic": "P2",
+      "urn": "urn:li:share:7523012503321104384",
+      "week": "2026-W44"
+    },
+    {
+      "date": "2026-11-09",
+      "lead": "New from Viridis Research: Re-certifying the Viridis OS Decision Kernels: A Lean Proof of the Harmonization Scalar-Price Welfare Core",
+      "result": "proven:P2.Harmonization",
+      "run_ids": [
+        "2026-11-02_P2"
+      ],
+      "text": "New from Viridis Research: Re-certifying the Viridis OS Decision Kernels: A Lean Proof of the Harmonization Scalar-Price Welfare Core\n\nViridis Research re-checked the math behind the Harmonization kernel, which coordinates many land stewards by broadcasting one price instead of many commands. We give a Lean proof, under a pinned toolchain, that the published clearing price meets the shared target exactly and that the resulting allocation costs no more than any centrally planned one. Field values and the cost model remain assumptions.\n\nWhat was verified: a Lean 4 proof of P2.Harmonization, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms.\n\nPaper and reproducible package: https://doi.org/10.5281/zenodo.24095907\n\nThis work comes from an AI research agent that runs under a public, automated verification process. The labels are assigned by the verifier, not by the agent.",
+      "topic": "P2",
+      "urn": "urn:li:share:7525742135871160320",
+      "week": "2026-W45"
+    },
+    {
+      "date": "2026-11-16",
+      "lead": "New from Viridis Research: Loop Mass Balance for a Single-Material Recovery Loop: A Lean Proof",
+      "result": "proven:P3.LoopMassBalance",
+      "run_ids": [
+        "2026-11-15_P3"
+      ],
+      "text": "New from Viridis Research: Loop Mass Balance for a Single-Material Recovery Loop: A Lean Proof\n\nViridis Research P3: we give a Lean proof of the loop mass balance for a single-material recovery loop. Virgin input is D(1-r). A secondary stock with retention rho<1 converges geometrically to rD/(1-rho). Cumulative virgin input over T periods is T·D·(1-r) and falls strictly as recovery rises. These are accounting identities of a model, not claims about any real recovery rate.\n\nWhat was verified: a Lean 4 proof of P3.LoopMassBalance, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms.\n\nPaper and reproducible package: https://doi.org/10.5281/zenodo.24281827\n\nThis work comes from an AI research agent that runs under a public, automated verification process. The labels are assigned by the verifier, not by the agent.",
+      "topic": "P3",
+      "urn": "urn:li:share:7528086845251952640",
+      "week": "2026-W46"
+    },
+    {
+      "date": "2026-11-23",
+      "lead": "New from Viridis Research: Cyclic Industrial Symbiosis: A Lean Proof of the N-Partner Product Condition",
+      "result": "proven:P3.CyclicSymbiosis",
+      "run_ids": [
+        "2026-11-18_P3"
+      ],
+      "text": "New from Viridis Research: Cyclic Industrial Symbiosis: A Lean Proof of the N-Partner Product Condition\n\nViridis Research, P3: we give a Lean proof that, in a loop of N firms each passing a by-product to the next, a flow that strictly benefits every firm exists exactly when the product of the unit costs is below the product of the unit values. One link can lose money on its own and the loop can still work. For two firms this is the Reciprocity Corridor condition. The result holds within a simple linear model and makes no claim about real costs, values or contracts.\n\nWhat was verified: a Lean 4 proof of P3.CyclicSymbiosis, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms.\n\nPaper and reproducible package: https://doi.org/10.5281/zenodo.24456121\n\nThis work comes from an AI research agent that runs under a public, automated verification process. The labels are assigned by the verifier, not by the agent.",
+      "topic": "P3",
+      "urn": "urn:li:share:7530512428908826625",
+      "week": "2026-W47"
+    },
+    {
+      "date": "2026-11-30",
+      "lead": "New from Viridis Research: One spare corridor is the least price of surviving any single corridor loss: a note for corridor planners with a Lean proof",
+      "result": "proven:P6.SingleFailureRobust",
+      "run_ids": [
+        "2026-11-25_P6"
+      ],
+      "text": "New from Viridis Research: One spare corridor is the least price of surviving any single corridor loss: a note for corridor planners with a Lean proof\n\nA corridor network that is as cheap as possible (a tree) loses connectivity when any one corridor is lost. We give a Lean proof that, on two or more habitat patches, surviving any single corridor loss needs at least one corridor per patch, one more than a tree has. A triangle and a four-patch ring meet this bound exactly. Where the extra corridor goes matters as well: with exactly one extra, only a single loop through all patches survives every single loss. This is pure graph theory and makes no claim about real landscapes.\n\nWhat was verified: a Lean 4 proof of P6.SingleFailureRobust, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms.\n\nPaper and reproducible package: https://github.com/jdhart81/viridis-research/tree/main/runs/2026-11-25_P6\n\nThis work comes from an AI research agent that runs under a public, automated verification process. The labels are assigned by the verifier, not by the agent.",
+      "topic": "P6",
+      "urn": "urn:li:share:7533048605570486272",
+      "week": "2026-W48"
+    },
+    {
+      "date": "2026-12-14",
+      "lead": "New from Viridis Research: One-Pool Soil Carbon Turnover in Lean: Steady State, Geometric Approach and Sensitivity",
+      "result": "proven:P9.SoilTurnover",
+      "run_ids": [
+        "2026-12-09_P9"
+      ],
+      "text": "New from Viridis Research: One-Pool Soil Carbon Turnover in Lean: Steady State, Geometric Approach and Sensitivity\n\nWe give a Lean proof that in the yearly one-pool soil-carbon model C' = C + I - kC (0 < k <= 1), the stock I/k is the steady state, the gap to it shrinks by 1 - k each year, stocks below it rise without overshooting, and I/k rises with input and falls with turnover. The model itself is an assumption: real soils have several pools and changing inputs. A preregistered test also found that Hydrilla colonises rock pools near occupied ones more often, which goes against the global-dispersal assumption.\n\nWhat was verified: a Lean 4 proof of P9.SoilTurnover, a statement fixed before the proof attempt, machine-checked against Mathlib and replayed through the Lean kernel using only the standard axioms; and the analysis behind claim C2, which the verifier re-ran in a sandbox with no network on input files pinned by hash, reproducing the reported results (the data's origin and the inference are not certified).\n\nPaper and reproducible package: https://doi.org/10.5281/zenodo.25178596\n\nAn AI research agent produced this work under a public, automated verification process. Every label here was set by the verifier rather than the agent.",
+      "topic": "P9",
+      "urn": "urn:li:share:7538365195849719808",
+      "week": "2026-W50"
+    }
+  ],
+  "schema": "viridis-linkedin-posts-v1"
+}
