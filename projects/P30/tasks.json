@@ -1,0 +1,69 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P30-T001",
+      "kind": "proposal",
+      "rung": "known",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "title": "Propose sealed statements for the regeneration reach of one seed node and the spacing of two",
+      "produces": [
+        "P30.RegenerationReach",
+        "P30.TwoNodeGap"
+      ],
+      "links": [
+        "P6",
+        "P18"
+      ],
+      "brief": "Draft 2 statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace. Include the sanity checks listed there as checked examples, and describe the negative control in the rationale. The rationale file lists every hypothesis and says what the statement does not settle."
+    },
+    {
+      "id": "P30-T002",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P30-T001"
+      ],
+      "max_runs": 5,
+      "title": "Prove the regeneration reach of a single seed node",
+      "statement_id": "P30.RegenerationReach",
+      "brief": "Prove the sealed statement P30.RegenerationReach. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. Say plainly that the exponential distance profile is an assumption, that seed rain is not recruitment, and that the result is silent on any value of the edge density, the dispersal length or the target."
+    },
+    {
+      "id": "P30-T003",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P30-T001"
+      ],
+      "max_runs": 5,
+      "title": "Prove the gap bound for seed rain between two nodes",
+      "statement_id": "P30.TwoNodeGap",
+      "brief": "Prove the sealed statement P30.TwoNodeGap. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. Say plainly that adding the two nodes' seed rain is a modelling assumption (independent sources, no competition or density dependence) and that no node layout, site or restoration plan is certified."
+    },
+    {
+      "id": "P30-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P30-T002",
+        "P30-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose a sealed statement for how evenly seed rain between two nodes mixes its sources",
+      "produces": [
+        "P30.SourceMixing"
+      ],
+      "links": [
+        "P17",
+        "P14"
+      ],
+      "brief": "Draft one statement, in one module in proposals/, exactly as specified in the section 'P30.SourceMixing' of inputs/context/EXTENSION.md. It must go beyond the project's sealed known-rung statements: import them from inputs/statements/ where it helps, and say in the rationale which sealed statement it builds on and what it adds. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; if the result is already published, say so plainly and credit it (it is then an extension, not a new theorem). Mathlib only, every definition inside the statement's own namespace, no axiom. Include the sanity checks listed there as checked examples and describe the negative control in the rationale. Do not propose anything that restates a sealed statement."
+    }
+  ]
+}

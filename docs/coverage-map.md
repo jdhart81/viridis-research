@@ -57,6 +57,7 @@ its tasks that are not done.
 | P27 | Compute and regeneration | Viridis Security, agent fleet, regenerative investment | research | known, extension | none | known | 0/4 | 1 |
 | P28 | Wetland carbon | Peatland rewetting, GHG Ledger, credit integrity | research | known, extension | none | known | 0/4 | 1 |
 | P29 | Thermodynamic economics (Standing Ledger) | Standing Ledger, viridis-eco-funding, nature disclosure pack | research | known, extension | none | known | 0/4 | 1 |
+| P30 | Seed dispersal and natural regeneration | Old-growth seed nodes, node spacing, natural regeneration versus planting | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 
@@ -68,7 +69,8 @@ Notes on the table:
   `context/EXTENSION.md`).
 - P28 (wetland carbon) was added on 2026-12-06 by the weekly topic scout. P29 (the Standing Ledger)
   was added on 2026-12-12 by the owner as outside research and runs as add-ins (engine I32) as well
-  as in the nightly rotation. Rows other than P3, P5, P28 and P29 still show the state of 2026-11-28.
+  as in the nightly rotation. P30 (seed dispersal from old-growth nodes) was added on 2026-12-13 by
+  the weekly topic scout. Rows other than P3, P5, P28, P29 and P30 still show the state of 2026-11-28.
 - P9 to P12 are new. Each has two known-rung statements to propose and prove, and an extension
   proposal queued behind them.
 
