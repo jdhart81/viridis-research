@@ -1,0 +1,33 @@
+{
+  "complete": false,
+  "errors": [],
+  "github_release": {
+    "id": 481176697,
+    "status": "done",
+    "tag": "week-2026-W50",
+    "url": "https://github.com/jdhart81/viridis-research/releases/tag/week-2026-W50"
+  },
+  "linkedin": {},
+  "runs": [
+    "runs/2026-12-08_P10",
+    "runs/2026-12-09_P9",
+    "runs/2026-12-10_P8",
+    "runs/2026-12-11_P11",
+    "runs/2026-12-12_P12",
+    "runs/2026-12-12_P29a49010241305",
+    "runs/2026-12-12_P29a49020653945",
+    "runs/2026-12-12_P29a49020690968",
+    "runs/2026-12-13_P2",
+    "runs/2026-12-13_P29a49113462452",
+    "runs/2026-12-13_P29a49118374734",
+    "runs/2026-12-13_P29a49127917069"
+  ],
+  "schema": "viridis-week-v1",
+  "week": "2026-W50",
+  "withheld": {
+    "2026-12-12_P29a49010241305": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-13_P29a49113462452": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+    "2026-12-13_P29a49118374734": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)"
+  },
+  "zenodo": {}
+}
