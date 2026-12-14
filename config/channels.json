@@ -155,7 +155,7 @@
       "P29": {
         "approved_by": "D-072",
         "concept_recid": null,
-        "latest_deposition_id": 25213583,
+        "latest_deposition_id": 25213634,
         "record_note": "Scope and novelty. Project P29 machine-checks the bookkeeping core of the Standing Ledger, an accounting rule for standing ecological and economic complexity within thermodynamic economics: a recognised level that rises only after a gain has persisted for a stated window, so that damage followed by repair earns nothing (the ratchet), and a cover rule under which recognised gain can answer for a shortfall only like for like, inside one basin, and never for a node marked irreversible, with total gain assigned equal to total cover applied; bounds on a redundancy-adjusted complexity measure are the extension. These are elementary consequences of the stated definitions, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which takes readings, baselines, classes, basins and the irreversible mark as inputs. The Intelligence Bound remains a conjecture and is not proved or relied on. Nothing here certifies any measurement, site, complexity score, credit, offset or economic account, or that a deployed ledger implements the rules faithfully."
       },
       "P3": {
@@ -381,6 +381,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.25213629",
         "project": "P2",
         "record_id": 25213629,
+        "week": "2026-W50"
+      },
+      "2026-12-13_P29a49127917069": {
+        "doi": "10.5281/zenodo.25213634",
+        "doi_url": "https://doi.org/10.5281/zenodo.25213634",
+        "project": "P29",
+        "record_id": 25213634,
         "week": "2026-W50"
       }
     },
