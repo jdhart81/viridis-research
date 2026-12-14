@@ -1663,7 +1663,7 @@
   },
   {
    "date": "2026-12-08",
-   "doi": null,
+   "doi": "10.5281/zenodo.25178581",
    "labels": {
     "PROVEN": 1
    },
@@ -1935,7 +1935,7 @@
     "candidate_sha256": "be3d1d0f1690c15ea539ce87ae8fc3c28b83860bf107ed44e49e0a9da333e2c9",
     "claim_id": "C1",
     "date": "2026-12-08",
-    "doi": null,
+    "doi": "10.5281/zenodo.25178581",
     "run_dir": "runs/2026-12-08_P10"
    },
    "sealed_at": "2026-11-29T07:57:35Z",
