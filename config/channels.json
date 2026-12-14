@@ -41,7 +41,7 @@
       "P11": {
         "approved_by": "D-038",
         "concept_recid": null,
-        "latest_deposition_id": null,
+        "latest_deposition_id": 25178646,
         "record_note": "Scope and novelty. Project P11 machine-checks the telescoping catchment water balance with its runoff bound, and the supply and energy limits and monotonicity of Fu's form of the Budyko curve. These are classical results (Budyko 1974; Fu 1981), not new theorems. Fu's curve is an assumed empirical form. Nothing here estimates a water balance term, a catchment parameter or any effect of land cover on runoff."
       },
       "P12": {
@@ -346,6 +346,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.25178622",
         "project": "P8",
         "record_id": 25178622,
+        "week": "2026-W50"
+      },
+      "2026-12-11_P11": {
+        "doi": "10.5281/zenodo.25178646",
+        "doi_url": "https://doi.org/10.5281/zenodo.25178646",
+        "project": "P11",
+        "record_id": 25178646,
         "week": "2026-W50"
       }
     },
