@@ -1,0 +1,16 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P30/README.md",
+    "projects/P30/context/STATEMENT_PROPOSAL.md",
+    "projects/P30/context/EXTENSION.md"
+  ],
+  "id": "P30",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of natural regeneration from old-growth seed nodes: how far seed rain from one remnant reaches a target density under an exponential dispersal profile, how far apart two nodes can stand before the gap between them falls short, and how evenly the seed rain between them mixes the two sources, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Seed dispersal from old-growth nodes: regeneration reach and node spacing"
+}

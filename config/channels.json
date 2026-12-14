@@ -164,6 +164,12 @@
         "latest_deposition_id": 24456121,
         "record_note": "Scope and novelty. Project P3 states and proves the formal core of a circular-economy kernel for Viridis OS: loop mass balance, cascaded recovery, a recovery-adjusted work floor and an N-partner symbiosis condition. These are elementary accounting and inequality results about the stated models, not new theorems. The N-partner condition generalises the two-partner Reciprocity Corridor (doi:10.5281/zenodo.21971047), and the work floor extends the Useful and Dissipated Work Ledger (doi:10.5281/zenodo.22736716). We have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. It says nothing about any measured recovery rate, retention, cost, value or material, about whether deployed kernel code implements the rule faithfully, or about any environmental outcome. The work floor is a bound on modelled efficiency; it is not a Landauer bound and does not rely on the Intelligence Bound, which remains a conjecture."
       },
+      "P30": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P30 machine-checks the arithmetic of natural regeneration from old-growth seed nodes: under an exponential seed-dispersal profile rho0 exp(-d/L), the reach L log(rho0/rho*) within which seed rain from one node meets a target density, and the largest spacing 2L log(2 rho0/rho*) at which the summed seed rain of two nodes meets it everywhere between them, with how evenly that seed rain mixes the two sources (an inverse Simpson count) as the extension. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which takes the dispersal profile as exponential, adds the seed rain of separate nodes, and treats seed rain as a stand-in for recruitment; edge density, dispersal length and target are inputs, not measurements made here. Nothing here certifies any node, site, spacing, seed source, restoration plan or genetic outcome."
+      },
       "P4": {
         "approved_by": "D-016",
         "concept_recid": null,
