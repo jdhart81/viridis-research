@@ -29,5 +29,12 @@
     "2026-12-13_P29a49113462452": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
     "2026-12-13_P29a49118374734": "no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)"
   },
-  "zenodo": {}
+  "zenodo": {
+    "2026-12-08_P10": {
+      "project": "P10",
+      "run_dir": "runs/2026-12-08_P10",
+      "status": "pending",
+      "version": "2026-12-08_P10"
+    }
+  }
 }
