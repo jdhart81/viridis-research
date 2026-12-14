@@ -133,6 +133,12 @@
       "status": "done",
       "url": "https://zenodo.org/records/25213583",
       "version": "2026-12-12_P29a49020690968"
+    },
+    "2026-12-13_P2": {
+      "project": "P2",
+      "run_dir": "runs/2026-12-13_P2",
+      "status": "pending",
+      "version": "2026-12-13_P2"
     }
   }
 }
