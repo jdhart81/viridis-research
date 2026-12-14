@@ -107,9 +107,17 @@
       "status": "skipped"
     },
     "2026-12-12_P29a49020653945": {
+      "approved_by": "D-072",
+      "concept_doi": "10.5281/zenodo.25178714",
+      "concept_recid": 25178714,
+      "deposition_id": 25178715,
+      "doi": "10.5281/zenodo.25178715",
+      "doi_url": "https://doi.org/10.5281/zenodo.25178715",
       "project": "P29",
+      "record_id": 25178715,
       "run_dir": "runs/2026-12-12_P29a49020653945",
-      "status": "pending",
+      "status": "done",
+      "url": "https://zenodo.org/records/25178715",
       "version": "2026-12-12_P29a49020653945"
     }
   }
