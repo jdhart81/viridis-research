@@ -203,7 +203,7 @@
       "P9": {
         "approved_by": "D-036",
         "concept_recid": null,
-        "latest_deposition_id": null,
+        "latest_deposition_id": 25178596,
         "record_note": "Scope and novelty. Project P9 machine-checks the steady state and geometric approach of a one-pool soil carbon turnover model, the exact overstatement of a fixed-depth stock comparison when bulk density changes, and the reversal of a practice-driven gain in the same model. These are classical results, not new theorems. A single pool with constant input and rate is an assumed model and a uniform profile is assumed. Nothing here certifies a turnover rate, a measured stock, a permanence period or any soil carbon credit."
       }
     },
@@ -332,6 +332,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.25178581",
         "project": "P10",
         "record_id": 25178581,
+        "week": "2026-W50"
+      },
+      "2026-12-09_P9": {
+        "doi": "10.5281/zenodo.25178596",
+        "doi_url": "https://doi.org/10.5281/zenodo.25178596",
+        "project": "P9",
+        "record_id": 25178596,
         "week": "2026-W50"
       }
     },
