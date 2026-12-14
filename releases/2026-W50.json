@@ -147,6 +147,24 @@
       "status": "done",
       "url": "https://zenodo.org/records/25213629",
       "version": "2026-12-13_P2"
+    },
+    "2026-12-13_P29a49113462452": {
+      "project": "P29",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-13_P29a49113462452",
+      "status": "skipped"
+    },
+    "2026-12-13_P29a49118374734": {
+      "project": "P29",
+      "reason": "not released: no compiled paper, or no non-trivial Lean PROVEN claim (Justin, 2026-12-06: nothing is released without a Lean proof)",
+      "run_dir": "runs/2026-12-13_P29a49118374734",
+      "status": "skipped"
+    },
+    "2026-12-13_P29a49127917069": {
+      "project": "P29",
+      "run_dir": "runs/2026-12-13_P29a49127917069",
+      "status": "pending",
+      "version": "2026-12-13_P29a49127917069"
     }
   }
 }
