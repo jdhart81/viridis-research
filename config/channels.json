@@ -197,7 +197,7 @@
       "P8": {
         "approved_by": "D-035",
         "concept_recid": null,
-        "latest_deposition_id": null,
+        "latest_deposition_id": 25178622,
         "record_note": "Scope and novelty. Project P8 machine-checks the arithmetic of the land-equivalent ratio and a two-layer Beer-Lambert light budget used in agroforestry accounting. These are standard definitions and identities, not new theorems. Nothing here measures a yield, a light-extinction coefficient or the performance of any agroforestry design."
       },
       "P9": {
@@ -339,6 +339,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.25178596",
         "project": "P9",
         "record_id": 25178596,
+        "week": "2026-W50"
+      },
+      "2026-12-10_P8": {
+        "doi": "10.5281/zenodo.25178622",
+        "doi_url": "https://doi.org/10.5281/zenodo.25178622",
+        "project": "P8",
+        "record_id": 25178622,
         "week": "2026-W50"
       }
     },
