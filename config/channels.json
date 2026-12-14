@@ -47,7 +47,7 @@
       "P12": {
         "approved_by": "D-039",
         "concept_recid": null,
-        "latest_deposition_id": null,
+        "latest_deposition_id": 25178675,
         "record_note": "Scope and novelty. Project P12 machine-checks the carbon-nitrogen bookkeeping behind the Solar Wing nitrogen-delivery study: the ceiling a fixed C:N ratio puts on new carbon, when added nitrogen raises carbon gain and when it gives nothing, the carbon held in pools of different C:N ratios, and when delivered nitrogen gives a net carbon benefit after delivery emissions. These follow from Liebig's law of the minimum and fixed stoichiometry and are not new theorems. A fixed ratio and a sharp minimum are assumptions. Nothing here certifies a C:N ratio, a retention fraction, any delivery, any aircraft or any carbon outcome."
       },
       "P13": {
@@ -353,6 +353,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.25178646",
         "project": "P11",
         "record_id": 25178646,
+        "week": "2026-W50"
+      },
+      "2026-12-12_P12": {
+        "doi": "10.5281/zenodo.25178675",
+        "doi_url": "https://doi.org/10.5281/zenodo.25178675",
+        "project": "P12",
+        "record_id": 25178675,
         "week": "2026-W50"
       }
     },
