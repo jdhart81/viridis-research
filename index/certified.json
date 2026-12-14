@@ -1757,7 +1757,7 @@
   },
   {
    "date": "2026-12-12",
-   "doi": null,
+   "doi": "10.5281/zenodo.25213583",
    "labels": {
     "PROVEN": 1,
     "TESTED": 1
@@ -2303,7 +2303,7 @@
     "candidate_sha256": "9a3e4fd509b943a2690d65a8769340a256e03f6ffb083b012ccace445fd048fe",
     "claim_id": "C1",
     "date": "2026-12-12",
-    "doi": null,
+    "doi": "10.5281/zenodo.25213583",
     "run_dir": "runs/2026-12-12_P29a49020690968"
    },
    "sealed_at": "2026-12-12T20:08:37Z",
@@ -2758,7 +2758,7 @@
   {
    "claim_id": "C2",
    "date": "2026-12-12",
-   "doi": null,
+   "doi": "10.5281/zenodo.25213583",
    "entry": "code/test_nucleation.py",
    "pinned_inputs": 1,
    "project": "P29",
