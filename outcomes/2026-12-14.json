@@ -1,0 +1,43 @@
+{
+  "agent_minutes": 4.22,
+  "date": "2026-12-14",
+  "github": {
+    "event": "schedule",
+    "head_sha": "b87c7c440b4105fd9238e22822723280d1a12e8e",
+    "run_attempt": 1,
+    "run_id": 49213648895,
+    "run_started_at": "2026-12-14T04:37:54Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49213648895",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P13.CommonsDilemma",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "conjecture",
+      "label": "ASSUMED"
+    }
+  },
+  "manifest_sha256": "7338def820174e803e330b90d2ad822411af4651c0485422fa0cd719f7ba801d",
+  "paper_built": true,
+  "project": "P13",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P13.CommonsDilemma"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-14_P13",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P13-T002",
+  "title": "Commons and Fair Shares: A Lean Proof of the Linear Public-Goods Dilemma",
+  "written_at": "2026-12-14T05:20:18Z",
+  "written_by": "verify",
+  "zip_sha256": "4dbc240ac82ce3d9d681997ecccf84aaec7540dce301d39e132352ce9dc3b9b8"
+}

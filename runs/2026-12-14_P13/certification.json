@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-14",
+  "engine_sha": "425f5617a784ece158518a765d59d3fea4fbd86e",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-ClassBasinEquivalence",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "f8b87a0b6cbcef9cb9d889116d9ea36092109170b99fd3f29e4c3755b75d33d3",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P13.CommonsDilemma",
+      "statement_sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+      "text": "In the linear public-goods game with n >= 2 players, multiplier 1 < r < n and endowment e > 0, payoff e - x_i + (r/n) sum_j x_j: raising one's own contribution by d >= 0 (others fixed, from a feasible profile) lowers one's payoff by exactly d(1 - r/n); setting a positive contribution to zero strictly raises one's own payoff; full contribution pays each player r*e, zero contribution pays each e, and e < r*e.",
+      "trivial": false
+    },
+    "C2": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "Observation, not separately sealed: the hypotheses 0 <= x_j <= e and 0 <= d are not needed for part 1 (an algebraic identity for any n), and part 2 needs only x_i > 0, n > 0 and r < n; the helper lemmas in the proof file are stated in that generality."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "f8b87a0b6cbcef9cb9d889116d9ea36092109170b99fd3f29e4c3755b75d33d3",
+      "durations": {
+        "check": 11.815,
+        "compile": 12.672,
+        "replay": 14.465
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P13.CommonsDilemma",
+      "statement_sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 8,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "3 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P13.CommonsDilemma"
+    }
+  ],
+  "project": "P13",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 7,
+    "entries": 7,
+    "resolved": [
+      "10.1007/BF00140829",
+      "10.1016/S1574-0110(02)80010-8",
+      "10.1017/CBO9780511807763",
+      "10.1111/conl.12664",
+      "10.1126/science.162.3859.1243",
+      "10.1257/aer.90.4.980",
+      "10.4159/9780674041660"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-14_P13",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P13-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

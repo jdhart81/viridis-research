@@ -1,0 +1,77 @@
+{
+  "agent": {
+    "duration_api_ms": 173377,
+    "duration_ms": 253210,
+    "final_message": "I wrote a Lean proof of `P13.CommonsDilemma` that passes `viridis-lean-check`, and the paper compiles. That pass is a preview; whether it counts as PROVEN is up to the verifier. The proof uses only the axioms propext, Classical.choice and Quot.sound. I did not propose a test plan for `M-ClassBasinEquivalence`, because I couldn't find public outcome data that could decide it.\n\n**The proof** (`out/proofs/P13.CommonsDilemma.lean`) worked on the first attempt and needed no Aristotle jobs. It rests on one fact: if one player changes their contribution by d and nobody else changes, the pool total changes by exactly d. From that:\n- **Part 1:** the per-unit loss of 1 − r/n is an identity.\n- **Part 2:** free-riding pays. This is part 1 read backwards: start from the profile where player i gives nothing and add back their contribution.\n- **Part 3:** full contribution pays each player r·e, zero contribution pays e, and e < r·e. These follow by direct calculation.\n\n**One observation:** the sealed statement has more hypotheses than it needs. Part 1 holds without the feasibility bounds or d ≥ 0. Part 2 needs only a positive contribution and r < n. The paper reports this as an observation, and run.json lists it as claim C2 (a conjecture), not as a proved result.\n\n**Frontier duty:** a real test needs pairs of sites, one losing value and one gaining it, with condition classes fixed in advance and independent ecological measurements at both. The closest work I found is a [2019 global review](https://conbio.onlinelibrary.wiley.com/doi/10.1111/conl.12664) of only 26 offset projects, with no per-pair data file. Offset registries record credits, not ecological outcomes. The reasons and leads for the next session are in `out/notes.md`.\n\n**Other outputs:**\n- **`out/run.json`** has the formal claim, the conjecture and a premise review for `P13.CommonsDilemma`. The review lists three modelling premises: payoffs rise linearly with a constant multiplier r; in real co-ops the private return r/n is below one while r is above one; and members choose once, out of self-interest.\n- **`out/paper/main.tex`** extends the prior run's paper with the proof listing, the sanity-check table, limitations, a reproducibility section and a changelog. I re-confirmed all seven references through Crossref.\n\nNext session: prove `P13.ProportionalShare` (P13-T003), then propose `P13.MatchingFix` (P13-T004).\n\nSources:\n- [zu Ermgassen et al. 2019, Conservation Letters](https://conbio.onlinelibrary.wiley.com/doi/10.1111/conl.12664)\n- [Mine offset case study, Conservation Biology](https://conbio.onlinelibrary.wiley.com/doi/10.1111/cobi.14094)\n- Crossref records used to confirm the references: [10.1007/BF00140829](https://api.crossref.org/works/10.1007/BF00140829), [10.1126/science.162.3859.1243](https://api.crossref.org/works/10.1126/science.162.3859.1243), [10.1017/CBO9780511807763](https://api.crossref.org/works/10.1017/CBO9780511807763), [10.4159/9780674041660](https://api.crossref.org/works/10.4159/9780674041660), [10.1257/aer.90.4.980](https://api.crossref.org/works/10.1257/aer.90.4.980), [10.1016/S1574-0110(02)80010-8](https://api.crossref.org/works/10.1016/S1574-0110(02)80010-8), [10.1111/conl.12664](https://api.crossref.org/works/10.1111/conl.12664)",
+    "is_error": false,
+    "num_turns": 22,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "283a6375-f41e-475f-b948-935e71e58a7f",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 0.9992224000000001,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 53370,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 53370,
+      "cache_read_input_tokens": 540446,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 34,
+      "iterations": [],
+      "output_tokens": 18475,
+      "output_tokens_details": {
+        "thinking_tokens": 1611
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 10,
+      "api.crossref.org": 7,
+      "doi.org": 2
+    },
+    "bytes_down": 309256,
+    "bytes_up": 1777076,
+    "denied": {
+      "example.com (not on the allowlist)": 1,
+      "link.springer.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "b87c7c440b4105fd9238e22822723280d1a12e8e",
+    "run_attempt": 1,
+    "run_id": 49213648895,
+    "run_started_at": "2026-12-14T04:37:54Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49213648895",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-14",
+    "prior_runs": [
+      "runs/2026-12-05_P13"
+    ],
+    "project": "P13",
+    "run_started_at": "2026-12-14T04:37:54Z",
+    "task": "P13-T002",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

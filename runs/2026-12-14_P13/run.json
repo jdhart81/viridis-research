@@ -1,0 +1,23 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P13",
+  "task": "P13-T002",
+  "title": "Commons and Fair Shares: A Lean Proof of the Linear Public-Goods Dilemma",
+  "abstract": "When members of a shared-land or carbon co-op each decide how much to put into a common pool, the simplest model of their choice is the linear public-goods game of Isaac, Walker and Thomas (1984). There are n >= 2 players, each with endowment e > 0, contributing x_i in [0, e]. Player i is paid e - x_i + (r/n) * sum_j x_j, with multiplier 1 < r < n. We give a Lean 4 proof, against Mathlib, of the sealed statement P13.CommonsDilemma, which states the dilemma in three parts. (1) Unit loss: raising one's own contribution by d, others fixed, changes one's payoff by exactly -d(1 - r/n). (2) Free-riding pays: dropping a positive contribution to zero strictly raises one's own payoff. (3) Cooperation pays the group: full contribution gives each player r*e, zero contribution gives each player e, and e < r*e. The proof rests on one lemma: a unilateral change of d moves the pool total by exactly d. Part 2 is part 1 read backwards with d = x_i. We observe that part 1 holds as an identity with no feasibility or sign hypotheses, and that part 2 uses only x_i > 0 and r < n. The compiled sanity checks and negative controls from the statement module show where the hypotheses bind: at r = n the strict gain from free-riding disappears, and at r > n it reverses. The result is a textbook one. A proof certifies only the arithmetic of a one-shot game with linear, money-like payoffs. It says nothing about how real people contribute, or whether any co-op, governance rule or payment scheme works.",
+  "claims": [
+    {"id": "C1", "kind": "formal", "statement_id": "P13.CommonsDilemma", "proof_file": "proofs/P13.CommonsDilemma.lean",
+     "text": "In the linear public-goods game with n >= 2 players, multiplier 1 < r < n and endowment e > 0, payoff e - x_i + (r/n) sum_j x_j: raising one's own contribution by d >= 0 (others fixed, from a feasible profile) lowers one's payoff by exactly d(1 - r/n); setting a positive contribution to zero strictly raises one's own payoff; full contribution pays each player r*e, zero contribution pays each e, and e < r*e."},
+    {"id": "C2", "kind": "conjecture", "text": "Observation, not separately sealed: the hypotheses 0 <= x_j <= e and 0 <= d are not needed for part 1 (an algebraic identity for any n), and part 2 needs only x_i > 0, n > 0 and r < n; the helper lemmas in the proof file are stated in that generality."}
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {"statement_id": "P13.CommonsDilemma",
+     "rationale": "The module says it is arithmetic only and makes no claim about real behaviour, but the project README uses it to explain under-investment in shared land and carbon co-ops. That application rests on modelling assumptions about payoffs and how members respond, which a field study could contradict.",
+     "premises": [
+       {"id": "M-LinearPooledReturn", "kind": "modelling", "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool."},
+       {"id": "M-MPCRBelowOne", "kind": "empirical", "text": "In real shared-land or carbon co-ops, the private return to a member from one unit contributed (r/n) is below one, while the group return r exceeds one."},
+       {"id": "M-OneShotSelfInterest", "kind": "modelling", "text": "Members choose contributions once, to maximise their own material payoff, without repeated interaction, communication, norms or sanctions changing their incentives."}
+     ]}
+  ],
+  "next_steps": "P13-T003: prove P13.ProportionalShare (lemmas suggested in the 2026-12-05 notes: Finset.sum_div, Finset.mul_sum, div_le_div_of_nonneg_right, le_div_iff0). Then P13-T004: propose P13.MatchingFix, importing ViridisStatements.P13.CommonsDilemma and reusing its payoff; the unit_loss helper in proofs/P13.CommonsDilemma.lean gives the exact per-unit cost 1 - r/n that a match m >= 1 - r/n must cover. Frontier duty for M-ClassBasinEquivalence remains open: no paired impact/offset outcome dataset with pre-assigned condition classes, served as a plain file, was found (see notes.md)."
+}

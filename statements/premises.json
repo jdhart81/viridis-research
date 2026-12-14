@@ -79,6 +79,34 @@
       ],
       "sha256": "9568fea86f0864df3d97287d12d42110631ca8da78b9f67c1595dbed4cc07197"
     },
+    "P13.CommonsDilemma": {
+      "premises": [
+        {
+          "id": "M-LinearPooledReturn",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool."
+        },
+        {
+          "id": "M-MPCRBelowOne",
+          "kind": "empirical",
+          "tested_by": [],
+          "text": "In real shared-land or carbon co-ops, the private return to a member from one unit contributed (r/n) is below one, while the group return r exceeds one."
+        },
+        {
+          "id": "M-OneShotSelfInterest",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "Members choose contributions once, to maximise their own material payoff, without repeated interaction, communication, norms or sanctions changing their incentives."
+        }
+      ],
+      "rationale": "The module says it is arithmetic only and makes no claim about real behaviour, but the project README uses it to explain under-investment in shared land and carbon co-ops. That application rests on modelling assumptions about payoffs and how members respond, which a field study could contradict.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-14_P13"
+      ],
+      "sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a"
+    },
     "P2.Afforestation": {
       "premises": [
         {

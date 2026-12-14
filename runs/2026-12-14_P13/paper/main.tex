@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers,sort]{natbib}
+\usepackage{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  commentstyle=\color{gray},
+  morecomment=[l]{--},
+  inputencoding=utf8,
+  extendedchars=true,
+  literate=
+    {ℕ}{{$\mathbb{N}$}}1
+    {ℝ}{{$\mathbb{R}$}}1
+    {→}{{$\to$}}1
+    {←}{{$\leftarrow$}}1
+    {∀}{{$\forall$}}1
+    {∑}{{$\sum$}}1
+    {∧}{{$\wedge$}}1
+    {≠}{{$\neq$}}1
+    {≤}{{$\le$}}1
+    {⟨}{{$\langle$}}1
+    {⟩}{{$\rangle$}}1
+    {·}{{$\cdot$}}1
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\title{Commons and Fair Shares: A Lean Proof of the Linear Public-Goods Dilemma}
+\author{Justin Hart\\Viridis LLC}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When members of a shared-land or carbon co-op each decide how much to put into a common pool,
+the simplest model of their choice is the linear public-goods game of
+\citet{IsaacWalkerThomas1984}. There are $n\ge 2$ players, each with endowment $e>0$,
+contributing $x_i\in[0,e]$. Player $i$ is paid $e-x_i+(r/n)\sum_j x_j$, with multiplier
+$1<r<n$. We give a Lean~4 proof, against Mathlib, of the sealed statement
+\texttt{P13.CommonsDilemma}, which states the dilemma in three parts. (1)~\emph{Unit loss}:
+raising one's own contribution by $d$, others fixed, changes one's own payoff by exactly
+$-d(1-r/n)$. (2)~\emph{Free-riding pays}: dropping a positive contribution to zero strictly
+raises one's own payoff. (3)~\emph{Cooperation pays the group}: full contribution gives each
+player $re$, zero contribution gives each player $e$, and $e<re$. The proof rests on one
+lemma: a unilateral change of $d$ moves the pool total by exactly $d$. Part~2 is part~1 read
+backwards. We observe that part~1 holds as an identity with no feasibility or sign
+hypotheses, and that part~2 uses only $x_i>0$ and $r<n$. The sanity checks and negative
+controls from the statement module show where the hypotheses bind. At $r=n$ the strict gain
+from free-riding disappears, and at $r>n$ it reverses. The result is a textbook one. The proof
+covers only the arithmetic of a one-shot game with linear, money-like payoffs. It says
+nothing about how real people contribute, or whether any co-op, governance rule or payment
+scheme works.
+\end{abstract}
+
+\section{Introduction}
+When people share land, water or a carbon co-op, two questions come before any governance
+design. When does going it alone beat cooperating? And what sharing rule keeps every member
+whole? The first is the commons dilemma, made famous by \citet{Hardin1968} and analysed as a
+collective-action problem by \citet{Olson1965}. Its standard experimental form is the linear
+public-goods game, or voluntary contribution mechanism, of \citet{IsaacWalkerThomas1984}. The
+second is a question of surplus sharing, where the proportional rule is the baseline
+\citep{Moulin2002}.
+
+Project P13 of Viridis Research builds the formal core of both questions as machine-checkable
+statements, so that later claims rest on an exact, agreed base. One example of such a claim is
+that a per-unit matching subsidy removes the dilemma. The first session (P13-T001) drafted two
+statements. Both were then sealed as fixed proof targets: \texttt{P13.CommonsDilemma} and
+\texttt{P13.ProportionalShare}. This paper reports the second session (P13-T002), which proves
+the first of them.
+
+\paragraph{Question.} Under the model's hypotheses, is it exactly true that each unit
+contributed costs the contributor $1-r/n$, that free-riding strictly pays each player, and that
+full cooperation still pays every player more than universal free-riding? The answer is the
+textbook one. What is new is the exact, checked form, with every hypothesis visible, on which
+the next rung (\texttt{P13.MatchingFix}) can build.
+
+\paragraph{What this settles and what it does not.} As the project README puts it, a proof here
+covers the arithmetic of the model. It never shows that real people behave this way, that any
+co-op, governance rule or payment scheme works, or any social outcome. Real communities have
+trust, norms, repeated play and sanctions that this simplest model leaves out. Those stay
+assumptions until field evidence or human review covers them.
+
+\section{Background and related work}
+\paragraph{Public goods and free riding.}
+\citet{Olson1965} argued that rational individuals in large groups will not contribute to a
+collective good without selective incentives. \citet{Hardin1968} gave the commons metaphor.
+\citet{Ostrom1990} documented many communities that avoid the tragedy through institutions
+that the simplest model leaves out. In the laboratory, the linear public-goods game of
+\citet{IsaacWalkerThomas1984} pays each player $e-x_i+(r/n)\sum_j x_j$. The ratio $r/n$ is the
+marginal per-capita return (MPCR). Observed behaviour departs from the one-shot dominant
+strategy, and costly punishment can sustain near-full cooperation \citep{FehrGachter2000}. None
+of this behavioural evidence enters the statement or the proof. Both concern only the payoff
+arithmetic.
+
+\paragraph{Cost and surplus sharing.}
+\citet{Moulin2002} reviews the axiomatic theory of dividing a joint cost or surplus.
+Proportional sharing is its benchmark. The companion statement \texttt{P13.ProportionalShare}
+(budget balance, monotonicity, and no member losing when the co-op's value covers total
+contributions) is sealed and will be proved by task P13-T003. It is not proved here.
+
+\section{The model and the sealed statement}
+\begin{definition}
+For $n\in\mathbb{N}$, $r,e\in\mathbb{R}$, a profile $x:\{0,\dots,n-1\}\to\mathbb{R}$ and a player
+$i$, $\mathrm{payoff}_{r,e}(x,i) = e - x_i + \frac{r}{n}\sum_j x_j$, where $r/n$ uses the real
+cast of $n$.
+\end{definition}
+
+\begin{proposition}[\texttt{P13.CommonsDilemma}]\label{prop:main}
+Let $n\ge 2$, $1<r<n$ and $e>0$.
+\begin{enumerate}
+\item (Unit loss) If $0\le x_j\le e$ for all $j$, $d\ge 0$, $y_i=x_i+d$ and $y_j=x_j$ for
+$j\ne i$, then $\mathrm{payoff}(y,i)=\mathrm{payoff}(x,i)-d(1-r/n)$.
+\item (Free-riding pays) If $0\le x_j\le e$ for all $j$ and $x_i>0$, then
+$\mathrm{payoff}(x,i)<\mathrm{payoff}(x[i\mapsto 0],i)$.
+\item (Cooperation pays the group) $\mathrm{payoff}(\mathbf{e},i)=re$ and
+$\mathrm{payoff}(\mathbf{0},i)=e$ for every $i$, and $e<re$.
+\end{enumerate}
+\end{proposition}
+
+\begin{lstlisting}[language={},caption={The sealed statement (excerpt of \texttt{statements/P13.CommonsDilemma.lean}, sealed by decision D-049).}]
+noncomputable def payoff {n : ℕ} (r e : ℝ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
+  e - x i + (r / n) * ∑ j, x j
+
+def Statement : Prop :=
+  ∀ (n : ℕ) (r e : ℝ), 2 ≤ n → 1 < r → r < n → 0 < e →
+    -- 1. unit loss
+    (∀ (x y : Fin n → ℝ) (i : Fin n) (d : ℝ), (∀ j, 0 ≤ x j ∧ x j ≤ e) → 0 ≤ d →
+        y i = x i + d → (∀ j, j ≠ i → y j = x j) →
+        payoff r e y i = payoff r e x i - d * (1 - r / n)) ∧
+    -- 2. free-riding pays
+    (∀ (x : Fin n → ℝ) (i : Fin n), (∀ j, 0 ≤ x j ∧ x j ≤ e) → 0 < x i →
+        payoff r e x i < payoff r e (Function.update x i 0) i) ∧
+    -- 3. cooperation pays the group
+    ((∀ i : Fin n, payoff r e (fun _ : Fin n => e) i = r * e) ∧
+      (∀ i : Fin n, payoff r e (fun _ : Fin n => 0) i = e) ∧
+      e < r * e)
+\end{lstlisting}
+
+\section{The proof}
+\begin{lemma}[pool shift]\label{lem:sum}
+If $y_i=x_i+d$ and $y_j=x_j$ for $j\ne i$, then $\sum_j y_j=\sum_j x_j+d$.
+\end{lemma}
+\begin{proof}
+Split off index $i$ on both sides: $\sum_j y_j = y_i + \sum_{j\ne i} y_j = x_i+d+\sum_{j\ne i}x_j$.
+\end{proof}
+
+\begin{lemma}[unit loss as an identity]\label{lem:unit}
+Under the hypotheses of Lemma~\ref{lem:sum}, for any $n$, $r$, $e$, $d$,
+$\mathrm{payoff}(y,i)=\mathrm{payoff}(x,i)-d(1-r/n)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:sum}, $e-(x_i+d)+\tfrac rn(\sum_j x_j+d) = e-x_i+\tfrac rn\sum_j x_j - d + \tfrac rn d$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:main}]
+From $n\ge2$ we get $n>0$, so $r<n$ gives $r/n<1$.
+Part~1 is Lemma~\ref{lem:unit}.
+For part~2, apply Lemma~\ref{lem:unit} with source profile $x[i\mapsto 0]$, raised profile $x$
+and $d=x_i$. This gives $\mathrm{payoff}(x,i)=\mathrm{payoff}(x[i\mapsto0],i)-x_i(1-r/n)$, and
+$x_i(1-r/n)>0$.
+For part~3, $\sum_j e = ne$, so $e-e+\tfrac rn\,ne = re$ (using $n\ne 0$). With zero
+contributions the payoff is $e-0+\tfrac rn\cdot 0=e$. Finally $re-e=(r-1)e>0$.
+\end{proof}
+
+Listing~\ref{lst:proof} gives the Lean proof in full. The tactics are elementary:
+\texttt{Finset.add\_sum\_erase} to split off player $i$, \texttt{ring},
+\texttt{div\_lt\_one}, \texttt{field\_simp}, \texttt{linarith} and \texttt{nlinarith}.
+
+\begin{lstlisting}[language={},label={lst:proof},caption={The candidate proof \texttt{proofs/P13.CommonsDilemma.lean}.}]
+lemma sum_eq_add {n : ℕ} (x y : Fin n → ℝ) (i : Fin n) (d : ℝ)
+    (hyi : y i = x i + d) (hy : ∀ j, j ≠ i → y j = x j) :
+    ∑ j, y j = ∑ j, x j + d := by
+  rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i),
+    ← Finset.add_sum_erase _ _ (Finset.mem_univ i)]
+  rw [Finset.sum_congr rfl (fun j hj => hy j (Finset.ne_of_mem_erase hj)), hyi]
+  ring
+
+lemma unit_loss {n : ℕ} (r e : ℝ) (x y : Fin n → ℝ) (i : Fin n) (d : ℝ)
+    (hyi : y i = x i + d) (hy : ∀ j, j ≠ i → y j = x j) :
+    payoff r e y i = payoff r e x i - d * (1 - r / n) := by
+  unfold payoff
+  rw [sum_eq_add x y i d hyi hy, hyi]
+  ring
+
+lemma mpcr_lt_one {n : ℕ} {r : ℝ} (hn : 2 ≤ n) (hrn : r < n) : r / n < 1 := by
+  have hpos : (0 : ℝ) < n := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  rw [div_lt_one hpos]
+  exact hrn
+
+theorem main : ViridisStatements.P13.CommonsDilemma.Statement := by
+  intro n r e hn hr hrn he
+  have hpos : (0 : ℝ) < n := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  have hlt := mpcr_lt_one hn hrn
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro x y i d _ _ hyi hy
+    exact unit_loss r e x y i d hyi hy
+  · intro x i _ hxi
+    have h := unit_loss r e (Function.update x i 0) x i (x i)
+      (by simp) (fun j hj => by simp [Function.update_of_ne hj])
+    rw [h]
+    have : 0 < x i * (1 - r / n) := mul_pos hxi (by linarith)
+    linarith
+  · intro i
+    unfold payoff
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+    ring
+  · intro i
+    simp [payoff]
+  · nlinarith
+\end{lstlisting}
+
+\section{Results}
+\paragraph{The proof.} The file \texttt{proofs/P13.CommonsDilemma.lean} proves
+\texttt{ViridisStatements.P13.CommonsDilemma.Statement} as \texttt{Candidate.main}. Under the
+pinned toolchain, the project's checker (denylist, compile, statement match, axioms, kernel
+replay) passed on the first attempt. The proof depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The verifier's certification page, not
+this paper, records the formal status.
+
+\paragraph{Which hypotheses bind.} We observe that the sealed statement carries more
+hypotheses than its conclusions need. This makes it weaker than it could be, which is harmless.
+\begin{itemize}
+\item Part~1 is an algebraic identity. Feasibility $0\le x_j\le e$, the sign $d\ge 0$ and all
+of $n\ge2$, $1<r<n$, $e>0$ go unused (Lemma~\ref{lem:unit} carries none of them).
+\item Part~2 uses only $x_i>0$ and $r/n<1$, that is $r<n$ with $n>0$. Feasibility is not used.
+\item Part~3 uses $n\neq0$ for $n\cdot(r/n)=r$, and $1<r$, $e>0$ for the strict inequality.
+\end{itemize}
+The only binding hypotheses are therefore $n>0$, $r<n$, $1<r$, $e>0$ and $x_i>0$. The negative
+controls compiled into the statement module (Table~\ref{tab:checks}) show that the binding ones
+are needed.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Check (in the sealed module) & Setting & Value \\
+\midrule
+All contribute & $n=4,r=2,e=10$ & each gets $20=re$ \\
+Nobody contributes & same & each gets $10=e$ \\
+Player 0 free-rides on three contributors & same & $10+\tfrac24\cdot30=25>20$ \\
+Per-unit cost $1-r/n$ & same & $1/2$ \\
+Control: $r>n$, drop contribution $1$ & $n=2,r=3,e=1$ & payoff falls $3/2\to1$ \\
+Control: $r=n$, drop contribution $1$ & $n=2,r=2,e=1$ & payoff unchanged ($1$) \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls from the sealed module, all compiled as
+\texttt{example}s closed by \texttt{norm\_num}/\texttt{simp}.}
+\label{tab:checks}
+\end{table}
+
+\paragraph{Reading the result.} Taken together, the three parts say that contributing nothing
+is a strictly dominant strategy for every player, losing $1-r/n$ per unit contributed. Yet the
+profile where everyone plays that strategy pays each player $e$, which is less than the $re$
+each gets under full contribution. A per-unit match of at least $1-r/n$ to each contributor
+would offset the private loss exactly. That is the next rung, \texttt{P13.MatchingFix}, and it
+is not proved or proposed here.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Model, not behaviour.} Payoffs are money-like and linear, play is one-shot, and
+$r$ and $e$ are inputs. Real communities have trust, norms, repeated play, communication and
+sanctions \citep{Ostrom1990,FehrGachter2000}. The proof does not show that real people
+free-ride. It does not show that any co-op, governance rule or payment scheme works, or that
+any real co-op has $r/n<1<r$.
+\item \textbf{Premises.} For the run record we list three modelling premises that a field
+study could contradict when the model is applied to a co-op: a linear pooled return with
+constant $r$; a private return $r/n$ below one with a group return $r$ above one; and one-shot
+self-interested choice. The proof does not test any of them.
+\item \textbf{Not new.} The result is textbook. Its value is as an exact base for
+\texttt{P13.MatchingFix}.
+\item \textbf{Frontier duty.} This session was asked first for a test plan for the premise
+\texttt{M-ClassBasinEquivalence} of project P29. It says that cover between nodes in the same
+basin and of the same or a higher condition class restores ecologically equivalent value. A
+deciding test needs paired loss and gain sites with condition classes fixed in advance and
+independent ecological outcomes at both ends. The closest work we found is a global review of
+offset outcomes \citep{zuErmgassen2019}. It covers only 26 offset projects and does not provide
+a per-pair outcome file at a fixed URL. Offset registries record credits, not outcomes at
+both sites. We therefore proposed no plan (details in the notes).
+\end{itemize}
+
+\section{Reproducibility}
+The proof is \texttt{proofs/P13.CommonsDilemma.lean}. It imports only Mathlib and the sealed
+module \texttt{ViridisStatements.P13.CommonsDilemma}. Check it with
+\texttt{viridis-lean-check proofs/P13.CommonsDilemma.lean P13.CommonsDilemma} under toolchain
+\texttt{leanprover/lean4:v4.28.0} and Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. The sealed source has SHA-256
+\texttt{b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a}. No data, analysis
+code or external prover was used. No Aristotle jobs were submitted.
+
+\section{Next steps}
+P13-T003 proves \texttt{P13.ProportionalShare}. P13-T004 then proposes
+\texttt{P13.MatchingFix}, importing \texttt{payoff} from the sealed
+\texttt{P13.CommonsDilemma}. The \texttt{unit\_loss} lemma above gives the exact per-unit cost
+that the match must cover.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-05 (P13-T001): first version. Drafted \texttt{P13.CommonsDilemma} and
+\texttt{P13.ProportionalShare} with sanity checks, negative controls and rationales.
+\item 2026-12-14 (P13-T002): Lean proof of the sealed \texttt{P13.CommonsDilemma}. Proposal
+material condensed. New sections on the proof, which hypotheses bind, premises, and the frontier
+duty for \texttt{M-ClassBasinEquivalence}. Added reference \citet{zuErmgassen2019}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
