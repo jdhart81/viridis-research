@@ -1,0 +1,76 @@
+{
+  "agent": {
+    "duration_api_ms": 271412,
+    "duration_ms": 346501,
+    "final_message": "I've written a Lean proof of the sealed statement `P27.BitBudget`, and the local checker passes it. I did not propose a test plan for `M-ClassBasinEquivalence`, because I couldn't find usable public outcome data.\n\n**Proof** (`out/proofs/P27.BitBudget.lean`)\n- `viridis-lean-check` passed all five stages. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The verifier decides whether it becomes PROVEN.\n- It rests on two small lemmas:\n  - `le_maxBits` rewrites with `le_div_iff₀` and covers parts 1 and 2, since part 2 is part 1 with energy P·tau.\n  - `maxBits_two_mul` closes part 3 with `ring`. Part 3 holds for any eps, including 0.\n- The hypotheses `0 ≤ P` and `0 ≤ tau` are never used. They are in the sealed statement only because the specification lists them.\n- No Aristotle jobs were needed, and none were pending from the earlier run.\n\n**Test plan for `M-ClassBasinEquivalence`: none proposed.** The reasons are in `notes.md` and in a section of the paper:\n- The two closest datasets compare England's biodiversity-metric condition scores with independently sampled wildlife. Both are on Dryad, and the proxy refused the connection, so I couldn't read their documentation. The main file of one of them is a spreadsheet, which plans may not use, and its finding is already published.\n- The closest Zenodo dataset (restored vs reference rainforest birds in the Western Ghats) has no condition class or basin labels. Its documentation also doesn't give exact column names.\n- I opened no outcome data.\n\n**Paper** (`out/paper/main.tex`, now \"The Compute–Regeneration Ledger, II\")\n- It compiles with `latexmk -pdf`, with no warnings or overfull lines.\n- It covers the model, the sealed text, the proof (with listing), the sealed sanity checks and the eps = 0 negative control. It also says what the result settles and what it doesn't: the energy floor is an input, and the Intelligence Bound stays a conjecture.\n- I added one new reference, Moreno-Mateos et al. 2012, and confirmed it exists. I also re-confirmed two of the inherited references.\n- I left out the earlier version's section proposing `P27.NetRegenerative`. It should come back when that statement is proved (P27-T003).\n\n**Other files**\n- `out/run.json` has one formal claim and one premise review. The review names a single physical premise, `M-EnergyFloorPerBit`: each bit erasure dissipates at least eps of energy.\n- `out/notes.md` and `out/announcement.md` (430 characters) are written.\n- `out/` contains only files the contract allows. I removed the LaTeX build files.\n\nThe next session should prove `P27.NetRegenerative` (P27-T003).\n\nSources:\n- [Landauer 1961 (ACM DL)](https://dl.acm.org/doi/10.1147/rd.53.0183)\n- [Hart, viridis-llc-intelligence-bound](https://github.com/jdhart81/viridis-llc-intelligence-bound)\n- [Moreno-Mateos et al. 2012, PLoS Biology](https://journals.plos.org/plosbiology/article/file?id=10.1371%2Fjournal.pbio.1001247&type=printable)\n- [Dryad doi:10.5061/dryad.p5hqbzm1b](https://datadryad.org/dataset/doi:10.5061/dryad.p5hqbzm1b)\n- [Dryad doi:10.5061/dryad.n5tb2rc0k](https://datadryad.org/dataset/doi:10.5061/dryad.n5tb2rc0k)\n- [Zenodo record 5533358](https://zenodo.org/records/5533358)",
+    "is_error": false,
+    "num_turns": 24,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "d7790e8a-288d-4294-85d8-a55cb486a56b",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.7404819999999999,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 68932,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 68932,
+      "cache_read_input_tokens": 748746,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 40,
+      "iterations": [],
+      "output_tokens": 22406,
+      "output_tokens_details": {
+        "thinking_tokens": 4421
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 7,
+      "zenodo.org": 2
+    },
+    "bytes_down": 463234,
+    "bytes_up": 2436274,
+    "denied": {
+      "datadryad.org (not on the allowlist)": 2,
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "fdf8f3fe3198f3121c5d3f6de18d660da3f40874",
+    "run_attempt": 1,
+    "run_id": 49457121406,
+    "run_started_at": "2026-12-15T03:42:15Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49457121406",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-15",
+    "prior_runs": [
+      "runs/2026-12-06_P27"
+    ],
+    "project": "P27",
+    "run_started_at": "2026-12-15T03:42:15Z",
+    "task": "P27-T002",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

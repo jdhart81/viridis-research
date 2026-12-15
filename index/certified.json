@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 50,
+  "merged_runs": 51,
   "problems": 0,
-  "proven_statements": 28,
+  "proven_statements": 29,
   "sealed_statements": 41,
   "tested_claims": 9
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 12
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 16,
+    "CONDITIONALLY_PROVED": 17,
     "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 13
+    "UNRESOLVED": 12
    }
   },
   "frontier": {
@@ -58,6 +58,17 @@
       "P11.WaterBalance"
      ],
      "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-EnergyFloorPerBit",
+     "kind": "physical",
+     "open_plans": [],
+     "statements": [
+      "P27.BitBudget"
+     ],
+     "text": "Every bit erasure the computing system performs dissipates at least eps of energy, so erasing n bits with energy E satisfies n*eps <= E.",
      "verdicts": {}
     },
     {
@@ -260,7 +271,6 @@
     "P2.EcologicalAllocation",
     "P2.MultiRingAlignment",
     "P2.SymbioticSurplus",
-    "P27.BitBudget",
     "P27.NetRegenerative",
     "P29.RedundancyBounds",
     "P7.SpeciesArea",
@@ -632,12 +642,20 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P27.BitBudget": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-EnergyFloorPerBit",
+      "kind": "physical",
+      "tested_by": [],
+      "text": "Every bit erasure the computing system performs dissipates at least eps of energy, so erasing n bits with energy E satisfies n*eps <= E."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P27.NetRegenerative": {
     "formal": "UNPROVED",
@@ -1172,6 +1190,7 @@
   "P2.Harmonization",
   "P2.Restoration",
   "P2.Tempo",
+  "P27.BitBudget",
   "P29.KindSeparatedCover",
   "P29.LikeForLikeCover",
   "P29.StandingRatchet",
@@ -1831,6 +1850,19 @@
    "run_dir": "runs/2026-12-14_P13",
    "task": "P13-T002",
    "title": "Commons and Fair Shares: A Lean Proof of the Linear Public-Goods Dilemma"
+  },
+  {
+   "date": "2026-12-15",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "decfda843fec3f5285517ab196f7d7cb2d6842d990c6e409e21c609b1d57042c",
+   "paper_built": true,
+   "project": "P27",
+   "run_dir": "runs/2026-12-15_P27",
+   "task": "P27-T002",
+   "title": "The Compute-Regeneration Ledger, II: A Lean Proof of the Bit Budget Implied by an Energy Floor"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2244,11 +2276,22 @@
    "decision": "D-066",
    "path": "lean/ViridisStatements/P27/BitBudget.lean",
    "project": "P27",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "1a73cf8d831e2f69f7f9781b9c99277b9244f7137160aebba88601faff224212",
+    "claim_id": "C1",
+    "date": "2026-12-15",
+    "doi": null,
+    "run_dir": "runs/2026-12-15_P27"
+   },
    "sealed_at": "2026-12-06T08:11:39Z",
    "sealed_by": "policy",
    "sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P27-T001"
   },
   "P27.NetRegenerative": {

@@ -204,6 +204,22 @@
       "sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
     },
+    "P27.BitBudget": {
+      "premises": [
+        {
+          "id": "M-EnergyFloorPerBit",
+          "kind": "physical",
+          "tested_by": [],
+          "text": "Every bit erasure the computing system performs dissipates at least eps of energy, so erasing n bits with energy E satisfies n*eps <= E."
+        }
+      ],
+      "rationale": "The statement is real-division arithmetic and the module disclaims any physical claim. But its only link to a real computer is the model sentence that each bit erasure costs at least eps of energy, so n*eps <= E. Whether a given device and a given eps satisfy that is a physical question, so we list it.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-15_P27"
+      ],
+      "sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e"
+    },
     "P29.KindSeparatedCover": {
       "premises": [
         {

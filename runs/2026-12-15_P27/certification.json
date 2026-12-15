@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-15",
+  "engine_sha": "296404a90694cac94916540697d1fbfc78ca5f8c",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-ClassBasinEquivalence",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "1a73cf8d831e2f69f7f9781b9c99277b9244f7137160aebba88601faff224212",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P27.BitBudget",
+      "statement_sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
+      "text": "For all reals eps > 0, E, P >= 0, tau >= 0 and every natural n: n*eps <= E implies n <= E/eps; n*eps <= P*tau implies n <= (P*tau)/eps; and (2E)/eps = 2(E/eps). This is arithmetic under a stated energy floor per bit, not a claim about any device or about the Intelligence Bound.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "1a73cf8d831e2f69f7f9781b9c99277b9244f7137160aebba88601faff224212",
+      "durations": {
+        "check": 12.381,
+        "compile": 11.984,
+        "replay": 11.208
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P27.BitBudget",
+      "statement_sha256": "1573000790b8f535bc36eaa280d9fce5d5ada57f7c402c2c9e128f8fb9e3952e",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P27.BitBudget"
+    }
+  ],
+  "project": "P27",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 6,
+    "entries": 8,
+    "resolved": [
+      "10.1007/BF02084158",
+      "10.1038/nature10872",
+      "10.1109/MAHC.2010.28",
+      "10.1145/3372885.3373824",
+      "10.1147/rd.53.0183",
+      "10.1371/journal.pbio.1001247"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-15_P27",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P27-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

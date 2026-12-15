@@ -1,0 +1,20 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P27",
+  "task": "P27-T002",
+  "title": "The Compute-Regeneration Ledger, II: A Lean Proof of the Bit Budget Implied by an Energy Floor",
+  "abstract": "Project P27 of the Viridis Research program builds an exact accounting that links computation to regenerative investment. This paper gives a Lean 4 proof, over Mathlib, of the sealed statement P27.BitBudget. Its model takes as input a floor eps > 0 on the energy needed to erase one bit (for example the Landauer floor k_B T ln 2, about 2.87e-21 J at 300 K). With maxBits(eps, E) = E/eps, the statement says: (1) n*eps <= E implies n <= E/eps; (2) at power P >= 0 for time tau >= 0, n*eps <= P*tau implies n <= P*tau/eps; and (3) doubling the energy doubles the bound. The proof is two short lemmas: a Mathlib order lemma for division by a positive real, and ring normalisation. Part 3 holds for every eps, and the hypotheses on P and tau are not used. We restate the sanity checks sealed with the statement (about 3.45e20 erasures per joule at eps = 2.9e-21 J) and the negative control eps = 0, under which part 1 fails. The result settles arithmetic under a stated floor. It does not show that any device obeys a floor, it does not fix eps for any hardware, and it says nothing for or against the Intelligence Bound, which remains a conjecture. We also explain why no field test plan was proposed this session for the premise that cover between same-basin, same-or-higher-class nodes restores ecologically equivalent value.",
+  "claims": [
+    {"id": "C1", "kind": "formal", "statement_id": "P27.BitBudget", "proof_file": "proofs/P27.BitBudget.lean",
+     "text": "For all reals eps > 0, E, P >= 0, tau >= 0 and every natural n: n*eps <= E implies n <= E/eps; n*eps <= P*tau implies n <= (P*tau)/eps; and (2E)/eps = 2(E/eps). This is arithmetic under a stated energy floor per bit, not a claim about any device or about the Intelligence Bound."}
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {"statement_id": "P27.BitBudget",
+     "rationale": "The statement is real-division arithmetic and the module disclaims any physical claim. But its only link to a real computer is the model sentence that each bit erasure costs at least eps of energy, so n*eps <= E. Whether a given device and a given eps satisfy that is a physical question, so we list it.",
+     "premises": [
+       {"id": "M-EnergyFloorPerBit", "kind": "physical", "text": "Every bit erasure the computing system performs dissipates at least eps of energy, so erasing n bits with energy E satisfies n*eps <= E."}
+     ]}
+  ],
+  "next_steps": "P27-T003: prove P27.NetRegenerative (le_div_iff0/div_le_iff0 for part 1, div_le_div_of_nonneg_right for part 2, div_le_div_of_nonneg_left for part 3) and add premise reviews (constant linear removal rate rho; constant carbon intensity c). Restore the NetRegenerative section to the paper with its proof. Then P27-T004 (RegenerationPerBit). Frontier duty for M-ClassBasinEquivalence is still open: the best candidate data (Defra biodiversity-metric condition scores vs independently sampled biodiversity, Dryad doi:10.5061/dryad.p5hqbzm1b and doi:10.5061/dryad.n5tb2rc0k) were unreachable through the proxy and partly .xlsx. Look for a CSV mirror with a documented schema, or for offset impact/offset pair data with condition classes and basin labels."
+}

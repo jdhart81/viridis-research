@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 5.78,
+  "date": "2026-12-15",
+  "github": {
+    "event": "schedule",
+    "head_sha": "fdf8f3fe3198f3121c5d3f6de18d660da3f40874",
+    "run_attempt": 1,
+    "run_id": 49457121406,
+    "run_started_at": "2026-12-15T03:42:15Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49457121406",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P27.BitBudget",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "decfda843fec3f5285517ab196f7d7cb2d6842d990c6e409e21c609b1d57042c",
+  "paper_built": true,
+  "project": "P27",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P27.BitBudget"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-15_P27",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P27-T002",
+  "title": "The Compute-Regeneration Ledger, II: A Lean Proof of the Bit Budget Implied by an Energy Floor",
+  "written_at": "2026-12-15T04:25:54Z",
+  "written_by": "verify",
+  "zip_sha256": "2fa3442da4017cdfed4dc17bddfb48084562215023cd1973ca4ac55bce7e44db"
+}

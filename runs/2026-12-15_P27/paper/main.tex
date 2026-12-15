@@ -1,0 +1,350 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinelanguage{lean}{
+  morekeywords={def,theorem,example,namespace,end,noncomputable,import,by,fun,let,have,show},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{language=lean,basicstyle=\ttfamily\footnotesize,columns=fullflexible,
+  keywordstyle=\color{blue!60!black}\bfseries,commentstyle=\color{green!40!black},
+  breaklines=true,frame=single,
+  literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {≤}{{$\le$}}1 {→}{{$\to$}}2
+           {↔}{{$\leftrightarrow$}}2 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {¬}{{$\neg$}}1
+           {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1 {₀}{{$_0$}}1
+           {⌊}{{$\lfloor$}}1 {⌋}{{$\rfloor$}}1 {≈}{{$\approx$}}1 {–}{{--}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{The Compute--Regeneration Ledger, II:\\ A Lean Proof of the Bit Budget Implied by an Energy Floor}
+\author{Justin Hart\\ Viridis LLC}
+\date{15 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Computation consumes energy, and energy used today usually emits carbon. Project P27 of the
+Viridis Research program builds a small, exact accounting that links the two. This second
+paper of the project gives a Lean~4 proof, over Mathlib, of the sealed statement
+\texttt{P27.BitBudget}. Its model takes as input a floor $\varepsilon>0$ on the energy needed
+to erase one bit, for example the Landauer floor $k_BT\ln2\approx2.87\times10^{-21}$\,J at
+300\,K. Writing $\mathrm{maxBits}(\varepsilon,E)=E/\varepsilon$, the statement says that
+(1) $n\varepsilon\le E$ implies $n\le E/\varepsilon$; (2) at power $P\ge0$ held for time
+$\tau\ge0$, $n\varepsilon\le P\tau$ implies $n\le P\tau/\varepsilon$; and (3) doubling the
+energy doubles the bound. The proof takes ten lines and uses two lemmas: one Mathlib order
+lemma for division by a positive real, and ring normalisation. We restate the sanity checks
+sealed with the statement: about $3.45\times10^{20}$ erasures per joule at
+$\varepsilon=2.9\times10^{-21}$\,J, and the negative control $\varepsilon=0$, under which
+part~(1) fails. We also say exactly what the result settles. It settles arithmetic under a
+stated floor. It does not show that any device obeys a floor, it does not fix the value of
+$\varepsilon$ for any hardware, and it says nothing for or against the Intelligence Bound,
+which remains a conjecture. Finally, we explain why no field test plan was proposed this
+session for the premise that cover between same-basin, same-or-higher-class nodes restores
+ecologically equivalent value.
+\end{abstract}
+
+\section{Introduction}
+
+The question behind P27 is easy to ask: \emph{if computation should be matched by
+regenerative investment, how much is owed?} The answer takes two steps. The first is
+physical. There is a proposed lower bound on the energy needed to erase a bit of
+information, the Landauer floor $k_BT\ln 2$ \citep{landauer1961,bennett1982}, and laboratory
+experiments have come close to it \citep{berut2012}. If a floor is taken as an input, any
+energy budget becomes a ceiling on the number of bit erasures it can pay for. The second step
+is accounting. Energy at a given carbon intensity emits carbon, investment at a given removal
+rate removes it, and a budget is \emph{net-regenerative} when removals cover emissions.
+
+The first paper of the project \citep[P27-T001;][]{hart2026p27i} proposed two statements for
+sealing, \texttt{P27.BitBudget} and \texttt{P27.NetRegenerative}. Both have since been sealed
+(decision D-066 for the first). This paper proves the first, exactly as sealed.
+Mathematically the result is elementary. It is worth writing as a precise statement with a
+machine-checked proof because the later rungs of the ledger rest on it, starting with the
+regenerative investment owed per erased bit (\texttt{P27.RegenerationPerBit}). A bookkeeping
+error at the base, such as a dropped positivity hypothesis or a hidden division by zero,
+would carry into everything built on top.
+
+\paragraph{Contributions.}
+(i) A Lean proof, \texttt{proofs/P27.BitBudget.lean}, of the sealed proposition
+\texttt{ViridisStatements.\allowbreak P27.\allowbreak BitBudget.\allowbreak Statement}. It is built from two named lemmas, and
+the local checker that runs the verifier's stages reports it as using only the axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+(ii) A precise statement of which hypotheses the proof uses. $\varepsilon>0$ is needed for
+parts (1) and (2). Part (3) holds for every $\varepsilon$. $P\ge0$ and $\tau\ge0$ are not used
+at all.
+(iii) A premise review that names the single physical assumption that links the arithmetic
+to any real computer.
+
+\section{Background and related work}
+
+\paragraph{The energy floor.} \citet{landauer1961} argued that a logically irreversible
+operation must dissipate a minimum energy of order $kT$ per irreversible function. Today the
+bound is usually stated as $k_BT\ln 2$ per erased bit. \citet{bennett1982} reviewed the
+thermodynamics of computation and showed that logically reversible computation avoids the
+floor in principle. The floor therefore bounds \emph{erasures}, not computation in general.
+\citet{berut2012} measured heat dissipation close to the Landauer bound in a memory made of a
+single colloidal particle. At $T=300$\,K,
+$k_BT\ln2 \approx 1.380649\times10^{-23}\cdot300\cdot0.6931 \approx 2.87\times10^{-21}$\,J.
+
+\paragraph{Real hardware.} \citet{koomey2011} documented that the number of computations per
+unit of electrical energy doubled about every 1.5 years for six decades. Real devices still
+run far above the floor. \citet{hart2025} estimates that current brains and GPUs operate
+$10^{12}$--$10^{15}$ times below the thermodynamic ceiling on learning rate.
+
+\paragraph{The Intelligence Bound.} \citet{hart2025} conjectures that the rate of creating
+intelligence is bounded by the smaller of a data term and a power term
+$P/(k_BT\ln2)$. Part~(2) of \texttt{P27.BitBudget} has the same arithmetic form as the power
+term: $n\le P\tau/\varepsilon$. Here, though, $n$ counts erasures and $\varepsilon$ is an
+input. The statement neither proves the Intelligence Bound nor provides evidence for it.
+
+\paragraph{Formal setting.} The statement and proof are in Lean~4 (toolchain v4.28.0) over
+Mathlib \citep{mathlib2020}, commit \texttt{8f9d9cff6bd7}. Division in Lean is total, with
+$x/0=0$. This convention is why the hypothesis $\varepsilon>0$ is mathematically necessary
+and not just physically sensible (Section~\ref{sec:controls}).
+
+\section{The model and the sealed statement}
+
+\paragraph{Model.} Erasing one bit costs at least $\varepsilon>0$ units of energy. A
+computation that erases $n$ bits using energy $E$ therefore satisfies $n\varepsilon\le E$.
+Power $P$ sustained for a time $\tau$ supplies energy $P\tau$. The floor $\varepsilon$ is an
+\emph{input}: the module does not derive it from physics.
+
+\begin{definition}
+$\mathrm{maxBits}(\varepsilon,E) = E/\varepsilon$, the largest number of bit erasures that
+energy $E$ can pay for at a floor of $\varepsilon$ per bit.
+\end{definition}
+
+\begin{proposition}[sealed \texttt{P27.BitBudget}]\label{prop:main}
+For all real $\varepsilon,E,P,\tau$ with $\varepsilon>0$, $P\ge0$, $\tau\ge0$ and all
+$n\in\mathbb{N}$:
+\begin{enumerate}
+\item energy budget: $n\varepsilon\le E \Rightarrow n\le \mathrm{maxBits}(\varepsilon,E)$;
+\item power budget: $n\varepsilon\le P\tau \Rightarrow n\le \mathrm{maxBits}(\varepsilon,P\tau)$;
+\item doubling: $\mathrm{maxBits}(\varepsilon,2E) = 2\,\mathrm{maxBits}(\varepsilon,E)$.
+\end{enumerate}
+\end{proposition}
+
+The sealed Lean text (sha256 \texttt{1573000790b8\ldots3952e}) is:
+
+\begin{lstlisting}
+noncomputable def maxBits (eps E : ℝ) : ℝ := E / eps
+
+def Statement : Prop :=
+  ∀ (eps E P tau : ℝ) (n : ℕ), 0 < eps → 0 ≤ P → 0 ≤ tau →
+    -- 1. energy budget
+    ((n : ℝ) * eps ≤ E → (n : ℝ) ≤ maxBits eps E) ∧
+    -- 2. power budget over a time window
+    ((n : ℝ) * eps ≤ P * tau → (n : ℝ) ≤ maxBits eps (P * tau)) ∧
+    -- 3. doubling the energy doubles the bound
+    maxBits eps (2 * E) = 2 * maxBits eps E
+\end{lstlisting}
+
+None of the ten probe tactics run at sealing (\texttt{simp}, \texttt{linarith},
+\texttt{norm\_num}, \texttt{aesop} and others) closes the statement, because parts (1) and (2)
+need a division step that these tactics do not perform unprompted.
+
+\section{The proof}
+
+\paragraph{Mathematical argument.} Let $\varepsilon>0$. For any real $a$ and $b$,
+$a\le b/\varepsilon \iff a\varepsilon\le b$, since multiplying by a positive number preserves
+order. With $a=n$ and $b=E$, part~(1) is exactly this equivalence read from right to left.
+Part~(2) is the same fact with $b=P\tau$, so it needs no hypothesis on $P$ or $\tau$.
+Part~(3) is $(2E)\varepsilon^{-1} = 2(E\varepsilon^{-1})$, which is associativity of
+multiplication. It holds for every $\varepsilon$, including $\varepsilon=0$, where both sides
+are $0$ under Lean's convention. \qed
+
+\paragraph{Lean development.} The candidate proves one helper lemma for each kind of step and
+then assembles the conjunction. \texttt{le\_maxBits} unfolds the definition and rewrites with
+Mathlib's \texttt{le\_div\_iff\textsubscript{0}}, which states $a\le b/c\iff a c\le b$ for
+$0<c$. \texttt{maxBits\_two\_mul} closes by \texttt{ring}. The main theorem uses
+\texttt{le\_maxBits} twice, once at $E$ and once at $P\tau$, and introduces the hypotheses on
+$P$ and $\tau$ under unused names.
+
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P27.BitBudget
+
+namespace Candidate
+
+open ViridisStatements.P27.BitBudget
+
+/-- Part 1 (and, with `E = P * tau`, part 2): a budget `n * eps ≤ E` gives `n ≤ E / eps`. -/
+lemma le_maxBits {eps E : ℝ} {n : ℕ} (heps : 0 < eps) (h : (n : ℝ) * eps ≤ E) :
+    (n : ℝ) ≤ maxBits eps E := by
+  unfold maxBits
+  rw [le_div_iff₀ heps]
+  exact h
+
+/-- Part 3: `maxBits` is linear in the energy, so doubling `E` doubles it. -/
+lemma maxBits_two_mul (eps E : ℝ) : maxBits eps (2 * E) = 2 * maxBits eps E := by
+  unfold maxBits
+  ring
+
+theorem main : ViridisStatements.P27.BitBudget.Statement := by
+  intro eps E P tau n heps _hP _htau
+  exact ⟨fun h => le_maxBits heps h, fun h => le_maxBits heps h, maxBits_two_mul eps E⟩
+
+end Candidate
+\end{lstlisting}
+
+The local checker (\texttt{viridis-lean-check}) runs the same five stages as the verifier:
+denylist, compile, statement match, axiom audit and kernel replay. On this file it reported
+that all stages passed and that the axioms used are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The verifier's own run decides whether the
+claim is labelled PROVEN, and that label appears on the certification page, not here.
+
+\section{Sanity checks and negative control}\label{sec:controls}
+
+The sealed module includes the following \texttt{example}s, checked when the statement was
+sealed. They test the definition, not the theorem. We restate them here because they make the
+statement concrete.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.42\textwidth}l@{}}
+\toprule
+Check & Value & Tactic \\ \midrule
+Landauer scale: $\varepsilon=2.9\times10^{-21}$\,J, $E=1$\,J & $3.4\times10^{20} < \mathrm{maxBits} < 3.5\times10^{20}$ & \texttt{norm\_num}\\
+Same in integers: $\lfloor10^{22}/29\rfloor$ & $344827586206896551724$, and one more does not fit & \texttt{decide}\\
+Part 2: $\varepsilon=\tfrac14$, $P=1$\,W, $\tau=1$\,s & bound $4$, and $4$ erasures fit & \texttt{norm\_num}\\
+Part 3: $\varepsilon=\tfrac12$ & $E=3\mapsto6$, $E=6\mapsto12$ & \texttt{norm\_num}\\
+Control $\varepsilon=0$ & $n\cdot0\le0$ for all $n$; part (1) fails at $n=1$, $E=0$ & \texttt{norm\_num}\\
+\bottomrule
+\end{tabular}
+\caption{Examples in the sealed module \texttt{P27.BitBudget}.}
+\end{table}
+
+\paragraph{The Landauer-scale figure.} The project specification describes the example as
+``at most $3.4\times10^{20}$'' erasures per joule. The exact bound is
+$1/(2.9\times10^{-21})\approx3.448\times10^{20}$, so $3.4\times10^{20}$ is a truncation and,
+read literally as an upper bound, slightly too small. For this reason the sealed module
+brackets the value and checks the exact integer floor. $2.9\times10^{-21}$\,J is the 300\,K
+floor rounded \emph{up}, so the bound it gives is slightly \emph{below} the bound at the
+exact floor of $2.87\times10^{-21}$\,J, which is about $3.48\times10^{20}$. Real chips spend
+many orders of magnitude more than $\varepsilon$ per operation, so their actual erasure counts
+per joule are far smaller \citep{koomey2011,hart2025}.
+
+\paragraph{Negative control.} With $\varepsilon=0$ the premise $n\cdot0\le E$ holds for every
+$n$ once $E\ge0$, so energy bounds nothing. Under $x/0=0$, part~(1) is then false: take
+$n=1$ and $E=0$, and $1\le0$ fails. The hypothesis $\varepsilon>0$ cannot be dropped, and the
+proof uses it in exactly one place, the rewrite with \texttt{le\_div\_iff\textsubscript{0}}.
+
+\begin{lstlisting}
+example : (∀ n : ℕ, (n : ℝ) * 0 ≤ 0) ∧ ¬ (((1 : ℕ) : ℝ) ≤ maxBits 0 0) := by
+  norm_num [maxBits]
+\end{lstlisting}
+
+\section{What this settles and what it does not}
+
+\paragraph{Settled, given the model.} If every bit erasure costs at least $\varepsilon>0$,
+then no computation can erase more than $E/\varepsilon$ bits with energy $E$, or more than
+$P\tau/\varepsilon$ bits at power $P$ over time $\tau$. The ceiling is linear in the energy.
+These are known results \citep{landauer1961,bennett1982}, and this paper adds a
+machine-checkable proof of them in this exact form. Nothing here is new mathematics.
+
+\paragraph{Not settled.}
+\begin{itemize}
+\item \textbf{The floor is an input.} P27 proves the arithmetic, not the physics. Nothing here
+  shows that any device obeys the Landauer floor or any other floor, or fixes the value of
+  $\varepsilon$ for any hardware. Logically reversible computation avoids erasure in principle
+  \citep{bennett1982}, so the bound counts erasures, not operations.
+\item \textbf{The Intelligence Bound} \citep{hart2025} remains a conjecture. Part~(2) has the
+  same form as its power term, but proving an inequality about $n\le P\tau/\varepsilon$ for
+  erasures says nothing about rates of creating intelligence.
+\item \textbf{Unused hypotheses.} $P\ge0$ and $\tau\ge0$ appear in the sealed statement
+  because the specification lists them. The proof does not use them. Removing them would give
+  a strictly stronger statement, which would need to be sealed again.
+\item \textbf{Integrality.} $n$ is a natural number, but $\mathrm{maxBits}$ is real. The
+  statement gives $n\le E/\varepsilon$, from which $n\le\lfloor E/\varepsilon\rfloor$ follows,
+  but the statement does not say this.
+\end{itemize}
+
+\section{Premise review}
+
+The only link from this statement to any real computer is the model's first sentence. We
+record it as one physical premise, \texttt{M-EnergyFloorPerBit}: \emph{every bit erasure the
+system performs dissipates at least $\varepsilon$ of energy, so erasing $n$ bits with energy
+$E$ satisfies $n\varepsilon\le E$}. Measuring the heat dissipated per erased bit in a
+device, as \citet{berut2012} did, could contradict this premise for a given value of
+$\varepsilon$. The arithmetic of Proposition~\ref{prop:main} does not depend on whether the
+premise holds.
+
+\section{Relation to the ladder}
+
+\texttt{P27.BitBudget} and \texttt{P27.NetRegenerative} make up the \texttt{known} rung of
+P27. The second is the subject of P27-T003. The \texttt{extension} rung,
+\texttt{P27.RegenerationPerBit} (P27-T004), combines them: if each erased bit costs at least
+$\varepsilon$ and each unit of energy emits $c$, then $n$ erasures owe at least
+$nc\varepsilon/\rho$ in regenerative investment, where $\rho$ is the removal rate per unit
+invested. That rung is accounting under a stated floor. It does not prove the Intelligence
+Bound.
+
+\section{Frontier duty: no test plan for \texttt{M-ClassBasinEquivalence}}\label{sec:frontier}
+
+Before the main task, this session was asked to propose a preregistered field test of the
+premise \texttt{M-ClassBasinEquivalence}, on which the proved statements
+\texttt{P29.LikeForLikeCover} and \texttt{P29.KindSeparatedCover} rest. The premise says that a
+node's standing complexity can be replaced by gain at another node in the same basin and of
+the same or a higher condition class, so cover between such nodes restores ecologically
+equivalent value. A fair test needs pairs of sites in the same basin, a condition class
+assigned to each site independently of the outcome, and an independent measure of ecological
+value at each site. The premise predicts that a source of equal or higher class has at least
+the target's value. We searched for public data of this kind but opened no outcome files, and
+we proposed no plan, for three reasons.
+\begin{itemize}
+\item The closest matches compare England's statutory biodiversity-metric condition scores
+  with independently sampled biodiversity. One is a ground-invertebrate pitfall dataset whose
+  associated study reports that the metric is a poor proxy for invertebrate biodiversity;
+  another covers plants, butterflies and birds. Both are hosted on Dryad, which the session's
+  network proxy refused, so we could not read their documentation and fix a parser. The
+  invertebrate study's main data file is a spreadsheet, a format that test plans may not use.
+  Its headline result has also already been published.
+\item The closest Zenodo dataset (restored, naturally regenerating and benchmark rainforest
+  sites in the Western Ghats, India) records habitat structure and birds. It has no condition
+  class or basin labels, and its documentation does not give exact column names. Any test we
+  wrote on it would rest on an operational definition of ``class'' that we would have to
+  invent, and could easily come out \texttt{NOT\_ESTIMABLE}.
+\item Meta-analyses of restored and reference wetlands \citep{morenomateos2012} report
+  persistent deficits in biological structure and biogeochemical function. These bear on the
+  premise in spirit, but they do not record the basin or condition class of the paired sites.
+\end{itemize}
+
+\section{Reproducibility}
+
+The proof is \texttt{proofs/P27.BitBudget.lean}. It imports only \texttt{Mathlib} (commit
+\texttt{8f9d9cff6bd728b1\allowbreak 7a24e163c9402775\allowbreak d9e6a365}) and the sealed module
+\texttt{ViridisStatements.P27.BitBudget}, and it compiles under
+\texttt{leanprover/lean4:v4.28.0}. Running
+\texttt{viridis-lean-check proofs/P27.BitBudget.lean P27.BitBudget} repeats the checks
+described above. No data, code, random inputs or external provers were used. No Aristotle job
+was submitted, because the proof was closed by hand within minutes.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-06 (P27-T001): first version. Proposed \texttt{P27.BitBudget} and
+  \texttt{P27.NetRegenerative} with checked sanity examples and negative controls; noted that the
+  specification's ``at most $3.4\times10^{20}$'' is a truncation of $\approx3.45\times10^{20}$;
+  recorded why no test plan for \texttt{M-IndependentRoutes} was proposed.
+\item 2026-12-15 (P27-T002): gave a Lean proof of the sealed \texttt{P27.BitBudget}; recorded
+  which hypotheses the proof uses; added the premise review (\texttt{M-EnergyFloorPerBit});
+  recorded why no test plan for \texttt{M-ClassBasinEquivalence} was proposed. The proposal
+  details of \texttt{P27.NetRegenerative} from the first version are omitted here and will
+  return with its proof (P27-T003).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
