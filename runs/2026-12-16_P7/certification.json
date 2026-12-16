@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-16",
+  "engine_sha": "33131a9a5ef449974d07e99a8c4ac916e28f4f4a",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-Nucleation",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "c5f5665007025b5cfac329cda58acdd5fe02411cf0886087915fc16264b0f109",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P7.SpeciesArea",
+      "statement_sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8",
+      "text": "For every real z with 0 < z <= 1 (real powers): (1) a <= a^z <= 1 for every a in [0,1]; (2) if z < 1, then a < a^z for every a in (0,1); (3) a^z <= b^z whenever 0 <= a <= b; (4) for every s in [0,1], (s^(1/z))^z = s and s^(1/z) <= s. Read through S = k A^z, a^z is the fraction of species kept when a fraction a of the area is kept, and s^(1/z) the area fraction needed to keep a fraction s of the species.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "c5f5665007025b5cfac329cda58acdd5fe02411cf0886087915fc16264b0f109",
+      "durations": {
+        "check": 11.158,
+        "compile": 11.573,
+        "replay": 10.306
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P7.SpeciesArea",
+      "statement_sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "2 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P7.SpeciesArea"
+    }
+  ],
+  "project": "P7",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 9,
+    "entries": 9,
+    "resolved": [
+      "10.1038/371065a0",
+      "10.1038/nature09985",
+      "10.1086/284734",
+      "10.1093/besa/15.3.237",
+      "10.1111/1365-2664.12014",
+      "10.1111/1365-2664.13684",
+      "10.1890/15-0075",
+      "10.2307/2255763",
+      "10.2307/5506"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-16_P7",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P7-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

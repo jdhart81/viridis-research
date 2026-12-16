@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 51,
+  "merged_runs": 52,
   "problems": 0,
-  "proven_statements": 29,
+  "proven_statements": 30,
   "sealed_statements": 41,
   "tested_claims": 9
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 12
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 17,
+    "CONDITIONALLY_PROVED": 18,
     "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 12
+    "UNRESOLVED": 11
    }
   },
   "frontier": {
@@ -48,6 +48,28 @@
      "verdicts": {
       "INCONCLUSIVE": 2
      }
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "E-PowerLawSAR",
+     "kind": "empirical",
+     "open_plans": [],
+     "statements": [
+      "P7.SpeciesArea"
+     ],
+     "text": "Species number in the region scales with area as S = k*A^z with a single exponent z satisfying 0 < z <= 1 over the whole range of areas considered.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-BackwardSAR",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P7.SpeciesArea"
+     ],
+     "text": "After habitat loss leaves a fraction a of the area, the number of species that persist in the remnant equals S(a*A) from the same species-area curve, regardless of the configuration of the remnant, of which species occupied it, and of time since loss.",
+     "verdicts": {}
     },
     {
      "evidence": "UNTESTED",
@@ -273,7 +295,6 @@
     "P2.SymbioticSurplus",
     "P27.NetRegenerative",
     "P29.RedundancyBounds",
-    "P7.SpeciesArea",
     "P8.LightBudget",
     "P9.EquivalentSoilMass"
    ],
@@ -838,12 +859,27 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P7.SpeciesArea": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "E-PowerLawSAR",
+      "kind": "empirical",
+      "tested_by": [],
+      "text": "Species number in the region scales with area as S = k*A^z with a single exponent z satisfying 0 < z <= 1 over the whole range of areas considered."
+     },
+     {
+      "evidence": "UNTESTED",
+      "id": "M-BackwardSAR",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "After habitat loss leaves a fraction a of the area, the number of species that persist in the remnant equals S(a*A) from the same species-area curve, regardless of the configuration of the remnant, of which species occupied it, and of time since loss."
+     }
+    ],
+    "reason": "proved from 2 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P8.LandEquivalentRatio": {
     "formal": "PROVED_CONDITIONAL",
@@ -1204,6 +1240,7 @@
   "P6.SerialParallel",
   "P6.SingleFailureRobust",
   "P7.HabitatThreshold",
+  "P7.SpeciesArea",
   "P8.LandEquivalentRatio",
   "P9.SoilTurnover"
  ],
@@ -1863,6 +1900,19 @@
    "run_dir": "runs/2026-12-15_P27",
    "task": "P27-T002",
    "title": "The Compute-Regeneration Ledger, II: A Lean Proof of the Bit Budget Implied by an Energy Floor"
+  },
+  {
+   "date": "2026-12-16",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "26153eb4f32dff19f12a362e22a9075f9482a0dcc329fe88a6a9ff94e3302edb",
+   "paper_built": true,
+   "project": "P7",
+   "run_dir": "runs/2026-12-16_P7",
+   "task": "P7-T003",
+   "title": "Persistence thresholds under habitat loss: Lean proofs of the Levins extinction threshold and of power-law species-area bounds"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2638,11 +2688,22 @@
    "decision": "D-028",
    "path": "lean/ViridisStatements/P7/SpeciesArea.lean",
    "project": "P7",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "c5f5665007025b5cfac329cda58acdd5fe02411cf0886087915fc16264b0f109",
+    "claim_id": "C1",
+    "date": "2026-12-16",
+    "doi": null,
+    "run_dir": "runs/2026-12-16_P7"
+   },
    "sealed_at": "2026-11-27T09:05:08Z",
    "sealed_by": "policy",
    "sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P7-T001"
   },
   "P8.LandEquivalentRatio": {

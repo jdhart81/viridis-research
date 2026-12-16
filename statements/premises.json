@@ -374,6 +374,28 @@
       ],
       "sha256": "378845bc63602cb8290b25faa64b3dbff5b76cabcc6e2f33706a1551f6b431e8"
     },
+    "P7.SpeciesArea": {
+      "premises": [
+        {
+          "id": "E-PowerLawSAR",
+          "kind": "empirical",
+          "tested_by": [],
+          "text": "Species number in the region scales with area as S = k*A^z with a single exponent z satisfying 0 < z <= 1 over the whole range of areas considered."
+        },
+        {
+          "id": "M-BackwardSAR",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "After habitat loss leaves a fraction a of the area, the number of species that persist in the remnant equals S(a*A) from the same species-area curve, regardless of the configuration of the remnant, of which species occupied it, and of time since loss."
+        }
+      ],
+      "rationale": "The mathematics is about real powers a^z and makes no claim itself, but the module's docstring ties it to species retained under habitat loss through the Arrhenius power-law species-area relationship, an empirical functional form that nature need not follow, and through the backward use of that curve to predict which species persist in a remnant. Both are listed.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-16_P7"
+      ],
+      "sha256": "44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8"
+    },
     "P8.LandEquivalentRatio": {
       "premises": [
         {

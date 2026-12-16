@@ -1,0 +1,36 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P7",
+ "task": "P7-T003",
+ "title": "Persistence thresholds under habitat loss: Lean proofs of the Levins extinction threshold and of power-law species-area bounds",
+ "abstract": "Project P7 of Viridis Research builds the formal core of a habitat-loss kernel from two textbook models. The first is the Levins metapopulation model with habitat loss, for which the previous session gave a Lean proof of the sealed statement P7.HabitatThreshold. The second, tonight's new work, is the power-law species-area relationship S = k A^z with 0 < z <= 1 (Arrhenius 1921). If a fraction a of the area is kept, the fraction of species kept is a^z, and the constant k cancels. We give a Lean 4 proof, over Mathlib, of the sealed statement P7.SpeciesArea, which has four parts: a <= a^z <= 1 for 0 <= a <= 1; a < a^z when 0 < a < 1 and z < 1; a^z is monotone in a; and keeping a fraction s of the species needs the area fraction s^(1/z), with (s^(1/z))^z = s and s^(1/z) <= s. With z = 1/2, keeping a quarter of the area keeps half the species, and keeping 90% of the species needs 81% of the area. The power law is an empirical regularity that we assume, not one we establish. The result says nothing about extinction debt, about which species are lost, about where the remaining habitat lies, or about the value of z in any real system. We also report that no test plan could be proposed for the nucleation premise M-Nucleation from public data we could identify.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P7.SpeciesArea",
+   "proof_file": "proofs/P7.SpeciesArea.lean",
+   "text": "For every real z with 0 < z <= 1 (real powers): (1) a <= a^z <= 1 for every a in [0,1]; (2) if z < 1, then a < a^z for every a in (0,1); (3) a^z <= b^z whenever 0 <= a <= b; (4) for every s in [0,1], (s^(1/z))^z = s and s^(1/z) <= s. Read through S = k A^z, a^z is the fraction of species kept when a fraction a of the area is kept, and s^(1/z) the area fraction needed to keep a fraction s of the species."
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P7.SpeciesArea",
+   "rationale": "The mathematics is about real powers a^z and makes no claim itself, but the module's docstring ties it to species retained under habitat loss through the Arrhenius power-law species-area relationship, an empirical functional form that nature need not follow, and through the backward use of that curve to predict which species persist in a remnant. Both are listed.",
+   "premises": [
+    {
+     "id": "E-PowerLawSAR",
+     "kind": "empirical",
+     "text": "Species number in the region scales with area as S = k*A^z with a single exponent z satisfying 0 < z <= 1 over the whole range of areas considered."
+    },
+    {
+     "id": "M-BackwardSAR",
+     "kind": "modelling",
+     "text": "After habitat loss leaves a fraction a of the area, the number of species that persist in the remnant equals S(a*A) from the same species-area curve, regardless of the configuration of the remnant, of which species occupied it, and of time since loss."
+    }
+   ]
+  }
+ ],
+ "next_steps": "P7 has both planned statements proved (HabitatThreshold in P7-T002, SpeciesArea in P7-T003, subject to the verifier). Possible next statements, each needing a new sealed proposal: (a) trajectory results for the Levins ODE (closed-form logistic solution and convergence to max(p*,0)); (b) a combined kernel bound, e.g. species fraction a^z under random habitat loss together with the Levins threshold for a focal species; (c) sharper species-area statements such as concavity of a -> a^z or the marginal loss rate z*a^(z-1). M-Nucleation frontier duty remains open: a deciding test needs the size of each planted tree island at two or more times across initial sizes bracketing n*. The Zenodo record 4731096 (Holl et al. 2020 canopy cover, 2019 only, 926 bytes, plot-level) does not suffice; the Merritt archive merritt.cdlib.org/m/ucsc_lib_hollzahawi might hold per-island time series but was not checked (fetchability unknown)."
+}

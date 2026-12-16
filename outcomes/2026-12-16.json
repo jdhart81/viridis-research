@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 5.48,
+  "date": "2026-12-16",
+  "github": {
+    "event": "schedule",
+    "head_sha": "fdf8f3fe3198f3121c5d3f6de18d660da3f40874",
+    "run_attempt": 1,
+    "run_id": 49705929013,
+    "run_started_at": "2026-12-16T02:57:44Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49705929013",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P7.SpeciesArea",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "26153eb4f32dff19f12a362e22a9075f9482a0dcc329fe88a6a9ff94e3302edb",
+  "paper_built": true,
+  "project": "P7",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P7.SpeciesArea"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-16_P7",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P7-T003",
+  "title": "Persistence thresholds under habitat loss: Lean proofs of the Levins extinction threshold and of power-law species-area bounds",
+  "written_at": "2026-12-16T03:40:35Z",
+  "written_by": "verify",
+  "zip_sha256": "ccfb73d6bc594f6c8828a8bc7d4ec5aad4cd32bf0d8c3921e63527df99d98ecc"
+}

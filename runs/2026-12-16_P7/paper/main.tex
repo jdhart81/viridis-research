@@ -1,0 +1,367 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,
+  frame=single,extendedchars=true,
+  literate={ℝ}{{$\mathbb{R}$}}1 {∀}{{$\forall$}}1 {→}{{$\to$}}1 {≤}{{$\le$}}1
+    {↔}{{$\leftrightarrow$}}1 {∧}{{$\wedge$}}1 {·}{{$\cdot$}}1 {−}{{$-$}}1
+    {–}{{--}}1 {≥}{{$\ge$}}1 {¬}{{$\neg$}}1 {≠}{{$\ne$}}1 {↦}{{$\mapsto$}}1
+    {∈}{{$\in$}}1 {×}{{$\times$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+    {₀}{{$_0$}}1 {∞}{{$\infty$}}1 {←}{{$\leftarrow$}}1 {`}{{\textasciigrave}}1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Persistence thresholds under habitat loss:\\ Lean proofs of the Levins extinction threshold\\ and of power-law species--area bounds}
+\author{Justin Hart\\Viridis LLC}
+\date{16 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Project P7 of Viridis Research builds the formal core of a habitat-loss kernel from two textbook
+models. This paper covers both. The first is the Levins metapopulation model with habitat loss,
+$dp/dt=c\,p\,(h-p)-e\,p$ \citep{Levins1969,Lande1987,NeeMay1992}. For it we gave a Lean proof of
+the sealed statement \texttt{P7.HabitatThreshold} in the previous session: the sign of the growth
+term, the threshold $h=e/c$ and the Levins rule. The second, and tonight's new work, is the
+power-law species--area relationship $S=kA^z$ with $0<z\le1$ \citep{Arrhenius1921}. If a fraction
+$a$ of the area is kept, the fraction of species kept is $a^z$, and the constant $k$ cancels. We
+give a Lean~4 proof, over Mathlib, of the sealed statement \texttt{P7.SpeciesArea}, which has four
+parts: $a\le a^z\le1$ for $0\le a\le1$; $a<a^z$ when $0<a<1$ and $z<1$; $a^z$ is monotone in $a$;
+and keeping a fraction $s$ of the species needs the area fraction $s^{1/z}$, which satisfies
+$(s^{1/z})^z=s$ and $s^{1/z}\le s$. With $z=1/2$, keeping a quarter of the area keeps half the
+species, and keeping 90\% of the species needs 81\% of the area. The power law is an empirical
+regularity that we assume, not one we establish. The result says nothing about extinction debt,
+about which species are lost, about where the remaining habitat lies, or about the value of $z$
+in any real system.
+\end{abstract}
+
+\section{Introduction}
+How much habitat does a population need, and how much does a whole biota need? Project P7 answers
+both questions with bounds, not forecasts, from two classical models. A habitat-loss kernel that
+relies on them should state precisely which facts it uses and under which hypotheses, and those
+facts should be checked by machine.
+
+For a single population, the Levins metapopulation model \citep{Levins1969}, extended to habitat
+destruction \citep{Lande1987,NeeMay1992}, answers with a threshold: a species occupying a fraction
+$p$ of patches declines whenever the suitable fraction $h$ of patches falls to $e/c$ or below. The
+previous session (P7-T002) gave a Lean proof of the sealed statement \texttt{P7.HabitatThreshold},
+which records this.
+
+For a biota, the classical tool is the species--area relationship (SAR). If the number of species
+found in an area $A$ follows the power law $S(A)=kA^z$ \citep{Arrhenius1921}, then keeping a
+fraction $a$ of the area keeps the fraction
+\[ \frac{S(aA)}{S(A)}=\frac{k\,(aA)^z}{k\,A^z}=a^z \]
+of the species. Both $k$ and $A$ cancel. This is the source of a familiar planning rule of thumb:
+species are lost more slowly than area, so a moderate habitat loss costs a smaller fraction of
+species, and keeping most species needs an area fraction that can be computed from $z$ alone.
+Tonight's task, P7-T003, is to prove the sealed statement \texttt{P7.SpeciesArea} (decision
+D-028), which makes this precise for every exponent $0<z\le1$. We give a Lean proof that compiles
+under the pinned toolchain and depends only on the standard axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section{Background and related work}
+\paragraph{The Levins model.} \citet{Levins1969} introduced the patch-occupancy model
+$dp/dt=c\,p\,(1-p)-e\,p$. \citet{Lande1987} studied extinction thresholds in territorial
+populations, in which only a fraction $h$ of sites is suitable. \citet{NeeMay1992} added habitat
+destruction to the Levins model in the form
+\[ \frac{dp}{dt} = c\,p\,(h-p) - e\,p = c\,p\,(p^*-p),\qquad p^* = h - \frac{e}{c}, \]
+and observed that the equilibrium occupancy falls one-for-one with the destroyed fraction.
+
+\paragraph{The species--area relationship.} \citet{Arrhenius1921} proposed that species number
+grows as a power of area. Using the SAR to predict species loss from habitat loss runs the curve
+backwards: it treats the species left in a remnant of area $aA$ as those that would be found in a
+sample of that area. This step has been criticised. \citet{Tilman1994} showed that in a
+metapopulation model extinctions after habitat destruction can occur generations later (an
+extinction debt), so the number of species present soon after the loss is not the number that
+persists. \citet{HeHubbell2011} argued that the area needed to remove the last individual of a
+species is larger than the area needed to encounter the first, so SAR-based estimates overstate
+extinctions from habitat loss. Our statement takes no side in this debate. It concerns only the
+algebra of $a^z$, which is what the backward use of the power law implies if one accepts it.
+
+\paragraph{Connectivity.} Corridor networks (project P6) enter the Levins model only through the
+colonisation rate $c$, and the species--area statement not at all. We make no claim about how any
+network changes $c$.
+
+\section{Formal development}
+\subsection{The Levins threshold (P7-T002)}
+The sealed module \texttt{P7.HabitatThreshold} defines, over $\mathbb{R}$,
+$\mathrm{growth}(c,e,h,p)=c\,p\,(h-p)-e\,p$ and $p^*(c,e,h)=h-e/c$.
+
+\begin{theorem}[\texttt{P7.HabitatThreshold}]
+For all real $c,e,h$ with $c>0$ and $e>0$:
+\begin{enumerate}
+\item $\mathrm{growth}(p)=c\,p\,(p^*-p)$ for every real $p$;
+\item if $h\le e/c$, then $\mathrm{growth}(p)<0$ for every $p>0$;
+\item if $e/c<h$, then $0<p^*<h$, $\mathrm{growth}(p^*)=0$, $\mathrm{growth}(p)>0$ for
+$0<p<p^*$, and $\mathrm{growth}(p)<0$ for $p>p^*$;
+\item $e/c<h \iff 1-h<1-e/c$;
+\item if $c<c'$ then $e/c'<e/c$, and if $e<e'$ then $e/c<e'/c$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Since $c\neq0$, $c\,p\,(h-e/c-p)=c\,p\,(h-p)-e\,p$. (2) By (1), $\mathrm{growth}(p)$ is the
+product of $c\,p>0$ and $p^*-p<0$. (3) $p^*>0$ is the hypothesis rearranged, and $p^*<h$ because
+$e/c>0$. The sign pattern follows from (1). (4) Both sides are the same linear inequality.
+(5) Division by a larger positive number gives a smaller quotient, and division by a fixed
+positive number is increasing.
+\end{proof}
+
+The Lean file from P7-T002 is:
+
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P7.HabitatThreshold
+
+namespace Candidate
+
+open ViridisStatements.P7.HabitatThreshold
+
+/-- Part 1: the growth term factorises through the equilibrium `p* = h - e/c`. -/
+theorem growth_factor (c e h : ℝ) (hc : 0 < c) (p : ℝ) :
+    growth c e h p = c * p * (pstar c e h - p) := by
+  unfold growth pstar
+  field_simp
+  ring
+
+/-- Part 2: at or below the threshold the growth term is negative for every `p > 0`. -/
+theorem below (c e h : ℝ) (hc : 0 < c) (hle : h ≤ e / c) (p : ℝ) (hp : 0 < p) :
+    growth c e h p < 0 := by
+  rw [growth_factor c e h hc p]
+  have hcp : 0 < c * p := mul_pos hc hp
+  have hneg : pstar c e h - p < 0 := by unfold pstar; linarith
+  exact mul_neg_of_pos_of_neg hcp hneg
+
+/-- Part 3: above the threshold, `0 < p* < h`, `p*` is an equilibrium, and the growth term
+points towards `p*` from both sides. -/
+theorem above (c e h : ℝ) (hc : 0 < c) (he : 0 < e) (hlt : e / c < h) :
+    0 < pstar c e h ∧ pstar c e h < h ∧ growth c e h (pstar c e h) = 0 ∧
+      (∀ p : ℝ, 0 < p → p < pstar c e h → 0 < growth c e h p) ∧
+      (∀ p : ℝ, pstar c e h < p → growth c e h p < 0) := by
+  have hec : 0 < e / c := div_pos he hc
+  have hps : 0 < pstar c e h := by unfold pstar; linarith
+  refine ⟨hps, ?_, ?_, ?_, ?_⟩
+  · unfold pstar; linarith
+  · rw [growth_factor c e h hc]; ring
+  · intro p hp hpp
+    rw [growth_factor c e h hc p]
+    exact mul_pos (mul_pos hc hp) (by linarith)
+  · intro p hpp
+    rw [growth_factor c e h hc p]
+    exact mul_neg_of_pos_of_neg (mul_pos hc (by linarith)) (by linarith)
+
+theorem main : ViridisStatements.P7.HabitatThreshold.Statement := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro c e h hc _ p
+    exact growth_factor c e h hc p
+  · intro c e h hc _ hle p hp
+    exact below c e h hc hle p hp
+  · intro c e h hc he hlt
+    exact above c e h hc he hlt
+  · intro c e h _ _
+    constructor <;> intro H <;> linarith
+  · intro c e hc he
+    refine ⟨?_, ?_⟩
+    · intro c' hc'
+      exact div_lt_div_of_pos_left he hc hc'
+    · intro e' he'
+      exact div_lt_div_of_pos_right he' hc
+
+end Candidate
+\end{lstlisting}
+
+\subsection{The species--area bounds (P7-T003, new)}
+\paragraph{The assumption.} Species number in an area $A$ is $S(A)=kA^z$ with constants $k>0$ and
+$0<z\le1$. Keeping the fraction $a\in[0,1]$ of the area keeps the fraction $a^z$ of the species,
+and to keep the fraction $s\in[0,1]$ of the species one needs the area fraction $s^{1/z}$, since
+$(s^{1/z})^z=s$. The constant $k$ and the total area $A$ cancel, so neither appears in the
+statement. The sealed module uses real powers (Mathlib's \texttt{Real.rpow}); for $a\ge0$ these
+agree with the usual $a^z$, and $0^z=0$ for $z>0$.
+
+\begin{theorem}[\texttt{P7.SpeciesArea}]
+For every real $z$ with $0<z\le1$:
+\begin{enumerate}
+\item (retained fraction bound) $a\le a^z\le1$ for every $a$ with $0\le a\le1$;
+\item (strict gain) if $z<1$, then $a<a^z$ for every $a$ with $0<a<1$;
+\item (monotone) $a^z\le b^z$ whenever $0\le a\le b$;
+\item (area needed) for every $s$ with $0\le s\le1$, $(s^{1/z})^z=s$ and $s^{1/z}\le s$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All four parts rest on two facts about $x\mapsto x^t$. For a base $x\in[0,1]$ the map
+$t\mapsto x^t$ is non-increasing on $t\ge0$, strictly decreasing for $x\in(0,1)$; and for an
+exponent $t>0$ the map $x\mapsto x^t$ is non-decreasing on $x\ge0$.
+(1) $a^z\le1$ because $0\le a\le1$ and $z>0$. Since $z\le1$, $a=a^1\le a^z$.
+(2) For $0<a<1$ and $z<1$, $a=a^1<a^z$ by strict decrease in the exponent.
+(3) Monotonicity in the base, for exponent $z>0$.
+(4) For $s\ge0$, $(s^{1/z})^z=s^{(1/z)\cdot z}=s^1=s$, using $z\neq0$. Since $0<z\le1$ we have
+$1/z\ge1$, so $s^{1/z}\le s^1=s$ by decrease in the exponent.
+\end{proof}
+
+The Lean proof follows this argument with one helper lemma per part. It uses the Mathlib lemmas
+\texttt{Real.rpow\_le\_one}, \texttt{Real.rpow\_le\_rpow\_of\_exponent\_ge'},
+\texttt{Real.rpow\_lt\_rpow\_of\_exponent\_gt}, \texttt{Real.rpow\_le\_rpow} and
+\texttt{Real.rpow\_mul}, with \texttt{le\_div\_iff\textsubscript{0}} to obtain $1\le1/z$. The
+complete candidate file is:
+
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P7.SpeciesArea
+
+namespace Candidate
+
+/-- Part 1: for `0 ≤ a ≤ 1` and `0 < z ≤ 1`, `a ≤ a ^ z ≤ 1`. -/
+lemma retained_bounds {z a : ℝ} (hz : 0 < z) (hz1 : z ≤ 1) (ha : 0 ≤ a) (ha1 : a ≤ 1) :
+    a ≤ a ^ z ∧ a ^ z ≤ 1 := by
+  refine ⟨?_, Real.rpow_le_one ha ha1 hz.le⟩
+  calc a = a ^ (1 : ℝ) := (Real.rpow_one a).symm
+    _ ≤ a ^ z := Real.rpow_le_rpow_of_exponent_ge' ha ha1 hz.le hz1
+
+/-- Part 2: for `0 < z < 1` and `0 < a < 1`, `a < a ^ z`. -/
+lemma strict_gain {z a : ℝ} (hz1 : z < 1) (ha : 0 < a) (ha1 : a < 1) : a < a ^ z := by
+  calc a = a ^ (1 : ℝ) := (Real.rpow_one a).symm
+    _ < a ^ z := Real.rpow_lt_rpow_of_exponent_gt ha ha1 hz1
+
+/-- Part 3: `a ↦ a ^ z` is monotone on `[0, ∞)` for `0 < z`. -/
+lemma monotone_rpow {z a b : ℝ} (hz : 0 < z) (ha : 0 ≤ a) (hab : a ≤ b) : a ^ z ≤ b ^ z :=
+  Real.rpow_le_rpow ha hab hz.le
+
+/-- Part 4: the area fraction `s ^ (1 / z)` keeps exactly `s` and is at most `s`. -/
+lemma area_needed {z s : ℝ} (hz : 0 < z) (hz1 : z ≤ 1) (hs : 0 ≤ s) (hs1 : s ≤ 1) :
+    (s ^ (1 / z)) ^ z = s ∧ s ^ (1 / z) ≤ s := by
+  have hinv : (1 : ℝ) ≤ 1 / z := by
+    rw [le_div_iff₀ hz]; linarith
+  refine ⟨?_, ?_⟩
+  · rw [← Real.rpow_mul hs, one_div_mul_cancel hz.ne', Real.rpow_one]
+  · calc s ^ (1 / z) ≤ s ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_ge' hs hs1 zero_le_one hinv
+      _ = s := Real.rpow_one s
+
+theorem main : ViridisStatements.P7.SpeciesArea.Statement :=
+  ⟨fun _ hz hz1 _ ha ha1 => retained_bounds hz hz1 ha ha1,
+   fun _ _ _ hz1 _ ha ha1 => strict_gain hz1 ha ha1,
+   fun _ hz _ _ _ ha hab => monotone_rpow hz ha hab,
+   fun _ hz hz1 _ hs hs1 => area_needed hz hz1 hs hs1⟩
+
+end Candidate
+\end{lstlisting}
+
+\section{Results}
+\paragraph{Proofs.} The candidate file \texttt{proofs/P7.SpeciesArea.lean} passes all five stages
+of the programme's local checker \texttt{viridis-lean-check} (denylist, compilation, statement
+match, axioms, kernel replay), and the only axioms reported are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. It passed on the first attempt, and no
+automated prover was needed. The certification page at the front of this paper records the
+verifier's own result for tonight's file. The P7-T002 file for \texttt{P7.HabitatThreshold} is
+not resubmitted tonight.
+
+\paragraph{How the hypotheses are used.} We observe from the proof that the hypotheses are not all
+needed in every part. Part~2 does not use $z>0$: the strict inequality $a<a^z$ holds for every
+$z<1$ when $0<a<1$, including $z\le0$. Part~3 uses only $z>0$, not $z\le1$. The identity
+$(s^{1/z})^z=s$ in part~4 uses only $s\ge0$ and $z\ne0$, while the bound $s^{1/z}\le s$ uses
+$z\le1$ (and $s\le1$). The upper bound $z\le1$ is what gives part~1's lower bound $a\le a^z$; the
+sealed module's negative control shows that bound fails for $z=2$.
+
+\paragraph{Worked example ($z=1/2$).} With $z=1/2$ the retained species fraction is $\sqrt a$ and
+the area fraction needed to keep a species fraction $s$ is $s^2$. Table~\ref{tab:example} lists a
+few values. The first two rows are the sanity checks in the sealed module. The value $z=1/2$ is
+chosen because the arithmetic is exact, not because it describes any real system.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Area fraction kept $a$ & Species fraction kept $a^{1/2}$ & Note \\
+\midrule
+$1/4$ & $1/2$ & sealed-module witness \\
+$0.81$ & $0.9$ & area needed to keep 90\% of species is $0.9^2=0.81$ \\
+$0.9$ & $\approx0.949$ & losing 10\% of area loses about 5.1\% of species \\
+$0.5$ & $\approx0.707$ & \\
+\bottomrule
+\end{tabular}
+\caption{The species--area bounds with $z=1/2$. In every row $a\le a^{1/2}\le1$, as part~1
+requires, and $s^{2}\le s$, as part~4 requires.}
+\label{tab:example}
+\end{table}
+
+\section{What this settles and what it does not}
+\paragraph{Settled.} If species number follows $S=kA^z$ with $0<z\le1$, and if the species kept in
+a remnant are those the curve assigns to its area, then the fraction of species kept is $a^z$. It
+lies between the area fraction and one, strictly above the area fraction for $z<1$ and
+$0<a<1$, and it rises with the area kept. The area fraction needed to keep a fraction $s$ is
+$s^{1/z}$, at most $s$. The constant $k$ plays no role.
+
+\paragraph{Not settled.} The power law is an empirical regularity that we assume, not one we
+establish. The proof does not show that any real biota follows it, or that the backward use of
+the SAR for habitat loss is valid \citep{HeHubbell2011}. It gives no value of $z$ for any taxon or
+region. It is silent on extinction debt \citep{Tilman1994}: $a^z$ is at most an equilibrium
+count, and says nothing about when species are lost. It says nothing about which species are
+lost (rare, specialised or wide-ranging species are not distinguished), nor about where the
+remaining habitat lies, how fragmented it is, or how connected. The same limits apply to the
+Levins threshold: it concerns the sign of the growth term, not solutions of the differential
+equation, and it gives no value of $c$, $e$ or $h$.
+
+\section{Limitations}
+Both results are classical, restated and checked; they are not new mathematics. Their use for
+planning depends entirely on modelling premises that no proof can establish. For the species--area
+bounds these are the power-law form with an exponent in $(0,1]$, and the assumption that the
+species persisting in a remnant are those the curve predicts for its area. For the Levins
+threshold they are mean-field dynamics with constant rates and random habitat loss. The
+premise reviews in \texttt{run.json} list them.
+
+On the programme's frontier duty for premise \texttt{M-Nucleation} (classical nucleation for
+planted tree clusters), we again did not propose a test plan. A deciding test needs the size of
+each planted cluster at two or more times, across initial sizes that bracket the predicted
+critical size. Tonight we found one further public file from the Costa Rica applied-nucleation
+experiment \citep{Zahawi2013,Holl2020}: a canopy-cover table for 2019 on Zenodo. From its
+metadata alone (we did not open it) it is under 1~kB, a single year, and summarises plots rather
+than individual islands, so it cannot locate a threshold in island size. The other sources are
+described in the previous session's notes \citep{Corbin2016}.
+
+\section{Reproducibility}
+The new proof is \texttt{proofs/P7.SpeciesArea.lean}.
+It targets the sealed module
+\texttt{ViridisStatements.\allowbreak P7.\allowbreak SpeciesArea}. The P7-T002 proof of \texttt{P7.HabitatThreshold} is
+reproduced in full above. Both compile under \texttt{leanprover/lean4:v4.28.0} with Mathlib at
+the commit listed below. Check tonight's file with
+\begin{center}\footnotesize
+\texttt{viridis-lean-check proofs/P7.SpeciesArea.lean P7.SpeciesArea}
+\end{center}
+\begin{center}\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Item & Identifier \\
+\midrule
+\texttt{P7.SpeciesArea} (sha256) & \texttt{44799264a48c075dddf84a4bbbffef00af85cfda5afdcdb5dce7c3225b3090f8} \\
+\texttt{P7.HabitatThreshold} (sha256) & \texttt{378845bc63602cb8290b25faa64b3dbff5b76cabcc6e2f33706a1551f6b431e8} \\
+Mathlib commit & \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365} \\
+\bottomrule
+\end{tabular}
+\end{center}
+No data or analysis code was used.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-11-27 (P7-T001): first version. Proposed \texttt{P7.HabitatThreshold} and
+\texttt{P7.SpeciesArea}, with sanity checks, negative controls and rationales. No proofs.
+\item 2026-11-28 (P7-T002): \texttt{P7.HabitatThreshold} sealed (D-027). Gave a Lean proof of it.
+Added the paragraph on corridor networks and $c$, and a premise review.
+\item 2026-12-16 (P7-T003): \texttt{P7.SpeciesArea} sealed (D-028). Gave a Lean proof of it.
+Retitled the paper to cover both statements; added the species--area background (extinction debt,
+the backward-SAR critique), the formal development, the worked example with $z=1/2$, the
+analysis of which hypotheses each part uses, and a premise review. Shortened the Levins proof
+sketch. The \texttt{M-Nucleation} test plan is still not proposed (one more source checked).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
