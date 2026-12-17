@@ -1,4 +1,11 @@
 {
+  "pending_empty": {
+    "P10.FactorInterval": {
+      "rationale": "The statement is pure interval arithmetic about its own definition of an inventory total (a finite sum of amount times factor). The factor bounds enter as hypotheses supplied by the user, not as claims about any real factor, and the module states that it certifies no factor or bound, that the interval is a worst case rather than a confidence interval, and that correlated errors are not modelled. No functional form of a natural process is assumed, so no field premise is involved.",
+      "run_dir": "runs/2026-12-17_P10",
+      "sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5"
+    }
+  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {

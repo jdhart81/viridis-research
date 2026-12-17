@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,
+  literate={∑}{{$\sum$}}1 {∈}{{$\in$}}1 {ℝ}{{$\mathbb{R}$}}1 {∀}{{$\forall$}}1
+           {∃}{{$\exists$}}1 {≤}{{$\le$}}1 {→}{{$\to$}}1 {∧}{{$\wedge$}}1 {ι}{{$\iota$}}1
+           {∪}{{$\cup$}}1 {·}{{$\cdot$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1
+           {←}{{$\leftarrow$}}1 {≥}{{$\ge$}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+\title{Inventory Arithmetic for Greenhouse-Gas Ledgers:\\
+Lean Proofs of the Accounting Identity and of the Worst-Case Interval\\
+under Bounded Emission Factors}
+\author{Justin Hart\\Viridis LLC}
+\date{17 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+A greenhouse-gas inventory is computed as activity amount times emission factor, summed over
+activities, and reported per scope. This note for users of the Viridis GHG Ledger states the
+arithmetic such totals rest on and gives Lean~4 proofs, over Mathlib, of two sealed statements.
+The first, \texttt{P10.InventoryPartition} (proved in the previous session), says that the total
+equals the sum of its scope totals for any scope assignment, is additive over disjoint activity
+sets, is monotone in the factors when amounts are non-negative, and scales with a unit conversion.
+The second, \texttt{P10.FactorInterval}, proved in this session, concerns factor uncertainty. If
+each factor $f_i$ is known only to lie in an interval $[\ell_i,h_i]$ and every amount $a_i$ is
+non-negative, then the total lies between the totals computed at the lower and at the upper
+factors; the width of that interval is exactly $\sum_i a_i(h_i-\ell_i)\ge 0$; and both ends are
+attained by admissible factors, so the interval cannot be narrowed without further information.
+In the worked example (1000~kWh of grid electricity with factor in $[0.35,0.45]$~kg CO$_2$e/kWh
+and 100~L of diesel at $2.7$~kg CO$_2$e/L) the total of 670~kg lies in $[620,720]$, width 100.
+This is interval arithmetic, not new mathematics. The factor bounds are inputs that the theorem
+does not certify; the interval is a worst case over all factors inside the bounds, not a
+confidence interval; and correlated factor errors are not modelled.
+\end{abstract}
+
+\section{Introduction}
+Corporate and national greenhouse-gas (GHG) inventories rest on a simple calculation. For each
+activity (kilowatt-hours bought, litres of fuel burnt), multiply the activity amount by an
+emission factor, and add the products. The GHG Protocol Corporate Standard~\citep{ghgprotocol2004}
+asks reporters to split the result into Scope~1 (direct emissions), Scope~2 (purchased energy)
+and Scope~3 (other indirect emissions). The Viridis GHG Ledger performs this computation and
+returns a total per scope, with an audit hash.
+
+Emission factors are rarely known exactly. A grid-electricity factor depends on the generation
+mix in the hour of consumption; a factor taken from a national default carries the spread of the
+sources behind it. A ledger user who knows only that each factor lies between a lower and an
+upper value wants to know how far the reported total can move. Two questions follow. What range
+of totals is possible? Is that range the tightest one available from the bounds alone, or does it
+overstate the spread?
+
+Project P10 fixes the answers as exact formal targets and proves them by machine. The first
+session (P10-T001) proposed two statements, which were then sealed. The second session
+(P10-T002) gave a Lean proof of the accounting identity \texttt{P10.InventoryPartition}. This
+session (P10-T003) gives a Lean proof of \texttt{P10.FactorInterval}, the interval statement.
+
+\paragraph{What this is and is not.} Both results are arithmetic. They say nothing about whether
+any emission factor or bound is right, whether any activity amount was measured correctly, or
+whether any activity was assigned to the correct scope. The factor bounds $\ell_i,h_i$ enter the
+interval theorem as hypotheses supplied by the user: if a bound is wrong, the theorem says nothing
+about the true total. The interval is the set of totals that some choice of factors inside the
+bounds produces. It is a worst case, not a confidence interval: it carries no probability, and
+it does not shrink when many independent errors partly cancel. Correlations between factor
+errors (for example, two factors drawn from the same outdated database) are not modelled.
+
+\section{Background and related work}
+The GHG Protocol~\citep{ghgprotocol2004} defines the three scopes and the activity-times-factor
+method used in its calculation tools. The 2006 IPCC Guidelines~\citep{ipcc2006uncertainty} treat
+uncertainty in inventories probabilistically: Approach~1 propagates percentage uncertainties
+analytically, combining uncertainties of summed terms in quadrature on the assumption that they
+are uncorrelated, and Approach~2 uses Monte Carlo simulation, which can represent correlations.
+The statement proved here is instead a deterministic bound in the sense of interval
+analysis~\citep{moore2009interval}: each uncertain quantity is replaced by an interval and the
+computation returns an enclosure of every possible result. For a sum of products with
+non-negative weights, each factor appears once and the computation is monotone in each, so the
+naive interval evaluation is exact; Theorem~\ref{thm:interval} records this, including the
+attainment of both ends. The proofs use the finite-sum library of Mathlib~\citep{mathlib2020}.
+
+\section{Formal development}
+\begin{definition}
+For a finite set $s$ of activities, amounts $a$ and factors $f$, the inventory total is
+$T(s,a,f)=\sum_{i\in s} a_i f_i$.
+\end{definition}
+
+\subsection{The accounting identity (P10-T002)}
+\begin{theorem}[\texttt{P10.InventoryPartition}]\label{thm:main}
+For every type $\iota$ of activities with decidable equality, all finite $s,t\subseteq\iota$, and
+all real $a,f,f',u$:
+\begin{enumerate}
+\item (Scope partition) for every $\mathrm{scope}:\iota\to\{0,1,2\}$,
+  $T(s,a,f)=\sum_{j=0}^{2}T(\{i\in s:\mathrm{scope}(i)=j\},a,f)$;
+\item (Additivity) if $s\cap t=\emptyset$ then $T(s\cup t,a,f)=T(s,a,f)+T(t,a,f)$;
+\item (Sign and monotonicity) if $a_i\ge 0$ and $f_i\ge 0$ for $i\in s$ then $T(s,a,f)\ge 0$;
+  if $a_i\ge 0$ and $f_i\le f'_i$ for $i\in s$ then $T(s,a,f)\le T(s,a,f')$;
+\item (Unit scaling) $T(s,a,u f)=u\,T(s,a,f)$.
+\end{enumerate}
+\end{theorem}
+The proof (previous session) uses fibrewise summation, \texttt{Finset.sum\_union},
+\texttt{Finset.sum\_nonneg}, \texttt{Finset.sum\_le\_sum} and \texttt{Finset.mul\_sum}. The
+sealed statement and proof are reproduced in Appendix~\ref{app:partition}.
+
+\subsection{The factor interval (this session)}
+\begin{theorem}[\texttt{P10.FactorInterval}]\label{thm:interval}
+Let $\iota$ be a type with decidable equality, $s\subseteq\iota$ finite, and
+$a,f,\ell,h:\iota\to\mathbb{R}$ with $\ell_i\le f_i\le h_i$ and $a_i\ge 0$ for every $i\in s$.
+Then
+\begin{enumerate}
+\item (Bound) $T(s,a,\ell)\le T(s,a,f)\le T(s,a,h)$;
+\item (Width) $T(s,a,h)-T(s,a,\ell)=\sum_{i\in s}a_i(h_i-\ell_i)$, and this is $\ge 0$;
+\item (Tightness) there is a $g$ with $\ell_i\le g_i\le h_i$ on $s$ and $T(s,a,g)=T(s,a,\ell)$,
+  and there is a $g$ with $\ell_i\le g_i\le h_i$ on $s$ and $T(s,a,g)=T(s,a,h)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Since $a_i\ge 0$, $a_i\ell_i\le a_if_i\le a_ih_i$ for each $i\in s$; sum the termwise
+inequalities (\texttt{Finset.sum\_le\_sum} with \texttt{mul\_le\_mul\_of\_nonneg\_left}).
+(2) The difference of two sums over the same set is the sum of the differences
+(\texttt{Finset.sum\_sub\_distrib}), and $a_ih_i-a_i\ell_i=a_i(h_i-\ell_i)$ termwise (\texttt{ring}).
+The sign follows from (1) by transitivity: $T(s,a,\ell)\le T(s,a,f)\le T(s,a,h)$.
+(3) Take $g=\ell$ and $g=h$. Each is admissible because $\ell_i\le f_i\le h_i$ gives
+$\ell_i\le h_i$.
+\end{proof}
+
+\begin{remark}
+The sign of the width in (2) uses the existence of an admissible $f$, through $\ell_i\le h_i$.
+The non-negativity of the width also follows from the formula $\sum_i a_i(h_i-\ell_i)$ with
+$a_i\ge 0$ and $h_i\ge\ell_i$, but the transitivity argument is shorter. Neither part needs
+$f_i\ge 0$: negative factors (for example, a credited removal) are allowed, but negative
+amounts are not.
+\end{remark}
+
+Together, (1) and (3) say that $[T(s,a,\ell),T(s,a,h)]$ is the smallest interval containing every
+total that some admissible factor vector produces. Since $T$ is affine in $f$ and the admissible
+set is a box, every intermediate value is attained as well (move one coordinate at a time), though
+the sealed statement asserts only the two ends.
+
+The sealed Lean statement and our proof follow. The proof imports only Mathlib and the sealed
+module, and the checker reports that it depends only on the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{lstlisting}[language={},caption={Sealed target \texttt{ViridisStatements.P10.FactorInterval} (definitions only).}]
+def total {ι : Type} (s : Finset ι) (a f : ι → ℝ) : ℝ :=
+  ∑ i ∈ s, a i * f i
+
+def Statement : Prop :=
+  ∀ (ι : Type) [DecidableEq ι] (s : Finset ι) (a f lo hi : ι → ℝ),
+    (∀ i ∈ s, lo i ≤ f i) → (∀ i ∈ s, f i ≤ hi i) → (∀ i ∈ s, 0 ≤ a i) →
+    -- (1) bound
+    (total s a lo ≤ total s a f ∧ total s a f ≤ total s a hi) ∧
+    -- (2) width, and its sign
+    (total s a hi - total s a lo = ∑ i ∈ s, a i * (hi i - lo i) ∧
+      0 ≤ total s a hi - total s a lo) ∧
+    -- (3) tight: both ends are attained by admissible factors (namely `lo` and `hi`)
+    ((∃ g : ι → ℝ, (∀ i ∈ s, lo i ≤ g i ∧ g i ≤ hi i) ∧ total s a g = total s a lo) ∧
+      (∃ g : ι → ℝ, (∀ i ∈ s, lo i ≤ g i ∧ g i ≤ hi i) ∧ total s a g = total s a hi))
+\end{lstlisting}
+
+\begin{lstlisting}[language={},caption={Our proof, \texttt{proofs/P10.FactorInterval.lean}.}]
+import Mathlib
+import ViridisStatements.P10.FactorInterval
+
+namespace Candidate
+
+open ViridisStatements.P10.FactorInterval
+
+/-- Monotonicity of the total in the factor vector, for non-negative amounts. -/
+theorem total_mono {ι : Type} (s : Finset ι) (a f g : ι → ℝ)
+    (hfg : ∀ i ∈ s, f i ≤ g i) (ha : ∀ i ∈ s, 0 ≤ a i) :
+    total s a f ≤ total s a g := by
+  unfold total
+  exact Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hfg i hi) (ha i hi)
+
+/-- Width identity: the difference of the end totals is the amount-weighted factor width. -/
+theorem total_width {ι : Type} (s : Finset ι) (a lo hi : ι → ℝ) :
+    total s a hi - total s a lo = ∑ i ∈ s, a i * (hi i - lo i) := by
+  unfold total
+  rw [← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem main : ViridisStatements.P10.FactorInterval.Statement := by
+  intro ι _ s a f lo hi hlo hhi ha
+  have hlohi : ∀ i ∈ s, lo i ≤ hi i := fun i h => (hlo i h).trans (hhi i h)
+  have h1 := total_mono s a lo f hlo ha
+  have h2 := total_mono s a f hi hhi ha
+  refine ⟨⟨h1, h2⟩, ⟨total_width s a lo hi, sub_nonneg.mpr (h1.trans h2)⟩, ?_, ?_⟩
+  · exact ⟨lo, fun i h => ⟨le_rfl, hlohi i h⟩, rfl⟩
+  · exact ⟨hi, fun i h => ⟨hlohi i h, le_rfl⟩, rfl⟩
+
+end Candidate
+\end{lstlisting}
+
+\section{Results: worked example and controls}
+Table~\ref{tab:ex} shows the worked example carried in the sealed modules, where it is checked by
+\texttt{norm\_num}. By Theorem~\ref{thm:main}(1) the three scope totals sum to the grand total,
+$270+400+0=670$~kg CO$_2$e.
+
+\begin{table}[h]\centering
+\begin{tabular}{lrrrrr}\toprule
+Activity & Amount & Factor bounds & Central factor & Emissions (kg) & Scope\\\midrule
+Grid electricity & 1000 kWh & $[7/20,\,9/20]$ & 2/5 & $[350,\,450]$, central 400 & 2\\
+Diesel & 100 L & $[27/10,\,27/10]$ & 27/10 & 270 & 1\\\midrule
+Total & & & & $[620,\,720]$, central 670 & \\\bottomrule
+\end{tabular}
+\caption{Worked example from the sealed modules (factors in kg CO$_2$e per unit). The factors
+and bounds are illustrative numbers chosen for the example, not values from any factor pack.}
+\label{tab:ex}
+\end{table}
+
+Applying Theorem~\ref{thm:interval}: the total lies in $[620,720]$, and the width is
+$1000\cdot(9/20-7/20)+100\cdot 0=100$, all of it from the electricity factor. Both ends are
+reached, by taking every factor at its lower or at its upper bound, so no narrower interval
+follows from these bounds. A $\pm 12.5\%$ uncertainty on the electricity factor becomes a
+$\pm 7.5\%$ uncertainty on the total, because the electricity line is $400/670$ of it.
+
+The sealed modules also check negative controls, which show that the hypotheses cannot simply be
+dropped. (i) With a negative amount ($a=-1$, $\ell=0$, $f=1$, $h=2$), the total at $f$ is $-1$,
+below the total $0$ at $\ell$, so the bound needs $a_i\ge 0$; with negative amounts the ends swap
+for those activities. (ii) With crossed bounds ($\ell=1>h=0$, so that no factor is admissible),
+the difference $T(h)-T(\ell)$ is $-1<0$, so the sign of the width needs the bounds to be
+consistent. (iii) For the partition theorem, counting the same activities in two sets gives
+$T(s\cup t)=670$ but $T(s)+T(t)=1340$, so additivity needs disjointness.
+
+\paragraph{Worst case versus probabilistic propagation (observation).} Write $w_i=a_i(h_i-\ell_i)/2$
+for the half-width of activity $i$'s contribution. The worst-case half-width of the total is
+$\sum_i w_i$. If instead the factor errors were independent and each $w_i$ were read as a
+standard uncertainty, quadrature combination as in IPCC Approach~1~\citep{ipcc2006uncertainty}
+would give $\sqrt{\sum_i w_i^2}$, which is never larger than $\sum_i w_i$ and equals it when at
+most one activity is uncertain, as in the worked example. With $n$ equal uncertain contributions
+the ratio is $\sqrt{n}$. We do not prove this comparison in Lean, and the two numbers answer
+different questions: the interval holds for every admissible factor vector, whereas the quadrature
+figure describes a spread under a probability model. If the factor errors are positively
+correlated (shared upstream data), the probabilistic spread moves towards the worst case.
+
+\paragraph{What ledger users can rely on.} If the Ledger computes a total as the sum above, and
+the user supplies a lower and an upper bound for each factor with non-negative amounts, then
+every factor vector inside the bounds yields a total between the two totals the Ledger computes
+at the bounds, and both of those totals are themselves possible. The width is the sum of the
+amount-weighted factor widths, so the activities that contribute most to the width are those with
+the largest $a_i(h_i-\ell_i)$. Whether the bounds contain the true factors, and whether the
+Ledger's software implements the sums faithfully in floating point, are not covered by the proof.
+
+\section{Limitations}
+The theorems concern arithmetic only. They certify no emission factor, factor bound, activity
+datum, scope assignment, factor pack or reported inventory, and they do not check the Ledger's
+code. In \texttt{P10.FactorInterval} the bounds are inputs: if a true factor lies outside the
+stated bounds, the theorem does not apply. The interval is a worst case over all factors inside
+the bounds, not a confidence interval; it assigns no probability to any part of the range.
+Correlated factor errors are not modelled, and nor is uncertainty in the activity amounts, which
+are taken as exact and non-negative. Negative amounts (for example, netted refunds) are outside
+the hypotheses; for them the roles of $\ell_i$ and $h_i$ swap. The statements use exact real
+arithmetic, not floating point. Market- versus location-based Scope~2 accounting and
+global-warming-potential conversion of individual gases are outside scope.
+
+\paragraph{Premise review.} We judge both statements to be pure mathematics about their own
+definitions. The modules explicitly disclaim any claim about real factors, bounds, data or scope
+assignments; the activity-times-factor form is the definition of an inventory under the GHG
+Protocol, not a model of nature; and the factor bounds are hypotheses supplied by the user, not
+asserted to hold. We therefore list no field premise for either.
+
+\paragraph{Frontier duty.} This session was asked first to propose a test plan for the
+modelling premise \texttt{M-Nucleation} of project~P2: that a planted cluster of $n$ trees has
+classical-nucleation establishment free energy, so clusters below a critical size shrink and
+those above it grow. We proposed no plan. The public data we found that bear on it come from the
+applied-nucleation experiment in southern Costa Rica, where tree islands of three sizes were
+planted~\citep{zahawi2013nucleation}. The recruit-count data on Zenodo do not measure whether
+islands shrink or grow, and their main size effect is already reported in the abstract of the
+paper, so a plan on them would not be a blind test. Island canopy data are held on Dryad and on
+the project's Merritt archive, neither of which was reachable from the session sandbox; Zenodo
+refused API requests (HTTP 403) during the session.
+
+\section{Reproducibility}
+The new proof is \texttt{proofs/P10.FactorInterval.lean}. It imports only Mathlib and the sealed
+module \texttt{ViridisStatements.P10.FactorInterval} (sha256 \texttt{d09edc15\ldots c9a5}) and is
+checked under toolchain \texttt{leanprover/lean4:v4.28.0} and Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365} with
+\texttt{viridis-lean-check out/proofs/P10.FactorInterval.lean P10.FactorInterval}. The proof of
+\texttt{P10.InventoryPartition} is in the previous session's package
+(\texttt{proofs/P10.InventoryPartition.lean}, sealed module sha256 \texttt{84bb6f0f\ldots 931ff}).
+No data or analysis code was used for the formal results.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-11-29 (P10-T001): first version. Proposed \texttt{P10.InventoryPartition} and
+\texttt{P10.FactorInterval}, with worked examples and negative controls.
+\item 2026-12-08 (P10-T002): Lean proof of the sealed \texttt{P10.InventoryPartition}; paper
+rewritten as a note for ledger users; premise review; frontier-duty plan for
+\texttt{M-LevinsMeanField}.
+\item 2026-12-17 (P10-T003): Lean proof of the sealed \texttt{P10.FactorInterval}; new
+subsection, interval worked example and controls; comparison of worst-case and quadrature
+propagation (not formalised); partition proof moved to an appendix; premise review; frontier-duty
+report on \texttt{M-Nucleation} (no plan proposed).
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Sealed statement and proof of \texttt{P10.InventoryPartition}}\label{app:partition}
+\begin{lstlisting}[language={},caption={Sealed target \texttt{ViridisStatements.P10.InventoryPartition} (definitions only).}]
+def total {ι : Type} (s : Finset ι) (a f : ι → ℝ) : ℝ :=
+  ∑ i ∈ s, a i * f i
+
+def Statement : Prop :=
+  ∀ (ι : Type) [DecidableEq ι],
+    (∀ (s : Finset ι) (a f : ι → ℝ) (scope : ι → Fin 3),
+        total s a f = ∑ j : Fin 3, total (s.filter (fun i => scope i = j)) a f) ∧
+    (∀ (s t : Finset ι) (a f : ι → ℝ), Disjoint s t →
+        total (s ∪ t) a f = total s a f + total t a f) ∧
+    ((∀ (s : Finset ι) (a f : ι → ℝ), (∀ i ∈ s, 0 ≤ a i) → (∀ i ∈ s, 0 ≤ f i) →
+        0 ≤ total s a f) ∧
+      (∀ (s : Finset ι) (a f f' : ι → ℝ), (∀ i ∈ s, 0 ≤ a i) → (∀ i ∈ s, f i ≤ f' i) →
+        total s a f ≤ total s a f')) ∧
+    (∀ (s : Finset ι) (a f : ι → ℝ) (u : ℝ),
+        total s a (fun i => u * f i) = u * total s a f)
+\end{lstlisting}
+
+\begin{lstlisting}[language={},caption={Our proof, \texttt{proofs/P10.InventoryPartition.lean}.}]
+import Mathlib
+import ViridisStatements.P10.InventoryPartition
+
+namespace Candidate
+
+open ViridisStatements.P10.InventoryPartition
+
+/-- Scope partition: the total splits into the three scope totals. -/
+theorem scope_partition {ι : Type} [DecidableEq ι] (s : Finset ι) (a f : ι → ℝ)
+    (scope : ι → Fin 3) :
+    total s a f = ∑ j : Fin 3, total (s.filter (fun i => scope i = j)) a f := by
+  unfold total
+  exact (Finset.sum_fiberwise_of_maps_to (s := s) (t := Finset.univ) (g := scope)
+    (fun _ _ => Finset.mem_univ _) (fun i => a i * f i)).symm
+
+/-- Additivity over disjoint activity sets. -/
+theorem additivity {ι : Type} [DecidableEq ι] (s t : Finset ι) (a f : ι → ℝ)
+    (h : Disjoint s t) : total (s ∪ t) a f = total s a f + total t a f := by
+  unfold total
+  exact Finset.sum_union h
+
+/-- Nonnegative amounts and factors give a nonnegative total. -/
+theorem nonneg {ι : Type} (s : Finset ι) (a f : ι → ℝ)
+    (ha : ∀ i ∈ s, 0 ≤ a i) (hf : ∀ i ∈ s, 0 ≤ f i) : 0 ≤ total s a f := by
+  unfold total
+  exact Finset.sum_nonneg fun i hi => mul_nonneg (ha i hi) (hf i hi)
+
+/-- With nonnegative amounts, the total is monotone in the factors. -/
+theorem mono {ι : Type} (s : Finset ι) (a f f' : ι → ℝ)
+    (ha : ∀ i ∈ s, 0 ≤ a i) (hf : ∀ i ∈ s, f i ≤ f' i) : total s a f ≤ total s a f' := by
+  unfold total
+  exact Finset.sum_le_sum fun i hi => mul_le_mul_of_nonneg_left (hf i hi) (ha i hi)
+
+/-- Scaling every factor by `u` scales the total by `u`. -/
+theorem scaling {ι : Type} (s : Finset ι) (a f : ι → ℝ) (u : ℝ) :
+    total s a (fun i => u * f i) = u * total s a f := by
+  unfold total
+  rw [Finset.mul_sum]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+theorem main : ViridisStatements.P10.InventoryPartition.Statement := by
+  intro ι _
+  exact ⟨scope_partition, additivity, ⟨nonneg, mono⟩, scaling⟩
+
+end Candidate
+\end{lstlisting}
+
+\end{document}

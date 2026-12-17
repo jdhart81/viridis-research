@@ -1,0 +1,79 @@
+{
+  "agent": {
+    "duration_api_ms": 186925,
+    "duration_ms": 263191,
+    "final_message": "I gave a Lean proof of tonight's target, `P10.FactorInterval`, and `viridis-lean-check` returns PASSED. The proof depends only on `propext`, `Classical.choice` and `Quot.sound`. Only the verifier can award the PROVEN label.\n\n**What the proof establishes.** If every activity amount is non-negative and each emission factor lies between a lower and an upper bound, then:\n- the total lies between the totals computed at the lower and at the upper bounds;\n- the width of that range is exactly the sum of each amount times its factor's bound width, and is never negative;\n- both ends can actually occur (all factors at their lower bounds, or all at their upper bounds), so no narrower range follows from the bounds alone.\n\nThe proof uses two short helper lemmas and is in `out/proofs/P10.FactorInterval.lean`.\n\n**Paper (`out/paper/main.tex`).** I extended the previous paper and it compiles with `latexmk -pdf`.\n- It adds the new theorem, a proof sketch and the Lean code, plus the worked example: 670 kg CO2e lies in [620, 720], width 100.\n- It covers three negative controls from the sealed modules (negative amounts, crossed bounds, double counting).\n- It says plainly that the bounds are inputs, that the interval is a worst case and not a confidence interval, and that correlated factor errors are not modelled.\n- It adds an observation, not proved in Lean, comparing the worst-case width with the IPCC method of combining independent errors.\n- Last session's proof moved to an appendix, and there is a changelog entry. Two new references were checked against SIAM and Crossref and include DOIs.\n\n**Premise review.** I listed no premises. The statement is pure interval arithmetic, and the factor bounds are values the user supplies, not claims about the world. An empty list only counts once a second run reaches the same conclusion.\n\n**Test plan for `M-Nucleation`: none proposed.** The only reachable dataset, Zahawi et al. 2013 on Zenodo, counts new tree recruits, not whether planted islands shrink or grow. Its main finding is also already in the published abstract, which I had read, so a plan on it would not be a blind test. The island canopy data are on Dryad and Merritt, and neither could be reached from the sandbox. Zenodo's API also returned 403 tonight. I opened no data files. `notes.md` has the details and a suggestion for a later night.\n\n**Other outputs.** `run.json` lists one formal claim and has no proposals. There is an announcement of 492 characters. No Aristotle jobs were pending or submitted. `out/` holds only files the contract allows. The next step is P10-T004: proposing `P10.SharedAllocation`.\n\nSources:\n- [Moore, Kearfott & Cloud, Introduction to Interval Analysis (SIAM)](https://epubs.siam.org/doi/book/10.1137/1.9780898717716)\n- [Zenodo 4731126: tree-island recruit data](https://zenodo.org/records/4731126)\n- [Zahawi et al. 2013, Journal of Applied Ecology](https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2664.12014)\n- [Crossref record for 10.1111/1365-2664.12014](https://api.crossref.org/works/10.1111/1365-2664.12014)\n- [Zenodo 5766136: Kulikowski et al. recruit survival](https://zenodo.org/records/5766136)\n- [Dryad: 16–18-year data from the same experiment](https://datadryad.org/dataset/doi:10.5061/dryad.s7h44j1gc)",
+    "is_error": false,
+    "num_turns": 19,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "2dd837e6-dad2-4a33-8845-57db314b3c76",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.1269918,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 56100,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 56100,
+      "cache_read_input_tokens": 616423,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 36,
+      "iterations": [],
+      "output_tokens": 18641,
+      "output_tokens_details": {
+        "thinking_tokens": 2462
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 7,
+      "api.crossref.org": 1,
+      "zenodo.org": 4
+    },
+    "bytes_down": 303744,
+    "bytes_up": 1913258,
+    "denied": {
+      "datadryad.org (not on the allowlist)": 1,
+      "example.com (not on the allowlist)": 1,
+      "merritt.cdlib.org (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "fdf8f3fe3198f3121c5d3f6de18d660da3f40874",
+    "run_attempt": 1,
+    "run_id": 49945733020,
+    "run_started_at": "2026-12-17T00:54:27Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49945733020",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-17",
+    "prior_runs": [
+      "runs/2026-12-08_P10",
+      "runs/2026-11-29_P10"
+    ],
+    "project": "P10",
+    "run_started_at": "2026-12-17T00:54:27Z",
+    "task": "P10-T003",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

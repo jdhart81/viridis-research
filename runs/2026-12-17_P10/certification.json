@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-17",
+  "engine_sha": "880f704f6216925ce47318ab5228f6ca2e6e7ff8",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-Nucleation",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "fbfd24b39587edbdeeaa7b97e4858262a8e86c18a3f789eec1291ba9000bb99f",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P10.FactorInterval",
+      "statement_sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5",
+      "text": "For every activity type with decidable equality, finite activity set s, non-negative amounts a on s and factors f with lo_i <= f_i <= hi_i on s, the total sum a_i f_i lies between the totals at lo and hi; the width total(hi) - total(lo) equals sum a_i (hi_i - lo_i) and is non-negative; and both ends are attained by admissible factor vectors (lo and hi).",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "fbfd24b39587edbdeeaa7b97e4858262a8e86c18a3f789eec1291ba9000bb99f",
+      "durations": {
+        "check": 10.206,
+        "compile": 12.631,
+        "replay": 12.667
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P10.FactorInterval",
+      "statement_sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 10,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P10.FactorInterval"
+    }
+  ],
+  "project": "P10",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 4,
+    "entries": 6,
+    "resolved": [
+      "10.1111/1365-2664.12014",
+      "10.1137/1.9780898717716",
+      "10.1145/3372885.3373824",
+      "10.5061/dryad.jsxksn0fn"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-17_P10",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P10-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

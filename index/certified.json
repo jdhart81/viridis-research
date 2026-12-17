@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 52,
+  "merged_runs": 53,
   "problems": 0,
-  "proven_statements": 30,
+  "proven_statements": 31,
   "sealed_statements": 41,
   "tested_claims": 9
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 12
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 18,
+    "CONDITIONALLY_PROVED": 19,
     "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 11
+    "UNRESOLVED": 10
    }
   },
   "frontier": {
@@ -286,7 +286,6 @@
     }
    ],
    "unproved": [
-    "P10.FactorInterval",
     "P11.BudykoFu",
     "P12.PoolStoichiometry",
     "P13.ProportionalShare",
@@ -298,7 +297,9 @@
     "P8.LightBudget",
     "P9.EquivalentSoilMass"
    ],
-   "unreviewed": []
+   "unreviewed": [
+    "P10.FactorInterval"
+   ]
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
@@ -393,12 +394,12 @@
     "status": "FORMALLY_PROVED"
    },
    "P10.FactorInterval": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
+    "premises": "UNCLASSIFIED",
+    "reason": "proved; its premises have not been reviewed",
     "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "status": "CONDITIONALLY_PROVED"
    },
    "P10.InventoryPartition": {
     "formal": "PROVED_CONDITIONAL",
@@ -1216,6 +1217,7 @@
   "P1.BitQuad",
   "P1.Bridge",
   "P1.Insertion",
+  "P10.FactorInterval",
   "P10.InventoryPartition",
   "P11.WaterBalance",
   "P12.StoichiometricCeiling",
@@ -1913,6 +1915,19 @@
    "run_dir": "runs/2026-12-16_P7",
    "task": "P7-T003",
    "title": "Persistence thresholds under habitat loss: Lean proofs of the Levins extinction threshold and of power-law species-area bounds"
+  },
+  {
+   "date": "2026-12-17",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "39bcc6e42fab9677d8caab3bf65a38b78eb5273b8639088764650e3d32526938",
+   "paper_built": true,
+   "project": "P10",
+   "run_dir": "runs/2026-12-17_P10",
+   "task": "P10-T003",
+   "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Lean Proofs of the Accounting Identity and of the Worst-Case Interval under Bounded Emission Factors"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -1995,11 +2010,22 @@
    "decision": "D-030",
    "path": "lean/ViridisStatements/P10/FactorInterval.lean",
    "project": "P10",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "fbfd24b39587edbdeeaa7b97e4858262a8e86c18a3f789eec1291ba9000bb99f",
+    "claim_id": "C1",
+    "date": "2026-12-17",
+    "doi": null,
+    "run_dir": "runs/2026-12-17_P10"
+   },
    "sealed_at": "2026-11-29T07:57:35Z",
    "sealed_by": "policy",
    "sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P10-T001"
   },
   "P10.InventoryPartition": {

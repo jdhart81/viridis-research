@@ -1,0 +1,25 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P10",
+  "task": "P10-T003",
+  "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Lean Proofs of the Accounting Identity and of the Worst-Case Interval under Bounded Emission Factors",
+  "abstract": "A greenhouse-gas inventory is activity amount times emission factor, summed over activities. This note for users of the Viridis GHG Ledger gives Lean 4 proofs, over Mathlib, of two sealed statements. P10.InventoryPartition (previous session) covers the scope partition, additivity, monotonicity and unit scaling. P10.FactorInterval (this session) covers factor uncertainty: if each factor lies in a known interval [lo_i, hi_i] and every amount is non-negative, the total lies between the totals at the lower and upper factors; the width is exactly sum a_i (hi_i - lo_i) >= 0; and both ends are attained by admissible factors, so the interval is the tightest that the bounds alone allow. In the worked example (1000 kWh of electricity with factor in [0.35, 0.45] kg CO2e/kWh, 100 L of diesel at 2.7 kg CO2e/L) the total 670 kg lies in [620, 720], width 100. This is interval arithmetic, not new mathematics. The factor bounds are inputs the theorem does not certify; the interval is a worst case, not a confidence interval; correlated factor errors are not modelled.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P10.FactorInterval",
+      "proof_file": "proofs/P10.FactorInterval.lean",
+      "text": "For every activity type with decidable equality, finite activity set s, non-negative amounts a on s and factors f with lo_i <= f_i <= hi_i on s, the total sum a_i f_i lies between the totals at lo and hi; the width total(hi) - total(lo) equals sum a_i (hi_i - lo_i) and is non-negative; and both ends are attained by admissible factor vectors (lo and hi)."
+    }
+  ],
+  "proposals": [],
+  "next_steps": "P10-T004: propose P10.SharedAllocation as specified in inputs/context/EXTENSION.md (allocation of shared emissions among reporters: conservation of the total and size of the double count). Optional follow-up worth sealing later: every value between the interval ends is attained (affine map on a box), and the worst-case vs quadrature inequality sqrt(sum w_i^2) <= sum w_i. Frontier duty for M-Nucleation: no plan proposed; a later night with Dryad or Merritt reachable could use the Holl-Zahawi tree-island canopy data (Dryad doi:10.5061/dryad.s7h44j1gc) to test whether small planted islands shrink while large ones grow, after checking that the island-level outcome is not already reported.",
+  "premise_reviews": [
+    {
+      "statement_id": "P10.FactorInterval",
+      "rationale": "The statement is pure interval arithmetic about its own definition of an inventory total (a finite sum of amount times factor). The factor bounds enter as hypotheses supplied by the user, not as claims about any real factor, and the module states that it certifies no factor or bound, that the interval is a worst case rather than a confidence interval, and that correlated errors are not modelled. No functional form of a natural process is assumed, so no field premise is involved.",
+      "premises": []
+    }
+  ]
+}

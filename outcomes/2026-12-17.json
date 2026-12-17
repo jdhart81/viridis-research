@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 4.39,
+  "date": "2026-12-17",
+  "github": {
+    "event": "schedule",
+    "head_sha": "fdf8f3fe3198f3121c5d3f6de18d660da3f40874",
+    "run_attempt": 1,
+    "run_id": 49945733020,
+    "run_started_at": "2026-12-17T00:54:27Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/49945733020",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P10.FactorInterval",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "39bcc6e42fab9677d8caab3bf65a38b78eb5273b8639088764650e3d32526938",
+  "paper_built": true,
+  "project": "P10",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P10.FactorInterval"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-17_P10",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P10-T003",
+  "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Lean Proofs of the Accounting Identity and of the Worst-Case Interval under Bounded Emission Factors",
+  "written_at": "2026-12-17T02:10:43Z",
+  "written_by": "verify",
+  "zip_sha256": "cad7fb94e6790ddc8cecc61e86ad3f86f83fa0aca8edb8e55fa49c33a3e469fb"
+}
