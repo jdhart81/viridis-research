@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,frame=single,commentstyle=\color{gray}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\title{Soil Carbon Accounting in Lean: One-Pool Turnover and the Fixed-Depth Overstatement under Compaction}
+\author{Justin Hart\\Viridis LLC}
+\date{18 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+A reported gain in soil carbon can come from more carbon or from more soil. When a soil is compacted, a core taken to the same depth holds more soil mass, and a fixed-depth stock comparison counts that extra mass as a carbon gain \citep{ellert1995}. We give a Lean~4 proof, over Mathlib, of the sealed statement \texttt{P9.EquivalentSoilMass}. For a uniform profile of depth $d$ with carbon concentration $c$ and bulk density $\rho$, so that the stock is $c\rho d$, the fixed-depth stock change minus the equivalent-soil-mass change is exactly $c_1 d(\rho_1-\rho_0)$, whatever the baseline concentration $c_0$. With $c_1>0$ and $d>0$, this overstatement is positive exactly when the density rose and zero exactly when it is unchanged, and it is negative (an understatement) when the density fell. In the worked example ($2\%$ carbon, $30$~cm, density from $1.2$ to $1.5$~g\,cm$^{-3}$), a fixed-depth comparison reports a gain of $18$~Mg\,C\,ha$^{-1}$ where the concentration did not change at all. The uniform profile is an assumption. Real profiles vary with depth, and the result does not compute an equivalent-soil-mass correction for any measured core. The paper also summarises the project's earlier Lean proof of \texttt{P9.SoilTurnover}, the steady state and geometric approach of the one-pool turnover model. It records premise reviews for \texttt{P9.EquivalentSoilMass} and \texttt{P10.FactorInterval}, and it proposes a preregistered test of the species--area premise \texttt{E-PowerLawSAR} on Caribbean island herpetofauna, with outcome data not yet opened.
+\end{abstract}
+
+\section{Introduction}
+Claims of soil-carbon sequestration feed into carbon credits and national inventories. Two pieces of arithmetic sit underneath many such claims. The first is the steady state of a turnover model: under constant input and first-order decomposition, the stock tends to the ratio of input to turnover rate, and the gap closes geometrically \citep{jenny1941,olson1963}. The second is the equivalent-soil-mass (ESM) correction for changes in bulk density \citep{ellert1995}.
+
+Project P9 of the Viridis Research programme builds a machine-checked core for this arithmetic, for use by the Global Soil Intelligence Platform (GSIP). P9-T001 drafted two statements, which have since been sealed. P9-T002 gave a Lean proof of the first, \texttt{P9.SoilTurnover} (Section~\ref{sec:turnover}). This paper adds P9-T003, a Lean proof of the second, \texttt{P9.EquivalentSoilMass}.
+
+The question for P9-T003 is simple to state. Suppose a field is sampled to $30$~cm before and after a change in practice, and the practice compacted the soil. How much of the apparent change in carbon stock is an artefact of comparing the same depth rather than the same soil mass? Ellert and Bettany pointed out this bias and proposed comparing equivalent soil masses \citep{ellert1995}. Later work extended the procedure to several layers \citep{wendt2013} and argued that fixed-depth comparisons should be abandoned for mineral soils \citep{vonhaden2020}. The result is not new. We prove it because the exact formula $c_1 d(\rho_1-\rho_0)$, with its sign conditions, is the piece of arithmetic an accountant quotes when asked why a fixed-depth gain under no-till or grazing should be discounted. Settling that arithmetic by a kernel-checked proof leaves the dispute where it belongs, in whether the uniform-profile model fits a given soil.
+
+\section{Background and related work}
+\paragraph{Equivalent soil mass.} A carbon stock per unit area at fixed depth is computed as concentration $\times$ bulk density $\times$ depth, layer by layer. Tillage, traffic, grazing and changes in organic matter all change the bulk density. A change in density moves soil mass into or out of the fixed depth interval, so two fixed-depth stocks compare different amounts of soil. Ellert and Bettany \citep{ellert1995} proposed computing stocks for an equal soil mass instead, taking the mass in the lighter profile as the reference and adding or removing a thickness of the deepest layer in the other. Wendt and Hauser \citep{wendt2013} gave a procedure for several layers, using cumulative soil mass and interpolation, and noted that fixed-depth stocks consistently overestimate stocks in denser treatments such as minimum tillage. Von Haden, Yang and DeLucia \citep{vonhaden2020} simulated density changes on data from bioenergy cropping systems, found that ESM comparisons had consistently lower errors than fixed-depth ones, and recommended ESM as the standard for mineral soils.
+
+\paragraph{Turnover.} Jenny \citep{jenny1941} and Olson \citep{olson1963} gave the balance of organic input and first-order decomposition and the approach to a steady-state store. Working models are multi-pool, such as CENTURY \citep{parton1987}.
+
+\paragraph{Formal tools.} The development uses Lean~4 and Mathlib \citep{mathlib2020}.
+
+\section{The model and the sealed statement}\label{sec:model}
+The sealed module \texttt{ViridisStatements.P9.EquivalentSoilMass} fixes the model. A profile sampled to depth $d$ is \emph{uniform}: its carbon concentration $c$ (mass of carbon per mass of soil) and bulk density $\rho$ (mass of soil per volume) do not vary over the depth. A baseline survey measures $(c_0,\rho_0)$ and a later survey measures $(c_1,\rho_1)$. The module defines
+\[
+\mathrm{stockFD}(c,\rho,d) = c\rho d,\qquad \mathrm{stockESM}(c,\rho_0,d) = c\rho_0 d,
+\]
+\begin{align*}
+\mathrm{overstatement}(c_0,c_1,\rho_0,\rho_1,d) &= \bigl(\mathrm{stockFD}(c_1,\rho_1,d)-\mathrm{stockFD}(c_0,\rho_0,d)\bigr)\\
+&\quad - \bigl(\mathrm{stockESM}(c_1,\rho_0,d)-\mathrm{stockESM}(c_0,\rho_0,d)\bigr).
+\end{align*}
+The fixed-depth comparison counts soil mass $\rho_1 d$ at the second survey and $\rho_0 d$ at the first. The ESM comparison counts the baseline mass $\rho_0 d$ both times. Under uniformity, the later profile holds that mass in its top $d\rho_0/\rho_1$, at concentration $c_1$.
+
+\begin{theorem}[\texttt{P9.EquivalentSoilMass}]\label{thm:esm}
+For all real $c_0,c_1,\rho_0,\rho_1,d$, write $\Delta = \mathrm{overstatement}(c_0,c_1,\rho_0,\rho_1,d)$.
+\begin{enumerate}
+\item (exact overstatement) $\Delta = c_1 d(\rho_1-\rho_0)$;
+\item (compaction overstates) if $0<c_1$ and $0<d$, then $0<\Delta \iff \rho_0<\rho_1$, and $\Delta = 0 \iff \rho_1=\rho_0$;
+\item (loosening understates) if $0<c_1$, $0<d$ and $\rho_1<\rho_0$, then $\Delta<0$.
+\end{enumerate}
+\end{theorem}
+In ASCII transcription (\texttt{R} for $\mathbb{R}$, \texttt{r0}, \texttt{r1} for $\rho_0,\rho_1$, \texttt{/\textbackslash} for $\wedge$, \texttt{->} for $\to$, \texttt{<->} for $\iff$), the sealed \texttt{Statement} reads:
+\begin{lstlisting}
+def Statement : Prop :=
+  -- (1) exact overstatement
+  (forall c0 c1 r0 r1 d : R,
+      (stockFD c1 r1 d - stockFD c0 r0 d) - (stockESM c1 r0 d - stockESM c0 r0 d) =
+        c1 * d * (r1 - r0)) /\
+  -- (2) compaction overstates
+  (forall c0 c1 r0 r1 d : R, 0 < c1 -> 0 < d ->
+      (0 < overstatement c0 c1 r0 r1 d <-> r0 < r1) /\
+      (overstatement c0 c1 r0 r1 d = 0 <-> r1 = r0)) /\
+  -- (3) loosening understates
+  (forall c0 c1 r0 r1 d : R, 0 < c1 -> 0 < d -> r1 < r0 ->
+      overstatement c0 c1 r0 r1 d < 0)
+\end{lstlisting}
+
+\section{Formal development}
+\subsection{Proof outline}
+\begin{lemma}[closed form]\label{lem:closed}
+$\mathrm{overstatement}(c_0,c_1,\rho_0,\rho_1,d) = c_1 d(\rho_1-\rho_0)$.
+\end{lemma}
+\begin{proof}
+$(c_1\rho_1 d - c_0\rho_0 d) - (c_1\rho_0 d - c_0\rho_0 d) = c_1\rho_1 d - c_1\rho_0 d$, since the baseline terms $c_0\rho_0 d$ cancel.
+\end{proof}
+\noindent The baseline concentration $c_0$ drops out completely. The bias depends only on the new concentration, the depth and the density change, and not on whether carbon was really gained. \emph{Part~1} is the lemma, since the left-hand side of part~1 is the unfolded definition of $\mathrm{overstatement}$. For \emph{parts 2 and 3}, $c_1 d>0$, so the sign of $c_1 d(\rho_1-\rho_0)$ is the sign of $\rho_1-\rho_0$. Positivity transfers through \texttt{pos\_iff\_pos\_of\_mul\_pos} and \texttt{mul\_pos}. The zero case uses \texttt{mul\_eq\_zero}, with the factor $c_1 d$ excluded because it is positive. Part~3 is \texttt{mul\_neg\_of\_pos\_of\_neg}.
+
+\paragraph{Use of the hypotheses.} Part~1 needs no hypothesis. Parts 2 and 3 need $c_1>0$ and $d>0$, which make the factor $c_1 d$ positive. The negative control in the sealed module ($c_1=0$, density rising from $1.2$ to $1.5$) gives a zero overstatement, so without $c_1>0$ both equivalences in part~2 fail. Nothing requires $c_0$, $\rho_0$ or $\rho_1$ to be positive.
+
+\subsection{The Lean proof}
+The candidate file \texttt{proofs/P9.EquivalentSoilMass.lean} is reproduced below in ASCII transcription (\texttt{R} for $\mathbb{R}$, \texttt{r0}, \texttt{r1} for $\rho_0,\rho_1$, \texttt{<\ \ >} for anonymous-constructor brackets, \texttt{.} for the focusing dot). It imports only Mathlib and the sealed module.
+\begin{lstlisting}
+namespace Candidate
+open ViridisStatements.P9.EquivalentSoilMass
+
+theorem overstatement_eq (c0 c1 r0 r1 d : R) :
+    overstatement c0 c1 r0 r1 d = c1 * d * (r1 - r0) := by
+  unfold overstatement stockFD stockESM
+  ring
+
+theorem main : ViridisStatements.P9.EquivalentSoilMass.Statement := by
+  refine <?_, ?_, ?_>
+  . intro c0 c1 r0 r1 d
+    exact overstatement_eq c0 c1 r0 r1 d
+  . intro c0 c1 r0 r1 d hc hd
+    have hcd : 0 < c1 * d := mul_pos hc hd
+    rw [overstatement_eq]
+    constructor
+    . constructor
+      . intro h
+        have := (pos_iff_pos_of_mul_pos h).mp hcd
+        linarith
+      . intro h
+        exact mul_pos hcd (by linarith)
+    . constructor
+      . intro h
+        rcases mul_eq_zero.mp h with h | h
+        . exact absurd h hcd.ne'
+        . linarith
+      . intro h
+        rw [h, sub_self, mul_zero]
+  . intro c0 c1 r0 r1 d hc hd hlt
+    rw [overstatement_eq]
+    exact mul_neg_of_pos_of_neg (mul_pos hc hd) (by linarith)
+
+end Candidate
+\end{lstlisting}
+
+\section{Results}
+\subsection{The proof}
+The file \texttt{proofs/P9.EquivalentSoilMass.lean} passes all five stages of the project's local checker \texttt{viridis-\allowbreak lean-\allowbreak check}: denylist, compile, statement match, axioms and kernel replay. It depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It compiled on the first attempt, and we did not need Aristotle. Whether the claim is labelled proven is decided by the verifier, not by this paper.
+
+\subsection{Worked examples}
+With concentration in percent, density in g\,cm$^{-3}$ and depth in cm, the product $c\rho d$ is a stock in Mg\,C\,ha$^{-1}$, because $1\%\times1~\mathrm{g\,cm^{-3}}\times1~\mathrm{cm} = 0.01~\mathrm{g\,cm^{-2}} = 1~\mathrm{Mg\,ha^{-1}}$. Table~\ref{tab:esm} shows two cases. In case~A, the witness of the sealed module, the concentration stays at $2\%$ while compaction raises the density from $1.2$ to $1.5$. The fixed-depth comparison reports a gain of $18$~Mg\,C\,ha$^{-1}$, and all of it is overstatement: $c_1 d(\rho_1-\rho_0) = 2\times30\times0.3 = 18$. In case~B the concentration rises from $2.0\%$ to $2.2\%$ and the density from $1.2$ to $1.3$. The fixed-depth gain is $13.8$, the ESM gain is $7.2$, and the overstatement is $2.2\times30\times0.1 = 6.6$, nearly half of the reported gain. Reversing case~A (loosening from $1.5$ to $1.2$) gives a fixed-depth \emph{loss} of $18$ with no change in concentration, an overstatement of $-18$, as part~3 says.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & $c_0$ & $c_1$ & $\rho_0$ & $\rho_1$ & FD change & ESM change & Overstatement\\
+\midrule
+A (sealed witness) & 2.0 & 2.0 & 1.2 & 1.5 & 18.0 & 0.0 & 18.0\\
+B & 2.0 & 2.2 & 1.2 & 1.3 & 13.8 & 7.2 & 6.6\\
+A reversed & 2.0 & 2.0 & 1.5 & 1.2 & $-18.0$ & 0.0 & $-18.0$\\
+\bottomrule
+\end{tabular}
+\caption{Fixed-depth (FD) and equivalent-soil-mass (ESM) stock changes for uniform profiles sampled to $d=30$~cm. Concentrations in percent, densities in g\,cm$^{-3}$, changes in Mg\,C\,ha$^{-1}$. In case~B the baseline mass $\rho_0 d$ lies in the top $30\times1.2/1.3\approx27.7$~cm of the later profile.}
+\label{tab:esm}
+\end{table}
+
+\subsection{The earlier result: one-pool turnover}\label{sec:turnover}
+P9-T002 gave a Lean proof of \texttt{P9.SoilTurnover}. In the yearly model $\mathrm{step}_{k,I}(C) = C+I-kC$ with $0<k\le1$ and $0\le I$, the stock $s=I/k$ is a fixed point. The gap after $n$ years is $(1-k)^n$ times the initial gap. The gap never grows, and a stock at or below $s$ rises every year without passing it. Finally, $s$ rises strictly with $I$ and, for $I>0$, falls strictly with $k$. The proof rests on the contraction identity $\mathrm{step}_{k,I}(C)-I/k = (1-k)(C-I/k)$ for $k\neq0$, followed by induction on the iterate. With $k=\tfrac12$ and $I=1$, the stocks from zero are $0,1,\tfrac32,\tfrac74,\tfrac{15}8$, closing half the remaining gap each year. The key lemma, in the same ASCII transcription:
+\begin{lstlisting}
+lemma step_gap (k I C : R) (hk : 0 < k) :
+    step k I C - steady k I = (1 - k) * (C - steady k I) := by
+  unfold step steady
+  field_simp
+  ring
+\end{lstlisting}
+
+\subsection{Premise reviews}
+A proof shows what follows from a statement's hypotheses, not that they hold in nature.
+
+\paragraph{\texttt{P9.EquivalentSoilMass}.} The arithmetic is unconditional. Its reading as a statement about how much of a measured fixed-depth gain is spurious needs the uniform-profile model. We list one modelling premise, \textbf{M-UniformProfile}: over the sampled depth, carbon concentration and bulk density are constant with depth, so the stock to depth $d$ is $c\rho d$ and the equivalent-mass stock at the new concentration is $c_1\rho_0 d$. Real profiles usually have concentration falling with depth. Then the soil removed from the bottom of a compacted core is poorer in carbon than the average, and the true bias is smaller than $c_1 d(\rho_1-\rho_0)$. Layer-wise data would show this.
+
+\paragraph{\texttt{P10.FactorInterval}.} The three parts are finite-sum algebra about the module's own definition. The module states that the bounds are inputs, that the interval is a worst case and not a confidence interval, and that it certifies no factor. But the module, like \texttt{P10.InventoryPartition}, presents $\sum_i a_i f_i$ as the inventory total of real activities. That presumes emissions are proportional to activity amount with a factor that does not depend on the amount. If that fails, true emissions can fall outside $[\sum a_i\,\mathrm{lo}_i, \sum a_i\,\mathrm{hi}_i]$ even when every factor bound is right. Being unsure, we list the premise \textbf{M-LinearEmissionFactor} recorded on 9 December 2026 for \texttt{P10.InventoryPartition}, with the same id and text. This differs from the single earlier review, which found no premise.
+
+\subsection{Proposed test of \texttt{E-PowerLawSAR}}\label{sec:plan}
+The premise \texttt{E-PowerLawSAR}, on which the proved statement \texttt{P7.SpeciesArea} rests, says that species number scales with area as $S = kA^z$ with a single exponent $0<z\le1$ over the whole range of areas considered. We propose a preregistered test, plan \texttt{P9-CaribbeanHerpSAR}, whose outcome data we have not opened. The data are compiled native reptile and amphibian richness by clade on 72 Caribbean island banks, with bank areas from about $0.12$ to $110{,}000$~km$^2$ \citep{gleditsch2022data}. The analysis takes the clade present on the most banks. It fits $\ln S$ against $\ln A$ by ordinary least squares, with linear and quadratic models. The quadratic term gives the change $D$ in the local exponent between the smallest and largest banks. The verdict is CONTRADICTED if the quadratic term has $p<0.01$ and $|D|\ge0.10$, or if the 95\% interval for $z$ lies wholly outside $(0,1]$. It is SUPPORTED if $z$ is shown positive, $z\le1$, and the 90\% interval for $D$ lies inside $(-0.2,0.2)$. Otherwise it is NOT\_SUPPORTED, and it is NOT\_ESTIMABLE with fewer than $20$ banks or an area range under a factor of $100$. On made-up fixtures, the analysis returns SUPPORTED for $S=12A^{0.25}$ with noise and CONTRADICTED for a small-island plateau. The plan registers only if the verifier accepts it, and it is to be run on a later night. Its weaknesses (one region and taxon, compiled checklists with uneven effort, a single alternative curve) are stated in its \texttt{PLAN.md}.
+
+\section{Limitations}\label{sec:lim}
+A proof of \texttt{P9.EquivalentSoilMass} establishes the arithmetic of a uniform-profile model, not the model. Real profiles vary with depth in both concentration and density, and the size of the fixed-depth bias depends on the concentration of the soil that compaction pushes into or out of the sampled interval. For such profiles $c_1 d(\rho_1-\rho_0)$ is not the bias. The result does not compute an ESM correction for measured cores, which needs cumulative soil mass and concentration by layer \citep{ellert1995,wendt2013}. It does not address changes in soil mass from erosion or deposition, stones, or carbon gained below the sampled depth, and it certifies no measured stock, density or credit. The sealed ESM stock uses the baseline mass as reference. The original procedure uses the lighter profile as reference \citep{ellert1995}, which matters when the density falls. Under uniformity the two choices differ only by a rescaling, but the numbers in part~3 refer to the sealed convention. The turnover result has the limitations of the one-pool model with constant input and rate \citep{parton1987}. The premise reviews are one reader's judgment, and the verifier records them.
+
+\section{Reproducibility}
+The proofs are \texttt{proofs/P9.EquivalentSoilMass.lean} (tonight) and \texttt{proofs/P9.SoilTurnover.lean} (P9-T002, 9 December 2026). They target the Lean toolchain \texttt{v4.28.0}, the Mathlib commit \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}, and the sealed modules. The module \texttt{P9.EquivalentSoilMass} has sha256 beginning \texttt{ab8bcc32}. Check tonight's proof with
+\begin{lstlisting}
+viridis-lean-check proofs/P9.EquivalentSoilMass.lean P9.EquivalentSoilMass
+\end{lstlisting}
+The numbers in Table~\ref{tab:esm} follow from the formula by hand. The case~A rows repeat the checks in the sealed module, which are closed by \texttt{norm\_num}. The proposed plan is in \texttt{plans/P9-CaribbeanHerpSAR/}. Its analysis \texttt{code/analyze.py} uses only the Python standard library, and its two made-up fixtures can be run by copying a fixture's \texttt{data/} next to \texttt{code/}.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-11-30 (P9-T001): first version. Drafted the statement modules \texttt{P9.SoilTurnover} and \texttt{P9.EquivalentSoilMass} with witnesses and negative controls, and wrote the rationales.
+\item 2026-12-09 (P9-T002): added the Lean proof of \texttt{P9.SoilTurnover}, premise reviews for \texttt{P9.SoilTurnover} and \texttt{P10.InventoryPartition}, and the run of preregistered plan \texttt{P10-LevinsHydrillaDistance} (verdict CONTRADICTED; see the 9 December version of this paper).
+\item 2026-12-18 (P9-T003): retitled. Added the Lean proof of \texttt{P9.EquivalentSoilMass} with worked examples, ESM background \citep{wendt2013,vonhaden2020}, premise reviews for \texttt{P9.EquivalentSoilMass} and \texttt{P10.FactorInterval}, and the proposed plan \texttt{P9-CaribbeanHerpSAR} for \texttt{E-PowerLawSAR}. Shortened the \texttt{P9.SoilTurnover} material to a summary and moved the Hydrilla test report to the changelog.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

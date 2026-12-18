@@ -1,0 +1,64 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P9",
+ "task": "P9-T003",
+ "title": "Soil Carbon Accounting in Lean: One-Pool Turnover and the Fixed-Depth Overstatement under Compaction",
+ "abstract": "A reported gain in soil carbon can come from more carbon or from more soil. When a soil is compacted, a core taken to the same depth holds more soil mass, and a fixed-depth stock comparison counts that extra mass as a carbon gain (Ellert and Bettany 1995). We give a Lean 4 proof, over Mathlib, of the sealed statement P9.EquivalentSoilMass. For a uniform profile of depth d with carbon concentration c and bulk density rho, so that the stock is c*rho*d, the fixed-depth stock change minus the equivalent-soil-mass change is exactly c1*d*(rho1 - rho0), whatever the baseline concentration c0. With c1 > 0 and d > 0, this overstatement is positive exactly when the density rose and zero exactly when it is unchanged, and it is negative (an understatement) when the density fell. In the worked example (2% carbon, 30 cm, density from 1.2 to 1.5 g/cm3), a fixed-depth comparison reports a gain of 18 Mg C/ha where the concentration did not change at all. The uniform profile is an assumption. Real profiles vary with depth, and the result does not compute an equivalent-soil-mass correction for any measured core. The paper also summarises the project's earlier Lean proof of P9.SoilTurnover, and it records premise reviews for P9.EquivalentSoilMass and P10.FactorInterval and proposes a preregistered test (plan P9-CaribbeanHerpSAR) of the species-area premise E-PowerLawSAR on Caribbean island-bank herpetofauna, with outcome data not yet opened.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P9.EquivalentSoilMass",
+   "proof_file": "proofs/P9.EquivalentSoilMass.lean",
+   "text": "For all real c0, c1, rho0, rho1, d, with stockFD c rho d = c*rho*d and stockESM c rho0 d = c*rho0*d: (1) the fixed-depth stock change minus the equivalent-soil-mass change equals c1*d*(rho1 - rho0); (2) if c1 > 0 and d > 0 this difference is positive iff rho0 < rho1 and zero iff rho1 = rho0; (3) if c1 > 0, d > 0 and rho1 < rho0 it is negative."
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P9.EquivalentSoilMass",
+   "rationale": "The arithmetic is unconditional, but the module reads it as the bias of a fixed-depth comparison of real soil cores, which holds only if the sampled profile is uniform in carbon concentration and bulk density over the depth. Where concentration falls with depth, the soil moved across the depth boundary by compaction is poorer than average and the true bias differs from c1*d*(rho1-rho0).",
+   "premises": [
+    {
+     "id": "M-UniformProfile",
+     "kind": "modelling",
+     "text": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth, so the stock to depth d is c*rho*d and the equivalent-mass stock after a density change is c1*rho0*d."
+    }
+   ]
+  },
+  {
+   "statement_id": "P10.FactorInterval",
+   "rationale": "The three parts are finite-sum algebra about the module's own total, and the module certifies no factor or bound. But it presents the sum of amount times factor as the inventory total of real activities, which presumes emissions are proportional to activity amount with an amount-independent factor; if not, true emissions can leave the interval even with correct factor bounds. Being unsure, I list the same premise recorded for P10.InventoryPartition; the earlier review of this statement listed none.",
+   "premises": [
+    {
+     "id": "M-LinearEmissionFactor",
+     "kind": "modelling",
+     "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+    }
+   ]
+  }
+ ],
+ "next_steps": "P9-T004: propose P9.Reversal per context/EXTENSION.md (how much of a practice-driven gain remains after the practice ends), restating step and the closed form self-contained; step_gap and stock_gap from the P9.SoilTurnover proof transfer directly. A layered (piecewise-uniform) ESM statement could be a later extension.",
+ "plan_proposals": [
+  {
+   "plan_id": "P9-CaribbeanHerpSAR",
+   "hypothesis": "Across Caribbean island banks (0.12 to about 110,000 km^2), ln native species richness of the most widespread reptile and amphibian clade is linear in ln bank area with slope z in (0, 1], with no material (>= 0.10) change of slope between the smallest and largest banks.",
+   "tests": [
+    "E-PowerLawSAR"
+   ],
+   "entry": "code/analyze.py",
+   "verdict_file": "results/verdict.json",
+   "verdict_key": "verdict",
+   "outcome_inputs": [
+    {
+     "path": "data/Gleditsch_et_al_Caribbean_Bank_Data.csv",
+     "url": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Bank_Data.csv/content"
+    },
+    {
+     "path": "data/Gleditsch_et_al_Caribbean_Herp_SR.csv",
+     "url": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Herp_SR.csv/content"
+    }
+   ]
+  }
+ ]
+}

@@ -130,6 +130,29 @@
       ],
       "verdict_file": "results/verdict.json",
       "verdict_key": "verdict"
+    },
+    "P9-CaribbeanHerpSAR": {
+      "code": {
+        "code/analyze.py": "d34e5fae149d01f1a3d0af0e240bec35458c874bc6a4fdb80d5fa8cc224406b8"
+      },
+      "data": {},
+      "entry": "code/analyze.py",
+      "hypothesis": "Across Caribbean island banks (0.12 to about 110,000 km^2), ln native species richness of the most widespread reptile and amphibian clade is linear in ln bank area with slope z in (0, 1], with no material (>= 0.10) change of slope between the smallest and largest banks.",
+      "outcome_inputs": {
+        "data/Gleditsch_et_al_Caribbean_Bank_Data.csv": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Bank_Data.csv/content",
+        "data/Gleditsch_et_al_Caribbean_Herp_SR.csv": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Herp_SR.csv/content"
+      },
+      "path": "preregistrations/P9-CaribbeanHerpSAR.md",
+      "project": "P9",
+      "registered_at": "2026-12-18",
+      "registered_by": "policy",
+      "run_dir": "runs/2026-12-18_P9",
+      "sha256": "d1ec8bf0cbe3861c4c24243966887ec68e06c189d185982e8081944662ed0195",
+      "tests": [
+        "E-PowerLawSAR"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
     }
   },
   "schema": "viridis-preregistrations-v1"

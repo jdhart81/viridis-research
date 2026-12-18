@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-18",
+  "engine_sha": "515aa9c9f255591c329d6d9b65508f4633e03923",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [
+      "P9-CaribbeanHerpSAR"
+    ],
+    "premise": "E-PowerLawSAR",
+    "result": "registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "82ccf61c017a5d6fd34c72077ce6647a854cb8088eea2cae077a97ce51c87d8c",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P9.EquivalentSoilMass",
+      "statement_sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58",
+      "text": "For all real c0, c1, rho0, rho1, d, with stockFD c rho d = c*rho*d and stockESM c rho0 d = c*rho0*d: (1) the fixed-depth stock change minus the equivalent-soil-mass change equals c1*d*(rho1 - rho0); (2) if c1 > 0 and d > 0 this difference is positive iff rho0 < rho1 and zero iff rho1 = rho0; (3) if c1 > 0, d > 0 and rho1 < rho0 it is negative.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "82ccf61c017a5d6fd34c72077ce6647a854cb8088eea2cae077a97ce51c87d8c",
+      "durations": {
+        "check": 13.524,
+        "compile": 9.952,
+        "replay": 11.934
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P9.EquivalentSoilMass",
+      "statement_sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 10,
+  "plan_registrations": [
+    {
+      "detail": "registered 2026-12-18; a later night may run it; tests: E-PowerLawSAR",
+      "plan_id": "P9-CaribbeanHerpSAR",
+      "result": "registered"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P9.EquivalentSoilMass"
+    },
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P10.FactorInterval"
+    }
+  ],
+  "project": "P9",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 9,
+    "entries": 10,
+    "resolved": [
+      "10.1093/besa/15.3.237",
+      "10.1111/ejss.12002",
+      "10.1111/gcb.15124",
+      "10.1145/3372885.3373824",
+      "10.2136/sssaj1987.03615995005100050015x",
+      "10.2307/1932179",
+      "10.4141/cjss95-075",
+      "10.5061/dryad.jsxksn0fn",
+      "10.5061/dryad.vx0k6djtn"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-18_P9",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P9-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

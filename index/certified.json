@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 53,
+  "merged_runs": 54,
   "problems": 0,
-  "proven_statements": 31,
+  "proven_statements": 32,
   "sealed_statements": 41,
   "tested_claims": 9
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 12
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 19,
+    "CONDITIONALLY_PROVED": 20,
     "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 10
+    "UNRESOLVED": 9
    }
   },
   "frontier": {
@@ -33,6 +33,18 @@
       "P29.LikeForLikeCover"
      ],
      "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-LinearEmissionFactor",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P10.FactorInterval",
+      "P10.InventoryPartition"
+     ],
+     "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor.",
      "verdicts": {}
     },
     {
@@ -53,7 +65,9 @@
      "evidence": "UNTESTED",
      "id": "E-PowerLawSAR",
      "kind": "empirical",
-     "open_plans": [],
+     "open_plans": [
+      "P9-CaribbeanHerpSAR"
+     ],
      "statements": [
       "P7.SpeciesArea"
      ],
@@ -165,17 +179,6 @@
     },
     {
      "evidence": "UNTESTED",
-     "id": "M-LinearEmissionFactor",
-     "kind": "modelling",
-     "open_plans": [],
-     "statements": [
-      "P10.InventoryPartition"
-     ],
-     "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor.",
-     "verdicts": {}
-    },
-    {
-     "evidence": "UNTESTED",
      "id": "M-LinearPooledReturn",
      "kind": "modelling",
      "open_plans": [],
@@ -275,6 +278,17 @@
     },
     {
      "evidence": "UNTESTED",
+     "id": "M-UniformProfile",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P9.EquivalentSoilMass"
+     ],
+     "text": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth, so the stock to depth d is c*rho*d and the equivalent-mass stock after a density change is c1*rho0*d.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
      "id": "P-LandauerLearning",
      "kind": "physical",
      "open_plans": [],
@@ -294,12 +308,9 @@
     "P2.SymbioticSurplus",
     "P27.NetRegenerative",
     "P29.RedundancyBounds",
-    "P8.LightBudget",
-    "P9.EquivalentSoilMass"
+    "P8.LightBudget"
    ],
-   "unreviewed": [
-    "P10.FactorInterval"
-   ]
+   "unreviewed": []
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
@@ -358,6 +369,16 @@
      "M-ConstantInputRate"
     ],
     "verdict_run": "runs/2026-12-11_P11"
+   },
+   "P9-CaribbeanHerpSAR": {
+    "hypothesis": "Across Caribbean island banks (0.12 to about 110,000 km^2), ln native species richness of the most widespread reptile and amphibian clade is linear in ln bank area with slope z in (0, 1], with no material (>= 0.10) change of slope between the smallest and largest banks.",
+    "project": "P9",
+    "registered_at": "2026-12-18",
+    "registered_by": "policy",
+    "tests": [
+     "E-PowerLawSAR"
+    ],
+    "verdict_run": null
    }
   },
   "registered_plans": [
@@ -365,7 +386,8 @@
    "P12-IndependentRoutesUnderpasses",
    "P12-NucleationIslandSize",
    "P6-NucleationIslandSize",
-   "P8-SOCConstantInput"
+   "P8-SOCConstantInput",
+   "P9-CaribbeanHerpSAR"
   ],
   "schema": "viridis-epistemic-v1",
   "statements": {
@@ -396,9 +418,17 @@
    "P10.FactorInterval": {
     "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": "UNCLASSIFIED",
-    "reason": "proved; its premises have not been reviewed",
-    "reviewed_by": null,
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-LinearEmissionFactor",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
    },
    "P10.InventoryPartition": {
@@ -907,12 +937,20 @@
     "status": "UNRESOLVED"
    },
    "P9.EquivalentSoilMass": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-UniformProfile",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth, so the stock to depth d is c*rho*d and the equivalent-mass stock after a density change is c1*rho0*d."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P9.SoilTurnover": {
     "formal": "PROVED_CONDITIONAL",
@@ -1244,6 +1282,7 @@
   "P7.HabitatThreshold",
   "P7.SpeciesArea",
   "P8.LandEquivalentRatio",
+  "P9.EquivalentSoilMass",
   "P9.SoilTurnover"
  ],
  "runs": [
@@ -1928,6 +1967,19 @@
    "run_dir": "runs/2026-12-17_P10",
    "task": "P10-T003",
    "title": "Inventory Arithmetic for Greenhouse-Gas Ledgers: Lean Proofs of the Accounting Identity and of the Worst-Case Interval under Bounded Emission Factors"
+  },
+  {
+   "date": "2026-12-18",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "5572cc3d6af9a0d48996210e2b6819ec189fa24945a7d29fc68966573d0e0986",
+   "paper_built": true,
+   "project": "P9",
+   "run_dir": "runs/2026-12-18_P9",
+   "task": "P9-T003",
+   "title": "Soil Carbon Accounting in Lean: One-Pool Turnover and the Fixed-Depth Overstatement under Compaction"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2775,11 +2827,22 @@
    "decision": "D-032",
    "path": "lean/ViridisStatements/P9/EquivalentSoilMass.lean",
    "project": "P9",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "82ccf61c017a5d6fd34c72077ce6647a854cb8088eea2cae077a97ce51c87d8c",
+    "claim_id": "C1",
+    "date": "2026-12-18",
+    "doi": null,
+    "run_dir": "runs/2026-12-18_P9"
+   },
    "sealed_at": "2026-11-30T08:59:57Z",
    "sealed_by": "policy",
    "sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P9-T001"
   },
   "P9.SoilTurnover": {

@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P10.FactorInterval": {
-      "rationale": "The statement is pure interval arithmetic about its own definition of an inventory total (a finite sum of amount times factor). The factor bounds enter as hypotheses supplied by the user, not as claims about any real factor, and the module states that it certifies no factor or bound, that the interval is a worst case rather than a confidence interval, and that correlated errors are not modelled. No functional form of a natural process is assumed, so no field premise is involved.",
-      "run_dir": "runs/2026-12-17_P10",
-      "sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -31,6 +24,22 @@
       "runs": [],
       "sha256": "800bd9b9fec5033192b40a9d02dae8abf5c15195b3e2b6f2a1c438a7ab08c734",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
+    },
+    "P10.FactorInterval": {
+      "premises": [
+        {
+          "id": "M-LinearEmissionFactor",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor."
+        }
+      ],
+      "rationale": "The three parts are finite-sum algebra about the module's own total, and the module certifies no factor or bound. But it presents the sum of amount times factor as the inventory total of real activities, which presumes emissions are proportional to activity amount with an amount-independent factor; if not, true emissions can leave the interval even with correct factor bounds. Being unsure, I list the same premise recorded for P10.InventoryPartition; the earlier review of this statement listed none.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-18_P9"
+      ],
+      "sha256": "d09edc1507879127f5a35f359dc1c146995bbe50a884336ae33996b22b26c9a5"
     },
     "P10.InventoryPartition": {
       "premises": [
@@ -418,6 +427,22 @@
         "runs/2026-12-11_P11"
       ],
       "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083"
+    },
+    "P9.EquivalentSoilMass": {
+      "premises": [
+        {
+          "id": "M-UniformProfile",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "Over the sampled depth the soil's carbon concentration and bulk density are constant with depth, so the stock to depth d is c*rho*d and the equivalent-mass stock after a density change is c1*rho0*d."
+        }
+      ],
+      "rationale": "The arithmetic is unconditional, but the module reads it as the bias of a fixed-depth comparison of real soil cores, which holds only if the sampled profile is uniform in carbon concentration and bulk density over the depth. Where concentration falls with depth, the soil moved across the depth boundary by compaction is poorer than average and the true bias differs from c1*d*(rho1-rho0).",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-18_P9"
+      ],
+      "sha256": "ab8bcc32bfd755f8c33b907a8892191f2213994523c305f9c45ad20de366fa58"
     },
     "P9.SoilTurnover": {
       "premises": [
