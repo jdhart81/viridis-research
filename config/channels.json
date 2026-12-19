@@ -4,7 +4,7 @@
   },
   "linkedin": {
     "api_version": "202610",
-    "enabled": true,
+    "enabled": false,
     "max_posts_per_week": 1
   },
   "schema": "viridis-channels-v1",
