@@ -1,0 +1,43 @@
+{
+  "agent_minutes": 4.63,
+  "date": "2026-12-19",
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "eff2876ee515a665e082dfaf5e476a6c85bd88b8",
+    "run_attempt": 1,
+    "run_id": 50458907532,
+    "run_started_at": "2026-12-19T07:17:03Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/50458907532",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P8.LightBudget",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "9273e9d6fb4367d5b203490db3546dd578b90084ecc105ca66236bf182cb70ee",
+  "paper_built": true,
+  "project": "P8",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P8.LightBudget"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-19_P8",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P8-T003",
+  "title": "Land and light in tree-crop mixtures: Lean proofs of the land equivalent ratio and the two-layer Beer-Lambert light budget",
+  "written_at": "2026-12-19T07:58:40Z",
+  "written_by": "verify",
+  "zip_sha256": "de87c41cd5fdd0231e8a4ac4f31c4e4c64f3e4e57f0216b1aaa8bb29f6875d1b"
+}

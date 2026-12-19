@@ -428,6 +428,22 @@
       ],
       "sha256": "62a6153a54e63ce460ff237a7c49f7727553c43d01e09885be13cfa1d8d67083"
     },
+    "P8.LightBudget": {
+      "premises": [
+        {
+          "id": "M-UniformBeerLambertLayers",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "Light in a tree-crop stand passes through a horizontally uniform tree layer wholly above a horizontally uniform crop layer, each transmitting exp(-k L) of the light reaching its top with a fixed extinction coefficient k, so that measured crop-level interception equals exp(-k_t L_t)(1 - exp(-k_c L_c))."
+        }
+      ],
+      "rationale": "The theorem is arithmetic of the exponential, and the module disclaims any claim about real stands. But its definitions are named and documented as the light intercepted by a tree layer and a crop, and they only describe a field if light passes through two horizontally uniform, vertically separated layers with Beer-Lambert attenuation and a fixed extinction coefficient. A field study can contradict that form, so we list it as a modelling premise.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-19_P8"
+      ],
+      "sha256": "10b950fa3a1f37911c8c298775e2c5174f54e82f283c6ba2ca1f0d181a0b6b75"
+    },
     "P9.EquivalentSoilMass": {
       "premises": [
         {

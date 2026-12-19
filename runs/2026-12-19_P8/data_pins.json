@@ -1,0 +1,15 @@
+{
+  "inputs": [
+    {
+      "path": "data/Gleditsch_et_al_Caribbean_Bank_Data.csv",
+      "sha256": "50400451373701154203d54c19cc06b4864fa8dd6f8f7606f2079d240d371242",
+      "url": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Bank_Data.csv/content"
+    },
+    {
+      "path": "data/Gleditsch_et_al_Caribbean_Herp_SR.csv",
+      "sha256": "c4a029ed49e66a5bc1c3d5a3a1cf2b5a741b378aeea1c134abc3836f37c86ad4",
+      "url": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Herp_SR.csv/content"
+    }
+  ],
+  "schema": "viridis-data-pins-v1"
+}

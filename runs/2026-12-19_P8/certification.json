@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-19",
+  "engine_sha": "354d1ef59e62ab5b1abcdf6357f3ecaf6777a81c",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "00bc6e2dd1a77035e088bea68c150b3f65f6852eb441bb7ec9f120a552dd9862",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P8.LightBudget",
+      "statement_sha256": "10b950fa3a1f37911c8c298775e2c5174f54e82f283c6ba2ca1f0d181a0b6b75",
+      "text": "For all real kt, Lt, kc, Lc >= 0, with tau = exp(-kt Lt), sigma = exp(-kc Lc), tree interception 1 - tau, crop interception under trees tau(1 - sigma), crop alone 1 - sigma and total (1 - tau) + tau(1 - sigma): the total equals 1 - exp(-(kt Lt + kc Lc)); the tree and crop-under shares are non-negative, the total is strictly below 1 and at least both the tree share and the crop-alone share; the crop under trees intercepts tau times its interception alone and so no more than alone; and for Lt <= Lt' the crop intercepts no more and the total no less with Lt' than with Lt.",
+      "trivial": false
+    },
+    "C2": {
+      "entry": "code/analyze.py",
+      "epistemic": {
+        "empirical": "INCONCLUSIVE",
+        "formal": "NOT_APPLICABLE",
+        "preregistration": {
+          "hypothesis": "Across Caribbean island banks (0.12 to about 110,000 km^2), ln native species richness of the most widespread reptile and amphibian clade is linear in ln bank area with slope z in (0, 1], with no material (>= 0.10) change of slope between the smallest and largest banks.",
+          "plan": "P9-CaribbeanHerpSAR",
+          "registered_at": "2026-12-18",
+          "registered_by": "policy",
+          "sha256": "d1ec8bf0cbe3861c4c24243966887ec68e06c189d185982e8081944662ed0195",
+          "verdict": "NOT_ESTIMABLE",
+          "verdict_file": "results/verdict.json"
+        },
+        "reason": "plan P9-CaribbeanHerpSAR, registered 2026-12-18, returned NOT_ESTIMABLE on re-executed, pinned data",
+        "schema": "viridis-epistemic-v1",
+        "status": "UNRESOLVED"
+      },
+      "inputs": 2,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/analyze.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 2 pinned input file(s)",
+      "text": "The preregistered analysis P9-CaribbeanHerpSAR (premise E-PowerLawSAR), run unchanged on the registered Zenodo files, returns the verdict NOT_ESTIMABLE with reason 'no usable clade rows': bank names are title case in the bank file and lower case in the richness file, so the exact-string join of the frozen code matches no rows. The run bears neither for nor against the premise."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "00bc6e2dd1a77035e088bea68c150b3f65f6852eb441bb7ec9f120a552dd9862",
+      "durations": {
+        "check": 9.95,
+        "compile": 10.002,
+        "replay": 10.0
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P8.LightBudget",
+      "statement_sha256": "10b950fa3a1f37911c8c298775e2c5174f54e82f283c6ba2ca1f0d181a0b6b75",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 13,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P8.LightBudget"
+    }
+  ],
+  "project": "P8",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {
+    "C2": {
+      "claim_id": "C2",
+      "duration_s": 0.417,
+      "entry": "code/analyze.py",
+      "files": [
+        {
+          "claimed_sha256": "be2a2762d579585db9330d26b6d04db5874082987f6365193991ca2dd5bfa7f4",
+          "path": "results/verdict.json",
+          "produced_sha256": "be2a2762d579585db9330d26b6d04db5874082987f6365193991ca2dd5bfa7f4",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/Gleditsch_et_al_Caribbean_Bank_Data.csv",
+          "sha256": "50400451373701154203d54c19cc06b4864fa8dd6f8f7606f2079d240d371242",
+          "url": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Bank_Data.csv/content"
+        },
+        {
+          "path": "data/Gleditsch_et_al_Caribbean_Herp_SR.csv",
+          "sha256": "c4a029ed49e66a5bc1c3d5a3a1cf2b5a741b378aeea1c134abc3836f37c86ad4",
+          "url": "https://zenodo.org/api/records/7397158/files/Gleditsch_et_al_Caribbean_Herp_SR.csv/content"
+        }
+      ],
+      "log_tail": "NOT_ESTIMABLE\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/analyze.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 2 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 7,
+    "entries": 8,
+    "resolved": [
+      "10.1016/j.eja.2025.127709",
+      "10.1017/S0014479700010978",
+      "10.1093/aob/mci052",
+      "10.1111/geb.13623",
+      "10.1145/3372885.3373824",
+      "10.5061/dryad.vx0k6djtn",
+      "10.5281/zenodo.15609417"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-19_P8",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P8-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

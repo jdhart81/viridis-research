@@ -1,0 +1,38 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P8",
+  "task": "P8-T003",
+  "title": "Land and light in tree-crop mixtures: Lean proofs of the land equivalent ratio and the two-layer Beer-Lambert light budget",
+  "abstract": "Mixed tree-crop systems are usually judged against separate sole-crop plots with two calculations: the land equivalent ratio (LER), and the Beer-Lambert light budget of a tree layer above a crop. Both were sealed as Lean 4 statements in project P8, and a Lean proof of the LER statement was given in the previous session. In this session we give a Lean proof of the second, P8.LightBudget, under the pinned toolchain and Mathlib. For two horizontally uniform layers, trees with extinction coefficient k_t and leaf area index L_t wholly above a crop with k_c and L_c, the trees transmit tau = exp(-k_t L_t) and the crop transmits sigma = exp(-k_c L_c). For all non-negative k and L the two layers together intercept exactly 1 - exp(-(k_t L_t + k_c L_c)), always strictly less than all incident light; the tree share and the crop share are non-negative and each is at most the total; the crop under trees intercepts exactly tau times what it would intercept alone; and more tree leaf area never raises the crop's interception and never lowers the total. The proof rests on one identity, (1 - tau) + tau(1 - sigma) = 1 - tau sigma, together with 0 < tau, sigma <= 1 and the monotonicity of the exponential. The result is a statement about an idealised stand. Alley and row systems are not horizontally uniform, and extinction coefficients and leaf areas are field inputs that the proof does not supply. We also ran a test plan registered on an earlier night for the power-law species-area premise on Caribbean island herpetofauna. It returned NOT_ESTIMABLE because a join-key mismatch in the registered code (bank names differ in letter case between the two data files) left no usable rows, so the run bears neither for nor against the premise.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P8.LightBudget",
+      "proof_file": "proofs/P8.LightBudget.lean",
+      "text": "For all real kt, Lt, kc, Lc >= 0, with tau = exp(-kt Lt), sigma = exp(-kc Lc), tree interception 1 - tau, crop interception under trees tau(1 - sigma), crop alone 1 - sigma and total (1 - tau) + tau(1 - sigma): the total equals 1 - exp(-(kt Lt + kc Lc)); the tree and crop-under shares are non-negative, the total is strictly below 1 and at least both the tree share and the crop-alone share; the crop under trees intercepts tau times its interception alone and so no more than alone; and for Lt <= Lt' the crop intercepts no more and the total no less with Lt' than with Lt."
+    },
+    {
+      "id": "C2",
+      "kind": "empirical",
+      "text": "The preregistered analysis P9-CaribbeanHerpSAR (premise E-PowerLawSAR), run unchanged on the registered Zenodo files, returns the verdict NOT_ESTIMABLE with reason 'no usable clade rows': bank names are title case in the bank file and lower case in the richness file, so the exact-string join of the frozen code matches no rows. The run bears neither for nor against the premise.",
+      "evidence": ["results/verdict.json", "code/analyze.py"],
+      "reproduce": {"entry": "code/analyze.py"},
+      "preregistration": "P9-CaribbeanHerpSAR"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "statement_id": "P8.LightBudget",
+      "rationale": "The theorem is arithmetic of the exponential, and the module disclaims any claim about real stands. But its definitions are named and documented as the light intercepted by a tree layer and a crop, and they only describe a field if light passes through two horizontally uniform, vertically separated layers with Beer-Lambert attenuation and a fixed extinction coefficient. A field study can contradict that form, so we list it as a modelling premise.",
+      "premises": [
+        {
+          "id": "M-UniformBeerLambertLayers",
+          "kind": "modelling",
+          "text": "Light in a tree-crop stand passes through a horizontally uniform tree layer wholly above a horizontally uniform crop layer, each transmitting exp(-k L) of the light reaching its top with a fixed extinction coefficient k, so that measured crop-level interception equals exp(-k_t L_t)(1 - exp(-k_c L_c))."
+        }
+      ]
+    }
+  ],
+  "next_steps": "If C1 is labelled PROVEN, P8-T001..T003 are complete. Possible next rung, as proposals: a partial-cover light budget (fraction f of ground under tree crowns, mixing the two-layer and crop-alone budgets) and an area-time LER for multi-year tree components. The registered plan P9-CaribbeanHerpSAR returned NOT_ESTIMABLE because of a letter-case join-key defect (title-case vs lower-case bank names); a corrected plan with a case-insensitive join needs fresh registration, ideally written by a run that has not opened the outcome files (this run looked at headers and first rows to diagnose the join). A test of M-UniformBeerLambertLayers could compare measured under-canopy PAR transmission in alley systems with exp(-k L) from measured LAI. The M-IndependentLinks duty from P8-T001 is still open."
+}
