@@ -57,6 +57,28 @@
       ],
       "sha256": "84bb6f0fe49f2ebfa87e722c3627bdca2721ea5923e61e4965e0a2865f9931ff"
     },
+    "P11.BudykoFu": {
+      "premises": [
+        {
+          "id": "E-FuCurve",
+          "kind": "empirical",
+          "tested_by": [],
+          "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+        },
+        {
+          "id": "M-ClosedCatchment",
+          "kind": "physical",
+          "tested_by": [],
+          "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+        }
+      ],
+      "rationale": "All four parts are real analysis of one formula, and the module disclaims any claim that a catchment follows it. The statement's reading as supply and energy limits on a catchment's evaporative fraction, however, rests on two premises: that long-term E/P follows Fu's empirical form with one constant catchment parameter w, and that the long-term balance E = P - Q holds in a closed catchment with negligible storage change.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-20_P11"
+      ],
+      "sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d"
+    },
     "P11.WaterBalance": {
       "premises": [
         {

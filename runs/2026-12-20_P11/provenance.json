@@ -1,0 +1,79 @@
+{
+  "agent": {
+    "duration_api_ms": 313865,
+    "duration_ms": 384495,
+    "final_message": "I've written a Lean proof of `P11.BudykoFu`, and the local checker passes it on all five stages, using only the standard axioms. Only the verifier can mark it PROVEN. The paper compiles cleanly, and everything in `out/` follows the output contract.\n\n**The proof** is in `out/proofs/P11.BudykoFu.lean` and closed on the first attempt, so I sent nothing to Aristotle. Each part of the statement comes down to one bound on r = (1+φ^w)^(1/w):\n- **Energy limit** (F ≤ φ): from r ≥ 1.\n- **Supply limit** (F ≤ 1): from r ≥ φ.\n- **Non-negativity** (F ≥ 0): from r ≤ 1+φ. This rests on 1+φ^w ≤ (1+φ)^w, which I proved by writing x^w = x^(w−1)·x.\n- **w = 1**: F = 0 follows by simplification.\n\nOne thing the proof shows: the two upper limits hold for every w > 0. Only non-negativity needs w ≥ 1, and the module's own counterexample (F(1, ½) = −2) shows that condition can't be dropped. I list this as an observation (claim C2), not a proved result.\n\n**Paper** (`out/paper/main.tex`): built from the 11 December version. It states Fu's equation, the three bounds and the w = 1 case, works the example φ = 1, w = 2 (F = 2 − √2 ≈ 0.586), and credits Budyko 1974 and Fu 1981. It says plainly that the curve is an assumed empirical form, that w is not estimated, and that nothing here says how land cover changes w. The water-balance material is condensed and the changelog is updated. One citation caveat: a Chinese review attributes the usual English title of Fu 1981 to a different paper. I kept the conventional citation and flagged the discrepancy in the text, since I haven't seen the original.\n\n**Premise review**: two premises for `P11.BudykoFu`:\n- **E-FuCurve** (new): a catchment's long-term E/P follows Fu's form with one constant w.\n- **M-ClosedCatchment** (reused from the water-balance review): no water enters or leaves except through P, E and gauged runoff.\n\n**Test plan for M-LinearEmissionFactor**: proposed as `P11-LinearEmissionFactorCEMS`.\n- **Data**: EPA daily emissions per power unit for Indiana in 2020, from a CC0 Zenodo mirror (doi:10.5281/zenodo.15047648). It is a plain CSV, and I have not opened it.\n- **Test**: for each unit, how CO₂ scales with electrical output. Proportional emissions means an elasticity of 1. The verdict thresholds are fixed in `PLAN.md`.\n- **Fixtures**: the made-up data returns SUPPORTED (median 1.00) and CONTRADICTED (median 0.70). With no data it returns NOT_ESTIMABLE.\n- **Disclosure**: I took the column names from a web-search snippet, which also showed one row of a different file (Florida 2006). This is recorded in `notes.md` and `PLAN.md`.\n- **Unchecked**: the EPA's own download server returned 403 to a header-only request, so I used the Zenodo mirror. I haven't confirmed the mirror URL serves the file, because downloading it would open the data. It uses the same Zenodo URL form that worked on 11 December.\n- **Limits**: daily totals bias the test toward support, and a pass would cover only electricity from fossil-fuel units.\n\nThe next step in `run.json` is P11-T004: propose `P11.BudykoMonotone`, how F changes with w and φ.\n\nSources:\n- [Zenodo 15047648 (EDGI CAMPD daily 2020)](https://zenodo.org/records/15047648)\n- [USEPA cam-api-examples](https://github.com/USEPA/cam-api-examples)\n- [Zhang et al. 2004, WRR](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2003WR002710)\n- [Fu 1981 reference listing](https://www.scirp.org/reference/referencespapers?referenceid=1185500)\n- [Advances in Earth Science review (Fu title discrepancy)](http://www.adearth.ac.cn/EN/abstract/article/1001-8166/4835)\n- [Budyko, Climate and Life (NLA catalogue)](https://catalogue.nla.gov.au/catalog/343340)\n- [CAMPD column header snippet (Zenodo 15047564)](https://zenodo.org/records/15047564/files/emissions-daily-2006-fl.csv?download=1)",
+    "is_error": false,
+    "num_turns": 29,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "26f5ec06-e25b-4d71-b0a4-a3b95bada317",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.8982968,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 77380,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 77380,
+      "cache_read_input_tokens": 1270323,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 56,
+      "iterations": [],
+      "output_tokens": 29845,
+      "output_tokens_details": {
+        "thinking_tokens": 5982
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 7,
+      "github.com": 1,
+      "raw.githubusercontent.com": 1,
+      "zenodo.org": 1
+    },
+    "bytes_down": 497258,
+    "bytes_up": 3820653,
+    "denied": {
+      "api.epa.gov (not on the allowlist)": 2,
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "7ee5c43569a1e06e9f2f5a5f7e7f063c0ae9c8ec",
+    "run_attempt": 1,
+    "run_id": 50595552258,
+    "run_started_at": "2026-12-20T07:17:04Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/50595552258",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-20",
+    "prior_runs": [
+      "runs/2026-12-11_P11",
+      "runs/2026-12-02_P11"
+    ],
+    "project": "P11",
+    "run_started_at": "2026-12-20T07:17:04Z",
+    "task": "P11-T003",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

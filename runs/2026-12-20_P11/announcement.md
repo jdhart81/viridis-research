@@ -1,0 +1,1 @@
+Viridis Research P11: we give a Lean proof that Fu's form of the Budyko curve, E/P = 1 + phi - (1 + phi^w)^(1/w), never goes negative and never exceeds the water supply (E <= P) or the energy supply (E <= E0) for aridity phi >= 0 and w >= 1. At w = 1 it is zero. This is mathematics about one empirical formula. It does not estimate w or say how forests change it.

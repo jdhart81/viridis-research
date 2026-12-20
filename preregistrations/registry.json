@@ -22,6 +22,28 @@
       "verdict_file": "results/verdict.json",
       "verdict_key": "verdict"
     },
+    "P11-LinearEmissionFactorCEMS": {
+      "code": {
+        "code/test_linear_factor.py": "803541115244e8923e268efab29991c917cc2e4fe5e85127fd517037ac742b83"
+      },
+      "data": {},
+      "entry": "code/test_linear_factor.py",
+      "hypothesis": "For fossil generating units in Indiana in 2020 (EPA CAMPD daily data), daily CO2 mass is proportional to daily gross electrical load: the median per-unit elasticity of CO2 with respect to load is within 0.05 of 1 and at least two thirds of units are within 0.10 of 1.",
+      "outcome_inputs": {
+        "data/emissions-daily-2020-in.csv": "https://zenodo.org/api/records/15047648/files/emissions-daily-2020-in.csv/content"
+      },
+      "path": "preregistrations/P11-LinearEmissionFactorCEMS.md",
+      "project": "P11",
+      "registered_at": "2026-12-20",
+      "registered_by": "policy",
+      "run_dir": "runs/2026-12-20_P11",
+      "sha256": "1ab491883bd1bf123de85a91840c183b527e1a44577a232ac41811aed8fd6eda",
+      "tests": [
+        "M-LinearEmissionFactor"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
+    },
     "P12-IndependentRoutesUnderpasses": {
       "code": {
         "code/test_independent_routes.py": "16e748619df88078f5f8e39dedf8ae6dbbe7e59bd07a661c64d468f46437e520"

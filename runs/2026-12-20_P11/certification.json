@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-20",
+  "engine_sha": "919165fb0ecbd70edee8526ada4c37ab33744f77",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [
+      "P11-LinearEmissionFactorCEMS"
+    ],
+    "premise": "M-LinearEmissionFactor",
+    "result": "registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P11.BudykoFu",
+      "statement_sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+      "text": "For Fu's curve F(phi, w) = 1 + phi - (1 + phi^w)^(1/w) with the real power, and for all real phi >= 0 and w >= 1: 0 <= F(phi, w), F(phi, w) <= phi (energy limit), F(phi, w) <= 1 (supply limit), and F(phi, 1) = 0 for all phi >= 0.",
+      "trivial": false
+    },
+    "C2": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "Observation from the proof, not sealed: the energy and supply limits F <= phi and F <= 1 hold for every w > 0. Only non-negativity needs w >= 1."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e",
+      "durations": {
+        "check": 9.75,
+        "compile": 9.25,
+        "replay": 9.3
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P11.BudykoFu",
+      "statement_sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [
+    {
+      "detail": "registered 2026-12-20; a later night may run it; tests: M-LinearEmissionFactor",
+      "plan_id": "P11-LinearEmissionFactorCEMS",
+      "result": "registered"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "2 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P11.BudykoFu"
+    }
+  ],
+  "project": "P11",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 7,
+    "entries": 9,
+    "resolved": [
+      "10.1007/978-3-030-79876-5_37",
+      "10.1016/j.eja.2025.127709",
+      "10.1017/S0014479700010978",
+      "10.1029/2003WR002710",
+      "10.1145/3372885.3373824",
+      "10.5281/zenodo.15047648",
+      "10.5281/zenodo.15609417"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-20_P11",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P11-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

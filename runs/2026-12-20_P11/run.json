@@ -1,0 +1,59 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P11",
+  "task": "P11-T003",
+  "title": "A Formal Core for Catchment Water: A Lean Proof of the Supply and Energy Limits of Fu's Budyko Curve",
+  "abstract": "Project P11 of Viridis Research builds a machine-checked kernel of the catchment water budget and of the Budyko limits on long-term evaporation. This version adds a Lean 4 proof, over Mathlib, of the sealed statement P11.BudykoFu, which concerns Fu's form of the Budyko curve, F(phi,w)=1+phi-(1+phi^w)^(1/w). For every aridity index phi>=0 and parameter w>=1, the evaporative fraction F is non-negative, at most the energy limit phi and at most the supply limit 1, and at w=1 it is identically 0. The proof rests on three inequalities about the root r=(1+phi^w)^(1/w): r>=1, r>=phi and r<=1+phi. The last follows from the elementary bound 1+phi^w<=(1+phi)^w, proved by factoring x^w = x^(w-1) * x. The proof uses only the standard axioms. We work through the case phi=1, w=2, where F=2-sqrt(2), about 0.586. The result is real analysis of one formula. Fu's curve is an assumed empirical form, w is a catchment parameter that the result does not estimate, and nothing here says how land cover changes w. The earlier version gave a Lean proof of the telescoping water balance P11.WaterBalance, which we keep in condensed form. We also propose a test plan, for pre-registration, on EPA continuous-emission-monitoring data, of the premise that emissions are proportional to activity amount. Two proved inventory statements of project P10 rest on that premise.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P11.BudykoFu",
+      "proof_file": "proofs/P11.BudykoFu.lean",
+      "text": "For Fu's curve F(phi, w) = 1 + phi - (1 + phi^w)^(1/w) with the real power, and for all real phi >= 0 and w >= 1: 0 <= F(phi, w), F(phi, w) <= phi (energy limit), F(phi, w) <= 1 (supply limit), and F(phi, 1) = 0 for all phi >= 0."
+    },
+    {
+      "id": "C2",
+      "kind": "conjecture",
+      "text": "Observation from the proof, not sealed: the energy and supply limits F <= phi and F <= 1 hold for every w > 0. Only non-negativity needs w >= 1."
+    }
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {
+      "statement_id": "P11.BudykoFu",
+      "rationale": "All four parts are real analysis of one formula, and the module disclaims any claim that a catchment follows it. The statement's reading as supply and energy limits on a catchment's evaporative fraction, however, rests on two premises: that long-term E/P follows Fu's empirical form with one constant catchment parameter w, and that the long-term balance E = P - Q holds in a closed catchment with negligible storage change.",
+      "premises": [
+        {
+          "id": "E-FuCurve",
+          "kind": "empirical",
+          "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+        },
+        {
+          "id": "M-ClosedCatchment",
+          "kind": "physical",
+          "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+        }
+      ]
+    }
+  ],
+  "plan_proposals": [
+    {
+      "plan_id": "P11-LinearEmissionFactorCEMS",
+      "hypothesis": "For fossil generating units in Indiana in 2020 (EPA CAMPD daily data), daily CO2 mass is proportional to daily gross electrical load: the median per-unit elasticity of CO2 with respect to load is within 0.05 of 1 and at least two thirds of units are within 0.10 of 1.",
+      "tests": [
+        "M-LinearEmissionFactor"
+      ],
+      "entry": "code/test_linear_factor.py",
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict",
+      "outcome_inputs": [
+        {
+          "path": "data/emissions-daily-2020-in.csv",
+          "url": "https://zenodo.org/api/records/15047648/files/emissions-daily-2020-in.csv/content"
+        }
+      ]
+    }
+  ],
+  "next_steps": "Run P11-T004: propose P11.BudykoMonotone as specified in context/EXTENSION.md (F increasing in w and in phi). The lemmas in proofs/P11.BudykoFu.lean (r >= 1, r >= phi, 1 + phi^w <= (1+phi)^w) are reusable. Monotonicity in w is the l^p-norm monotonicity, which Mathlib has as NNReal.rpow_add_rpow_le. When the plan P11-LinearEmissionFactorCEMS registers, a later night should run it unchanged. Its script records the header if the column names differ from those expected (it returns NOT_ESTIMABLE rather than crashing)."
+}

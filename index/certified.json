@@ -1,24 +1,24 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 55,
+  "merged_runs": 56,
   "problems": 0,
-  "proven_statements": 33,
+  "proven_statements": 34,
   "sealed_statements": 41,
   "tested_claims": 10
  },
  "epistemic": {
   "counts": {
    "claims": {
-    "CONJECTURED": 19,
+    "CONJECTURED": 20,
     "EMPIRICALLY_SUPPORTED": 1,
     "EXPERIMENTALLY_FALSIFIED": 1,
     "UNRESOLVED": 13
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 21,
+    "CONDITIONALLY_PROVED": 22,
     "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 8
+    "UNRESOLVED": 7
    }
   },
   "frontier": {
@@ -37,9 +37,23 @@
     },
     {
      "evidence": "UNTESTED",
+     "id": "M-ClosedCatchment",
+     "kind": "physical",
+     "open_plans": [],
+     "statements": [
+      "P11.BudykoFu",
+      "P11.WaterBalance"
+     ],
+     "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
      "id": "M-LinearEmissionFactor",
      "kind": "modelling",
-     "open_plans": [],
+     "open_plans": [
+      "P11-LinearEmissionFactorCEMS"
+     ],
      "statements": [
       "P10.FactorInterval",
       "P10.InventoryPartition"
@@ -63,6 +77,17 @@
     },
     {
      "evidence": "UNTESTED",
+     "id": "E-FuCurve",
+     "kind": "empirical",
+     "open_plans": [],
+     "statements": [
+      "P11.BudykoFu"
+     ],
+     "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
      "id": "E-PowerLawSAR",
      "kind": "empirical",
      "open_plans": [],
@@ -83,17 +108,6 @@
       "P7.SpeciesArea"
      ],
      "text": "After habitat loss leaves a fraction a of the area, the number of species that persist in the remnant equals S(a*A) from the same species-area curve, regardless of the configuration of the remnant, of which species occupied it, and of time since loss.",
-     "verdicts": {}
-    },
-    {
-     "evidence": "UNTESTED",
-     "id": "M-ClosedCatchment",
-     "kind": "physical",
-     "open_plans": [],
-     "statements": [
-      "P11.WaterBalance"
-     ],
-     "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period.",
      "verdicts": {}
     },
     {
@@ -311,7 +325,6 @@
     }
    ],
    "unproved": [
-    "P11.BudykoFu",
     "P12.PoolStoichiometry",
     "P13.ProportionalShare",
     "P2.EcologicalAllocation",
@@ -340,6 +353,16 @@
      "M-LevinsMeanField"
     ],
     "verdict_run": "runs/2026-12-09_P9"
+   },
+   "P11-LinearEmissionFactorCEMS": {
+    "hypothesis": "For fossil generating units in Indiana in 2020 (EPA CAMPD daily data), daily CO2 mass is proportional to daily gross electrical load: the median per-unit elasticity of CO2 with respect to load is within 0.05 of 1 and at least two thirds of units are within 0.10 of 1.",
+    "project": "P11",
+    "registered_at": "2026-12-20",
+    "registered_by": "policy",
+    "tests": [
+     "M-LinearEmissionFactor"
+    ],
+    "verdict_run": null
    },
    "P12-IndependentRoutesUnderpasses": {
     "hypothesis": "For a given species, weekly use of one road underpass is independent of weekly use of another underpass on the same road, so that at most 10% of underpass pairs show BH-significant dependence and the n-weighted mean phi coefficient is below 0.10 in magnitude.",
@@ -394,6 +417,7 @@
   },
   "registered_plans": [
    "P10-LevinsHydrillaDistance",
+   "P11-LinearEmissionFactorCEMS",
    "P12-IndependentRoutesUnderpasses",
    "P12-NucleationIslandSize",
    "P6-NucleationIslandSize",
@@ -459,12 +483,27 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P11.BudykoFu": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "E-FuCurve",
+      "kind": "empirical",
+      "tested_by": [],
+      "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
+     },
+     {
+      "evidence": "UNTESTED",
+      "id": "M-ClosedCatchment",
+      "kind": "physical",
+      "tested_by": [],
+      "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
+     }
+    ],
+    "reason": "proved from 2 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P11.WaterBalance": {
     "formal": "PROVED_CONDITIONAL",
@@ -1299,6 +1338,7 @@
   "P1.Insertion",
   "P10.FactorInterval",
   "P10.InventoryPartition",
+  "P11.BudykoFu",
   "P11.WaterBalance",
   "P12.StoichiometricCeiling",
   "P13.CommonsDilemma",
@@ -2037,6 +2077,20 @@
    "run_dir": "runs/2026-12-19_P8",
    "task": "P8-T003",
    "title": "Land and light in tree-crop mixtures: Lean proofs of the land equivalent ratio and the two-layer Beer-Lambert light budget"
+  },
+  {
+   "date": "2026-12-20",
+   "doi": null,
+   "labels": {
+    "ASSUMED": 1,
+    "PROVEN": 1
+   },
+   "manifest_sha256": "c6f95b4c00d2a63d2b27b8ee2d43cc39aa6e0db73e0135a1ff3ceba07dfbadc3",
+   "paper_built": true,
+   "project": "P11",
+   "run_dir": "runs/2026-12-20_P11",
+   "task": "P11-T003",
+   "title": "A Formal Core for Catchment Water: A Lean Proof of the Supply and Energy Limits of Fu's Budyko Curve"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2167,11 +2221,22 @@
    "decision": "D-044",
    "path": "lean/ViridisStatements/P11/BudykoFu.lean",
    "project": "P11",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "f616a1d2ca3389f870e449d3c233057c5ff8d6dfd573d03785bd34a273377b4e",
+    "claim_id": "C1",
+    "date": "2026-12-20",
+    "doi": null,
+    "run_dir": "runs/2026-12-20_P11"
+   },
    "sealed_at": "2026-12-03T08:16:14Z",
    "sealed_by": "policy",
    "sha256": "3713c5ac3642ea713f3c4fafdd963a4520f0330d5d5f263ab1d3b08a8c56e58d",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P11-T001"
   },
   "P11.WaterBalance": {
