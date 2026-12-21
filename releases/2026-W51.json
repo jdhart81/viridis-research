@@ -20,5 +20,12 @@
   "schema": "viridis-week-v1",
   "week": "2026-W51",
   "withheld": {},
-  "zenodo": {}
+  "zenodo": {
+    "2026-12-14_P13": {
+      "project": "P13",
+      "run_dir": "runs/2026-12-14_P13",
+      "status": "pending",
+      "version": "2026-12-14_P13"
+    }
+  }
 }
