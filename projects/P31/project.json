@@ -1,0 +1,16 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P31/README.md",
+    "projects/P31/context/STATEMENT_PROPOSAL.md",
+    "projects/P31/context/EXTENSION.md"
+  ],
+  "id": "P31",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of edge effects in habitat design: how much interior (core) habitat a rectangular patch keeps once an edge band of fixed depth is removed, why a compact patch keeps more core than an elongated one of the same area, how much core is lost when one patch is split into many, and how the edge band raises the habitat a population needs to persist, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Edges and core area: how patch shape and fragmentation shrink interior habitat"
+}

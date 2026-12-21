@@ -170,6 +170,12 @@
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P30 machine-checks the arithmetic of natural regeneration from old-growth seed nodes: under an exponential seed-dispersal profile rho0 exp(-d/L), the reach L log(rho0/rho*) within which seed rain from one node meets a target density, and the largest spacing 2L log(2 rho0/rho*) at which the summed seed rain of two nodes meets it everywhere between them, with how evenly that seed rain mixes the two sources (an inverse Simpson count) as the extension. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which takes the dispersal profile as exponential, adds the seed rain of separate nodes, and treats seed rain as a stand-in for recruitment; edge density, dispersal length and target are inputs, not measurements made here. Nothing here certifies any node, site, spacing, seed source, restoration plan or genetic outcome."
       },
+      "P31": {
+        "approved_by": null,
+        "concept_recid": null,
+        "latest_deposition_id": null,
+        "record_note": "Scope and novelty. Project P31 machine-checks the arithmetic of edge effects in habitat design: the core area (a - 2d)(b - 2d) an a by b patch keeps once an edge band of depth d is removed, that a square keeps more core than any other rectangle of the same area, that cutting a square of side L into n^2 equal pieces leaves a total core of (L - 2nd)^2, and, as the extension, the factor (s/(s - 2d))^2 by which an edge band raises the habitat threshold of the Levins model for a species that lives only in core habitat. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which takes the edge band as sharp and of one depth, patches as rectangles or equal squares, and counts only the edge loss of fragmentation; the edge depth is an input, not a measurement made here. Nothing here certifies any parcel, reserve shape, buffer width, restoration plan or species outcome."
+      },
       "P4": {
         "approved_by": "D-016",
         "concept_recid": null,

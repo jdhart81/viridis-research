@@ -47,6 +47,43 @@
       "title": "Prove the two-layer light budget for trees above a crop",
       "links": [],
       "brief": "Prove the sealed statement P8.LightBudget. The paper states the two-layer Beer-Lambert model, the budget identity, the shading factor and the effect of more tree leaf area, and gives the proof. Say plainly that real alley and row systems are not horizontally uniform, so this is a bound on an idealised stand, and that extinction coefficients and leaf areas are field inputs. Credit Monsi and Saeki 1953."
+    },
+    {
+      "id": "P8-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P8-T002",
+        "P8-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose a sealed statement for the land equivalent ratio of a light-limited tree-crop stack",
+      "produces": [
+        "P8.LightLimitedLER"
+      ],
+      "links": [
+        "P15",
+        "P12"
+      ],
+      "brief": "Draft one statement, in one module in proposals/, exactly as specified in the section 'P8.LightLimitedLER' of inputs/context/EXTENSION.md. It must go beyond the project's sealed known-rung statements: say in the rationale which sealed statement it builds on (P8.LandEquivalentRatio and P8.LightBudget, in inputs/statements/) and what it adds. Check each 'check before proposing' note by hand first. Mathlib only, every definition inside the statement's own namespace, no axiom. Include the sanity checks listed there as checked examples and describe the negative control in the rationale. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; credit the sources EXTENSION.md names. Do not propose anything that restates a sealed statement."
+    },
+    {
+      "id": "P8-T005",
+      "kind": "formal",
+      "rung": "extension",
+      "complete_when": "proven",
+      "depends_on": [
+        "P8-T004"
+      ],
+      "max_runs": 5,
+      "title": "Prove the land equivalent ratio of a light-limited tree-crop stack",
+      "statement_id": "P8.LightLimitedLER",
+      "links": [
+        "P15",
+        "P12"
+      ],
+      "brief": "Prove the sealed statement P8.LightLimitedLER. The paper states the model, the closed form LER = 1 + tau, its bounds and the land saving, builds on P8.LandEquivalentRatio and P8.LightBudget and cites both runs, with the sanity checks from the proposal. Say plainly that yield proportional to intercepted light and full sole leaf area in both layers are assumptions, that belowground competition is not modelled, and that no yield, design or Agroforestry Designer output is certified. Credit the sources EXTENSION.md names."
     }
   ]
 }

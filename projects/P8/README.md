@@ -34,3 +34,12 @@ what the mixture gives up or gains in land and light.
 - **P8-T001** proposes the two statements, exactly as specified in `context/STATEMENT_PROPOSAL.md`.
 - **P8-T002** proves `P8.LandEquivalentRatio`.
 - **P8-T003** proves `P8.LightBudget`.
+
+## Next rung (from 2026-12-20)
+
+With both known-rung statements proved, P8-T004 proposes `P8.LightLimitedLER` (rung `extension`,
+specified in `context/EXTENSION.md`): when yield is proportional to intercepted light and both
+layers keep their sole leaf areas, the land equivalent ratio of a tree layer above a crop is exactly
+1 + exp(-kt Lt), between 1 and 2. P8-T005 proves it. It joins P8.LandEquivalentRatio and
+P8.LightBudget, links P15 (light as the energy budget) and P12 (nitrogen, the other limit), and
+certifies no yield or design.
