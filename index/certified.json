@@ -2071,7 +2071,7 @@
   },
   {
    "date": "2026-12-19",
-   "doi": null,
+   "doi": "10.5281/zenodo.25473889",
    "labels": {
     "PROVEN": 1,
     "TESTED": 1
@@ -2950,7 +2950,7 @@
     "candidate_sha256": "00bc6e2dd1a77035e088bea68c150b3f65f6852eb441bb7ec9f120a552dd9862",
     "claim_id": "C1",
     "date": "2026-12-19",
-    "doi": null,
+    "doi": "10.5281/zenodo.25473889",
     "run_dir": "runs/2026-12-19_P8"
    },
    "sealed_at": "2026-12-01T19:31:19Z",
@@ -3111,7 +3111,7 @@
   {
    "claim_id": "C2",
    "date": "2026-12-19",
-   "doi": null,
+   "doi": "10.5281/zenodo.25473889",
    "entry": "code/analyze.py",
    "pinned_inputs": 2,
    "project": "P8",

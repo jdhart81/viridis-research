@@ -92,9 +92,17 @@
       "version": "2026-12-18_P9"
     },
     "2026-12-19_P8": {
+      "approved_by": "D-035",
+      "concept_doi": "10.5281/zenodo.25473888",
+      "concept_recid": 25473888,
+      "deposition_id": 25473889,
+      "doi": "10.5281/zenodo.25473889",
+      "doi_url": "https://doi.org/10.5281/zenodo.25473889",
       "project": "P8",
+      "record_id": 25473889,
       "run_dir": "runs/2026-12-19_P8",
-      "status": "pending",
+      "status": "done",
+      "url": "https://zenodo.org/records/25473889",
       "version": "2026-12-19_P8"
     }
   }
