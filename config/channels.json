@@ -143,7 +143,7 @@
       "P27": {
         "approved_by": "D-065",
         "concept_recid": null,
-        "latest_deposition_id": null,
+        "latest_deposition_id": 25473701,
         "record_note": "Scope and novelty. Project P27 machine-checks the accounting that links computation to regeneration: the number of bit erasures an energy budget allows under a stated energy floor per bit, and the minimum regenerative investment I* = cE/rho that offsets a compute budget's emissions, with regeneration per bit as the extension. The floor (for example Landauer's k_B T ln 2) is an input, not something proved here. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. The Intelligence Bound remains a conjecture and is not proved or relied on. Nothing here certifies a removal rate, a carbon intensity, an offset or any computing system's energy use."
       },
       "P28": {
@@ -401,6 +401,13 @@
         "doi_url": "https://doi.org/10.5281/zenodo.25473671",
         "project": "P13",
         "record_id": 25473671,
+        "week": "2026-W51"
+      },
+      "2026-12-15_P27": {
+        "doi": "10.5281/zenodo.25473701",
+        "doi_url": "https://doi.org/10.5281/zenodo.25473701",
+        "project": "P27",
+        "record_id": 25473701,
         "week": "2026-W51"
       }
     },
