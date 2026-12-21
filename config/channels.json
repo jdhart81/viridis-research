@@ -53,7 +53,7 @@
       "P13": {
         "approved_by": "D-051",
         "concept_recid": null,
-        "latest_deposition_id": null,
+        "latest_deposition_id": 25473671,
         "record_note": "Scope and novelty. Project P13 machine-checks the formal core of community conservation: the commons dilemma (individual gain against shared depletion) and proportional sharing of a common pool, with a matching rule as the extension. It builds on Hardin and Ostrom. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies any community's governance, payout, contribution or ecological outcome."
       },
       "P14": {
@@ -395,6 +395,13 @@
         "project": "P29",
         "record_id": 25213634,
         "week": "2026-W50"
+      },
+      "2026-12-14_P13": {
+        "doi": "10.5281/zenodo.25473671",
+        "doi_url": "https://doi.org/10.5281/zenodo.25473671",
+        "project": "P13",
+        "record_id": 25473671,
+        "week": "2026-W51"
       }
     },
     "sandbox_base_url": "https://sandbox.zenodo.org/api"
