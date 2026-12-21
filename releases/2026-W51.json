@@ -76,6 +76,12 @@
       "status": "done",
       "url": "https://zenodo.org/records/25473821",
       "version": "2026-12-17_P10"
+    },
+    "2026-12-18_P9": {
+      "project": "P9",
+      "run_dir": "runs/2026-12-18_P9",
+      "status": "pending",
+      "version": "2026-12-18_P9"
     }
   }
 }
