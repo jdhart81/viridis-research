@@ -1,0 +1,43 @@
+{
+  "agent_minutes": 11.07,
+  "date": "2026-12-21",
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "14f5cafc7b7c6db376bd6e1365228105ec177d76",
+    "run_attempt": 1,
+    "run_id": 50749873335,
+    "run_started_at": "2026-12-21T07:17:02Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/50749873335",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P12.PoolStoichiometry",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "c6dc5f06c78a6843aaca562b4003aa33853879e838ff8167513bd09cdcae15d5",
+  "paper_built": true,
+  "project": "P12",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P12.PoolStoichiometry"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-21_P12",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P12-T003",
+  "title": "Carbon, Nitrogen and Pools: Lean Proofs of the Stoichiometric Ceiling and the Pool Bound for a Forest Carbon-Nitrogen Accounting Kernel",
+  "written_at": "2026-12-21T08:10:44Z",
+  "written_by": "verify",
+  "zip_sha256": "2379622c9a941df9000229214cb1052d53b61f910df55a1b4f0cb785b097b821"
+}

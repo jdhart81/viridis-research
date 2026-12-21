@@ -1,0 +1,10 @@
+{
+  "inputs": [
+    {
+      "path": "data/emissions-daily-2020-in.csv",
+      "sha256": "dfca79c474d11fd51a868951a0ce3090d2e9ee91a70064d9e66674204e584b4b",
+      "url": "https://zenodo.org/api/records/15047648/files/emissions-daily-2020-in.csv/content"
+    }
+  ],
+  "schema": "viridis-data-pins-v1"
+}

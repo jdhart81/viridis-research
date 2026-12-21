@@ -1,0 +1,392 @@
+{
+  "elasticity_p25": 0.798747,
+  "elasticity_p75": 0.934418,
+  "input": "data/emissions-daily-2020-in.csv",
+  "median_elasticity": 0.898983,
+  "n_eligible_units": 54,
+  "n_rows": 47395,
+  "n_units_with_data": 107,
+  "premise": "M-LinearEmissionFactor",
+  "share_within_tolerance": 0.481481,
+  "units": [
+    {
+      "elasticity": 0.678082,
+      "facility_id": "1001",
+      "n_days": 244,
+      "p90_p10_load_ratio": 1.6462,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.539401,
+      "facility_id": "1012",
+      "n_days": 78,
+      "p90_p10_load_ratio": 2.6191,
+      "unit_id": "2"
+    },
+    {
+      "elasticity": 0.567115,
+      "facility_id": "1012",
+      "n_days": 204,
+      "p90_p10_load_ratio": 1.8019,
+      "unit_id": "3"
+    },
+    {
+      "elasticity": 0.905271,
+      "facility_id": "55148",
+      "n_days": 84,
+      "p90_p10_load_ratio": 9.4966,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.931226,
+      "facility_id": "55148",
+      "n_days": 77,
+      "p90_p10_load_ratio": 6.56,
+      "unit_id": "2"
+    },
+    {
+      "elasticity": 0.917738,
+      "facility_id": "55148",
+      "n_days": 86,
+      "p90_p10_load_ratio": 7.9751,
+      "unit_id": "3"
+    },
+    {
+      "elasticity": 0.93484,
+      "facility_id": "55148",
+      "n_days": 83,
+      "p90_p10_load_ratio": 9.7983,
+      "unit_id": "4"
+    },
+    {
+      "elasticity": 0.913867,
+      "facility_id": "55229",
+      "n_days": 143,
+      "p90_p10_load_ratio": 10.0091,
+      "unit_id": "G1CT1"
+    },
+    {
+      "elasticity": 0.984192,
+      "facility_id": "55229",
+      "n_days": 141,
+      "p90_p10_load_ratio": 10.3385,
+      "unit_id": "G1CT2"
+    },
+    {
+      "elasticity": 0.920261,
+      "facility_id": "55229",
+      "n_days": 143,
+      "p90_p10_load_ratio": 11.2785,
+      "unit_id": "G2CT1"
+    },
+    {
+      "elasticity": 0.860458,
+      "facility_id": "55229",
+      "n_days": 142,
+      "p90_p10_load_ratio": 11.4328,
+      "unit_id": "G2CT2"
+    },
+    {
+      "elasticity": 0.933152,
+      "facility_id": "55229",
+      "n_days": 113,
+      "p90_p10_load_ratio": 12.2267,
+      "unit_id": "G3CT1"
+    },
+    {
+      "elasticity": 0.921439,
+      "facility_id": "55229",
+      "n_days": 70,
+      "p90_p10_load_ratio": 14.0984,
+      "unit_id": "G3CT2"
+    },
+    {
+      "elasticity": 0.997603,
+      "facility_id": "55229",
+      "n_days": 143,
+      "p90_p10_load_ratio": 10.9326,
+      "unit_id": "G4CT1"
+    },
+    {
+      "elasticity": 0.926764,
+      "facility_id": "55229",
+      "n_days": 141,
+      "p90_p10_load_ratio": 9.7864,
+      "unit_id": "G4CT2"
+    },
+    {
+      "elasticity": 0.898361,
+      "facility_id": "55259",
+      "n_days": 352,
+      "p90_p10_load_ratio": 1.5182,
+      "unit_id": "CT1"
+    },
+    {
+      "elasticity": 0.94999,
+      "facility_id": "55259",
+      "n_days": 353,
+      "p90_p10_load_ratio": 1.5219,
+      "unit_id": "CT2"
+    },
+    {
+      "elasticity": 0.937218,
+      "facility_id": "57794",
+      "n_days": 305,
+      "p90_p10_load_ratio": 1.5085,
+      "unit_id": "CTG01A"
+    },
+    {
+      "elasticity": 0.838253,
+      "facility_id": "57794",
+      "n_days": 314,
+      "p90_p10_load_ratio": 1.5429,
+      "unit_id": "CTG01B"
+    },
+    {
+      "elasticity": 0.982614,
+      "facility_id": "57842",
+      "n_days": 111,
+      "p90_p10_load_ratio": 2.4786,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.818681,
+      "facility_id": "6085",
+      "n_days": 138,
+      "p90_p10_load_ratio": 1.8694,
+      "unit_id": "15"
+    },
+    {
+      "elasticity": 0.875647,
+      "facility_id": "6085",
+      "n_days": 233,
+      "p90_p10_load_ratio": 1.752,
+      "unit_id": "17"
+    },
+    {
+      "elasticity": 0.897735,
+      "facility_id": "6085",
+      "n_days": 215,
+      "p90_p10_load_ratio": 1.7139,
+      "unit_id": "18"
+    },
+    {
+      "elasticity": 0.639244,
+      "facility_id": "6113",
+      "n_days": 158,
+      "p90_p10_load_ratio": 2.3143,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.709736,
+      "facility_id": "6113",
+      "n_days": 274,
+      "p90_p10_load_ratio": 2.2196,
+      "unit_id": "2"
+    },
+    {
+      "elasticity": 0.796853,
+      "facility_id": "6113",
+      "n_days": 200,
+      "p90_p10_load_ratio": 1.9453,
+      "unit_id": "3"
+    },
+    {
+      "elasticity": 0.822626,
+      "facility_id": "6113",
+      "n_days": 243,
+      "p90_p10_load_ratio": 2.166,
+      "unit_id": "4"
+    },
+    {
+      "elasticity": 0.856115,
+      "facility_id": "6113",
+      "n_days": 269,
+      "p90_p10_load_ratio": 2.3282,
+      "unit_id": "5"
+    },
+    {
+      "elasticity": 0.60108,
+      "facility_id": "6137",
+      "n_days": 285,
+      "p90_p10_load_ratio": 1.5408,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.888752,
+      "facility_id": "6137",
+      "n_days": 66,
+      "p90_p10_load_ratio": 12.5641,
+      "unit_id": "4"
+    },
+    {
+      "elasticity": 0.899606,
+      "facility_id": "6166",
+      "n_days": 114,
+      "p90_p10_load_ratio": 11.979,
+      "unit_id": "MB1"
+    },
+    {
+      "elasticity": 0.743083,
+      "facility_id": "6166",
+      "n_days": 138,
+      "p90_p10_load_ratio": 1.8081,
+      "unit_id": "MB2"
+    },
+    {
+      "elasticity": 0.8064,
+      "facility_id": "6213",
+      "n_days": 190,
+      "p90_p10_load_ratio": 1.6162,
+      "unit_id": "1SG1"
+    },
+    {
+      "elasticity": 0.757906,
+      "facility_id": "6213",
+      "n_days": 166,
+      "p90_p10_load_ratio": 1.6081,
+      "unit_id": "2SG1"
+    },
+    {
+      "elasticity": 0.913628,
+      "facility_id": "7759",
+      "n_days": 62,
+      "p90_p10_load_ratio": 2.3906,
+      "unit_id": "GT1"
+    },
+    {
+      "elasticity": 0.971384,
+      "facility_id": "7759",
+      "n_days": 143,
+      "p90_p10_load_ratio": 4.0911,
+      "unit_id": "GT2"
+    },
+    {
+      "elasticity": 0.767962,
+      "facility_id": "7759",
+      "n_days": 133,
+      "p90_p10_load_ratio": 4.4086,
+      "unit_id": "GT3"
+    },
+    {
+      "elasticity": 0.901757,
+      "facility_id": "7759",
+      "n_days": 67,
+      "p90_p10_load_ratio": 4.1783,
+      "unit_id": "GT4"
+    },
+    {
+      "elasticity": 0.947704,
+      "facility_id": "7763",
+      "n_days": 160,
+      "p90_p10_load_ratio": 2.0066,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.917593,
+      "facility_id": "983",
+      "n_days": 304,
+      "p90_p10_load_ratio": 1.794,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.951181,
+      "facility_id": "983",
+      "n_days": 307,
+      "p90_p10_load_ratio": 1.7513,
+      "unit_id": "2"
+    },
+    {
+      "elasticity": 0.927663,
+      "facility_id": "983",
+      "n_days": 285,
+      "p90_p10_load_ratio": 1.8306,
+      "unit_id": "3"
+    },
+    {
+      "elasticity": 0.856975,
+      "facility_id": "983",
+      "n_days": 315,
+      "p90_p10_load_ratio": 1.718,
+      "unit_id": "4"
+    },
+    {
+      "elasticity": 0.876007,
+      "facility_id": "983",
+      "n_days": 318,
+      "p90_p10_load_ratio": 1.7004,
+      "unit_id": "5"
+    },
+    {
+      "elasticity": 0.96461,
+      "facility_id": "983",
+      "n_days": 231,
+      "p90_p10_load_ratio": 3.6948,
+      "unit_id": "6"
+    },
+    {
+      "elasticity": 0.719713,
+      "facility_id": "990",
+      "n_days": 163,
+      "p90_p10_load_ratio": 49.2021,
+      "unit_id": "50"
+    },
+    {
+      "elasticity": 0.80443,
+      "facility_id": "990",
+      "n_days": 200,
+      "p90_p10_load_ratio": 52.2947,
+      "unit_id": "60"
+    },
+    {
+      "elasticity": 0.954379,
+      "facility_id": "990",
+      "n_days": 207,
+      "p90_p10_load_ratio": 4.3093,
+      "unit_id": "70"
+    },
+    {
+      "elasticity": 0.950676,
+      "facility_id": "990",
+      "n_days": 70,
+      "p90_p10_load_ratio": 6.6686,
+      "unit_id": "GT4"
+    },
+    {
+      "elasticity": 0.952659,
+      "facility_id": "990",
+      "n_days": 69,
+      "p90_p10_load_ratio": 5.4798,
+      "unit_id": "GT5"
+    },
+    {
+      "elasticity": 0.936288,
+      "facility_id": "990",
+      "n_days": 111,
+      "p90_p10_load_ratio": 7.6812,
+      "unit_id": "GT6"
+    },
+    {
+      "elasticity": 0.784093,
+      "facility_id": "994",
+      "n_days": 149,
+      "p90_p10_load_ratio": 2.0295,
+      "unit_id": "1"
+    },
+    {
+      "elasticity": 0.624764,
+      "facility_id": "994",
+      "n_days": 198,
+      "p90_p10_load_ratio": 1.7957,
+      "unit_id": "3"
+    },
+    {
+      "elasticity": 0.691276,
+      "facility_id": "994",
+      "n_days": 284,
+      "p90_p10_load_ratio": 1.7824,
+      "unit_id": "4"
+    }
+  ],
+  "verdict": "CONTRADICTED"
+}

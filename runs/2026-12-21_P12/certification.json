@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-21",
+  "engine_sha": "9efaaa9b4c29a5e6d96dc50e1358a00261ae3173",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "739b9596d600bf6d238f6a0297ebc9eaa35ee1c85780c9df0e1b0df681940a51",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P12.PoolStoichiometry",
+      "statement_sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+      "text": "For any finite set s of pools, with carbon(s,N,r) = sum over i in s of r_i*N_i: (1) if N_i >= 0 and 0 <= r_i <= rmax for all i in s, then 0 <= carbon(s,N,r) <= rmax * sum_i N_i; (2) for distinct lo, hi in s and every real delta, replacing N_lo by N_lo - delta and N_hi by N_hi + delta changes carbon(s,N,r) by exactly (r_hi - r_lo)*delta. This is model bookkeeping; it says nothing about whether or how fast nitrogen moves between pools in a real forest.",
+      "trivial": false
+    },
+    "C2": {
+      "entry": "code/test_linear_factor.py",
+      "epistemic": {
+        "empirical": "CONTRADICTED",
+        "formal": "NOT_APPLICABLE",
+        "preregistration": {
+          "hypothesis": "For fossil generating units in Indiana in 2020 (EPA CAMPD daily data), daily CO2 mass is proportional to daily gross electrical load: the median per-unit elasticity of CO2 with respect to load is within 0.05 of 1 and at least two thirds of units are within 0.10 of 1.",
+          "plan": "P11-LinearEmissionFactorCEMS",
+          "registered_at": "2026-12-20",
+          "registered_by": "policy",
+          "sha256": "1ab491883bd1bf123de85a91840c183b527e1a44577a232ac41811aed8fd6eda",
+          "verdict": "CONTRADICTED",
+          "verdict_file": "results/verdict.json"
+        },
+        "reason": "plan P11-LinearEmissionFactorCEMS, registered 2026-12-20, returned CONTRADICTED on re-executed, pinned data",
+        "schema": "viridis-epistemic-v1",
+        "status": "EXPERIMENTALLY_FALSIFIED"
+      },
+      "inputs": 1,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/test_linear_factor.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)",
+      "text": "Pre-registered plan P11-LinearEmissionFactorCEMS, run unchanged on EPA CAMPD daily data for Indiana 2020 (Zenodo 10.5281/zenodo.15047648): 54 eligible fossil units, median elasticity of daily CO2 with respect to gross load 0.899 (IQR 0.799-0.934), 48% of units within 0.10 of 1; |median - 1| = 0.101 > 0.10, so the plan's verdict is CONTRADICTED (narrowly) for premise M-LinearEmissionFactor in this activity class, state and year."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "739b9596d600bf6d238f6a0297ebc9eaa35ee1c85780c9df0e1b0df681940a51",
+      "durations": {
+        "check": 9.952,
+        "compile": 9.603,
+        "replay": 11.115
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P12.PoolStoichiometry",
+      "statement_sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 10,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P12.PoolStoichiometry"
+    }
+  ],
+  "project": "P12",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {
+    "C2": {
+      "claim_id": "C2",
+      "duration_s": 0.718,
+      "entry": "code/test_linear_factor.py",
+      "files": [
+        {
+          "claimed_sha256": "3679c9353cbf6c11af80655f3b2bc3249bfe1d764d73f3ba116ad23c265e98ef",
+          "path": "results/verdict.json",
+          "produced_sha256": "3679c9353cbf6c11af80655f3b2bc3249bfe1d764d73f3ba116ad23c265e98ef",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/emissions-daily-2020-in.csv",
+          "sha256": "dfca79c474d11fd51a868951a0ce3090d2e9ee91a70064d9e66674204e584b4b",
+          "url": "https://zenodo.org/api/records/15047648/files/emissions-daily-2020-in.csv/content"
+        }
+      ],
+      "log_tail": "{\"verdict\": \"CONTRADICTED\", \"n_eligible_units\": 54}\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/test_linear_factor.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 8,
+    "entries": 9,
+    "resolved": [
+      "10.1002/ece3.9075",
+      "10.1007/BF00002772",
+      "10.1111/1365-2664.12014",
+      "10.1111/1365-2664.13684",
+      "10.1145/3372885.3373824",
+      "10.1641/0006-3568(2004)054[0731:PNLOER]2.0.CO;2",
+      "10.1890/04-1748",
+      "10.5281/zenodo.15047648"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-21_P12",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P12-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

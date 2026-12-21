@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\lstdefinelanguage{lean}{
+  keywords={def,theorem,lemma,example,namespace,end,import,by,fun,Prop,Type,have,intro,exact,refine,unfold,rw,simp,ring,subst,by_cases,open},
+  sensitive=true,
+  comment=[l]{--},
+  morecomment=[s]{/-}{-/},
+}
+\lstset{
+  language=lean,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries\color{blue!50!black},
+  commentstyle=\itshape\color{green!40!black},
+  columns=fullflexible,
+  breaklines=true,
+  frame=single,
+  extendedchars=true,
+  literate=
+    {ℝ}{{$\mathbb{R}$}}1
+    {∀}{{$\forall$}}1
+    {≤}{{$\le$}}1
+    {≠}{{$\ne$}}1
+    {→}{{$\to$}}1
+    {←}{{$\leftarrow$}}1
+    {∑}{{$\sum$}}1
+    {∈}{{$\in$}}1
+    {∧}{{$\wedge$}}1
+    {δ}{{$\delta$}}1
+    {ι}{{$\iota$}}1
+    {·}{{$\cdot$}}1
+    {⟨}{{$\langle$}}1
+    {⟩}{{$\rangle$}}1
+}
+
+\title{Carbon, Nitrogen and Pools: Lean Proofs of the Stoichiometric Ceiling\\
+and the Pool Bound for a Forest Carbon--Nitrogen Accounting Kernel}
+\author{Justin Hart\\Viridis LLC}
+\date{21 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Any claim that delivering nitrogen to a forest adds carbon first needs a bookkeeping kernel: how
+much carbon a unit of nitrogen can carry, when added nitrogen raises carbon gain, and how much
+carbon a stand holds when its nitrogen sits in pools of different carbon-to-nitrogen (C:N) ratio.
+We give Lean~4 proofs, over Mathlib, of both sealed statements of this kernel. The first,
+\texttt{P12.StoichiometricCeiling}, models carbon gain as $G=\min(C_{\mathrm{pot}}, rN)$ and shows
+that the gain never exceeds $rN$ or $C_{\mathrm{pot}}$, that adding nitrogen $d\ge0$ raises it by at
+most $r\,d$, exactly $r\,d$ while growth stays nitrogen-limited, and nothing once the carbon
+potential binds. The second, \texttt{P12.PoolStoichiometry}, new in this version, takes carbon held
+in pools as $\sum_i r_iN_i$ and shows that with $N_i\ge0$ and $0\le r_i\le r_{\max}$ the carbon held
+lies between $0$ and $r_{\max}\sum_iN_i$, and that moving $\delta$ of nitrogen from a pool of ratio
+$r_{lo}$ to a distinct pool of ratio $r_{hi}$ changes the carbon held by exactly
+$(r_{hi}-r_{lo})\delta$. A worked example with wood (ratio 300) and soil (ratio 12) illustrates
+both. Moving nitrogen between pools is a bookkeeping operation on numbers in the model: the result
+says nothing about how fast, or whether, nitrogen moves between pools in a real forest, and it
+certifies no C:N ratio and no pool size. We also run a pre-registered test, from a sibling project,
+of whether a fossil power unit's CO$_2$ scales in proportion to its output. On EPA daily data for
+54 Indiana units in 2020 the median elasticity is $0.899$, just outside the pre-set tolerance, and the
+plan's verdict is \emph{contradicted}.
+\end{abstract}
+
+\section{Introduction}
+
+Project P12 of the Viridis Research program builds the formal core of the carbon--nitrogen
+accounting behind a study of nitrogen delivery to forests. Before asking whether delivered
+nitrogen adds carbon, one needs the arithmetic that any such argument rests on. Nitrogen limits
+net primary production across much of the terrestrial biosphere~\citep{vitousek1991nlim}, and the
+progressive nitrogen limitation hypothesis~\citep{luo2004pnl} holds that available nitrogen becomes
+increasingly limiting as carbon and nitrogen are locked into long-lived biomass and soil organic
+matter. Underneath both ideas lies a simple stoichiometric budget~\citep{sterner2002stoich}: tissue
+built at C:N ratio $r$ carries $r$ units of carbon per unit of nitrogen, and growth is capped by
+whichever resource runs out first.
+
+The first version of this paper (3 December 2026) stated that budget as two machine-checkable
+targets, which were then sealed unchanged. The second version (12 December) gave a Lean proof of the
+first, the stoichiometric ceiling. This version asks whether the second target, the pool statement,
+follows from its definitions exactly as sealed. It answers two questions that the ceiling alone
+does not. How much carbon can a stand hold at most, given its total nitrogen and the highest C:N
+ratio among its pools? And what happens to the carbon held when nitrogen is reassigned from a
+low-ratio pool such as soil organic matter to a high-ratio pool such as wood? The answer to the
+second is the transfer identity: the carbon held changes by exactly the ratio difference times the
+amount moved. Neither statement is new mathematics. Their value is that later claims in the project,
+in particular the queued net-benefit statement that sets delivery emissions against carbon gain, can
+be reduced to them exactly.
+
+\section{Background and related work}
+
+\paragraph{Law of the minimum and stoichiometry.} Modelling growth as the minimum of
+resource-specific potentials is the classical law of the minimum; ecological stoichiometry
+\citep{sterner2002stoich} develops the consequences of fixed or constrained elemental ratios in
+organisms and ecosystems. In forests, wood has C:N ratios in the hundreds while foliage, litter and
+soil organic matter have much lower ratios, so where nitrogen sits matters for how much carbon a
+given nitrogen stock supports.
+
+\paragraph{Progressive nitrogen limitation.} \citet{luo2004pnl} proposed that ecosystem carbon gain
+under elevated CO$_2$ is progressively constrained by nitrogen. Field tests at the Duke FACE site
+\citep{finzi2006pnl} found more nitrogen immobilised in tree biomass and the forest floor under
+elevated CO$_2$, but also a widening of ecosystem C:N ratios, which can delay the limitation. That
+second finding shows directly that a fixed C:N ratio is an assumption, not a law. Within the
+progressive-limitation argument, a shift of nitrogen from low-C:N soil to high-C:N wood is one route
+by which ecosystem carbon can rise without new nitrogen; the transfer identity proved here is the
+bookkeeping form of that route.
+
+\paragraph{Formal verification.} The statements are written in Lean~4 against Mathlib
+\citep{mathlib2020}. Sibling Viridis projects use the same pattern of small, self-contained sealed
+modules; for example the inventory identity of project P10 is a finite-sum statement of the same
+shape as our pool statement.
+
+\section{Formal development}
+
+\subsection{The stoichiometric ceiling}
+
+Let $r>0$ be the C:N ratio of new biomass, $N\ge0$ the available nitrogen and $C_{\mathrm{pot}}\ge0$
+the carbon gain that other limits would allow. Define
+\[
+  \mathrm{gain}(r,N,C_{\mathrm{pot}}) = \min(C_{\mathrm{pot}},\, rN).
+\]
+
+\begin{proposition}[sealed statement \texttt{P12.StoichiometricCeiling}]
+For all real $r,N,C_{\mathrm{pot}},d$ with $r>0$, $N\ge0$, $C_{\mathrm{pot}}\ge0$, $d\ge0$:
+\begin{enumerate}
+\item $\mathrm{gain}(r,N,C_{\mathrm{pot}})\le rN$ and $\mathrm{gain}(r,N,C_{\mathrm{pot}})\le C_{\mathrm{pot}}$;
+\item $0\le \mathrm{gain}(r,N+d,C_{\mathrm{pot}})-\mathrm{gain}(r,N,C_{\mathrm{pot}})\le r\,d$;
+\item if $r(N+d)\le C_{\mathrm{pot}}$ then the difference equals $r\,d$;
+\item if $C_{\mathrm{pot}}\le rN$ then $\mathrm{gain}(r,N+d,C_{\mathrm{pot}})=\mathrm{gain}(r,N,C_{\mathrm{pot}})$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Proof (previous version).} Part 1 is $\min(a,b)\le a,b$. Since $r>0$ and $d\ge0$,
+$rN\le r(N+d)$; $\min$ is monotone in its second argument, giving the lower bound of part 2, and
+1-Lipschitz, giving the upper bound $r(N+d)-rN=rd$. In part 3 both minima equal their second
+argument; in part 4 both equal $C_{\mathrm{pot}}$. The Lean proof (12 December) follows this
+outline with \texttt{min\_le\_min}, \texttt{min\_eq\_left}, \texttt{min\_eq\_right},
+\texttt{nlinarith} and \texttt{ring}. It never uses $N\ge0$ or $C_{\mathrm{pot}}\ge0$ and needs only
+$r\ge0$; only $d\ge0$ is essential (with $r=30$, $N=2$, $C_{\mathrm{pot}}=100$, $d=-1$ lowers the gain).
+
+\subsection{Pool stoichiometry}
+
+Let pools be indexed by a finite set $s$ of a type $\iota$ with decidable equality; pool $i$ holds
+nitrogen $N_i$ at C:N ratio $r_i$. The ecosystem carbon is
+\[
+  \mathrm{carbon}(s,N,r)=\sum_{i\in s} r_iN_i .
+\]
+Moving $\delta$ from pool $lo$ to pool $hi$ replaces $N_{lo}$ by $N_{lo}-\delta$ and then $N_{hi}$ by
+$N_{hi}+\delta$ (two \texttt{Function.update}s); every other pool is unchanged, and so is every
+ratio $r_i$.
+
+\begin{proposition}[sealed statement \texttt{P12.PoolStoichiometry}]
+For every type $\iota$ with decidable equality:
+\begin{enumerate}
+\item (bound) if $N_i\ge0$ and $0\le r_i\le r_{\max}$ for all $i\in s$, then
+  $\mathrm{carbon}(s,N,r)\le r_{\max}\sum_{i\in s}N_i$ and $0\le\mathrm{carbon}(s,N,r)$;
+\item (transfer) for $lo,hi\in s$ with $lo\ne hi$ and every real $\delta$, the transfer changes the
+  carbon by exactly $(r_{hi}-r_{lo})\delta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{lstlisting}
+def carbon {ι : Type} (s : Finset ι) (N r : ι → ℝ) : ℝ :=
+  ∑ i ∈ s, r i * N i
+
+def transfer {ι : Type} [DecidableEq ι] (N : ι → ℝ) (lo hi : ι) (δ : ℝ) : ι → ℝ :=
+  Function.update (Function.update N lo (N lo - δ)) hi (N hi + δ)
+
+def Statement : Prop :=
+  ∀ (ι : Type) [DecidableEq ι],
+    (∀ (s : Finset ι) (N r : ι → ℝ) (rmax : ℝ),
+        (∀ i ∈ s, 0 ≤ N i) → (∀ i ∈ s, 0 ≤ r i ∧ r i ≤ rmax) →
+        carbon s N r ≤ rmax * ∑ i ∈ s, N i ∧ 0 ≤ carbon s N r) ∧
+    (∀ (s : Finset ι) (N r : ι → ℝ) (lo hi : ι) (δ : ℝ), lo ∈ s → hi ∈ s → lo ≠ hi →
+        carbon s (transfer N lo hi δ) r - carbon s N r = (r hi - r lo) * δ)
+\end{lstlisting}
+
+\subsection{Lean proof of the pool statement}
+
+We give a Lean proof of the sealed statement exactly as written, in two helper theorems.
+
+\paragraph{Bound.} Distribute $r_{\max}$ over the sum (\texttt{Finset.mul\_sum}) and compare the
+sums term by term (\texttt{Finset.sum\_le\_sum}): $r_iN_i\le r_{\max}N_i$ because $r_i\le r_{\max}$
+and $N_i\ge0$. Nonnegativity is \texttt{Finset.sum\_nonneg} with $r_iN_i\ge0$.
+
+\paragraph{Transfer.} Write the difference of the two sums as one sum
+(\texttt{Finset.sum\_sub\_distrib}). For each $i\in s$, the summand difference
+$r_i\,\mathrm{transfer}(N)_i-r_iN_i$ equals $[i=hi]\,r_{hi}\delta-[i=lo]\,r_{lo}\delta$: at $i=hi$ the
+outer update gives $N_{hi}+\delta$ and $i\ne lo$ by hypothesis; at $i=lo$ the outer update does not
+fire (since $lo\ne hi$) and the inner one gives $N_{lo}-\delta$; elsewhere nothing changes. Summing
+the two indicator terms over $s$ (\texttt{Finset.sum\_ite\_eq'}) gives $r_{hi}\delta$ and
+$r_{lo}\delta$, because $hi\in s$ and $lo\in s$.
+
+\begin{lstlisting}
+theorem bound {ι : Type} (s : Finset ι) (N r : ι → ℝ) (rmax : ℝ)
+    (hN : ∀ i ∈ s, 0 ≤ N i) (hr : ∀ i ∈ s, 0 ≤ r i ∧ r i ≤ rmax) :
+    carbon s N r ≤ rmax * ∑ i ∈ s, N i ∧ 0 ≤ carbon s N r := by
+  unfold carbon
+  refine ⟨?_, ?_⟩
+  · rw [Finset.mul_sum]
+    exact Finset.sum_le_sum fun i hi =>
+      mul_le_mul_of_nonneg_right (hr i hi).2 (hN i hi)
+  · exact Finset.sum_nonneg fun i hi => mul_nonneg (hr i hi).1 (hN i hi)
+
+theorem transfer_change {ι : Type} [DecidableEq ι] (s : Finset ι) (N r : ι → ℝ)
+    (lo hi : ι) (δ : ℝ) (hlo : lo ∈ s) (hhi : hi ∈ s) (hne : lo ≠ hi) :
+    carbon s (transfer N lo hi δ) r - carbon s N r = (r hi - r lo) * δ := by
+  unfold carbon
+  rw [← Finset.sum_sub_distrib]
+  have key : ∀ i ∈ s, r i * transfer N lo hi δ i - r i * N i =
+      (if i = hi then r hi * δ else 0) - (if i = lo then r lo * δ else 0) := by
+    intro i _
+    unfold transfer
+    by_cases h1 : i = hi
+    · subst h1
+      have : i ≠ lo := fun h => hne h.symm
+      simp [Function.update_apply, this]
+      ring
+    · by_cases h2 : i = lo
+      · subst h2
+        simp [Function.update_apply, h1]
+        ring
+      · simp [Function.update_apply, h1, h2]
+  rw [Finset.sum_congr rfl key, Finset.sum_sub_distrib, Finset.sum_ite_eq' s hi,
+    Finset.sum_ite_eq' s lo, if_pos hhi, if_pos hlo]
+  ring
+
+theorem main : ViridisStatements.P12.PoolStoichiometry.Statement := by
+  intro ι _
+  exact ⟨fun s N r rmax hN hr => bound s N r rmax hN hr,
+    fun s N r lo hi δ hlo hhi hne => transfer_change s N r lo hi δ hlo hhi hne⟩
+\end{lstlisting}
+
+\paragraph{Every hypothesis is used.} Unlike the ceiling, the pool statement has no slack in its
+hypotheses. The bound needs $N_i\ge0$ (the sealed negative control: pools $(N,r)=(-1,0)$ and $(1,1)$
+with $r_{\max}=1$ hold carbon $1$ while $r_{\max}\sum N_i=0$). Nonnegativity needs $r_i\ge0$. The
+transfer needs $lo\ne hi$: with $lo=hi$ the second update overwrites the first, the pool gains
+$\delta$ and the carbon changes by $r_{lo}\delta$, not $0$. It also needs $lo,hi\in s$: if $hi\notin
+s$ the nitrogen leaves the counted pools and the change is $-r_{lo}\delta$. These are observations
+about the definitions, made by hand; they are not part of the sealed statement.
+
+\begin{remark}
+The bound is attained exactly when every pool with positive nitrogen has ratio $r_{\max}$. Since
+the transfer identity holds for every real $\delta$, including negative ones, moving nitrogen from
+high- to low-ratio pools lowers the carbon held by the same rule. The identity says nothing about
+whether a pool can hold the nitrogen it receives at its old ratio; that is the premise discussed in
+the limitations.
+\end{remark}
+
+\section{Results}
+
+\begin{itemize}
+\item We give a Lean proof of \texttt{P12.PoolStoichiometry}
+  (\texttt{proofs/P12.PoolStoichiometry.lean}). In our local run of the program's checking script
+  it compiles against the pinned toolchain and depends only on the axioms \texttt{propext},
+  \texttt{Classical.choice} and \texttt{Quot.sound}. It was written by hand, with no automated prover.
+\item The previous version gave a Lean proof of \texttt{P12.StoichiometricCeiling}. With
+  both, the two statements of the project's known rung have Lean proofs; the certification page in
+  front of this paper records the verifier's own judgement on each.
+\item A pre-registered test from project P11 of the linear-emission-factor premise returned
+  \emph{contradicted} (Section~\ref{sec:prereg}).
+\end{itemize}
+
+\paragraph{Worked example: pools.} Take two pools, wood (ratio $300$, $N=1$) and soil (ratio $12$,
+$N=10$), in arbitrary consistent units; the ratios are illustrative, not measurements.
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+state & $N_{\mathrm{wood}}$ & $N_{\mathrm{soil}}$ & carbon & note \\
+\midrule
+initial & 1 & 10 & 420 & bound $300\cdot11=3300$ \\
+move $0.1$ soil$\to$wood & 1.1 & 9.9 & 448.8 & change $(300-12)\cdot0.1=28.8$ \\
+move $1$ soil$\to$wood & 2 & 9 & 708 & change $288$ \\
+move $0.5$ wood$\to$soil & 0.5 & 10.5 & 276 & change $(12-300)\cdot0.5=-144$ \\
+all in wood & 11 & 0 & 3300 & bound attained \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows (carbon $420$, the bound, and the change $144/5$) are checked examples in the
+sealed module; the others are hand arithmetic from the definitions and the identity. Total
+nitrogen is $11$ in every row. In the model, the same nitrogen can support anything from
+$12\cdot11=132$ to $3300$ units of carbon depending only on where it sits. This is why pool
+allocation, not only total nitrogen, governs the stoichiometric ceiling of a stand, and also why a
+claim that nitrogen ``moves into wood'' carries most of the weight in any such accounting.
+
+\paragraph{Worked example: ceiling (previous version).} With $r=30$, $N=2$,
+$C_{\mathrm{pot}}=100$ the gain is $60$; adding $d=1$ gives $90$ (exactly $rd$ more); adding $d=3$
+gives $100$, a rise of $40<rd=90$; with $N=4$ the stand is saturated and $d=1$ adds nothing. A
+nitrogen-delivery accounting that credits $r\,d$ per addition is therefore an upper bound, exact
+only while the stand stays nitrogen-limited.
+
+\section{Pre-registered tests of premises}\label{sec:prereg}
+
+A proof shows what follows from a model, not that the model holds. The program therefore
+pre-registers tests of premises behind proved statements, fixed before their outcome data are
+opened, and runs them on a later night.
+
+\paragraph{Linear emission factor (run in this version).} Two proved statements of sibling project
+P10 rest on premise \texttt{M-LinearEmissionFactor}: an activity's emissions are proportional to its
+amount, with a factor that does not depend on the amount. Plan \texttt{P11-LinearEmissionFactorCEMS},
+registered on 20 December 2026, tests this for fossil generating units using EPA Clean Air Markets
+daily unit-level data for Indiana in 2020, as mirrored on Zenodo \citep{fitzgerald2025campd}. For
+each unit with at least 60 operating days and a P90/P10 load ratio of at least 1.5 (excluding units
+reporting steam load), it fits the elasticity $b$ in $\log\mathrm{CO_2}=a+b\log(\text{gross load})$.
+The fixed rule: \emph{supported} if $|\tilde b-1|\le0.05$ and at least two thirds of units have
+$|b-1|\le0.10$; \emph{contradicted} if $|\tilde b-1|>0.10$ or fewer than a third do; otherwise
+\emph{not supported}.
+
+We ran the frozen code unchanged on the downloaded file (47{,}395 rows, 107 units with data, 54
+eligible). The median elasticity is $\tilde b=0.899$ (interquartile range $0.799$--$0.934$) and
+$48\%$ of units lie within $0.10$ of one. Since $|\tilde b-1|=0.101>0.10$, the plan's verdict is
+\textbf{contradicted}. We report it as the plan gives it, with two observations. First, the margin
+is narrow: the median sits $0.001$ beyond the threshold, so the verdict rests on the
+pre-set cut-off rather than on a large departure. Second, the direction matches the engineering
+expectation stated in the plan (part-load heat rate and start-up fuel push $b$ below $1$), and the
+plan itself notes that daily aggregation biases $b$ towards $1$, so the true departure at fixed
+operating hours is probably no smaller. The result concerns fossil electricity in one state and one
+year; it does not speak to other inventory activities. The first download attempt was truncated
+(HTTP transfer closed early); the resumed file matches the size and MD5 checksum that Zenodo
+publishes, and its SHA-256 is pinned in \texttt{data\_pins.json}.
+
+\paragraph{Earlier plans (previous versions).} The 12 December version proposed a test of the
+nucleation premise behind two statements of project P2, on the applied-nucleation experiment in
+southern Costa Rica \citep{zahawi2013nucleation,holl2020nucleation}: per-capita net change of woody
+recruits in large versus small planted tree islands, contradicted if the median paired difference
+is at most zero. The 3 December version proposed a test of the independent-routes premise of
+project P6 on road-underpass camera-trap data \citep{goldingay2022underpass}. Neither has been run
+in this paper.
+
+\section{Limitations}
+
+These statements are about their own definitions, and the proofs certify arithmetic only.
+
+\emph{Moving nitrogen between pools is a bookkeeping operation in the model.} The transfer is an
+operation on the numbers $N_i$. The statement says nothing about how fast, or whether, nitrogen
+moves between pools in a real forest: it has no time, no rates, no mechanism (uptake, litterfall,
+mineralisation, resorption) and no losses (leaching, gaseous loss). It certifies no C:N ratio and no
+pool size.
+
+The pool identity further assumes that a pool receiving nitrogen holds it at its existing C:N ratio,
+so that its carbon rises by $r_i$ per unit of nitrogen (premise \texttt{M-PoolFixedCN}). In a real
+stand the carbon of a pool is set by growth and decomposition, and the pool's ratio is an outcome,
+not a fixed coefficient; widening ecosystem C:N under elevated CO$_2$ \citep{finzi2006pnl} is one
+counter-example. The ceiling likewise assumes a fixed ratio for new biomass (\texttt{M-FixedCN}) and a
+sharp minimum (\texttt{M-LiebigMin}); real stands respond to several limits at once. The quantities
+$r$, $N$, $C_{\mathrm{pot}}$, $N_i$ and $r_i$ are field inputs. No C:N ratio, retention fraction,
+carbon potential, delivery, aircraft or carbon outcome is certified by these statements or by the
+proofs given here.
+
+The pre-registered test is one activity class in one state and one year, and its verdict sits close
+to its threshold.
+
+\section{Reproducibility}
+
+The proofs are \texttt{proofs/P12.PoolStoichiometry.lean} (this version) and
+\texttt{proofs/P12.StoichiometricCeiling.lean} (12 December). Each is checked with
+\texttt{viridis-lean-check <file> <StatementID>} under Lean \texttt{v4.28.0} and Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. The sealed pool module has SHA-256
+\texttt{1e020688\ldots e5303aa}. The pre-registered analysis is \texttt{code/test\_linear\_factor.py}
+(frozen, SHA-256 \texttt{80354111\ldots ac742b83}, Python standard library only); run from the package
+root with \texttt{python3 code/test\_linear\_factor.py}, it reads
+\texttt{data/emissions-daily-2020-in.csv} (URL and SHA-256 in \texttt{data\_pins.json}) and writes
+\texttt{results/verdict.json}. We re-ran it in a clean copy and obtained a byte-identical verdict file.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-12-21 (P12-T003): added a Lean proof of the sealed \texttt{P12.PoolStoichiometry}
+  (proof sketch, listing, hypothesis-use remarks, pool worked example), premise
+  \texttt{M-PoolFixedCN}, and the run of pre-registered plan \texttt{P11-LinearEmissionFactorCEMS}
+  (verdict: contradicted). Retitled; shortened the ceiling section and the earlier plan descriptions.
+\item 2026-12-12 (P12-T002): added a Lean proof of the sealed \texttt{P12.StoichiometricCeiling},
+  a worked example, premise review (\texttt{M-FixedCN}, \texttt{M-LiebigMin}), and a pre-registered
+  test of the nucleation premise (\texttt{P12-NucleationIslandSize}).
+\item 2026-12-03 (P12-T001): first version. Proposed \texttt{P12.StoichiometricCeiling} and
+  \texttt{P12.PoolStoichiometry} with witnesses and negative controls. Proposed a pre-registered
+  test plan for the independent-routes premise.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

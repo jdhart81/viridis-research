@@ -1,0 +1,76 @@
+{
+  "agent": {
+    "duration_api_ms": 162730,
+    "duration_ms": 664071,
+    "final_message": "I proved the pool statement: `out/proofs/P12.PoolStoichiometry.lean` gets `PASSED` from `viridis-lean-check`. It uses only `propext`, `Classical.choice` and `Quot.sound`. Only the verifier can award the PROVEN label.\n\n- **The proof:** I wrote it by hand without Aristotle, and it passed on the first try. The bound compares the sums term by term. The transfer identity splits each pool's change into \"+r_hi·δ if this is the receiving pool\" and \"−r_lo·δ if this is the giving pool\", then sums those two terms. Every hypothesis in the statement is actually needed, and the paper shows this: if the two pools are the same, or a pool is outside the set, the identity fails.\n- **Premise review:** I added one new assumption, `M-PoolFixedCN`: a pool that receives nitrogen holds it at its existing C:N ratio, so it gains carbon at that ratio. A field study measuring pool C:N before and after nitrogen changes could contradict it.\n- **Paper:** I extended the 12 December paper rather than starting fresh. It now has:\n  - a new title;\n  - the bound and the transfer identity, with the key Lean lemmas in a listing;\n  - a worked example: wood at ratio 300 and soil at ratio 12. The same 11 units of nitrogen hold anywhere from 132 to 3300 units of carbon depending on which pool it sits in;\n  - a changelog entry.\n\n  The paper says plainly that moving nitrogen between pools is bookkeeping in the model. It says nothing about whether, or how fast, nitrogen moves in a real forest. The paper compiles cleanly with `latexmk -pdf`.\n- **Registered test (`P11-LinearEmissionFactorCEMS`):** I copied the frozen script unchanged; its hash matches the registration. The verdict is **CONTRADICTED**, but only narrowly. Across 54 eligible Indiana power units in 2020, the median elasticity of CO₂ with respect to output is 0.899. That is 0.101 away from 1, just past the plan's 0.10 cut-off. 48% of units were within 0.10 of 1. I report the verdict as the script gives it.\n  - The first download was cut off partway. I resumed it, and the final file matches the size and MD5 that Zenodo publishes. Its SHA-256 is pinned in `data_pins.json`.\n  - Re-running the script in a clean copy gave a byte-identical `verdict.json`.\n\nAll the required files are written: `run.json` (the formal claim, the pre-registered empirical claim and the premise review), `notes.md` and `announcement.md`. `out/` contains only files the output contract allows. Next session: P12-T004, proposing the `DeliveryNetBenefit` statement.",
+    "is_error": false,
+    "num_turns": 18,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "08ff054a-4983-4c82-9716-e36f7bb414ce",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 0.9825148000000001,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 57282,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 57282,
+      "cache_read_input_tokens": 581714,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 34,
+      "iterations": [],
+      "output_tokens": 20389,
+      "output_tokens_details": {
+        "thinking_tokens": 1462
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 5,
+      "zenodo.org": 4
+    },
+    "bytes_down": 10872543,
+    "bytes_up": 1693422,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "14f5cafc7b7c6db376bd6e1365228105ec177d76",
+    "run_attempt": 1,
+    "run_id": 50749873335,
+    "run_started_at": "2026-12-21T07:17:02Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/50749873335",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-21",
+    "prior_runs": [
+      "runs/2026-12-12_P12",
+      "runs/2026-12-03_P12"
+    ],
+    "project": "P12",
+    "run_started_at": "2026-12-21T07:17:02Z",
+    "task": "P12-T003",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

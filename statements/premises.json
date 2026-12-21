@@ -95,6 +95,22 @@
       ],
       "sha256": "ae3985eef6d9f020cb88dae069befadf18490b054073e8069aa3c18464a6357c"
     },
+    "P12.PoolStoichiometry": {
+      "premises": [
+        {
+          "id": "M-PoolFixedCN",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "Each ecosystem pool (wood, foliage, litter, soil) holds carbon at a C:N ratio that does not change when nitrogen is added to or removed from it, so nitrogen gained by a pool adds carbon at that pool's existing ratio."
+        }
+      ],
+      "rationale": "The bound is arithmetic about a weighted sum, but the module ties it to forests by treating each pool's carbon as a fixed ratio times its nitrogen, and the transfer identity reads moving nitrogen as adding carbon at the receiving pool's existing ratio. Real pool ratios are outcomes of growth and decomposition and can shift when nitrogen supply changes.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-21_P12"
+      ],
+      "sha256": "1e0206883300b3eb7e8b452167f764e5f75df0fcf8fdd3fa7acb27d65e5303aa"
+    },
     "P12.StoichiometricCeiling": {
       "premises": [
         {
