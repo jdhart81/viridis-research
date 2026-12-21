@@ -1301,6 +1301,11 @@
    "status": "active",
    "title": "Seed dispersal from old-growth nodes: regeneration reach and node spacing"
   },
+  "P31": {
+   "priority": 3,
+   "status": "active",
+   "title": "Edges and core area: how patch shape and fragmentation shrink interior habitat"
+  },
   "P4": {
    "priority": 1,
    "status": "active",

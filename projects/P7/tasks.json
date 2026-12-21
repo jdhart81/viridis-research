@@ -47,6 +47,42 @@
       "title": "Prove the species-area bounds on retained species and needed area",
       "links": [],
       "brief": "Prove the sealed statement P7.SpeciesArea. The paper states the power-law assumption, the four parts and the proof, and gives one worked example with z = 1/2. Say plainly that the power law is an assumed empirical regularity, that the constant cancels, and that the result is silent on extinction debt, on which species are lost and on any value of z."
+    },
+    {
+      "id": "P7-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P7-T002"
+      ],
+      "max_runs": 3,
+      "title": "Propose a sealed statement for restoring habitat versus improving connectivity",
+      "produces": [
+        "P7.RestoreOrConnect"
+      ],
+      "links": [
+        "P6",
+        "P20"
+      ],
+      "brief": "Draft one statement, in one module in proposals/, exactly as specified in the section 'P7.RestoreOrConnect' of inputs/context/EXTENSION.md. It must go beyond the project's sealed known-rung statements: say in the rationale which sealed statement it builds on (P7.HabitatThreshold, in inputs/statements/) and what it adds. Check each 'check before proposing' note by hand first. Mathlib only, every definition inside the statement's own namespace, no axiom. Include the sanity checks listed there as checked examples and describe the negative control in the rationale. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; credit the sources EXTENSION.md names. Do not propose anything that restates a sealed statement."
+    },
+    {
+      "id": "P7-T005",
+      "kind": "formal",
+      "rung": "extension",
+      "complete_when": "proven",
+      "depends_on": [
+        "P7-T004"
+      ],
+      "max_runs": 5,
+      "title": "Prove the exchange rate between restoring habitat and improving connectivity",
+      "statement_id": "P7.RestoreOrConnect",
+      "links": [
+        "P6",
+        "P20"
+      ],
+      "brief": "Prove the sealed statement P7.RestoreOrConnect. The paper states the model, the one-for-one gain from restoration, the capped gain from connectivity and the exchange rate between them, builds on P7.HabitatThreshold and cites its run, with the sanity checks from the proposal. Say plainly that the Levins model is spatially implicit, that a corridor network acts only through c by an amount not claimed here, that the costs of raising h or c are not modelled, and that no restoration plan, corridor or species outcome is certified. Credit the sources EXTENSION.md names."
     }
   ]
 }

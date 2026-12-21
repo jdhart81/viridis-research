@@ -33,3 +33,12 @@ claim how any network changes c.
 - **P7-T001** proposes the two statements, exactly as specified in `context/STATEMENT_PROPOSAL.md`.
 - **P7-T002** proves `P7.HabitatThreshold`.
 - **P7-T003** proves `P7.SpeciesArea`.
+
+## Next rung (from 2026-12-20)
+
+With both known-rung statements proved, P7-T004 proposes `P7.RestoreOrConnect` (rung `extension`,
+specified in `context/EXTENSION.md`): in the Levins model, restoring habitat raises equilibrium
+occupancy one for one, raising the colonisation rate gives a gain capped below the habitat
+fraction, and the two trade at an exact exchange rate. P7-T005 proves it. It links P6 (corridors act
+through c) and P20 (spending a budget across parcels), and certifies no plan, corridor or species
+outcome.

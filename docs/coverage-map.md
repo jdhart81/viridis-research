@@ -34,8 +34,8 @@ its tasks that are not done.
 | P4 | Wildfire (field data) | Trees Cannot Cut | research | field | field | nothing queued | 1/1 | 0 |
 | P5 | Intelligence Bound audit | Canon corrections | research | known, extension | known | extension | 3/5 | 1 |
 | P6 | Habitat networks | HDFM | research | known, extension | known | extension | 4/6 | 1 |
-| P7 | Persistence thresholds | HDFM, restoration | research | known | known | known | 2/3 | 1 |
-| P8 | Agroforestry | Agroforestry Designer | research | known | none | known | 0/3 | 1 |
+| P7 | Persistence thresholds | HDFM, restoration | research | known, extension | known | extension | 3/5 | 1 |
+| P8 | Agroforestry | Agroforestry Designer | research | known, extension | known | extension | 3/5 | 1 |
 | P9 | Soil carbon | GSIP | research | known, extension | none | known | 0/5 | 1 |
 | P10 | Carbon accounting | Viridis GHG Ledger | research | known, extension | none | known | 0/5 | 1 |
 | P11 | Catchment water | (none yet) | research | known, extension | none | known | 0/5 | 1 |
@@ -58,6 +58,7 @@ its tasks that are not done.
 | P28 | Wetland carbon | Peatland rewetting, GHG Ledger, credit integrity | research | known, extension | none | known | 0/4 | 1 |
 | P29 | Thermodynamic economics (Standing Ledger) | Standing Ledger, viridis-eco-funding, nature disclosure pack | research | known, extension | none | known | 0/4 | 1 |
 | P30 | Seed dispersal and natural regeneration | Old-growth seed nodes, node spacing, natural regeneration versus planting | research | known, extension | none | known | 0/4 | 1 |
+| P31 | Edges and core area | Old-growth interior habitat, Corridor Map parcel shape, reserve design | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 
@@ -70,7 +71,10 @@ Notes on the table:
 - P28 (wetland carbon) was added on 2026-12-06 by the weekly topic scout. P29 (the Standing Ledger)
   was added on 2026-12-12 by the owner as outside research and runs as add-ins (engine I32) as well
   as in the nightly rotation. P30 (seed dispersal from old-growth nodes) was added on 2026-12-13 by
-  the weekly topic scout. Rows other than P3, P5, P28, P29 and P30 still show the state of 2026-11-28.
+  the weekly topic scout. P31 (edges and core area) was added on 2026-12-20 by the weekly topic
+  scout, which also queued extension rungs for P7 (P7.RestoreOrConnect) and P8
+  (P8.LightLimitedLER), whose known-rung tasks were all done. Rows other than P3, P5, P7, P8 and
+  P28 to P31 still show the state of 2026-11-28.
 - P9 to P12 are new. Each has two known-rung statements to propose and prove, and an extension
   proposal queued behind them.
 
@@ -87,7 +91,8 @@ Notes on the table:
   data it needs). P1 has finished its extension rung, so its next proposal must be `open` or
   `field`; none is queued yet.
 - **Domains with no project:** grassland carbon. (Detection is covered by P16, invasive spread by
-  P24, and wetland and peatland carbon by P28 from 2026-12-06.)
+  P24, wetland and peatland carbon by P28 from 2026-12-06, and edge effects and core area by P31
+  from 2026-12-20.)
 - **Zenodo for P9 to P12.** No approval requests or record notes were added for the new projects,
   to avoid decision IDs colliding with the nightly's. Until approved, their runs publish on GitHub
   only.
