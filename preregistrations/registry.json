@@ -107,6 +107,29 @@
       "verdict_file": "results/verdict.json",
       "verdict_key": "verdict"
     },
+    "P2-ClosedCatchmentCAMELS": {
+      "code": {
+        "code/test_closed_catchment.py": "7a4b2d44c02b7fba43800044234860506a7e32a71ab5e40ece737b4ce4ccd5d1"
+      },
+      "data": {},
+      "entry": "code/test_closed_catchment.py",
+      "hypothesis": "Among CAMELS catchments with valid long-term means, at most 5% show a 1989-2009 water balance inconsistent with closure (Q > 1.1 P, or P - Q > 1.1 PET); a share of 15% or more contradicts the closed-catchment premise.",
+      "outcome_inputs": {
+        "data/camels_clim.txt": "https://zenodo.org/records/15529996/files/camels_clim.txt?download=1",
+        "data/camels_hydro.txt": "https://zenodo.org/records/15529996/files/camels_hydro.txt?download=1"
+      },
+      "path": "preregistrations/P2-ClosedCatchmentCAMELS.md",
+      "project": "P2",
+      "registered_at": "2026-12-22",
+      "registered_by": "policy",
+      "run_dir": "runs/2026-12-22_P2",
+      "sha256": "95c9ea3fcfea39ec68c957037125195889226c0c6ef861f5ea64c135dae0248a",
+      "tests": [
+        "M-ClosedCatchment"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
+    },
     "P6-NucleationIslandSize": {
       "code": {
         "code/analyze.py": "399d6e6b33dcef2f11f05b9697f45d98aa59cefc82572d774d4717a50e3d38a8"

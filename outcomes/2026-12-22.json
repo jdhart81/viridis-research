@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 5.65,
+  "date": "2026-12-22",
+  "github": {
+    "event": "schedule",
+    "head_sha": "14f5cafc7b7c6db376bd6e1365228105ec177d76",
+    "run_attempt": 1,
+    "run_id": 50943916438,
+    "run_started_at": "2026-12-22T01:22:07Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/50943916438",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P2.MultiRingAlignment",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "edb24aa8cf9c997958d498d58da94df5dc312cc6c100f5246af3acdfb81683e5",
+  "paper_built": true,
+  "project": "P2",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P2.MultiRingAlignment"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-22_P2",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P2-T010",
+  "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Multi-Ring Alignment Capacity Core",
+  "written_at": "2026-12-22T02:05:16Z",
+  "written_by": "verify",
+  "zip_sha256": "0f943c9fa152bd8559c16efd747a10792d5919c809150f4ddcdb1369ea4ff454"
+}

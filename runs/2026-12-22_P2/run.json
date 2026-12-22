@@ -1,0 +1,47 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P2",
+  "task": "P2-T010",
+  "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Multi-Ring Alignment Capacity Core",
+  "abstract": "This revision of the P2 re-certification program is the re-certification note for the Multi-ring alignment capacity kernel of Viridis OS, which supports a layered-capacity audit. For an agent working across K rings the kernel reports the ceiling (P*Dbar/kappa)*prod_k c_k, with declared power P, Dbar the geometric mean of declared per-ring dissipation fractions, kappa = kB*T*ln 2 and declared alignment factors c_k in [0,1] (read as cos^2 Theta_k). We give a Lean proof, under Lean v4.28.0 and a pinned Mathlib, of the sealed statement P2.MultiRingAlignment, a port of the four archived canon theorems behind the kernel. The algebra settles four things: Dbar is at most the arithmetic mean of the D_k; with factors in [0,1] the ceiling never exceeds the unaligned base rate P*Dbar/kappa at the same rings; it equals the base rate when every factor is one; and with one perfectly aligned ring it is the expression P*D_0/kappa. These are facts about a defined number. No rate of any system appears in the statement, so it does not show that any layered system obeys or attains the ceiling, and no real system's alignment factors are certified. A Lean proof of the statement, once the verifier accepts it, certifies the mathematics the kernel applies and not any field input or ecological outcome. The port was short: the AM-GM step was rewritten through the weighted inequality, and two automation calls became plain simplification. The canon remark that adding rings can only shrink the ceiling is not what the theorem says, and is false. Separately, we propose a preregistered test of the closed-catchment premise behind two proved hydrology statements, on long-term CAMELS water balances whose outcome files we did not open.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P2.MultiRingAlignment",
+      "proof_file": "proofs/P2.MultiRingAlignment.lean",
+      "text": "Lean proof of the four facts of the sealed MRAB core: (1) for K>0 and nonnegative D, the geometric mean Dbar is at most the arithmetic mean; (2) for P>=0, kB,T>0, D>=0 and alignment factors in [0,1], the MRAB ceiling is at most the base rate P*Dbar/kappa; (3) if every alignment factor equals 1 the ceiling equals the base rate; (4) at K=1 with c 0 = 1 the ceiling is P*D 0/kappa. These are facts about a defined bound, not about any system's rate."
+    }
+  ],
+  "proposals": [],
+  "next_steps": "1) Confirm the verifier's label for P2.MultiRingAlignment. Remaining second-wave targets: P2.SymbioticSurplus and P2.EcologicalAllocation (proposed 2026-12-04); check whether they are sealed. The canon proofs have ported with few edits, so expect a short session. 2) If the verifier registers P2-ClosedCatchmentCAMELS, a later night should run it unchanged. Note in advance that CAMELS is near-natural, so SUPPORTED speaks only to such catchments and only to long-term closure. 3) Kernel documentation for MRAB should drop the canon claim that adding rings can only shrink the ceiling (false; see the module's control), and should say that c_k and D_k are declared, uncertified inputs. 4) The P12 nucleation plan still needs re-registration with a parser that accepts 'Trt'.",
+  "premise_reviews": [
+    {
+      "statement_id": "P2.MultiRingAlignment",
+      "rationale": "The module restates four facts about five defined real-valued expressions (kappa, Dbar, alignFactor, baseRate, mrabBound): AM-GM, a product of factors in [0,1], and two identities. It states explicitly that these are facts about a defined bound, that no rate of any system appears, and that they do not show any layered system attains or obeys it; a negative control shows a rate tied to nothing can exceed it. The reading of c_k as cos^2 Theta_k and of D_k as dissipation fractions is interpretation by the kernel, not part of the statement. It is pure mathematics about its own definitions, so I list no premise.",
+      "premises": []
+    }
+  ],
+  "plan_proposals": [
+    {
+      "plan_id": "P2-ClosedCatchmentCAMELS",
+      "hypothesis": "Among CAMELS catchments with valid long-term means, at most 5% show a 1989-2009 water balance inconsistent with closure (Q > 1.1 P, or P - Q > 1.1 PET); a share of 15% or more contradicts the closed-catchment premise.",
+      "tests": [
+        "M-ClosedCatchment"
+      ],
+      "entry": "code/test_closed_catchment.py",
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict",
+      "outcome_inputs": [
+        {
+          "path": "data/camels_clim.txt",
+          "url": "https://zenodo.org/records/15529996/files/camels_clim.txt?download=1"
+        },
+        {
+          "path": "data/camels_hydro.txt",
+          "url": "https://zenodo.org/records/15529996/files/camels_hydro.txt?download=1"
+        }
+      ]
+    }
+  ]
+}

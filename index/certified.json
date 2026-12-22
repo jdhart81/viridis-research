@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 57,
+  "merged_runs": 58,
   "problems": 0,
-  "proven_statements": 35,
+  "proven_statements": 36,
   "sealed_statements": 41,
   "tested_claims": 11
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 13
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 23,
+    "CONDITIONALLY_PROVED": 24,
     "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 6
+    "UNRESOLVED": 5
    }
   },
   "frontier": {
@@ -39,7 +39,9 @@
      "evidence": "UNTESTED",
      "id": "M-ClosedCatchment",
      "kind": "physical",
-     "open_plans": [],
+     "open_plans": [
+      "P2-ClosedCatchmentCAMELS"
+     ],
      "statements": [
       "P11.BudykoFu",
       "P11.WaterBalance"
@@ -338,12 +340,13 @@
    "unproved": [
     "P13.ProportionalShare",
     "P2.EcologicalAllocation",
-    "P2.MultiRingAlignment",
     "P2.SymbioticSurplus",
     "P27.NetRegenerative",
     "P29.RedundancyBounds"
    ],
-   "unreviewed": []
+   "unreviewed": [
+    "P2.MultiRingAlignment"
+   ]
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
@@ -395,6 +398,16 @@
     ],
     "verdict_run": "runs/2026-12-13_P2"
    },
+   "P2-ClosedCatchmentCAMELS": {
+    "hypothesis": "Among CAMELS catchments with valid long-term means, at most 5% show a 1989-2009 water balance inconsistent with closure (Q > 1.1 P, or P - Q > 1.1 PET); a share of 15% or more contradicts the closed-catchment premise.",
+    "project": "P2",
+    "registered_at": "2026-12-22",
+    "registered_by": "policy",
+    "tests": [
+     "M-ClosedCatchment"
+    ],
+    "verdict_run": null
+   },
    "P6-NucleationIslandSize": {
     "hypothesis": "In planted tree islands on former pasture in southern Costa Rica, the per-m^2 density of naturally established tree seedlings alive at the 2013 census increases with island size (4x4 < 8x8 < 12x12 m), as the n^(2/3) surface penalty of M-Nucleation implies; significantly lower density in large than small islands contradicts it.",
     "project": "P6",
@@ -431,6 +444,7 @@
    "P11-LinearEmissionFactorCEMS",
    "P12-IndependentRoutesUnderpasses",
    "P12-NucleationIslandSize",
+   "P2-ClosedCatchmentCAMELS",
    "P6-NucleationIslandSize",
    "P8-SOCConstantInput",
    "P9-CaribbeanHerpSAR"
@@ -716,12 +730,12 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P2.MultiRingAlignment": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
+    "premises": "UNCLASSIFIED",
+    "reason": "proved; its premises have not been reviewed",
     "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "status": "CONDITIONALLY_PROVED"
    },
    "P2.Restoration": {
     "formal": "PROVED_CONDITIONAL",
@@ -1401,6 +1415,7 @@
   "P2.CarbonContinuity",
   "P2.DecisionInformationCapacity",
   "P2.Harmonization",
+  "P2.MultiRingAlignment",
   "P2.Restoration",
   "P2.Tempo",
   "P27.BitBudget",
@@ -2160,6 +2175,19 @@
    "run_dir": "runs/2026-12-21_P12",
    "task": "P12-T003",
    "title": "Carbon, Nitrogen and Pools: Lean Proofs of the Stoichiometric Ceiling and the Pool Bound for a Forest Carbon-Nitrogen Accounting Kernel"
+  },
+  {
+   "date": "2026-12-22",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "edb24aa8cf9c997958d498d58da94df5dc312cc6c100f5246af3acdfb81683e5",
+   "paper_built": true,
+   "project": "P2",
+   "run_dir": "runs/2026-12-22_P2",
+   "task": "P2-T010",
+   "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Multi-Ring Alignment Capacity Core"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2532,11 +2560,22 @@
    "decision": "D-023",
    "path": "lean/ViridisStatements/P2/MultiRingAlignment.lean",
    "project": "P2",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "724f2139ca7f729f6572862539d6ff1c19722479531d97ce883f3168f00efaa3",
+    "claim_id": "C1",
+    "date": "2026-12-22",
+    "doi": null,
+    "run_dir": "runs/2026-12-22_P2"
+   },
    "sealed_at": "2026-11-22T19:58:10Z",
    "sealed_by": "policy",
    "sha256": "0ab79c574cc5e07fc5e5050c4b772ee33d7b5c1c8df77f7e8b37f287c35e0458",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P2-T006"
   },
   "P2.Restoration": {

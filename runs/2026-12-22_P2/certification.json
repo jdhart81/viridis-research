@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-22",
+  "engine_sha": "56045a214c959a55dcc13f142db5b8c854cb274f",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [
+      "P2-ClosedCatchmentCAMELS"
+    ],
+    "premise": "M-ClosedCatchment",
+    "result": "registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "724f2139ca7f729f6572862539d6ff1c19722479531d97ce883f3168f00efaa3",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P2.MultiRingAlignment",
+      "statement_sha256": "0ab79c574cc5e07fc5e5050c4b772ee33d7b5c1c8df77f7e8b37f287c35e0458",
+      "text": "Lean proof of the four facts of the sealed MRAB core: (1) for K>0 and nonnegative D, the geometric mean Dbar is at most the arithmetic mean; (2) for P>=0, kB,T>0, D>=0 and alignment factors in [0,1], the MRAB ceiling is at most the base rate P*Dbar/kappa; (3) if every alignment factor equals 1 the ceiling equals the base rate; (4) at K=1 with c 0 = 1 the ceiling is P*D 0/kappa. These are facts about a defined bound, not about any system's rate.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "724f2139ca7f729f6572862539d6ff1c19722479531d97ce883f3168f00efaa3",
+      "durations": {
+        "check": 11.809,
+        "compile": 10.505,
+        "replay": 10.756
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P2.MultiRingAlignment",
+      "statement_sha256": "0ab79c574cc5e07fc5e5050c4b772ee33d7b5c1c8df77f7e8b37f287c35e0458",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 41,
+  "plan_registrations": [
+    {
+      "detail": "registered 2026-12-22; a later night may run it; tests: M-ClosedCatchment",
+      "plan_id": "P2-ClosedCatchmentCAMELS",
+      "result": "registered"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P2.MultiRingAlignment"
+    }
+  ],
+  "project": "P2",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 11,
+    "entries": 11,
+    "resolved": [
+      "10.1002/047174882X",
+      "10.1002/ece3.9075",
+      "10.1016/B978-0-7506-4682-6.X5000-8",
+      "10.1017/CBO9780511804441",
+      "10.1111/1365-2664.12014",
+      "10.1137/1.9781611971262",
+      "10.1145/3372885.3373824",
+      "10.1147/rd.53.0183",
+      "10.5194/hess-21-5293-2017",
+      "10.5281/zenodo.20705183",
+      "10.5281/zenodo.21855690"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-22_P2",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P2-T010",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}
