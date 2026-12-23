@@ -1,0 +1,77 @@
+{
+  "agent": {
+    "duration_api_ms": 155978,
+    "duration_ms": 290744,
+    "final_message": "I've written a Lean proof of the sealed statement `P13.ProportionalShare`, and `viridis-lean-check` returns PASSED. That is a preview result; the verifier still decides whether it is PROVEN. The proof uses only the axioms `propext`, `Classical.choice` and `Quot.sound`.\n\n**The proof** (`out/proofs/P13.ProportionalShare.lean`) has one helper lemma for each part:\n- **Budget balance:** the shares add up to exactly V. This needs only that the total contribution C is not zero.\n- **Monotone:** a member who put in more never gets less. This uses V ≥ 0 and C > 0, but not that contributions are nonnegative.\n- **Nobody loses:** if V ≥ C, every member gets back at least what they put in. This uses that the member's contribution is nonnegative and C > 0.\n\nI added two extras that are not part of the sealed statement:\n- **A converse:** if nobody loses, then V ≥ C. So the rule keeps every member whole exactly when the co-op's value covers total contributions.\n- **A negative control:** contributions (−1, 3) with V = 4 give the first member −2, so the nonnegativity condition is needed.\n\n**The registered P2 test** (`P2-ClosedCatchmentCAMELS`) ran unchanged; the script's hash matches the registration. Both CAMELS files downloaded from the registered URLs, and their hashes are in `data_pins.json`. Of 670 valid catchments, 6 broke long-term water-balance closure (5 import, 1 export), 0.9%. The script's verdict is **SUPPORTED**. As the plan said in advance, this covers only near-natural US catchments and only the long-term form of the premise.\n\n**Premise reviews in `run.json`:**\n- **`P2.MultiRingAlignment`:** no premises. The module is pure mathematics about its own definitions and says no real system's rate appears in it.\n- **`P13.ProportionalShare`:** two modelling premises:\n  - `M-CommensurableContributions`: members' inputs and the co-op's value can be measured in one unit.\n  - `M-ContributionCapturesInput`: the recorded contribution counts everything a member puts in.\n\n**The paper** (`out/paper/main.tex`) extends the 2026-12-14 version. It now centres on the sharing rule and includes the full Lean listing, the sanity-check table, the which-hypotheses-bind analysis, the premise reviews, the P2 test, limitations and a changelog. It compiles with `latexmk -pdf` with no errors or undefined citations. I confirmed every reference through Crossref, including three new ones (Moulin 1987, Thomson 2003, Addor et al. 2017).\n\n`run.json`, `notes.md` and `announcement.md` (484 characters) are finished. `out/` contains only allowed files. No Aristotle jobs were submitted and none are pending. Next session: P13-T004, proposing `P13.MatchingFix`.",
+    "is_error": false,
+    "num_turns": 21,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "432525c2-9a10-4e23-8ab0-9df3f4e87805",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.0577702000000002,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 63126,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 63126,
+      "cache_read_input_tokens": 831111,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 40,
+      "iterations": [],
+      "output_tokens": 19319,
+      "output_tokens_details": {
+        "thinking_tokens": 2167
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 4,
+      "api.crossref.org": 9,
+      "zenodo.org": 2
+    },
+    "bytes_down": 546116,
+    "bytes_up": 2338897,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "14f5cafc7b7c6db376bd6e1365228105ec177d76",
+    "run_attempt": 1,
+    "run_id": 51274294540,
+    "run_started_at": "2026-12-23T07:17:03Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/51274294540",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-23",
+    "prior_runs": [
+      "runs/2026-12-14_P13",
+      "runs/2026-12-05_P13"
+    ],
+    "project": "P13",
+    "run_started_at": "2026-12-23T07:17:03Z",
+    "task": "P13-T003",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

@@ -1,24 +1,24 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 58,
+  "merged_runs": 59,
   "problems": 0,
-  "proven_statements": 36,
+  "proven_statements": 37,
   "sealed_statements": 41,
-  "tested_claims": 11
+  "tested_claims": 12
  },
  "epistemic": {
   "counts": {
    "claims": {
-    "CONJECTURED": 20,
-    "EMPIRICALLY_SUPPORTED": 1,
+    "CONJECTURED": 21,
+    "EMPIRICALLY_SUPPORTED": 2,
     "EXPERIMENTALLY_FALSIFIED": 2,
     "UNRESOLVED": 13
    },
    "statements": {
     "CONDITIONALLY_PROVED": 24,
-    "FORMALLY_PROVED": 12,
-    "UNRESOLVED": 5
+    "FORMALLY_PROVED": 13,
+    "UNRESOLVED": 4
    }
   },
   "frontier": {
@@ -33,20 +33,6 @@
       "P29.LikeForLikeCover"
      ],
      "text": "A node's standing complexity can be replaced by gain at another node in the same basin and of the same or a higher condition class, so cover between such nodes restores ecologically equivalent value.",
-     "verdicts": {}
-    },
-    {
-     "evidence": "UNTESTED",
-     "id": "M-ClosedCatchment",
-     "kind": "physical",
-     "open_plans": [
-      "P2-ClosedCatchmentCAMELS"
-     ],
-     "statements": [
-      "P11.BudykoFu",
-      "P11.WaterBalance"
-     ],
-     "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period.",
      "verdicts": {}
     },
     {
@@ -110,6 +96,28 @@
       "P7.SpeciesArea"
      ],
      "text": "After habitat loss leaves a fraction a of the area, the number of species that persist in the remnant equals S(a*A) from the same species-area curve, regardless of the configuration of the remnant, of which species occupied it, and of time since loss.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-CommensurableContributions",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P13.ProportionalShare"
+     ],
+     "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-ContributionCapturesInput",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P13.ProportionalShare"
+     ],
+     "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in.",
      "verdicts": {}
     },
     {
@@ -338,21 +346,19 @@
     }
    ],
    "unproved": [
-    "P13.ProportionalShare",
     "P2.EcologicalAllocation",
     "P2.SymbioticSurplus",
     "P27.NetRegenerative",
     "P29.RedundancyBounds"
    ],
-   "unreviewed": [
-    "P2.MultiRingAlignment"
-   ]
+   "unreviewed": []
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
    "P11-LinearEmissionFactorCEMS": "runs/2026-12-21_P12",
    "P12-IndependentRoutesUnderpasses": "runs/2026-12-04_P2",
    "P12-NucleationIslandSize": "runs/2026-12-13_P2",
+   "P2-ClosedCatchmentCAMELS": "runs/2026-12-23_P13",
    "P6-NucleationIslandSize": "runs/2026-11-26_P6",
    "P8-SOCConstantInput": "runs/2026-12-11_P11",
    "P9-CaribbeanHerpSAR": "runs/2026-12-19_P8"
@@ -406,7 +412,7 @@
     "tests": [
      "M-ClosedCatchment"
     ],
-    "verdict_run": null
+    "verdict_run": "runs/2026-12-23_P13"
    },
    "P6-NucleationIslandSize": {
     "hypothesis": "In planted tree islands on former pasture in southern Costa Rica, the per-m^2 density of naturally established tree seedlings alive at the 2013 census increases with island size (4x4 < 8x8 < 12x12 m), as the n^(2/3) surface penalty of M-Nucleation implies; significantly lower density in large than small islands contradicts it.",
@@ -533,10 +539,17 @@
       "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
      },
      {
-      "evidence": "UNTESTED",
+      "evidence": "SUPPORTED",
       "id": "M-ClosedCatchment",
       "kind": "physical",
-      "tested_by": [],
+      "tested_by": [
+       {
+        "claim_id": "C3",
+        "empirical": "SUPPORTED",
+        "plan": "P2-ClosedCatchmentCAMELS",
+        "run_dir": "runs/2026-12-23_P13"
+       }
+      ],
       "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
      }
     ],
@@ -549,10 +562,17 @@
     "premise_contradicted": false,
     "premises": [
      {
-      "evidence": "UNTESTED",
+      "evidence": "SUPPORTED",
       "id": "M-ClosedCatchment",
       "kind": "physical",
-      "tested_by": [],
+      "tested_by": [
+       {
+        "claim_id": "C3",
+        "empirical": "SUPPORTED",
+        "plan": "P2-ClosedCatchmentCAMELS",
+        "run_dir": "runs/2026-12-23_P13"
+       }
+      ],
       "text": "The catchment exchanges water only through precipitation, evaporation and runoff at the gauge (no inter-basin transfer, groundwater flow past the gauge or abstraction), so its measured storage change equals P - E - Q in every period."
      }
     ],
@@ -630,12 +650,27 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P13.ProportionalShare": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-CommensurableContributions",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in."
+     },
+     {
+      "evidence": "UNTESTED",
+      "id": "M-ContributionCapturesInput",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in."
+     }
+    ],
+    "reason": "proved from 2 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P2.Afforestation": {
     "formal": "PROVED_CONDITIONAL",
@@ -730,12 +765,12 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P2.MultiRingAlignment": {
-    "formal": "PROVED_CONDITIONAL",
+    "formal": "PROVED",
     "premise_contradicted": false,
-    "premises": "UNCLASSIFIED",
-    "reason": "proved; its premises have not been reviewed",
-    "reviewed_by": null,
-    "status": "CONDITIONALLY_PROVED"
+    "premises": [],
+    "reason": "proved; the reviewed premise list is empty",
+    "reviewed_by": "policy",
+    "status": "FORMALLY_PROVED"
    },
    "P2.Restoration": {
     "formal": "PROVED_CONDITIONAL",
@@ -1239,6 +1274,22 @@
     },
     "run_dir": "runs/2026-12-21_P12",
     "status": "EXPERIMENTALLY_FALSIFIED"
+   },
+   {
+    "claim_id": "C3",
+    "date": "2026-12-23",
+    "empirical": "SUPPORTED",
+    "preregistration": {
+     "hypothesis": "Among CAMELS catchments with valid long-term means, at most 5% show a 1989-2009 water balance inconsistent with closure (Q > 1.1 P, or P - Q > 1.1 PET); a share of 15% or more contradicts the closed-catchment premise.",
+     "plan": "P2-ClosedCatchmentCAMELS",
+     "registered_at": "2026-12-22",
+     "registered_by": "policy",
+     "sha256": "95c9ea3fcfea39ec68c957037125195889226c0c6ef861f5ea64c135dae0248a",
+     "verdict": "SUPPORTED",
+     "verdict_file": "results/verdict.json"
+    },
+    "run_dir": "runs/2026-12-23_P13",
+    "status": "EMPIRICALLY_SUPPORTED"
    }
   ]
  },
@@ -1411,6 +1462,7 @@
   "P12.PoolStoichiometry",
   "P12.StoichiometricCeiling",
   "P13.CommonsDilemma",
+  "P13.ProportionalShare",
   "P2.Afforestation",
   "P2.CarbonContinuity",
   "P2.DecisionInformationCapacity",
@@ -2188,6 +2240,21 @@
    "run_dir": "runs/2026-12-22_P2",
    "task": "P2-T010",
    "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Multi-Ring Alignment Capacity Core"
+  },
+  {
+   "date": "2026-12-23",
+   "doi": null,
+   "labels": {
+    "ASSUMED": 1,
+    "PROVEN": 1,
+    "TESTED": 1
+   },
+   "manifest_sha256": "fc554bf9ce432fb0ca213260ed1776e07ea9358c3d58c5dd919323d80d01a422",
+   "paper_built": true,
+   "project": "P13",
+   "run_dir": "runs/2026-12-23_P13",
+   "task": "P13-T003",
+   "title": "Commons and Fair Shares: A Lean Proof that Proportional Sharing Balances the Budget and Leaves No Member Worse Off"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2438,11 +2505,22 @@
    "decision": "D-050",
    "path": "lean/ViridisStatements/P13/ProportionalShare.lean",
    "project": "P13",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8",
+    "claim_id": "C1",
+    "date": "2026-12-23",
+    "doi": null,
+    "run_dir": "runs/2026-12-23_P13"
+   },
    "sealed_at": "2026-12-05T08:26:37Z",
    "sealed_by": "policy",
    "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P13-T001"
   },
   "P2.Afforestation": {
@@ -3243,6 +3321,17 @@
    "run_dir": "runs/2026-12-21_P12",
    "task": "P12-T003",
    "text": "Pre-registered plan P11-LinearEmissionFactorCEMS, run unchanged on EPA CAMPD daily data for Indiana 2020 (Zenodo 10.5281/zenodo.15047648): 54 eligible fossil units, median elasticity of daily CO2 with respect to gross load 0.899 (IQR 0.799-0.934), 48% of units within 0.10 of 1; |median - 1| = 0.101 > 0.10, so the plan's verdict is CONTRADICTED (narrowly) for premise M-LinearEmissionFactor in this activity class, state and year."
+  },
+  {
+   "claim_id": "C3",
+   "date": "2026-12-23",
+   "doi": null,
+   "entry": "code/test_closed_catchment.py",
+   "pinned_inputs": 2,
+   "project": "P13",
+   "run_dir": "runs/2026-12-23_P13",
+   "task": "P13-T003",
+   "text": "Preregistered plan P2-ClosedCatchmentCAMELS (tests M-ClosedCatchment), run unchanged on the CAMELS attribute files from Zenodo record 15529996: of 670 valid catchments, 6 (5 import, 1 export) violate long-term closure beyond the 10% tolerance (share 0.009); the script's verdict is SUPPORTED. This bears on near-natural US catchments and the long-term consequence of the premise only."
   }
  ]
 }

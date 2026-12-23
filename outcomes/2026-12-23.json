@@ -1,0 +1,47 @@
+{
+  "agent_minutes": 4.85,
+  "date": "2026-12-23",
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "14f5cafc7b7c6db376bd6e1365228105ec177d76",
+    "run_attempt": 1,
+    "run_id": 51274294540,
+    "run_started_at": "2026-12-23T07:17:03Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/51274294540",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P13.ProportionalShare",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "conjecture",
+      "label": "ASSUMED"
+    },
+    "C3": {
+      "kind": "empirical",
+      "label": "TESTED"
+    }
+  },
+  "manifest_sha256": "fc554bf9ce432fb0ca213260ed1776e07ea9358c3d58c5dd919323d80d01a422",
+  "paper_built": true,
+  "project": "P13",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P13.ProportionalShare"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-23_P13",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P13-T003",
+  "title": "Commons and Fair Shares: A Lean Proof that Proportional Sharing Balances the Budget and Leaves No Member Worse Off",
+  "written_at": "2026-12-23T08:02:38Z",
+  "written_by": "verify",
+  "zip_sha256": "e534d5cd0abcd95bdec9a5d7e0927db526b4528bab1a7f9aa5fa6eefc2a95167"
+}

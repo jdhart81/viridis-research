@@ -1,0 +1,15 @@
+{
+  "inputs": [
+    {
+      "path": "data/camels_clim.txt",
+      "sha256": "6a3a80256afbaea13f59f279c174d3c010156b826ffb53a4cfb5508814404f5f",
+      "url": "https://zenodo.org/records/15529996/files/camels_clim.txt?download=1"
+    },
+    {
+      "path": "data/camels_hydro.txt",
+      "sha256": "7dcae3ea8c28e6485fc9e39b3c5e8bb509d6354ebe9b0b98873ec47fa36e3c41",
+      "url": "https://zenodo.org/records/15529996/files/camels_hydro.txt?download=1"
+    }
+  ],
+  "schema": "viridis-data-pins-v1"
+}

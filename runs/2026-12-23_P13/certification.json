@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-23",
+  "engine_sha": "814dc44fd06894dd4bdf16602109dc966c7c0a23",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P13.ProportionalShare",
+      "statement_sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+      "text": "For any n members with contributions c_j >= 0, total C = sum_j c_j > 0, and value V >= 0, the proportional shares V*c_i/C add up to exactly V; a member with c_i <= c_j receives no more than member j; and if C <= V, every member receives at least c_i.",
+      "trivial": false
+    },
+    "C2": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "Observation, proved in the candidate file but not part of the sealed statement: with C > 0, if every member receives at least their contribution under proportional sharing then C <= V, so the rule keeps all members whole exactly when V >= C. Part 1 needs only C != 0, part 2 does not use c_j >= 0, and part 3 fails without c_i >= 0 (compiled control: c = (-1, 3), V = 4 gives member 0 a share of -2)."
+    },
+    "C3": {
+      "entry": "code/test_closed_catchment.py",
+      "epistemic": {
+        "empirical": "SUPPORTED",
+        "formal": "NOT_APPLICABLE",
+        "preregistration": {
+          "hypothesis": "Among CAMELS catchments with valid long-term means, at most 5% show a 1989-2009 water balance inconsistent with closure (Q > 1.1 P, or P - Q > 1.1 PET); a share of 15% or more contradicts the closed-catchment premise.",
+          "plan": "P2-ClosedCatchmentCAMELS",
+          "registered_at": "2026-12-22",
+          "registered_by": "policy",
+          "sha256": "95c9ea3fcfea39ec68c957037125195889226c0c6ef861f5ea64c135dae0248a",
+          "verdict": "SUPPORTED",
+          "verdict_file": "results/verdict.json"
+        },
+        "reason": "plan P2-ClosedCatchmentCAMELS, registered 2026-12-22, returned SUPPORTED on re-executed, pinned data",
+        "schema": "viridis-epistemic-v1",
+        "status": "EMPIRICALLY_SUPPORTED"
+      },
+      "inputs": 2,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/test_closed_catchment.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 2 pinned input file(s)",
+      "text": "Preregistered plan P2-ClosedCatchmentCAMELS (tests M-ClosedCatchment), run unchanged on the CAMELS attribute files from Zenodo record 15529996: of 670 valid catchments, 6 (5 import, 1 export) violate long-term closure beyond the 10% tolerance (share 0.009); the script's verdict is SUPPORTED. This bears on near-natural US catchments and the long-term consequence of the premise only."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8",
+      "durations": {
+        "check": 13.576,
+        "compile": 10.052,
+        "replay": 13.354
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P13.ProportionalShare",
+      "statement_sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "second concurring review; no premise about the world (PV5)",
+      "result": "accepted",
+      "statement_id": "P2.MultiRingAlignment"
+    },
+    {
+      "detail": "2 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P13.ProportionalShare"
+    }
+  ],
+  "project": "P13",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {
+    "C3": {
+      "claim_id": "C3",
+      "duration_s": 0.568,
+      "entry": "code/test_closed_catchment.py",
+      "files": [
+        {
+          "claimed_sha256": "ecb98b115829b71878904f9ea499f4432128fa1a95d7f9275eb227c91320aff6",
+          "path": "results/verdict.json",
+          "produced_sha256": "ecb98b115829b71878904f9ea499f4432128fa1a95d7f9275eb227c91320aff6",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/camels_clim.txt",
+          "sha256": "6a3a80256afbaea13f59f279c174d3c010156b826ffb53a4cfb5508814404f5f",
+          "url": "https://zenodo.org/records/15529996/files/camels_clim.txt?download=1"
+        },
+        {
+          "path": "data/camels_hydro.txt",
+          "sha256": "7dcae3ea8c28e6485fc9e39b3c5e8bb509d6354ebe9b0b98873ec47fa36e3c41",
+          "url": "https://zenodo.org/records/15529996/files/camels_hydro.txt?download=1"
+        }
+      ],
+      "log_tail": "SUPPORTED\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/test_closed_catchment.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 2 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 10,
+    "entries": 10,
+    "resolved": [
+      "10.1007/BF00140829",
+      "10.1007/BF01756289",
+      "10.1016/S0165-4896(02)00070-7",
+      "10.1016/S1574-0110(02)80010-8",
+      "10.1017/CBO9780511807763",
+      "10.1111/conl.12664",
+      "10.1126/science.162.3859.1243",
+      "10.1257/aer.90.4.980",
+      "10.4159/9780674041660",
+      "10.5194/hess-21-5293-2017"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-23_P13",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P13-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

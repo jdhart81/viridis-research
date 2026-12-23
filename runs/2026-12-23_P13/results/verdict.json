@@ -1,0 +1,22 @@
+{
+  "export_gauges": [
+    "14138870"
+  ],
+  "f_contradict": 0.15,
+  "f_support": 0.05,
+  "import_gauges": [
+    "12040500",
+    "12041200",
+    "12056500",
+    "14400000",
+    "6746095"
+  ],
+  "n_export": 1,
+  "n_import": 5,
+  "n_min": 100,
+  "n_valid": 670,
+  "n_violations": 6,
+  "share_violations": 0.008955,
+  "tolerance": 0.1,
+  "verdict": "SUPPORTED"
+}

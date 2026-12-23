@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers,sort]{natbib}
+\usepackage{hyperref}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  frame=single,
+  commentstyle=\color{gray},
+  morecomment=[l]{--},
+  inputencoding=utf8,
+  extendedchars=true,
+  literate=
+    {ℕ}{{$\mathbb{N}$}}1
+    {ℝ}{{$\mathbb{R}$}}1
+    {→}{{$\to$}}1
+    {←}{{$\leftarrow$}}1
+    {∀}{{$\forall$}}1
+    {∑}{{$\sum$}}1
+    {∧}{{$\wedge$}}1
+    {≠}{{$\neq$}}1
+    {≤}{{$\le$}}1
+    {≥}{{$\ge$}}1
+    {⟨}{{$\langle$}}1
+    {⟩}{{$\rangle$}}1
+    {₀}{{$_0$}}1
+    {·}{{$\cdot$}}1
+}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+
+\title{Commons and Fair Shares: A Lean Proof that Proportional Sharing Balances the Budget and Leaves No Member Worse Off}
+\author{Justin Hart\\Viridis LLC}
+\date{23 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A community co-op that pools land, labour or carbon credits must decide how to split what it
+earns. The baseline answer in the cost- and surplus-sharing literature is the proportional rule
+\citep{Moulin1987,Moulin2002}. Member $i$, who put in $c_i\ge0$ out of a total $C=\sum_j c_j>0$,
+receives $s_i=V c_i/C$ of the co-op's value $V\ge0$. We give a Lean~4 proof, against Mathlib, of
+the sealed statement \texttt{P13.ProportionalShare}, which has three parts. (1)~\emph{Budget
+balance}: the shares add up to exactly $V$. (2)~\emph{Monotonicity}: a member who put in no less
+than another never receives less. (3)~\emph{Nobody loses}: if $V\ge C$, every member receives at
+least what they put in. Each part is a one-line consequence of $s_i=(V/C)\,c_i$. Budget balance
+uses only $C\neq0$, monotonicity uses $V\ge0$ and $C>0$, and part~3 uses $c_i\ge0$ and $C>0$. We
+also give a Lean proof of the converse of part~3: if no member loses, then $V\ge C$. So, under
+proportional sharing, ``every member is kept whole'' holds exactly when the co-op's value covers
+total contributions. A compiled negative control shows that the sign condition $c_i\ge0$ is
+needed. The negative control from the statement module shows that an equal split fails part~3.
+These results are textbook. The proof covers only the arithmetic of the rule. It says nothing
+about whether contributions and value can be measured in one unit in a real co-op, whether
+members regard proportional shares as fair, or whether any co-op or payment scheme works. The
+same session also ran a preregistered test from another project (P2) on 670 CAMELS catchments.
+That test returned SUPPORTED for the long-term closure premise, and we report it separately.
+\end{abstract}
+
+\section{Introduction}
+When people share land, water or a carbon co-op, two questions come before any governance
+design. When does going it alone beat cooperating? And what sharing rule keeps every member
+whole? The first is the commons dilemma \citep{Olson1965,Hardin1968}. In its standard linear
+form \citep{IsaacWalkerThomas1984}, it was proved as \texttt{P13.CommonsDilemma} by the previous
+session of this project (P13-T002). The second is a question of surplus sharing, and this paper
+answers it for the benchmark rule. That rule is proportional division \citep{Moulin1987,Moulin2002}.
+
+Project P13 of Viridis Research builds the formal core of both questions as machine-checkable
+statements. Later claims, such as a matching subsidy that removes the dilemma, can then rest on an
+exact base that everyone has agreed. The first session (P13-T001) drafted two statements, which
+were then sealed as fixed proof targets. This paper reports the third session (P13-T003), which
+proves the second statement, \texttt{P13.ProportionalShare}.
+
+\paragraph{Question.} Under the model's hypotheses, is it exactly true that proportional shares
+use up the co-op's value with nothing left over or missing, that they reward larger contributions
+weakly more, and that they return every member's contribution whenever the co-op earns at least
+what was put in?
+
+\paragraph{What this settles and what it does not.} As the project README puts it, a proof here
+covers the arithmetic of the model. It never shows that real people behave this way, that any
+co-op, governance rule or payment scheme works, or any social outcome. Real communities have
+trust, norms, repeated play and sanctions that this simplest model leaves out. Those stay
+assumptions until field evidence or human review covers them. In particular, the rule pays
+according to $c$ alone. It ignores need, and it ignores any effort or input that is not counted
+in $c$. It also presumes that $c$ and $V$ are measured in the same unit.
+
+\section{Background and related work}
+\paragraph{Surplus sharing.} \citet{Moulin1987} characterised the equal and proportional ways of
+dividing a surplus among agents with given inputs. \citet{Moulin2002} reviews the axiomatic
+theory of cost and surplus sharing, in which the proportional rule is the benchmark. The closely
+related claims (bankruptcy) problem, where an estate falls short of total claims, also has the
+proportional rule as its oldest solution \citep{Thomson2003}. Budget balance (efficiency) and
+monotonicity (order preservation) are standard properties of that rule in this literature. Part~3
+of our statement is the elementary observation that when $V/C\ge1$ every share scales a
+contribution up. None of this is new. What the project adds is an exact statement, sealed in
+advance, with every hypothesis visible, together with a proof checked by machine.
+
+\paragraph{The commons dilemma.} \citet{Ostrom1990} documented communities that manage commons
+through institutions, and laboratory work shows that sanctions can sustain cooperation
+\citep{FehrGachter2000}. The companion statement \texttt{P13.CommonsDilemma} captures only the
+payoff arithmetic of the one-shot linear game. Its Lean proof is in the previous run, and we do
+not repeat it here.
+
+\section{The model and the sealed statement}
+\begin{definition}
+For $n\in\mathbb{N}$, contributions $c:\{0,\dots,n-1\}\to\mathbb{R}$ and value $V\in\mathbb{R}$,
+$\mathrm{share}(V,c,i)=V\,c_i\big/\sum_j c_j$.
+\end{definition}
+
+\begin{proposition}[\texttt{P13.ProportionalShare}]\label{prop:main}
+Let $c_j\ge0$ for all $j$, $C=\sum_j c_j>0$ and $V\ge0$. Then
+\begin{enumerate}
+\item (Budget balance) $\sum_i \mathrm{share}(V,c,i)=V$;
+\item (Monotone) for all $i,j$ with $c_i\le c_j$, $\mathrm{share}(V,c,i)\le\mathrm{share}(V,c,j)$;
+\item (Nobody loses) if $C\le V$, then $c_i\le\mathrm{share}(V,c,i)$ for every $i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{lstlisting}[language={},caption={The sealed statement (excerpt of \texttt{statements/P13.ProportionalShare.lean}, sealed by decision D-050).}]
+noncomputable def share {n : ℕ} (V : ℝ) (c : Fin n → ℝ) (i : Fin n) : ℝ :=
+  V * c i / ∑ j, c j
+
+def Statement : Prop :=
+  ∀ (n : ℕ) (c : Fin n → ℝ) (V : ℝ), (∀ j, 0 ≤ c j) → 0 < ∑ j, c j → 0 ≤ V →
+    (∑ i, share V c i = V) ∧
+    (∀ i j, c i ≤ c j → share V c i ≤ share V c j) ∧
+    (∑ j, c j ≤ V → ∀ i, c i ≤ share V c i)
+\end{lstlisting}
+
+\section{The proof}
+Write $\lambda=V/C$, so that $\mathrm{share}(V,c,i)=\lambda c_i$.
+
+\begin{lemma}[budget balance]\label{lem:bb}
+If $C\neq0$, then $\sum_i V c_i/C = V$.
+\end{lemma}
+\begin{proof}
+$\sum_i V c_i/C = (V\sum_i c_i)/C = VC/C = V$.
+\end{proof}
+
+\begin{lemma}[monotone]\label{lem:mono}
+If $V\ge0$, $C>0$ and $c_i\le c_j$, then $Vc_i/C\le Vc_j/C$.
+\end{lemma}
+\begin{proof}
+Multiply $c_i\le c_j$ by $V\ge0$, then divide by $C>0$.
+\end{proof}
+
+\begin{lemma}[nobody loses]\label{lem:nl}
+If $c_i\ge0$, $C>0$ and $C\le V$, then $c_i\le Vc_i/C$.
+\end{lemma}
+\begin{proof}
+Since $C>0$, the claim is equivalent to $c_i C\le Vc_i$. This follows by multiplying $C\le V$ by
+$c_i\ge0$.
+\end{proof}
+
+\begin{lemma}[converse of part 3; not sealed]\label{lem:conv}
+If $C>0$ and $c_i\le \mathrm{share}(V,c,i)$ for every $i$, then $C\le V$.
+\end{lemma}
+\begin{proof}
+Sum over $i$ and apply Lemma~\ref{lem:bb}: $C=\sum_i c_i\le\sum_i\mathrm{share}(V,c,i)=V$.
+\end{proof}
+
+Proposition~\ref{prop:main} is the conjunction of Lemmas~\ref{lem:bb}--\ref{lem:nl}. Listing~\ref{lst:proof}
+gives the Lean file in full. The Mathlib facts used are \texttt{Finset.sum\_div},
+\texttt{Finset.mul\_sum}, \texttt{field\_simp}, \texttt{div\_le\_div\_of\_nonneg\_right},
+\texttt{mul\_le\_mul\_of\_nonneg\_left} and \texttt{le\_div\_iff\textsubscript{0}}.
+
+\begin{lstlisting}[language={},label={lst:proof},caption={The candidate proof \texttt{proofs/P13.ProportionalShare.lean}.}]
+import Mathlib
+import ViridisStatements.P13.ProportionalShare
+
+namespace Candidate
+
+open ViridisStatements.P13.ProportionalShare
+
+/-- Part 1: the shares add up to `V`. -/
+theorem budget_balance {n : ℕ} (c : Fin n → ℝ) (V : ℝ) (hC : 0 < ∑ j, c j) :
+    ∑ i, share V c i = V := by
+  unfold share
+  rw [← Finset.sum_div, ← Finset.mul_sum]
+  field_simp
+
+/-- Part 2: a larger contribution never earns a smaller share. -/
+theorem monotone_share {n : ℕ} (c : Fin n → ℝ) (V : ℝ) (hC : 0 < ∑ j, c j) (hV : 0 ≤ V)
+    (i j : Fin n) (hij : c i ≤ c j) : share V c i ≤ share V c j := by
+  unfold share
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hij hV) hC.le
+
+/-- Part 3: if the co-op earns at least the total contribution, nobody loses. -/
+theorem nobody_loses {n : ℕ} (c : Fin n → ℝ) (V : ℝ) (hc : ∀ j, 0 ≤ c j)
+    (hC : 0 < ∑ j, c j) (hCV : ∑ j, c j ≤ V) (i : Fin n) : c i ≤ share V c i := by
+  unfold share
+  rw [le_div_iff₀ hC]
+  exact mul_le_mul_of_nonneg_left hCV (hc i) |>.trans_eq (mul_comm _ _)
+
+/-- Converse of part 3 (not part of the sealed statement): if no member loses, then the
+co-op's value covers the total contribution. Sum the inequalities and use budget balance. -/
+theorem covers_of_nobody_loses {n : ℕ} (c : Fin n → ℝ) (V : ℝ) (hC : 0 < ∑ j, c j)
+    (h : ∀ i, c i ≤ share V c i) : ∑ j, c j ≤ V := by
+  calc ∑ j, c j ≤ ∑ j, share V c j := Finset.sum_le_sum fun j _ => h j
+    _ = V := budget_balance c V hC
+
+/-- Negative control: `0 ≤ c j` is needed for part 3. With contributions `-1` and `3`
+(total `2`) and `V = 4 ≥ 2`, the first member's share is `-2 < -1`. -/
+example : share (n := 2) 4 ![-1, 3] 0 < -1 := by
+  norm_num [share, Fin.sum_univ_two]
+
+theorem main : ViridisStatements.P13.ProportionalShare.Statement := by
+  intro n c V hc hC hV
+  exact ⟨budget_balance c V hC, monotone_share c V hC hV,
+    fun hCV i => nobody_loses c V hc hC hCV i⟩
+
+end Candidate
+\end{lstlisting}
+
+\section{Results}
+\paragraph{The proof.} The file \texttt{proofs/P13.ProportionalShare.lean} proves
+\texttt{ViridisStatements.P13.ProportionalShare.Statement} as \texttt{Candidate.main}. Under the
+pinned toolchain, the project's checker passed on the first attempt. Its stages are the
+denylist, compilation, statement match, axioms and kernel replay. The proof depends only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The verifier's
+certification page, not this paper, records the formal status.
+
+\paragraph{Which hypotheses bind.} The sealed statement asks for $c_j\ge0$, $C>0$ and $V\ge0$
+throughout, but each part uses less.
+\begin{itemize}
+\item Part~1 uses only $C\neq0$. It holds for any real $V$ and contributions of any sign.
+\item Part~2 uses $V\ge0$ and $C>0$, and it does not use $c_j\ge0$. With $V<0$ the order reverses.
+\item Part~3 uses $c_i\ge0$ for the member in question and $C>0$, and it does not use $V\ge0$
+separately, since that follows from $C\le V$. The compiled negative control in the proof file
+shows that $c_i\ge0$ is needed. With $c=(-1,3)$, $C=2$ and $V=4$, member~0 receives $-2<-1$.
+\end{itemize}
+
+\paragraph{An exact characterisation.} Lemma~\ref{lem:conv} and part~3 together say that, when
+$C>0$ and contributions are nonnegative, the proportional rule keeps \emph{every} member whole if
+and only if $V\ge C$. Because the shares always add up to $V$, no budget-balanced rule of any
+kind can keep every member whole when $V<C$, since the shares would sum to less than $C$. Thus,
+among budget-balanced rules, proportional sharing keeps all members whole whenever this is
+possible at all. Lemma~\ref{lem:conv} covers only the proportional rule. The general remark
+follows from the same summation, but we did not state it in Lean.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Check & Setting & Value \\
+\midrule
+Witness (sealed module) & $c=(1,3)$, $V=8$ & shares $2,6$; sum $8$; each $\ge c_i$ \\
+Proportional rule, tight case (sealed module) & $c=(1,3)$, $V=4.4$ & shares $1.1,3.3$ \\
+Control: equal split (sealed module) & $c=(1,3)$, $V=4.4\ge4$ & $2.2$ each; member 1 loses $0.8$ \\
+Control: $V<C$ (sealed module) & $c=(1,3)$, $V=2$ & member 1 gets $1.5<3$ \\
+Control: negative contribution (proof file) & $c=(-1,3)$, $V=4$ & member 0 gets $-2<-1$ \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls, all compiled as Lean \texttt{example}s closed by
+\texttt{norm\_num}.}
+\label{tab:checks}
+\end{table}
+
+\section{Premise reviews}
+For the run record we review the premises of two statements. \texttt{P13.ProportionalShare} is
+pure arithmetic, and its module disclaims any claim about real co-ops. The project README,
+however, uses it to justify a sharing rule for co-ops. That application rests on two modelling
+premises. The first is that members' inputs and the co-op's value can be measured in one common
+unit (\texttt{M-CommensurableContributions}). The second is that the counted contribution $c_i$
+captures everything a member puts in, including land, labour and forgone use
+(\texttt{M-ContributionCapturesInput}). We also gave an independent reading of the proved
+statement \texttt{P2.MultiRingAlignment}. Its four parts are AM--GM for the geometric-mean
+dissipation factor and three facts about a product of factors in $[0,1]$. The module states that
+no rate of any system appears in it. We therefore list no premise for it. Any use of this
+statement as backing for a ceiling on a real agent's information rate would rest on a further
+physical premise, which the statement does not contain.
+
+\section{A preregistered test from another project}
+Each session also runs the first test plan that is registered and awaiting its run. Tonight that
+was \texttt{P2-ClosedCatchmentCAMELS}, registered on 2026-12-22. It tests the premise
+\texttt{M-ClosedCatchment}, on which the proved statements \texttt{P11.BudykoFu} and
+\texttt{P11.WaterBalance} rest. We copied its frozen code unchanged. We downloaded the two CAMELS
+attribute files \citep{Addor2017} from Zenodo at the registered URLs, recorded their SHA-256
+hashes and ran the script. Its decision rule was fixed in advance: a catchment violates closure
+if $Q>1.1P$ or $P-Q>1.1\,\mathrm{PET}$; the verdict is SUPPORTED if at most 5\% of valid
+catchments violate it and CONTRADICTED if at least 15\% do. Of 670 valid catchments, 6 were
+flagged (5 for import, 1 for export), a share of 0.9\%. The script's verdict is
+\textbf{SUPPORTED}. As the plan stated in advance, CAMELS was chosen for minimal human influence.
+The test checks closure over the long term and not in every period. The result therefore speaks
+to near-natural US catchments and to the long-term consequence of the premise only. This test has
+no bearing on P13.
+
+\section{Limitations}
+\begin{itemize}
+\item \textbf{Model, not behaviour.} The rule pays by $c$ alone. It ignores need, and it ignores
+effort not counted in $c$. Whether members of a real co-op accept proportional shares as fair,
+and whether their inputs can be valued in the unit of $V$, are questions the proof does not
+touch.
+\item \textbf{Not new.} Budget balance and monotonicity of the proportional rule are textbook
+\citep{Moulin1987,Moulin2002,Thomson2003}. Part~3 and its converse are elementary.
+\item \textbf{Statement scope.} The converse (Lemma~\ref{lem:conv}) is proved in the candidate file,
+but it is not part of the sealed statement. The remark about all budget-balanced rules is stated
+informally only.
+\end{itemize}
+
+\section{Reproducibility}
+The proof is \texttt{proofs/P13.ProportionalShare.lean}. It imports only Mathlib and the sealed
+module \texttt{ViridisStatements.P13.ProportionalShare}. To check it, run
+\texttt{viridis-lean-check proofs/P13.ProportionalShare.lean P13.ProportionalShare} under
+toolchain \texttt{leanprover/lean4:v4.28.0} and Mathlib commit
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. The sealed source has SHA-256
+\texttt{1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de}. We submitted no
+Aristotle jobs. The preregistered P2 test is reproduced from \texttt{out/} by running
+\texttt{python3 -I code/test\_closed\_catchment.py}, which writes \texttt{results/verdict.json}.
+The input files and their hashes are listed in \texttt{data\_pins.json}.
+
+\section{Next steps}
+P13-T004 proposes \texttt{P13.MatchingFix}. It adds a per-unit match $m\ge 1-r/n$ to the payoff of
+\texttt{P13.CommonsDilemma}, so that contributing no longer costs the contributor. Before stating
+it, the session should survey the literature on matching and subsidy mechanisms for public goods.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-05 (P13-T001): first version. Drafted \texttt{P13.CommonsDilemma} and
+\texttt{P13.ProportionalShare} with sanity checks, negative controls and rationales.
+\item 2026-12-14 (P13-T002): Lean proof of the sealed \texttt{P13.CommonsDilemma}.
+\item 2026-12-23 (P13-T003): Lean proof of the sealed \texttt{P13.ProportionalShare}, plus a
+converse lemma and a negative control for $c_i\ge0$. The paper now centres on the sharing
+rule, and the commons-dilemma material is condensed (its full proof is in the 2026-12-14 run).
+New references: \citet{Moulin1987,Thomson2003,Addor2017}. Added premise reviews and the result
+of the preregistered P2 CAMELS closure test.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}

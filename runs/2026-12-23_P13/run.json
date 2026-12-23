@@ -1,0 +1,59 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P13",
+ "task": "P13-T003",
+ "title": "Commons and Fair Shares: A Lean Proof that Proportional Sharing Balances the Budget and Leaves No Member Worse Off",
+ "abstract": "A community co-op that pools land, labour or carbon credits must decide how to split what it earns. The baseline answer in the cost- and surplus-sharing literature is the proportional rule (Moulin 1987, 2002). Member i, who put in c_i>=0 out of a total C=sum_j c_j>0, receives s_i=V c_i/C of the co-op's value V>=0. We give a Lean 4 proof, against Mathlib, of the sealed statement P13.ProportionalShare, which has three parts. (1) Budget balance: the shares add up to exactly V. (2) Monotonicity: a member who put in no less than another never receives less. (3) Nobody loses: if V>= C, every member receives at least what they put in. Each part is a one-line consequence of s_i=(V/C)c_i. Budget balance uses only C!=0, monotonicity uses V>=0 and C>0, and part 3 uses c_i>=0 and C>0. We also give a Lean proof of the converse of part 3: if no member loses, then V>= C. So, under proportional sharing, \"every member is kept whole\" holds exactly when the co-op's value covers total contributions. A compiled negative control shows that the sign condition c_i>=0 is needed. The negative control from the statement module shows that an equal split fails part 3. These results are textbook. The proof covers only the arithmetic of the rule. It says nothing about whether contributions and value can be measured in one unit in a real co-op, whether members regard proportional shares as fair, or whether any co-op or payment scheme works. The same session also ran a preregistered test from another project (P2) on 670 CAMELS catchments. That test returned SUPPORTED for the long-term closure premise, and we report it separately.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P13.ProportionalShare",
+   "proof_file": "proofs/P13.ProportionalShare.lean",
+   "text": "For any n members with contributions c_j >= 0, total C = sum_j c_j > 0, and value V >= 0, the proportional shares V*c_i/C add up to exactly V; a member with c_i <= c_j receives no more than member j; and if C <= V, every member receives at least c_i."
+  },
+  {
+   "id": "C2",
+   "kind": "conjecture",
+   "text": "Observation, proved in the candidate file but not part of the sealed statement: with C > 0, if every member receives at least their contribution under proportional sharing then C <= V, so the rule keeps all members whole exactly when V >= C. Part 1 needs only C != 0, part 2 does not use c_j >= 0, and part 3 fails without c_i >= 0 (compiled control: c = (-1, 3), V = 4 gives member 0 a share of -2)."
+  },
+  {
+   "id": "C3",
+   "kind": "empirical",
+   "text": "Preregistered plan P2-ClosedCatchmentCAMELS (tests M-ClosedCatchment), run unchanged on the CAMELS attribute files from Zenodo record 15529996: of 670 valid catchments, 6 (5 import, 1 export) violate long-term closure beyond the 10% tolerance (share 0.009); the script's verdict is SUPPORTED. This bears on near-natural US catchments and the long-term consequence of the premise only.",
+   "evidence": [
+    "results/verdict.json",
+    "code/test_closed_catchment.py"
+   ],
+   "reproduce": {
+    "entry": "code/test_closed_catchment.py"
+   },
+   "preregistration": "P2-ClosedCatchmentCAMELS"
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P2.MultiRingAlignment",
+   "rationale": "The four parts are AM-GM for a geometric mean of nonnegative reals and three facts about multiplying a defined base rate by a product of factors in [0,1]. The module states that no rate of any system appears and that it does not show any layered system attains or obeys the bound, so the statement is pure mathematics about its own definitions. Any use of it as backing for a ceiling on a real agent's information rate would need a separate physical premise, which this statement does not carry.",
+   "premises": []
+  },
+  {
+   "statement_id": "P13.ProportionalShare",
+   "rationale": "The module is arithmetic and disclaims claims about real co-ops, but the project README uses it to justify a sharing rule that keeps co-op members whole. That application needs contributions and co-op value to be measurable in one unit and the counted contribution to capture what members actually put in; a field study could contradict either.",
+   "premises": [
+    {
+     "id": "M-CommensurableContributions",
+     "kind": "modelling",
+     "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in."
+    },
+    {
+     "id": "M-ContributionCapturesInput",
+     "kind": "modelling",
+     "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in."
+    }
+   ]
+  }
+ ],
+ "next_steps": "P13-T004: propose P13.MatchingFix, importing ViridisStatements.P13.CommonsDilemma and reusing its payoff (per-unit match m >= 1 - r/n makes contributing weakly pay, m > 1 - r/n strictly, total match at full contribution m*n*e). First survey and cite the literature on matching/subsidy mechanisms for public goods. The unit_loss lemma in the 2026-12-14 proof gives the exact per-unit cost. Optionally state in Lean that no budget-balanced rule keeps all members whole when V < C (same summation as covers_of_nobody_loses). No Aristotle jobs pending."
+}

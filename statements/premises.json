@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P2.MultiRingAlignment": {
-      "rationale": "The module restates four facts about five defined real-valued expressions (kappa, Dbar, alignFactor, baseRate, mrabBound): AM-GM, a product of factors in [0,1], and two identities. It states explicitly that these are facts about a defined bound, that no rate of any system appears, and that they do not show any layered system attains or obeys it; a negative control shows a rate tied to nothing can exceed it. The reading of c_k as cos^2 Theta_k and of D_k as dissipation fractions is interpretation by the kernel, not part of the statement. It is pure mathematics about its own definitions, so I list no premise.",
-      "run_dir": "runs/2026-12-22_P2",
-      "sha256": "0ab79c574cc5e07fc5e5050c4b772ee33d7b5c1c8df77f7e8b37f287c35e0458"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -168,6 +161,28 @@
       ],
       "sha256": "b699668e53a073a85f38ea98377ae89a8e4314839731931f27c76d7e21fbad9a"
     },
+    "P13.ProportionalShare": {
+      "premises": [
+        {
+          "id": "M-CommensurableContributions",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in."
+        },
+        {
+          "id": "M-ContributionCapturesInput",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "The recorded contribution c_i of each co-op member counts all that member's relevant inputs (land, labour, forgone use), so that paying in proportion to c_i pays in proportion to what was actually put in."
+        }
+      ],
+      "rationale": "The module is arithmetic and disclaims claims about real co-ops, but the project README uses it to justify a sharing rule that keeps co-op members whole. That application needs contributions and co-op value to be measurable in one unit and the counted contribution to capture what members actually put in; a field study could contradict either.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-23_P13"
+      ],
+      "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de"
+    },
     "P2.Afforestation": {
       "premises": [
         {
@@ -234,6 +249,16 @@
       "runs": [],
       "sha256": "48934ecb301f858b8332eea15194ff42a119fd7c1c7a7402089467a4994b3dd7",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
+    },
+    "P2.MultiRingAlignment": {
+      "premises": [],
+      "rationale": "The module restates four facts about five defined real-valued expressions (kappa, Dbar, alignFactor, baseRate, mrabBound): AM-GM, a product of factors in [0,1], and two identities. It states explicitly that these are facts about a defined bound, that no rate of any system appears, and that they do not show any layered system attains or obeys it; a negative control shows a rate tied to nothing can exceed it. The reading of c_k as cos^2 Theta_k and of D_k as dissipation fractions is interpretation by the kernel, not part of the statement. It is pure mathematics about its own definitions, so I list no premise. | The four parts are AM-GM for a geometric mean of nonnegative reals and three facts about multiplying a defined base rate by a product of factors in [0,1]. The module states that no rate of any system appears and that it does not show any layered system attains or obeys the bound, so the statement is pure mathematics about its own definitions. Any use of it as backing for a ceiling on a real agent's information rate would need a separate physical premise, which this statement does not carry.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-22_P2",
+        "runs/2026-12-23_P13"
+      ],
+      "sha256": "0ab79c574cc5e07fc5e5050c4b772ee33d7b5c1c8df77f7e8b37f287c35e0458"
     },
     "P2.Restoration": {
       "premises": [
