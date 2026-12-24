@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 59,
+  "merged_runs": 60,
   "problems": 0,
-  "proven_statements": 37,
+  "proven_statements": 38,
   "sealed_statements": 41,
   "tested_claims": 12
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 13
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 24,
+    "CONDITIONALLY_PROVED": 25,
     "FORMALLY_PROVED": 13,
-    "UNRESOLVED": 4
+    "UNRESOLVED": 3
    }
   },
   "frontier": {
@@ -67,7 +67,9 @@
      "evidence": "UNTESTED",
      "id": "E-FuCurve",
      "kind": "empirical",
-     "open_plans": [],
+     "open_plans": [
+      "P27-FuCurveCAMELS"
+     ],
      "statements": [
       "P11.BudykoFu"
      ],
@@ -107,6 +109,17 @@
       "P13.ProportionalShare"
      ],
      "text": "Each member's input to a community co-op and the co-op's earned value can be measured in one common unit, so that 'value at least total contributions' means the co-op returned at least what members put in.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-ConstantCarbonIntensity",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P27.NetRegenerative"
+     ],
+     "text": "The emissions of a compute budget equal c times its energy use for a single carbon intensity c that does not depend on how much energy is used or when it is used.",
      "verdicts": {}
     },
     {
@@ -210,6 +223,17 @@
       "P13.CommonsDilemma"
      ],
      "text": "A co-op member's material return is their endowment minus their contribution plus an equal share r/n of the pooled contributions, multiplied by a constant r, with no diminishing returns or threshold in the pool.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-LinearRemovalRate",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P27.NetRegenerative"
+     ],
+     "text": "Each unit of regenerative investment removes the same amount rho of CO2, so removals equal rho times the amount invested at every scale of investment.",
      "verdicts": {}
     },
     {
@@ -348,7 +372,6 @@
    "unproved": [
     "P2.EcologicalAllocation",
     "P2.SymbioticSurplus",
-    "P27.NetRegenerative",
     "P29.RedundancyBounds"
    ],
    "unreviewed": []
@@ -414,6 +437,16 @@
     ],
     "verdict_run": "runs/2026-12-23_P13"
    },
+   "P27-FuCurveCAMELS": {
+    "hypothesis": "Across CAMELS (US) catchments, long-term E/P = 1 - runoff ratio lies within the Budyko limits [0, min(1, phi)] (at most 5% violate by more than 0.05), and the observed precipitation elasticity of streamflow agrees with that implied by a fixed Fu parameter w fitted to the long-term means (at least 60% within 50%, Spearman >= 0.30).",
+    "project": "P27",
+    "registered_at": "2026-12-24",
+    "registered_by": "policy",
+    "tests": [
+     "E-FuCurve"
+    ],
+    "verdict_run": null
+   },
    "P6-NucleationIslandSize": {
     "hypothesis": "In planted tree islands on former pasture in southern Costa Rica, the per-m^2 density of naturally established tree seedlings alive at the 2013 census increases with island size (4x4 < 8x8 < 12x12 m), as the n^(2/3) surface penalty of M-Nucleation implies; significantly lower density in large than small islands contradicts it.",
     "project": "P6",
@@ -451,6 +484,7 @@
    "P12-IndependentRoutesUnderpasses",
    "P12-NucleationIslandSize",
    "P2-ClosedCatchmentCAMELS",
+   "P27-FuCurveCAMELS",
    "P6-NucleationIslandSize",
    "P8-SOCConstantInput",
    "P9-CaribbeanHerpSAR"
@@ -842,12 +876,27 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P27.NetRegenerative": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-ConstantCarbonIntensity",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "The emissions of a compute budget equal c times its energy use for a single carbon intensity c that does not depend on how much energy is used or when it is used."
+     },
+     {
+      "evidence": "UNTESTED",
+      "id": "M-LinearRemovalRate",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "Each unit of regenerative investment removes the same amount rho of CO2, so removals equal rho times the amount invested at every scale of investment."
+     }
+    ],
+    "reason": "proved from 2 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P29.KindSeparatedCover": {
     "formal": "PROVED_CONDITIONAL",
@@ -1471,6 +1520,7 @@
   "P2.Restoration",
   "P2.Tempo",
   "P27.BitBudget",
+  "P27.NetRegenerative",
   "P29.KindSeparatedCover",
   "P29.LikeForLikeCover",
   "P29.StandingRatchet",
@@ -2255,6 +2305,19 @@
    "run_dir": "runs/2026-12-23_P13",
    "task": "P13-T003",
    "title": "Commons and Fair Shares: A Lean Proof that Proportional Sharing Balances the Budget and Leaves No Member Worse Off"
+  },
+  {
+   "date": "2026-12-24",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "8e1a6e88b58a849a66977107081d4a4d93b026757a9d623170943f1f80c6541e",
+   "paper_built": true,
+   "project": "P27",
+   "run_dir": "runs/2026-12-24_P27",
+   "task": "P27-T003",
+   "title": "The Compute-Regeneration Ledger, III: A Lean Proof of the Minimum Regenerative Investment that Offsets Compute"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2747,11 +2810,22 @@
    "decision": "D-067",
    "path": "lean/ViridisStatements/P27/NetRegenerative.lean",
    "project": "P27",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "541d7837a271f8e15a8da341582273f09deb8a26310dddad833c8f8f503cc258",
+    "claim_id": "C1",
+    "date": "2026-12-24",
+    "doi": null,
+    "run_dir": "runs/2026-12-24_P27"
+   },
    "sealed_at": "2026-12-06T08:11:39Z",
    "sealed_by": "policy",
    "sha256": "c8c1a36c959e69d5981358bbb028ddc40398eb86b0e26c22d29fdf1fc6bbae60",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P27-T001"
   },
   "P29.KindSeparatedCover": {

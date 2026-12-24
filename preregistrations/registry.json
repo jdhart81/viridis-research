@@ -130,6 +130,29 @@
       "verdict_file": "results/verdict.json",
       "verdict_key": "verdict"
     },
+    "P27-FuCurveCAMELS": {
+      "code": {
+        "code/test_fu_curve.py": "7667125234f11c2b57e7280b368503214444cadd6fc5d4846df4c373fadd8fb4"
+      },
+      "data": {},
+      "entry": "code/test_fu_curve.py",
+      "hypothesis": "Across CAMELS (US) catchments, long-term E/P = 1 - runoff ratio lies within the Budyko limits [0, min(1, phi)] (at most 5% violate by more than 0.05), and the observed precipitation elasticity of streamflow agrees with that implied by a fixed Fu parameter w fitted to the long-term means (at least 60% within 50%, Spearman >= 0.30).",
+      "outcome_inputs": {
+        "data/camels_clim.txt": "https://zenodo.org/records/15529996/files/camels_clim.txt",
+        "data/camels_hydro.txt": "https://zenodo.org/records/15529996/files/camels_hydro.txt"
+      },
+      "path": "preregistrations/P27-FuCurveCAMELS.md",
+      "project": "P27",
+      "registered_at": "2026-12-24",
+      "registered_by": "policy",
+      "run_dir": "runs/2026-12-24_P27",
+      "sha256": "bf3d5ababa5c07fd287ef889161d395d640dbc2d5a676533c1f4dd9fe04db7fa",
+      "tests": [
+        "E-FuCurve"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
+    },
     "P6-NucleationIslandSize": {
       "code": {
         "code/analyze.py": "399d6e6b33dcef2f11f05b9697f45d98aa59cefc82572d774d4717a50e3d38a8"

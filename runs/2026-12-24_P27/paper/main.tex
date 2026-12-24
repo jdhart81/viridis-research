@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinelanguage{lean}{
+  morekeywords={def,theorem,lemma,example,namespace,end,noncomputable,import,by,fun,let,have,show,open,intro,exact,unfold,rw},
+  sensitive=true,
+  morecomment=[l]{--},
+  morecomment=[s]{/-}{-/},
+  morestring=[b]"
+}
+\lstset{language=lean,basicstyle=\ttfamily\footnotesize,columns=fullflexible,
+  keywordstyle=\color{blue!60!black}\bfseries,commentstyle=\color{green!40!black},
+  breaklines=true,frame=single,
+  literate={ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1 {≤}{{$\le$}}1 {→}{{$\to$}}2
+           {↔}{{$\leftrightarrow$}}2 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {¬}{{$\neg$}}1
+           {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {·}{{$\cdot$}}1 {₀}{{$_0$}}1
+           {⌊}{{$\lfloor$}}1 {⌋}{{$\rfloor$}}1 {≈}{{$\approx$}}1 {–}{{--}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\title{The Compute--Regeneration Ledger, III:\\ A Lean Proof of the Minimum Regenerative
+Investment that Offsets Compute}
+\author{Justin Hart\\ Viridis LLC}
+\date{24 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Project P27 of the Viridis Research program builds a small, exact accounting that links
+computation to regenerative investment. The second paper of the project gave a Lean proof of
+the bit budget implied by an energy floor per bit. This third paper gives a Lean~4 proof,
+over Mathlib, of the sealed statement \texttt{P27.NetRegenerative}. In its model a compute
+budget uses energy $E\ge0$ at carbon intensity $c\ge0$, so it emits $cE$. An investment
+$I\ge0$ removes $\rho I$ at a removal rate $\rho>0$ per unit invested. The budget is
+\emph{net-regenerative} when $cE\le\rho I$. With the minimum investment $I^\ast=cE/\rho$, the
+statement says that (1) the budget is net-regenerative exactly when $I\ge I^\ast$, (2) $I^\ast$
+does not fall when the energy rises, and (3) $I^\ast$ does not rise when the removal rate
+rises. The proof uses three short lemmas, each a single Mathlib order lemma for division by a
+positive real. We record which hypotheses each part uses: $\rho>0$ is needed for all three,
+$c\ge0$ for parts (2) and (3), $E\ge0$ only for part (3), and $I\ge0$ for none. We restate the
+sealed sanity checks: 1\,GWh at 0.4\,tCO$_2$/MWh and 0.02\,t removed per dollar needs exactly
+\$20{,}000. We also restate the negative control $\rho=0$, under which no investment offsets
+positive emissions while Lean's convention $x/0=0$ makes the threshold test pass. The result
+settles arithmetic only. It does not show that any removal is real, permanent or additional,
+it does not fix $c$ or $\rho$, and it says nothing for or against the Intelligence Bound, which
+remains a conjecture. Separately, we register in advance a test of the premise that a
+catchment follows Fu's Budyko curve with a fixed parameter, using public CAMELS catchment
+attributes that we have not opened.
+\end{abstract}
+
+\section{Introduction}
+
+The question behind P27 is easy to ask: \emph{if computation should be matched by
+regenerative investment, how much is owed?} The answer takes two steps. The first is
+physical. A proposed lower bound on the energy needed to erase a bit, the Landauer floor
+$k_BT\ln 2$ \citep{landauer1961,bennett1982}, turns any energy budget into a ceiling on the
+number of bit erasures it can pay for. The second step is accounting. Energy at a given
+carbon intensity emits carbon, investment at a given removal rate removes it, and a budget is
+\emph{net-regenerative} when removals cover emissions.
+
+The first paper of the project \citep{hart2026p27i} proposed two statements for sealing,
+\texttt{P27.BitBudget} and \texttt{P27.NetRegenerative}. The second \citep{hart2026p27ii}
+gave a Lean proof of the first. This paper gives a Lean proof of the second, exactly as sealed
+(decision D-067). Mathematically the result is elementary. It is worth stating precisely
+with a machine-checked proof for two reasons. The next rung of the ledger,
+\texttt{P27.RegenerationPerBit}, multiplies the two statements together. And the obvious
+informal version, ``invest $cE/\rho$'', hides a trap: in Lean, as in many programs, division by
+zero returns $0$. A removal rate of zero then gives an ``investment owed'' of zero, and a
+naive threshold test would call any budget net-regenerative (Section~\ref{sec:controls}).
+
+\paragraph{Contributions.}
+(i) A Lean proof, \texttt{proofs/P27.NetRegenerative.lean}, of the sealed proposition
+\texttt{ViridisStatements.\allowbreak P27.\allowbreak NetRegenerative.\allowbreak Statement},
+built from three named lemmas. The local checker, which runs the verifier's stages, reports it
+as using only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+(ii) A precise account of which hypotheses each part uses.
+(iii) A premise review that names the modelling assumptions linking the arithmetic to real
+emissions and removals.
+(iv) A preregistered test plan, written before any outcome data were opened, for the premise
+\texttt{E-FuCurve} on which the proved statement \texttt{P11.BudykoFu} rests
+(Section~\ref{sec:frontier}).
+
+\section{Background and related work}
+
+\paragraph{The energy floor.} \citet{landauer1961} argued that a logically irreversible
+operation must dissipate a minimum energy of order $kT$. Today the bound is usually stated as
+$k_BT\ln 2$ per erased bit, about $2.87\times10^{-21}$\,J at 300\,K. \citet{bennett1982}
+showed that logically reversible computation avoids the floor in principle, and
+\citet{berut2012} measured dissipation close to the bound in a single-particle memory.
+
+\paragraph{Real hardware.} \citet{koomey2011} documented that computations per unit of
+electrical energy doubled about every 1.5 years for six decades. Real devices still run far
+above the floor. \citet{hart2025} estimates that current brains and GPUs operate
+$10^{12}$--$10^{15}$ times below the thermodynamic ceiling on learning rate.
+
+\paragraph{The Intelligence Bound.} \citet{hart2025} conjectures that the rate of creating
+intelligence is bounded by the smaller of a data term and a power term $P/(k_BT\ln2)$. P27
+proves the accounting around that conjecture, not the conjecture.
+
+\paragraph{Emissions and removals.} \texttt{P27.NetRegenerative} treats the carbon
+intensity $c$ of the energy used and the removal rate $\rho$ per unit invested as measured
+inputs. Whether a removal is real, permanent and additional is the subject of other Viridis
+projects (P16 and P26). Restoration does not always recover what was lost:
+\citet{morenomateos2012} found that restored wetlands still showed lower biological structure
+and biogeochemical function than reference wetlands decades after restoration. This is one
+reason the model's removal rate is an input with its own uncertainty, and not a constant of
+nature.
+
+\paragraph{Formal setting.} The statement and proof are in Lean~4 (toolchain v4.28.0) over
+Mathlib \citep{mathlib2020}, commit \texttt{8f9d9cff6bd7}. Division in Lean is total, with
+$x/0=0$.
+
+\section{The model and the sealed statement}
+
+\paragraph{Model.} A compute budget uses energy $E\ge0$ at carbon intensity $c\ge0$, so it
+emits $cE$. A regenerative investment $I\ge0$ removes $\rho I$, at a removal rate $\rho>0$
+per unit invested. Emissions and removals are both linear, and $c$ and $\rho$ are constants
+for the budget in question.
+
+\begin{definition}
+$\mathrm{netRegenerative}(E,c,\rho,I) :\iff cE\le\rho I$, and
+$I^\ast(c,E,\rho)=cE/\rho$, the minimum regenerative investment.
+\end{definition}
+
+\begin{proposition}[sealed \texttt{P27.NetRegenerative}]\label{prop:main}
+For all real $E,c,\rho,I$ with $E\ge0$, $c\ge0$, $\rho>0$ and $I\ge0$:
+\begin{enumerate}
+\item threshold: $\mathrm{netRegenerative}(E,c,\rho,I) \iff I^\ast(c,E,\rho)\le I$;
+\item more energy needs no less investment: for all $E'$, $E\le E' \Rightarrow
+  I^\ast(c,E,\rho)\le I^\ast(c,E',\rho)$;
+\item a better removal rate needs no more investment: for all $\rho'$, $\rho\le\rho'
+  \Rightarrow I^\ast(c,E,\rho')\le I^\ast(c,E,\rho)$.
+\end{enumerate}
+\end{proposition}
+
+The sealed Lean text (sha256 \texttt{c8c1a36c959e\ldots bae60}) is:
+
+\begin{lstlisting}
+def netRegenerative (E c rho I : ℝ) : Prop := c * E ≤ rho * I
+
+noncomputable def istar (c E rho : ℝ) : ℝ := c * E / rho
+
+def Statement : Prop :=
+  ∀ (E c rho I : ℝ), 0 ≤ E → 0 ≤ c → 0 < rho → 0 ≤ I →
+    -- 1. net-regenerative exactly at or above the minimum investment
+    (netRegenerative E c rho I ↔ istar c E rho ≤ I) ∧
+    -- 2. the minimum investment rises with energy
+    (∀ E' : ℝ, E ≤ E' → istar c E rho ≤ istar c E' rho) ∧
+    -- 3. the minimum investment falls as the removal rate rises
+    (∀ rho' : ℝ, rho ≤ rho' → istar c E rho' ≤ istar c E rho)
+\end{lstlisting}
+
+The project summary also says that $I^\ast$ ``rises with $c$''. The sealed statement does not
+include that part. It holds by the same argument as part (2), with the roles of $c$ and $E$
+exchanged (it needs $E\ge0$), but we do not claim a Lean proof of it here. None of the ten
+probe tactics run at sealing (\texttt{simp}, \texttt{linarith}, \texttt{norm\_num},
+\texttt{aesop} and others) closes the statement.
+
+\section{The proof}\label{sec:proof}
+
+\paragraph{Mathematical argument.} Let $\rho>0$.
+(1) For any $a$ and $b$, $a/\rho\le b\iff a\le b\rho$, because multiplying by a positive
+number preserves order. With $a=cE$ and $b=I$ this reads $I^\ast\le I\iff cE\le I\rho=\rho I$.
+(2) If $E\le E'$ and $c\ge0$ then $cE\le cE'$, and dividing by $\rho>0$ preserves the order.
+(3) If $0<\rho\le\rho'$ and $cE\ge0$ then $cE/\rho'\le cE/\rho$, since dividing a non-negative
+number by a larger positive number gives a smaller result. \qed
+
+\paragraph{Which hypotheses are used.} $\rho>0$ is used in every part. $c\ge0$ is used in
+parts (2) and (3): with $c<0$, more energy would lower the ``investment owed''. $E\ge0$ is used
+only in part (3), to make $cE\ge0$. $I\ge0$ is not used at all; part (1) holds for every real
+$I$. Dropping it would give a strictly stronger statement, which would need to be sealed again.
+
+\paragraph{Lean development.} Each part is one lemma. \texttt{threshold} unfolds the two
+definitions and rewrites with Mathlib's \texttt{div\_le\_iff\textsubscript{0}}
+($a/c\le b\iff a\le bc$ for $0<c$), then commutes the product.
+\texttt{mono\_energy} applies \texttt{div\_le\_div\_of\_nonneg\_right} to
+\texttt{mul\_le\_mul\_of\_nonneg\_left}. \texttt{anti\_rate} applies
+\texttt{div\_le\_div\_of\_nonneg\_left}. The main theorem assembles the conjunction.
+
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P27.NetRegenerative
+
+namespace Candidate
+
+open ViridisStatements.P27.NetRegenerative
+
+/-- Part 1: removals cover emissions exactly when the investment reaches `c * E / rho`. -/
+theorem threshold (E c rho I : ℝ) (hrho : 0 < rho) :
+    netRegenerative E c rho I ↔ istar c E rho ≤ I := by
+  unfold netRegenerative istar
+  rw [div_le_iff₀ hrho, mul_comm I rho]
+
+/-- Part 2: the minimum investment is monotone in energy. -/
+theorem mono_energy (E c rho E' : ℝ) (hc : 0 ≤ c) (hrho : 0 < rho) (h : E ≤ E') :
+    istar c E rho ≤ istar c E' rho := by
+  unfold istar
+  exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left h hc) hrho.le
+
+/-- Part 3: the minimum investment is antitone in the removal rate. -/
+theorem anti_rate (E c rho rho' : ℝ) (hE : 0 ≤ E) (hc : 0 ≤ c) (hrho : 0 < rho)
+    (h : rho ≤ rho') : istar c E rho' ≤ istar c E rho := by
+  unfold istar
+  exact div_le_div_of_nonneg_left (mul_nonneg hc hE) hrho h
+
+theorem main : ViridisStatements.P27.NetRegenerative.Statement := by
+  intro E c rho I hE hc hrho _hI
+  exact ⟨threshold E c rho I hrho,
+    fun E' h => mono_energy E c rho E' hc hrho h,
+    fun rho' h => anti_rate E c rho rho' hE hc hrho h⟩
+
+end Candidate
+\end{lstlisting}
+
+The local checker (\texttt{viridis-lean-check}) runs the same five stages as the verifier:
+denylist, compile, statement match, axiom audit and kernel replay. On this file it reported
+that all stages passed and that the axioms used are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The verifier's own run decides the label,
+and that label appears on the certification page, not here.
+
+\section{Sanity checks and negative control}\label{sec:controls}
+
+The sealed module includes the following \texttt{example}s, which were checked when the
+statement was sealed. They test the definitions, not the theorem.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.38\textwidth}l@{}}
+\toprule
+Check & Value & Tactic \\ \midrule
+$E=1000$\,MWh, $c=0.4$\,t/MWh, $\rho=0.02$\,t/\$ & $I^\ast=20{,}000$; \$20{,}000 is net-regenerative, \$19{,}999 is not & \texttt{norm\_num}\\
+Same in integers (400\,t at 2\,t per \$100) & $400\cdot100/2=20000$; $40000\le40000$; $40000\not\le39998$ & \texttt{decide}\\
+Part 2 witness: $E=2000$\,MWh & $I^\ast=40{,}000$ (doubles) & \texttt{norm\_num}\\
+Part 3 witness: $\rho=0.04$\,t/\$ & $I^\ast=10{,}000$ (halves) & \texttt{norm\_num}\\
+Control $\rho=0$ & no $I$ offsets $400$\,t, yet $I^\ast=0\le0$ & \texttt{norm\_num}\\
+\bottomrule
+\end{tabular}
+\caption{Examples in the sealed module \texttt{P27.NetRegenerative}.}
+\end{table}
+
+\paragraph{Worked example.} One gigawatt-hour of electricity at 0.4\,tCO$_2$/MWh emits
+400\,t. At 0.02\,t removed per dollar, the minimum investment is $400/0.02=\$20{,}000$.
+These numbers are illustrations chosen at proposal time. They are not estimates of any grid's
+intensity or any project's removal cost.
+
+\paragraph{Negative control.} With $\rho=0$ an investment removes nothing, so
+$\mathrm{netRegenerative}(1000,0.4,0,I)$ means $400\le0$, which is false for every $I$. Under
+$x/0=0$, though, $I^\ast(0.4,1000,0)=0$, so the test $I^\ast\le I$ passes at $I=0$. Part (1)
+therefore fails without $\rho>0$, and the proof uses $\rho>0$ in every part.
+
+\begin{lstlisting}
+example : (∀ I : ℝ, ¬ netRegenerative 1000 0.4 0 I) ∧ istar 0.4 1000 0 ≤ 0 ∧
+    ¬ netRegenerative 1000 0.4 0 0 := by
+  refine ⟨fun I => ?_, ?_, ?_⟩ <;> norm_num [istar, netRegenerative]
+\end{lstlisting}
+
+\section{What this settles and what it does not}
+
+\paragraph{Settled, given the model.} If emissions are $cE$ and removals are $\rho I$ with
+$\rho>0$, then removals cover emissions exactly when $I\ge cE/\rho$. That minimum does not fall
+as energy use grows ($c\ge0$), and does not rise as the removal rate improves. These are known,
+elementary facts, and this paper adds a machine-checkable proof of them in this exact form.
+Nothing here is new mathematics.
+
+\paragraph{Not settled.}
+\begin{itemize}
+\item \textbf{Removals are inputs.} The removal rate $\rho$ is a measured input with its own
+  uncertainty. Nothing here shows that any removal is real, permanent or additional
+  (P16, P26), or that removal scales linearly with money invested.
+\item \textbf{Carbon intensity is an input.} Nothing here fixes $c$ for any grid, hour or
+  data centre, or says how $c$ should be measured (average or marginal, location- or
+  market-based).
+\item \textbf{The Intelligence Bound} \citep{hart2025} remains a conjecture. The ledger
+  computes what a given energy budget owes. It says nothing about rates of creating intelligence.
+\item \textbf{Monotonicity in $c$} is not part of the sealed statement and is not proved here.
+\item \textbf{Unused hypothesis.} $I\ge0$ is in the sealed statement but is not used.
+\end{itemize}
+
+\section{Premise review}
+
+The arithmetic of Proposition~\ref{prop:main} does not depend on any premise. Its link to real
+compute and real removals runs through two modelling assumptions, which we record for the
+verifier.
+\begin{itemize}
+\item \texttt{M-LinearRemovalRate} (modelling): each unit of regenerative investment removes
+  the same amount $\rho$ of CO$_2$, so removals equal $\rho I$ at every scale of investment. A
+  field study of removal per dollar across project sizes could contradict this, for example by
+  finding diminishing returns.
+\item \texttt{M-ConstantCarbonIntensity} (modelling): the emissions of a compute budget equal
+  $cE$ for one intensity $c$ that does not depend on how much energy is used or when. Metered
+  hourly grid intensities that vary with load could contradict this.
+\end{itemize}
+The second is close in form to the existing premise \texttt{M-LinearEmissionFactor} of P10,
+but it is narrower (one activity, energy) and we keep it separate.
+
+The previous paper's review of \texttt{P27.BitBudget} named one physical premise,
+\texttt{M-EnergyFloorPerBit}: every bit erasure dissipates at least $\varepsilon$.
+
+\section{The ledger so far}
+
+\paragraph{\texttt{P27.BitBudget} (P27-T002).} With $\mathrm{maxBits}(\varepsilon,E)=E/\varepsilon$
+and $\varepsilon>0$: $n\varepsilon\le E\Rightarrow n\le E/\varepsilon$;
+$n\varepsilon\le P\tau\Rightarrow n\le P\tau/\varepsilon$; and
+$\mathrm{maxBits}(\varepsilon,2E)=2\,\mathrm{maxBits}(\varepsilon,E)$. The previous paper
+\citep{hart2026p27ii} gives the proof, the Landauer-scale example (about $3.45\times10^{20}$
+erasures per joule at $\varepsilon=2.9\times10^{-21}$\,J) and the control $\varepsilon=0$.
+
+\paragraph{Next rung.} \texttt{P27.RegenerationPerBit} (P27-T004) combines the two: if each
+erased bit costs at least $\varepsilon$ of energy at intensity $c$, then $n$ erasures owe at
+least $nc\varepsilon/\rho$ in regenerative investment. Real systems, which spend far more than
+$\varepsilon$ per bit, owe proportionally more. That rung is accounting under a stated floor.
+It does not prove the Intelligence Bound.
+
+\section{Frontier duty: a preregistered test of \texttt{E-FuCurve}}\label{sec:frontier}
+
+Before the main task, this session was asked to propose a field test of the premise
+\texttt{E-FuCurve}, on which the proved statement \texttt{P11.BudykoFu} rests. The premise says
+that a catchment's long-term mean evaporative fraction $E/P$ equals
+$F(\phi)=1+\phi-(1+\phi^w)^{1/w}$ at its aridity index $\phi=E_0/P$, for one catchment-specific
+$w\ge1$ that stays constant over the record (Fu's form, as used by \citet{zhang2004}).
+
+We wrote plan \texttt{P27-FuCurveCAMELS}, which uses the CAMELS catchment attributes for 671
+US catchments \citep{addor2017}. We did not open the outcome files.
+It tests two consequences of the premise.
+\begin{enumerate}
+\item \emph{Limits.} Every Fu curve with $w\ge1$ lies between $0$ and $\min(1,\phi)$. The
+  observed $E/P=1-\text{runoff ratio}$ must therefore lie inside these limits, within a
+  tolerance of $0.05$.
+\item \emph{A fixed $w$.} If $w$ stays fixed while precipitation varies from year to year,
+  streamflow $Q=P(1-F(E_0/P))$ has precipitation elasticity
+  $\varepsilon_{\mathrm{Fu}}=1+\phi F'(\phi)/(1-F(\phi))$. This is compared with the
+  nonparametric elasticity in CAMELS \citep{sankarasubramanian2001}.
+\end{enumerate}
+The verdict is \texttt{CONTRADICTED} if more than 10\% of catchments violate the limits, if
+fewer than 40\% have an observed elasticity within 50\% of $\varepsilon_{\mathrm{Fu}}$, or if
+the Spearman correlation is below $0.10$. It is \texttt{SUPPORTED} if at most 5\% violate the
+limits, at least 60\% agree and the Spearman correlation is at least $0.30$. Otherwise it is
+\texttt{NOT\_SUPPORTED}, and with fewer than 100 usable catchments it is
+\texttt{NOT\_ESTIMABLE}. On two made-up fixtures the analysis returns \texttt{SUPPORTED} and
+\texttt{CONTRADICTED}, as intended. The plan states its weaknesses in advance. Limit
+violations can come from forcing errors or groundwater exchange as well as from a wrong curve,
+and applying a long-term curve to single years ignores storage carry-over, which is why the
+elasticity tolerance is wide. The plan registers only if the verifier accepts it, and it runs
+on a later night.
+
+\section{Reproducibility}
+
+The proof is \texttt{proofs/P27.NetRegenerative.lean}. It imports only \texttt{Mathlib} (commit
+\texttt{8f9d9cff6bd728b1\allowbreak 7a24e163c9402775\allowbreak d9e6a365}) and the sealed
+module \texttt{ViridisStatements.P27.NetRegenerative}, and it compiles under
+\texttt{leanprover/lean4:v4.28.0}. Running
+\texttt{viridis-lean-check proofs/P27.NetRegenerative.lean P27.NetRegenerative} repeats the
+checks described above. No data, random inputs or external provers were used for the proof,
+and no Aristotle job was submitted. The test plan of Section~\ref{sec:frontier} is in
+\texttt{plans/P27-FuCurveCAMELS/}. Its code uses only the Python standard library.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-06 (P27-T001): first version. Proposed \texttt{P27.BitBudget} and
+  \texttt{P27.NetRegenerative} with checked sanity examples and negative controls.
+\item 2026-12-15 (P27-T002): gave a Lean proof of the sealed \texttt{P27.BitBudget}; added
+  the premise review \texttt{M-EnergyFloorPerBit}; explained why no test plan for
+  \texttt{M-ClassBasinEquivalence} was proposed.
+\item 2026-12-24 (P27-T003): gave a Lean proof of the sealed \texttt{P27.NetRegenerative};
+  recorded which hypotheses each part uses; added premise reviews
+  (\texttt{M-LinearRemovalRate}, \texttt{M-ConstantCarbonIntensity}); condensed the
+  \texttt{BitBudget} material into a summary; proposed test plan
+  \texttt{P27-FuCurveCAMELS} for \texttt{E-FuCurve}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

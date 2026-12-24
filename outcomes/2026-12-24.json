@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 6.45,
+  "date": "2026-12-24",
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "14f5cafc7b7c6db376bd6e1365228105ec177d76",
+    "run_attempt": 1,
+    "run_id": 51534350749,
+    "run_started_at": "2026-12-24T07:17:03Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/51534350749",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P27.NetRegenerative",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "8e1a6e88b58a849a66977107081d4a4d93b026757a9d623170943f1f80c6541e",
+  "paper_built": true,
+  "project": "P27",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P27.NetRegenerative"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-24_P27",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P27-T003",
+  "title": "The Compute-Regeneration Ledger, III: A Lean Proof of the Minimum Regenerative Investment that Offsets Compute",
+  "written_at": "2026-12-24T08:04:59Z",
+  "written_by": "verify",
+  "zip_sha256": "2cb94a3eb8bc3121ac6515cdc8161ea9ed38c9c85de49a4f47b30908a7849191"
+}

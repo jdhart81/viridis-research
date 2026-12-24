@@ -1,0 +1,58 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P27",
+  "task": "P27-T003",
+  "title": "The Compute-Regeneration Ledger, III: A Lean Proof of the Minimum Regenerative Investment that Offsets Compute",
+  "abstract": "Project P27 of the Viridis Research program builds an exact accounting that links computation to regenerative investment. This paper gives a Lean 4 proof, over Mathlib, of the sealed statement P27.NetRegenerative. In its model a compute budget uses energy E >= 0 at carbon intensity c >= 0, emitting c*E, and an investment I >= 0 removes rho*I at a removal rate rho > 0 per unit invested; the budget is net-regenerative when c*E <= rho*I. With the minimum investment I* = c*E/rho, the statement says that (1) the budget is net-regenerative exactly when I >= I*, (2) I* does not fall when energy rises, and (3) I* does not rise when the removal rate rises. The proof uses three short lemmas, each a Mathlib order lemma for division by a positive real. rho > 0 is used in all three parts, c >= 0 in parts 2 and 3, E >= 0 only in part 3, and I >= 0 not at all. We restate the sealed sanity checks (1 GWh at 0.4 tCO2/MWh and 0.02 t per dollar needs exactly 20,000 dollars) and the negative control rho = 0, under which no investment offsets positive emissions while Lean's x/0 = 0 makes the threshold test pass. The result settles arithmetic only: it does not show that any removal is real, permanent or additional, does not fix c or rho, and says nothing for or against the Intelligence Bound, which remains a conjecture. Separately, we register in advance a test of the premise that a catchment follows Fu's Budyko curve with a fixed parameter, using public CAMELS catchment attributes that we have not opened.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P27.NetRegenerative",
+      "proof_file": "proofs/P27.NetRegenerative.lean",
+      "text": "For all reals E >= 0, c >= 0, rho > 0, I >= 0: c*E <= rho*I holds iff c*E/rho <= I; E <= E' implies c*E/rho <= c*E'/rho; and rho <= rho' implies c*E/rho' <= c*E/rho. This is arithmetic of real division under a linear emissions-and-removals model, not a claim that any removal is real, permanent or additional, nor about the Intelligence Bound."
+    }
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {
+      "statement_id": "P27.NetRegenerative",
+      "rationale": "The statement is real-division arithmetic and the module disclaims claims about real removals. Its only link to real compute and real carbon removal is the model that emissions are c*E and removals are rho*I with constants c and rho; whether a real budget and a real investment behave linearly like that is a modelling question, so both assumptions are listed.",
+      "premises": [
+        {
+          "id": "M-LinearRemovalRate",
+          "kind": "modelling",
+          "text": "Each unit of regenerative investment removes the same amount rho of CO2, so removals equal rho times the amount invested at every scale of investment."
+        },
+        {
+          "id": "M-ConstantCarbonIntensity",
+          "kind": "modelling",
+          "text": "The emissions of a compute budget equal c times its energy use for a single carbon intensity c that does not depend on how much energy is used or when it is used."
+        }
+      ]
+    }
+  ],
+  "plan_proposals": [
+    {
+      "plan_id": "P27-FuCurveCAMELS",
+      "hypothesis": "Across CAMELS (US) catchments, long-term E/P = 1 - runoff ratio lies within the Budyko limits [0, min(1, phi)] (at most 5% violate by more than 0.05), and the observed precipitation elasticity of streamflow agrees with that implied by a fixed Fu parameter w fitted to the long-term means (at least 60% within 50%, Spearman >= 0.30).",
+      "tests": [
+        "E-FuCurve"
+      ],
+      "entry": "code/test_fu_curve.py",
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict",
+      "outcome_inputs": [
+        {
+          "path": "data/camels_clim.txt",
+          "url": "https://zenodo.org/records/15529996/files/camels_clim.txt"
+        },
+        {
+          "path": "data/camels_hydro.txt",
+          "url": "https://zenodo.org/records/15529996/files/camels_hydro.txt"
+        }
+      ]
+    }
+  ],
+  "next_steps": "P27-T004: propose P27.RegenerationPerBit (n erasures at floor eps and intensity c owe at least n*c*eps/rho in regenerative investment), combining P27.BitBudget and P27.NetRegenerative; consider adding monotonicity of istar in c (absent from the sealed NetRegenerative) and dropping unused hypotheses (I >= 0 here; P >= 0, tau >= 0 in BitBudget). Check whether plan P27-FuCurveCAMELS registered; if so it runs on a later night by downloading the two CAMELS attribute files from the Zenodo record 15529996."
+}
