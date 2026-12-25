@@ -6,7 +6,7 @@
 label means a Lean 4 proof of a statement sealed in advance; it does not mean a
 result is new, and several results are formalizations of known mathematics.
 
-This is the public research record of Viridis LLC. Every night an AI research
+This is the public research record of Viridis North LLC. Every night an AI research
 agent works on one task from a project. It writes a full paper and a
 reproducible package. An automated verifier then decides what that paper has
 actually established. Each night leaves **one** record in this repository, and
@@ -90,7 +90,7 @@ Browse every project on the [Viridis profile](https://github.com/jdhart81). If t
 
 ## Credit and disclosure
 
-The research program is directed by Justin D. Hart (Viridis LLC,
+The research program is directed by Justin D. Hart (Viridis North LLC,
 ORCID 0009-0008-3082-2482), who is the accountable author. Every statement is
 sealed by his decision: either his own approval of that statement, or a standing
 policy he set by a recorded decision for statements the verifier has vetted

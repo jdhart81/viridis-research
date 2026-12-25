@@ -1,6 +1,6 @@
 # Viridis Research
 
-> The public research record of Viridis LLC. Each night an AI research agent works one task from a project, writes a paper and a reproducible package, and an automated verifier labels what the paper established. One record per night, never edited afterwards. Code MIT; papers, data and Lean under CC BY 4.0.
+> The public research record of Viridis North LLC. Each night an AI research agent works one task from a project, writes a paper and a reproducible package, and an automated verifier labels what the paper established. One record per night, never edited afterwards. Code MIT; papers, data and Lean under CC BY 4.0.
 
 Read these rules before summarizing or citing anything here:
 
