@@ -25,7 +25,8 @@ input files. It does not certify that barriers stop fires. The study is observat
 pre-specified checks bound the result:
 
 - without the 40 km regional terms the estimate is 0.033 and does not pass its stricter critical value;
-- fires caused by lightning show no effect; the effect is in human-caused fires;
+- no clear effect was found in lightning fires, but lightning and human-caused fires were not shown to differ
+  (direct comparison −0.015, 95% CI −0.084 to 0.053; wording corrected 2026-12-25);
 - counting recent burn scars as barriers shrinks the estimate to 0.020.
 
 The input files are the registered ones: wildfire records from FPA FOD, and predictors derived from
