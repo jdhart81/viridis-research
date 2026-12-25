@@ -1,0 +1,27 @@
+{
+  "frac_elasticity_agreement": 0.896183,
+  "frac_limit_violations": 0.008955,
+  "median_elasticity_fu": 2.083582,
+  "median_elasticity_observed": 1.708972,
+  "n_catchments": 670,
+  "n_fitted": 655,
+  "n_limit_violations": 6,
+  "premise": "E-FuCurve",
+  "spearman_obs_vs_fu": 0.595201,
+  "thresholds": {
+    "contradicted_if_any": {
+      "agreement_below": 0.4,
+      "spearman_below": 0.1,
+      "violation_above": 0.1
+    },
+    "min_catchments": 100,
+    "rel_tol_elasticity": 0.5,
+    "supported": {
+      "max_violation": 0.05,
+      "min_agreement": 0.6,
+      "min_spearman": 0.3
+    },
+    "tol_limit": 0.05
+  },
+  "verdict": "SUPPORTED"
+}

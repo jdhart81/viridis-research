@@ -1,0 +1,38 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P2",
+  "task": "P2-T011",
+  "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Symbiotic Surplus Core",
+  "abstract": "This revision of the P2 re-certification program is the re-certification note for the Symbiotic surplus kernel of Viridis OS, which runs a reciprocity audit of a coupling between an AI controller A and a living biosphere E on one thermodynamic bus. From energy accounts declared by its user (the Landauer unit epsL=kB*T*ln 2, powers P, dissipation fractions D, directed predictive subsidies Phi, learning rates, a housekeeping dissipation sigma_hk, and an inner product with two squared norms) the kernel reports a joint learning ceiling, a mutualism-or-parasitism verdict and an extraction efficiency cos^2 Theta. We give a Lean proof, under Lean v4.28.0 and a pinned Mathlib, of the sealed statement P2.SymbioticSurplus, a port of the four archived canon theorems behind the kernel. For declared accounts the algebra settles four things: if each partner's rate is within its own ceiling plus the subsidy it receives, and the subsidies cancel, the summed rate is within the joint ceiling (PA*DA+PE*DE)/epsL; flows that sum to a stationary total are equal and opposite; the declared surplus (Phi_EA+Phi_AE)-sigma_hk is non-negative exactly when the subsidies cover the housekeeping cost; and, given Cauchy-Schwarz for the declared numbers, the efficiency lies in [0,1]. Every physical claim (that a partner obeys an Intelligence Bound ceiling, that subsidies cancel at a steady state, that the inner product comes from a real geometry) enters as a hypothesis. The theorem says nothing about whether any real AI system and ecosystem are mutualists, and a \"mutualism\" verdict is only as good as the declared accounts. A Lean proof of the statement, once the verifier accepts it, certifies the mathematics the kernel applies and not any field input or ecological outcome. The port needed only unfolding of the four named definitions; the hypothesis epsL>0 is unused. Separately, we ran a preregistered test of the Fu-curve premise behind the proved hydrology statement P11.BudykoFu on 670 CAMELS catchments; its frozen rule returns SUPPORTED. Lean proofs for seven kernels from earlier sessions and the open proposals are retained.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P2.SymbioticSurplus",
+      "proof_file": "proofs/P2.SymbioticSurplus.lean",
+      "text": "Lean proof of the four parts of the sealed Symbiotic surplus core: (1) if epsL>0, each partner's rate is at most P*D/epsL plus the subsidy it receives, and the two subsidies sum to zero, then the summed rate is at most the joint ceiling (PA*DA+PE*DE)/epsL; (2) if iA+iE = dImut and dImut = 0 then iA = -iE; (3) with Dsym = (Phi_EA+Phi_AE) - sigma_hk, 0 <= Dsym iff sigma_hk <= Phi_EA+Phi_AE; (4) if na, nE > 0 and inner^2 <= na*nE then inner^2/(na*nE) lies in [0,1]. These are facts about declared numbers, not about any real AI system or ecosystem."
+    },
+    {
+      "id": "C2",
+      "kind": "empirical",
+      "preregistration": "P27-FuCurveCAMELS",
+      "text": "The preregistered test P27-FuCurveCAMELS of premise E-FuCurve, run unchanged on the CAMELS (US) attribute tables, returns SUPPORTED: 6 of 670 catchments (0.9%) violate the Budyko limits by more than 0.05; for 89.6% of 655 fitted catchments the observed precipitation elasticity of streamflow is within 50% of the fixed-w Fu prediction; Spearman correlation 0.595.",
+      "evidence": [
+        "results/verdict.json",
+        "code/test_fu_curve.py"
+      ],
+      "reproduce": {
+        "entry": "code/test_fu_curve.py"
+      }
+    }
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {
+      "statement_id": "P2.SymbioticSurplus",
+      "rationale": "The module restates four canon theorems over four named real-valued expressions (partner ceiling, joint ceiling, surplus, extraction efficiency). Every physical claim (the per-partner Intelligence Bound ceilings, subsidy cancellation, NESS stationarity, Cauchy-Schwarz for a Fisher-Rao geometry) enters as an explicit hypothesis, and the module states that it certifies the audit rule for declared inputs and not the inputs. Part 3 is the definition of the surplus rearranged. It is pure mathematics about its own definitions and hypotheses, so I list no premise.",
+      "premises": []
+    }
+  ],
+  "next_steps": "1) Confirm the verifier's labels for P2.SymbioticSurplus (C1) and the P27-FuCurveCAMELS run (C2). 2) The last proposed second-wave target is P2.EcologicalAllocation (proposed 2026-12-04); check whether it is sealed and, if so, port the canon proofs (the 2026-12-04 notes say grind [clippedAllocation] closes it). 3) Kernel documentation for the Symbiotic surplus kernel should say that the mutualism verdict is only the sign of declared subsidies minus declared housekeeping, that subsidy cancellation is a hypothesis not derived from reciprocity, and that the efficiency bound does not show attainment at perfect alignment. 4) If the verifier registers P2-ClosedCatchmentCAMELS, a later night should run it unchanged. 5) The P12 nucleation plan still needs re-registration with a parser that accepts 'Trt'."
+}

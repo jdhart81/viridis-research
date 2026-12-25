@@ -1,4 +1,11 @@
 {
+  "pending_empty": {
+    "P2.SymbioticSurplus": {
+      "rationale": "The module restates four canon theorems over four named real-valued expressions (partner ceiling, joint ceiling, surplus, extraction efficiency). Every physical claim (the per-partner Intelligence Bound ceilings, subsidy cancellation, NESS stationarity, Cauchy-Schwarz for a Fisher-Rao geometry) enters as an explicit hypothesis, and the module states that it certifies the audit rule for declared inputs and not the inputs. Part 3 is the definition of the surplus rearranged. It is pure mathematics about its own definitions and hypotheses, so I list no premise.",
+      "run_dir": "runs/2026-12-25_P2",
+      "sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1"
+    }
+  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {

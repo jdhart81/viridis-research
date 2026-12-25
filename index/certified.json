@@ -1,24 +1,24 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 60,
+  "merged_runs": 61,
   "problems": 0,
-  "proven_statements": 38,
+  "proven_statements": 39,
   "sealed_statements": 41,
-  "tested_claims": 12
+  "tested_claims": 13
  },
  "epistemic": {
   "counts": {
    "claims": {
     "CONJECTURED": 21,
-    "EMPIRICALLY_SUPPORTED": 2,
+    "EMPIRICALLY_SUPPORTED": 3,
     "EXPERIMENTALLY_FALSIFIED": 2,
     "UNRESOLVED": 13
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 25,
+    "CONDITIONALLY_PROVED": 26,
     "FORMALLY_PROVED": 13,
-    "UNRESOLVED": 3
+    "UNRESOLVED": 2
    }
   },
   "frontier": {
@@ -62,19 +62,6 @@
      "verdicts": {
       "INCONCLUSIVE": 2
      }
-    },
-    {
-     "evidence": "UNTESTED",
-     "id": "E-FuCurve",
-     "kind": "empirical",
-     "open_plans": [
-      "P27-FuCurveCAMELS"
-     ],
-     "statements": [
-      "P11.BudykoFu"
-     ],
-     "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record.",
-     "verdicts": {}
     },
     {
      "evidence": "UNTESTED",
@@ -371,10 +358,11 @@
    ],
    "unproved": [
     "P2.EcologicalAllocation",
-    "P2.SymbioticSurplus",
     "P29.RedundancyBounds"
    ],
-   "unreviewed": []
+   "unreviewed": [
+    "P2.SymbioticSurplus"
+   ]
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
@@ -382,6 +370,7 @@
    "P12-IndependentRoutesUnderpasses": "runs/2026-12-04_P2",
    "P12-NucleationIslandSize": "runs/2026-12-13_P2",
    "P2-ClosedCatchmentCAMELS": "runs/2026-12-23_P13",
+   "P27-FuCurveCAMELS": "runs/2026-12-25_P2",
    "P6-NucleationIslandSize": "runs/2026-11-26_P6",
    "P8-SOCConstantInput": "runs/2026-12-11_P11",
    "P9-CaribbeanHerpSAR": "runs/2026-12-19_P8"
@@ -445,7 +434,7 @@
     "tests": [
      "E-FuCurve"
     ],
-    "verdict_run": null
+    "verdict_run": "runs/2026-12-25_P2"
    },
    "P6-NucleationIslandSize": {
     "hypothesis": "In planted tree islands on former pasture in southern Costa Rica, the per-m^2 density of naturally established tree seedlings alive at the 2013 census increases with island size (4x4 < 8x8 < 12x12 m), as the n^(2/3) surface penalty of M-Nucleation implies; significantly lower density in large than small islands contradicts it.",
@@ -566,10 +555,17 @@
     "premise_contradicted": false,
     "premises": [
      {
-      "evidence": "UNTESTED",
+      "evidence": "SUPPORTED",
       "id": "E-FuCurve",
       "kind": "empirical",
-      "tested_by": [],
+      "tested_by": [
+       {
+        "claim_id": "C2",
+        "empirical": "SUPPORTED",
+        "plan": "P27-FuCurveCAMELS",
+        "run_dir": "runs/2026-12-25_P2"
+       }
+      ],
       "text": "A catchment's long-term mean evaporative fraction E/P equals 1 + phi - (1 + phi^w)^(1/w) at its aridity index phi = E0/P, for a single catchment-specific w >= 1 that stays constant over the record."
      },
      {
@@ -836,12 +832,12 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P2.SymbioticSurplus": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
+    "premises": "UNCLASSIFIED",
+    "reason": "proved; its premises have not been reviewed",
     "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "status": "CONDITIONALLY_PROVED"
    },
    "P2.Tempo": {
     "formal": "PROVED_CONDITIONAL",
@@ -1339,6 +1335,22 @@
     },
     "run_dir": "runs/2026-12-23_P13",
     "status": "EMPIRICALLY_SUPPORTED"
+   },
+   {
+    "claim_id": "C2",
+    "date": "2026-12-25",
+    "empirical": "SUPPORTED",
+    "preregistration": {
+     "hypothesis": "Across CAMELS (US) catchments, long-term E/P = 1 - runoff ratio lies within the Budyko limits [0, min(1, phi)] (at most 5% violate by more than 0.05), and the observed precipitation elasticity of streamflow agrees with that implied by a fixed Fu parameter w fitted to the long-term means (at least 60% within 50%, Spearman >= 0.30).",
+     "plan": "P27-FuCurveCAMELS",
+     "registered_at": "2026-12-24",
+     "registered_by": "policy",
+     "sha256": "bf3d5ababa5c07fd287ef889161d395d640dbc2d5a676533c1f4dd9fe04db7fa",
+     "verdict": "SUPPORTED",
+     "verdict_file": "results/verdict.json"
+    },
+    "run_dir": "runs/2026-12-25_P2",
+    "status": "EMPIRICALLY_SUPPORTED"
    }
   ]
  },
@@ -1518,6 +1530,7 @@
   "P2.Harmonization",
   "P2.MultiRingAlignment",
   "P2.Restoration",
+  "P2.SymbioticSurplus",
   "P2.Tempo",
   "P27.BitBudget",
   "P27.NetRegenerative",
@@ -2318,6 +2331,20 @@
    "run_dir": "runs/2026-12-24_P27",
    "task": "P27-T003",
    "title": "The Compute-Regeneration Ledger, III: A Lean Proof of the Minimum Regenerative Investment that Offsets Compute"
+  },
+  {
+   "date": "2026-12-25",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1,
+    "TESTED": 1
+   },
+   "manifest_sha256": "c3c5541ef56f7d61355fe96548eca02ca5b5bc3d1fde7447d1b73c40ed3e936d",
+   "paper_built": true,
+   "project": "P2",
+   "run_dir": "runs/2026-12-25_P2",
+   "task": "P2-T011",
+   "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Symbiotic Surplus Core"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2749,11 +2776,22 @@
    "decision": "D-047",
    "path": "lean/ViridisStatements/P2/SymbioticSurplus.lean",
    "project": "P2",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "00e01ee7b7c4e2343184271988d95a022c8444550f05ef340c9d95d7840113e7",
+    "claim_id": "C1",
+    "date": "2026-12-25",
+    "doi": null,
+    "run_dir": "runs/2026-12-25_P2"
+   },
    "sealed_at": "2026-12-04T21:11:58Z",
    "sealed_by": "policy",
    "sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P2-T007"
   },
   "P2.Tempo": {
@@ -3406,6 +3444,17 @@
    "run_dir": "runs/2026-12-23_P13",
    "task": "P13-T003",
    "text": "Preregistered plan P2-ClosedCatchmentCAMELS (tests M-ClosedCatchment), run unchanged on the CAMELS attribute files from Zenodo record 15529996: of 670 valid catchments, 6 (5 import, 1 export) violate long-term closure beyond the 10% tolerance (share 0.009); the script's verdict is SUPPORTED. This bears on near-natural US catchments and the long-term consequence of the premise only."
+  },
+  {
+   "claim_id": "C2",
+   "date": "2026-12-25",
+   "doi": null,
+   "entry": "code/test_fu_curve.py",
+   "pinned_inputs": 2,
+   "project": "P2",
+   "run_dir": "runs/2026-12-25_P2",
+   "task": "P2-T011",
+   "text": "The preregistered test P27-FuCurveCAMELS of premise E-FuCurve, run unchanged on the CAMELS (US) attribute tables, returns SUPPORTED: 6 of 670 catchments (0.9%) violate the Budyko limits by more than 0.05; for 89.6% of 655 fitted catchments the observed precipitation elasticity of streamflow is within 50% of the fixed-w Fu prediction; Spearman correlation 0.595."
   }
  ]
 }
