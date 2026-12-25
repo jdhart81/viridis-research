@@ -53,7 +53,9 @@
      "evidence": "UNTESTED",
      "id": "M-Nucleation",
      "kind": "modelling",
-     "open_plans": [],
+     "open_plans": [
+      "P12-NucleationIslandSize2"
+     ],
      "statements": [
       "P2.Afforestation",
       "P2.Restoration"
@@ -416,6 +418,16 @@
     ],
     "verdict_run": "runs/2026-12-13_P2"
    },
+   "P12-NucleationIslandSize2": {
+    "hypothesis": "Within restoration sites in southern Costa Rica, the per-capita net change (2007 to 2013) of live woody recruits in large (12x12 m) planted tree islands exceeds that in small (4x4 m) islands, as the nucleation free energy G = -dmu*n + a*sigma*n^(2/3) requires; a significant difference in the opposite direction contradicts it.",
+    "project": "P12",
+    "registered_at": "2026-12-25",
+    "registered_by": "owner",
+    "tests": [
+     "M-Nucleation"
+    ],
+    "verdict_run": null
+   },
    "P2-ClosedCatchmentCAMELS": {
     "hypothesis": "Among CAMELS catchments with valid long-term means, at most 5% show a 1989-2009 water balance inconsistent with closure (Q > 1.1 P, or P - Q > 1.1 PET); a share of 15% or more contradicts the closed-catchment premise.",
     "project": "P2",
@@ -472,6 +484,7 @@
    "P11-LinearEmissionFactorCEMS",
    "P12-IndependentRoutesUnderpasses",
    "P12-NucleationIslandSize",
+   "P12-NucleationIslandSize2",
    "P2-ClosedCatchmentCAMELS",
    "P27-FuCurveCAMELS",
    "P6-NucleationIslandSize",

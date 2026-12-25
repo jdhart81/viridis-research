@@ -107,6 +107,27 @@
       "verdict_file": "results/verdict.json",
       "verdict_key": "verdict"
     },
+    "P12-NucleationIslandSize2": {
+      "code": {
+        "code/test_nucleation.py": "92fac9ec80ecdae1508468b6a9d264b0cbe43019b41e114dada12584c66813dd"
+      },
+      "data": {},
+      "entry": "code/test_nucleation.py",
+      "hypothesis": "Within restoration sites in southern Costa Rica, the per-capita net change (2007 to 2013) of live woody recruits in large (12x12 m) planted tree islands exceeds that in small (4x4 m) islands, as the nucleation free energy G = -dmu*n + a*sigma*n^(2/3) requires; a significant difference in the opposite direction contradicts it.",
+      "outcome_inputs": {
+        "data/tree_recruits-2007-2013.csv": "https://zenodo.org/api/records/4731126/files/tree_recruits-2007-2013.csv/content"
+      },
+      "path": "preregistrations/P12-NucleationIslandSize2.md",
+      "project": "P12",
+      "registered_at": "2026-12-25",
+      "registered_by": "owner",
+      "sha256": "26ea6346081b3598e94067f90092cc0a10c56d7ff94ddfb2a15db006d783f333",
+      "tests": [
+        "M-Nucleation"
+      ],
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict"
+    },
     "P2-ClosedCatchmentCAMELS": {
       "code": {
         "code/test_closed_catchment.py": "7a4b2d44c02b7fba43800044234860506a7e32a71ab5e40ece737b4ce4ccd5d1"
