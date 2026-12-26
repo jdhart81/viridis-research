@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P2.SymbioticSurplus": {
-      "rationale": "The module restates four canon theorems over four named real-valued expressions (partner ceiling, joint ceiling, surplus, extraction efficiency). Every physical claim (the per-partner Intelligence Bound ceilings, subsidy cancellation, NESS stationarity, Cauchy-Schwarz for a Fisher-Rao geometry) enters as an explicit hypothesis, and the module states that it certifies the audit rule for declared inputs and not the inputs. Part 3 is the definition of the surplus rearranged. It is pure mathematics about its own definitions and hypotheses, so I list no premise.",
-      "run_dir": "runs/2026-12-25_P2",
-      "sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -242,6 +235,22 @@
       ],
       "sha256": "6cacf42553cfce79999becc6a7a15f64ef9171da65aada4a5385f7e18336e377"
     },
+    "P2.EcologicalAllocation": {
+      "premises": [
+        {
+          "id": "M-QuadraticRetrofitBenefit",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "A site's net benefit from retrofit effort share x in [0,1] is b x - (q/2) x^2 - lambda c x with constant b, c and q > 0, so that marginal benefit falls linearly in effort over the whole range."
+        }
+      ],
+      "rationale": "The five parts are algebra about the clip expression and are true for every input, so as mathematics they assume nothing. But the module's definition calls the clip the stationary point of the site objective b x - (q/2) x^2 - lambda c x, and part 3 (stationarity) means something about a site only through that functional form. The module disclaims that a quadratic benefit describes any site. I am not sure the disclaimer makes the statement free of a premise, so I list the functional form the kernel's reading depends on.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-26_P2"
+      ],
+      "sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f"
+    },
     "P2.Harmonization": {
       "premises": [
         {
@@ -281,6 +290,16 @@
       "runs": [],
       "sha256": "fd40b113c06beaed7940b2bf84d931a8b9179dcabaf3c2d27f7300dc27ccff18",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
+    },
+    "P2.SymbioticSurplus": {
+      "premises": [],
+      "rationale": "The module restates four canon theorems over four named real-valued expressions (partner ceiling, joint ceiling, surplus, extraction efficiency). Every physical claim (the per-partner Intelligence Bound ceilings, subsidy cancellation, NESS stationarity, Cauchy-Schwarz for a Fisher-Rao geometry) enters as an explicit hypothesis, and the module states that it certifies the audit rule for declared inputs and not the inputs. Part 3 is the definition of the surplus rearranged. It is pure mathematics about its own definitions and hypotheses, so I list no premise. | Read independently of the 2026-12-25 review. The four parts are statements about four named real-valued expressions. Every physical ingredient (per-partner Intelligence Bound ceilings plus subsidy, subsidy cancellation, stationarity of mutual information, Cauchy-Schwarz for the declared inner product) appears as an explicit hypothesis of the implication rather than as a claim about the world. The module says it certifies the audit rule for declared inputs and that those inputs stay assumptions. Part 3 is the definition rearranged. The statement is pure mathematics about its own definitions and hypotheses, so I list no premise.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-25_P2",
+        "runs/2026-12-26_P2"
+      ],
+      "sha256": "a0ecdf707b32a7ec608a7d454b51f84bfeaf02c3f722847f5cefcb136dd1dda1"
     },
     "P2.Tempo": {
       "premises": [

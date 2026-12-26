@@ -1,0 +1,77 @@
+{
+  "agent": {
+    "duration_api_ms": 183527,
+    "duration_ms": 332726,
+    "final_message": "I've written a Lean proof of the sealed statement `P2.EcologicalAllocation`, and `viridis-lean-check` returns PASSED (preview) using only the three allowed axioms. Only the verifier can mark it PROVEN.\n\n**Proof** (`out/proofs/P2.EcologicalAllocation.lean`): it ports the five canon theorems almost unchanged. I unfold the definition explicitly in part 2, and I prove the duplicated witness `clip(2,1,2,1) = 1/2` once and use it for both copies. It passed on the first try, and Aristotle was not used.\n\n**Extra lemma, not part of the sealed statement:** the same file also proves that for `q > 0` the clipped share is the best share for a site at a given price, over [0,1]. No canon theorem proved this. Because there is no sealed target for it, it gets no label of its own; I listed it in `run.json` as conjecture C3, with a note that the file proves it. Nothing ties the price λ to an overall energy budget; that remains unproved.\n\n**Registered plan `P12-NucleationIslandSize2`:**\n- I copied the frozen code unchanged; its hash matches the registration.\n- The download succeeded, and its hash matches the one the 13 December run recorded for the same URL.\n- The script returns **SUPPORTED**: 13 paired sites, median difference 0.84, one-sided p = 0.021. A rerun in a fresh folder gave an identical verdict file.\n- One caveat, which the paper states: in 32 of the 39 site-by-size groups no tagged recruit was alive at the 2007 survey. The test therefore mostly compares 2013 recruit counts between large and small islands, not growth.\n\n**Premise reviews:**\n- `P2.SymbioticSurplus`: no premises. Every physical assumption appears as an explicit hypothesis, which agrees with the earlier review.\n- `P2.EcologicalAllocation`: I listed one modelling premise, `M-QuadraticRetrofitBenefit` (a site's benefit is quadratic in effort). I wasn't sure the module's disclaimer was enough to list none, and the rules say to list when unsure.\n\n**Paper:** I extended the 25 December paper with a section on this proof and the extra lemma, the plan result, a table row, scope, limitations, reproducibility and changelog entries. The abstract includes the required sentence that the result certifies the kernel's mathematics, not any field input or ecological outcome. It builds with `latexmk -pdf` with no undefined references, and `out/` holds only files the contract allows.\n\n**Next:** P2-T008 is next in the queue; it is eligible and unblocks P2-T013.",
+    "is_error": false,
+    "num_turns": 21,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "dbedaa9b-9e15-4f50-8b16-537b96c8c2da",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.3149416,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 81250,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 81250,
+      "cache_read_input_tokens": 1003268,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 42,
+      "iterations": [],
+      "output_tokens": 23206,
+      "output_tokens_details": {
+        "thinking_tokens": 3670
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 4,
+      "zenodo.org": 1
+    },
+    "bytes_down": 571110,
+    "bytes_up": 2896192,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "35f25f4902517395a06069c8240e11abb0fd4c52",
+    "run_attempt": 1,
+    "run_id": 51914380854,
+    "run_started_at": "2026-12-26T07:17:07Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/51914380854",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-26",
+    "prior_runs": [
+      "runs/2026-12-25_P2",
+      "runs/2026-12-22_P2",
+      "runs/2026-12-13_P2"
+    ],
+    "project": "P2",
+    "run_started_at": "2026-12-26T07:17:07Z",
+    "task": "P2-T012",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

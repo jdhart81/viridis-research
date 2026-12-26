@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-26",
+  "engine_sha": "fe5831ded07081f17b0f33fefaab7127af88285f",
+  "epistemic_problems": [],
+  "frontier_duty": null,
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "4055341aeb5ca8cb157a1f206d0876a8bc93d65bdd8b2249ec29b4ffc24534c8",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P2.EcologicalAllocation",
+      "statement_sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
+      "text": "Lean proof of the five parts of the sealed Ecological-thermodynamic allocation core, with clip(b,c,q,lambda) = min(1, max(0, (b - lambda*c)/q)) over the reals: (1) 0 <= clip for all inputs; (2) clip <= 1 for all inputs; (3) if (q != 0) = true and x = (b - lambda*c)/q then b - q*x - lambda*c = 0; (4) if s1 <= s2 then gross - s2 <= gross - s1; (5) clip(2,1,2,1) = 1/2 (stated twice, as in the canon). These are facts about declared numbers, not about any site, input or ecological outcome.",
+      "trivial": false
+    },
+    "C2": {
+      "entry": "code/test_nucleation.py",
+      "epistemic": {
+        "empirical": "SUPPORTED",
+        "formal": "NOT_APPLICABLE",
+        "preregistration": {
+          "hypothesis": "Within restoration sites in southern Costa Rica, the per-capita net change (2007 to 2013) of live woody recruits in large (12x12 m) planted tree islands exceeds that in small (4x4 m) islands, as the nucleation free energy G = -dmu*n + a*sigma*n^(2/3) requires; a significant difference in the opposite direction contradicts it.",
+          "plan": "P12-NucleationIslandSize2",
+          "registered_at": "2026-12-25",
+          "registered_by": "owner",
+          "sha256": "26ea6346081b3598e94067f90092cc0a10c56d7ff94ddfb2a15db006d783f333",
+          "verdict": "SUPPORTED",
+          "verdict_file": "results/verdict.json"
+        },
+        "reason": "plan P12-NucleationIslandSize2, registered 2026-12-25, returned SUPPORTED on re-executed, pinned data",
+        "schema": "viridis-epistemic-v1",
+        "status": "EMPIRICALLY_SUPPORTED"
+      },
+      "inputs": 1,
+      "kind": "empirical",
+      "label": "TESTED",
+      "reason": "re-executed code/test_nucleation.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)",
+      "text": "The preregistered test P12-NucleationIslandSize2 of premise M-Nucleation, run unchanged on the Zahawi et al. Coto Brus recruit file (Zenodo 4731126), returns SUPPORTED: over 13 sites with both small and large planted islands, the median within-site difference in per-capita log growth of live recruits (2007 to 2013, large minus small) is 0.84, one-sided exact Wilcoxon p = 0.021 (opposite direction p = 0.98)."
+    },
+    "C3": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "For q > 0 the kernel's clipped share is optimal for the site objective b*x - (q/2)*x^2 - lambda*c*x over [0,1]. The proof file proves this as a helper lemma (clippedAllocation_optimal), but it is not part of the sealed statement and has no sealed target of its own."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "4055341aeb5ca8cb157a1f206d0876a8bc93d65bdd8b2249ec29b4ffc24534c8",
+      "durations": {
+        "check": 11.412,
+        "compile": 13.476,
+        "replay": 11.911
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P2.EcologicalAllocation",
+      "statement_sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 48,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "second concurring review; no premise about the world (PV5)",
+      "result": "accepted",
+      "statement_id": "P2.SymbioticSurplus"
+    },
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P2.EcologicalAllocation"
+    }
+  ],
+  "project": "P2",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {
+    "C2": {
+      "claim_id": "C2",
+      "duration_s": 0.569,
+      "entry": "code/test_nucleation.py",
+      "files": [
+        {
+          "claimed_sha256": "74d6eb59f6403d9c9029bd9f6b6d7c1646da1e6aaa1221fa22c8f02ba92f1eb8",
+          "path": "results/verdict.json",
+          "produced_sha256": "74d6eb59f6403d9c9029bd9f6b6d7c1646da1e6aaa1221fa22c8f02ba92f1eb8",
+          "verdict": "exact"
+        }
+      ],
+      "image": "viridis-py:b5b2520e9749302d",
+      "inputs": [
+        {
+          "path": "data/tree_recruits-2007-2013.csv",
+          "sha256": "b35a35bbb5c89f3a717dbee677e96f45655177054b4aff8603783cd517fd861f",
+          "url": "https://zenodo.org/api/records/4731126/files/tree_recruits-2007-2013.csv/content"
+        }
+      ],
+      "log_tail": "SUPPORTED\n",
+      "not_compared": [],
+      "ok": true,
+      "reason": "re-executed code/test_nucleation.py in the verifier's sandbox with no network; 1 result file(s) reproduced (1 byte for byte, 0 within tolerance); 1 pinned input file(s)"
+    }
+  },
+  "references": {
+    "all_resolved": true,
+    "dois": 13,
+    "entries": 13,
+    "resolved": [
+      "10.1002/047174882X",
+      "10.1002/ece3.9075",
+      "10.1016/B978-0-7506-4682-6.X5000-8",
+      "10.1017/CBO9780511804441",
+      "10.1029/2000WR900330",
+      "10.1029/2003WR002710",
+      "10.1111/1365-2664.12014",
+      "10.1137/1.9781611971262",
+      "10.1145/3372885.3373824",
+      "10.1147/rd.53.0183",
+      "10.5194/hess-21-5293-2017",
+      "10.5281/zenodo.20705183",
+      "10.5281/zenodo.21855690"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-26_P2",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P2-T012",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

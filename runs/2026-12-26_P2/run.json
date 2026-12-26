@@ -1,0 +1,54 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P2",
+  "task": "P2-T012",
+  "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Ecological-Thermodynamic Allocation Core",
+  "abstract": "This revision of the P2 re-certification program is the re-certification note for the Ecological-thermodynamic allocation kernel of Viridis OS. The kernel shares a retrofit effort x in [0,1] among sites by a clipped water-filling rule. For each site the user declares a marginal benefit b, an embodied energy cost c, a curvature q and a shadow price lambda of the shared energy budget, and the kernel reports min(1, max(0, (b - lambda c)/q)). It also ranks net benefit under two declared embodied-burden accounts s1 <= s2. We give a Lean proof, under Lean v4.28.0 and a pinned Mathlib, of the sealed statement P2.EcologicalAllocation, a port of the five archived canon theorems behind the kernel. For declared values and costs the algebra settles four things. Every reported share lies in [0,1], whatever the inputs. When q is nonzero, the unclipped point (b - lambda c)/q is where the marginal benefit b - q x equals the priced cost lambda c. A larger declared burden never raises net benefit. And the canon witness b=2, c=1, q=2, lambda=1 gives the share 1/2. The port needed only an unfolding step; the canon proof bodies are otherwise unchanged. The same file also proves a lemma that is not part of the sealed statement: for q > 0, the clipped share maximises the site objective b x - (q/2) x^2 - lambda c x over [0,1]. The water-filling reading presumes this optimality, but no canon theorem proves it. No energy-budget constraint linking lambda to a total is proved. The result certifies the mathematics the kernel applies and not any field input or ecological outcome: it says nothing about whether declared values, costs, curvatures or prices are right, or whether a site's benefit is quadratic in effort. Separately, we ran the preregistered test P12-NucleationIslandSize2 of the nucleation premise behind P2.Restoration and P2.Afforestation on the Coto Brus tree-island recruit data. Its frozen rule returns SUPPORTED: 13 paired sites, median difference 0.84 in log growth (large minus small islands), one-sided Wilcoxon p = 0.021. Lean proofs for eight kernels from earlier sessions are retained.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P2.EcologicalAllocation",
+      "proof_file": "proofs/P2.EcologicalAllocation.lean",
+      "text": "Lean proof of the five parts of the sealed Ecological-thermodynamic allocation core, with clip(b,c,q,lambda) = min(1, max(0, (b - lambda*c)/q)) over the reals: (1) 0 <= clip for all inputs; (2) clip <= 1 for all inputs; (3) if (q != 0) = true and x = (b - lambda*c)/q then b - q*x - lambda*c = 0; (4) if s1 <= s2 then gross - s2 <= gross - s1; (5) clip(2,1,2,1) = 1/2 (stated twice, as in the canon). These are facts about declared numbers, not about any site, input or ecological outcome."
+    },
+    {
+      "id": "C2",
+      "kind": "empirical",
+      "preregistration": "P12-NucleationIslandSize2",
+      "text": "The preregistered test P12-NucleationIslandSize2 of premise M-Nucleation, run unchanged on the Zahawi et al. Coto Brus recruit file (Zenodo 4731126), returns SUPPORTED: over 13 sites with both small and large planted islands, the median within-site difference in per-capita log growth of live recruits (2007 to 2013, large minus small) is 0.84, one-sided exact Wilcoxon p = 0.021 (opposite direction p = 0.98).",
+      "evidence": [
+        "results/verdict.json",
+        "code/test_nucleation.py"
+      ],
+      "reproduce": {
+        "entry": "code/test_nucleation.py"
+      }
+    },
+    {
+      "id": "C3",
+      "kind": "conjecture",
+      "text": "For q > 0 the kernel's clipped share is optimal for the site objective b*x - (q/2)*x^2 - lambda*c*x over [0,1]. The proof file proves this as a helper lemma (clippedAllocation_optimal), but it is not part of the sealed statement and has no sealed target of its own."
+    }
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {
+      "statement_id": "P2.SymbioticSurplus",
+      "rationale": "Read independently of the 2026-12-25 review. The four parts are statements about four named real-valued expressions. Every physical ingredient (per-partner Intelligence Bound ceilings plus subsidy, subsidy cancellation, stationarity of mutual information, Cauchy-Schwarz for the declared inner product) appears as an explicit hypothesis of the implication rather than as a claim about the world. The module says it certifies the audit rule for declared inputs and that those inputs stay assumptions. Part 3 is the definition rearranged. The statement is pure mathematics about its own definitions and hypotheses, so I list no premise.",
+      "premises": []
+    },
+    {
+      "statement_id": "P2.EcologicalAllocation",
+      "rationale": "The five parts are algebra about the clip expression and are true for every input, so as mathematics they assume nothing. But the module's definition calls the clip the stationary point of the site objective b x - (q/2) x^2 - lambda c x, and part 3 (stationarity) means something about a site only through that functional form. The module disclaims that a quadratic benefit describes any site. I am not sure the disclaimer makes the statement free of a premise, so I list the functional form the kernel's reading depends on.",
+      "premises": [
+        {
+          "id": "M-QuadraticRetrofitBenefit",
+          "kind": "modelling",
+          "text": "A site's net benefit from retrofit effort share x in [0,1] is b x - (q/2) x^2 - lambda c x with constant b, c and q > 0, so that marginal benefit falls linearly in effort over the whole range."
+        }
+      ]
+    }
+  ],
+  "next_steps": "1) Confirm the verifier's labels for P2.EcologicalAllocation (C1) and the P12-NucleationIslandSize2 run (C2). 2) Four of the five second-wave kernels now have candidate proofs. P2-T008 (eligible; presumably the statement proposal for the Inverse-square shadow-price planner) unblocks P2-T013 and should be taken next. 3) If an optimality guarantee is wanted for the allocation kernel, propose a sealed statement for 'q > 0 implies the clipped share maximises b x - (q/2) x^2 - lambda c x on [0,1]'; the helper lemma clippedAllocation_optimal in this run's proof file is a ready proof. A budget statement (lambda chosen so that the summed shares meet the energy total) would be a separate proposal. 4) Kernel documentation should say that the stationarity part concerns the unclipped point only and that no budget constraint is proved. 5) The P12 nucleation verdict is driven mostly by 2013 counts because most cells had zero live tagged recruits in 2007; a follow-up plan could test density or a different start year, registered before looking."
+}

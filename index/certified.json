@@ -1,24 +1,24 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 61,
+  "merged_runs": 62,
   "problems": 0,
-  "proven_statements": 39,
+  "proven_statements": 40,
   "sealed_statements": 41,
-  "tested_claims": 13
+  "tested_claims": 14
  },
  "epistemic": {
   "counts": {
    "claims": {
-    "CONJECTURED": 21,
-    "EMPIRICALLY_SUPPORTED": 3,
+    "CONJECTURED": 22,
+    "EMPIRICALLY_SUPPORTED": 4,
     "EXPERIMENTALLY_FALSIFIED": 2,
     "UNRESOLVED": 13
    },
    "statements": {
     "CONDITIONALLY_PROVED": 26,
-    "FORMALLY_PROVED": 13,
-    "UNRESOLVED": 2
+    "FORMALLY_PROVED": 14,
+    "UNRESOLVED": 1
    }
   },
   "frontier": {
@@ -47,22 +47,6 @@
      "text": "The emissions of each activity in an inventory are proportional to its activity amount with a factor that does not depend on the amount, so that total emissions equal the sum of amount times factor.",
      "verdicts": {
       "CONTRADICTED": 1
-     }
-    },
-    {
-     "evidence": "UNTESTED",
-     "id": "M-Nucleation",
-     "kind": "modelling",
-     "open_plans": [
-      "P12-NucleationIslandSize2"
-     ],
-     "statements": [
-      "P2.Afforestation",
-      "P2.Restoration"
-     ],
-     "text": "A planted cluster of n trees on degraded land has establishment free energy G = -dmu*n + a*sigma*n^(2/3) with constant positive dmu, a and sigma (classical nucleation), so clusters below the critical size n* = (2*a*sigma/(3*dmu))^3 shrink and clusters above it grow.",
-     "verdicts": {
-      "INCONCLUSIVE": 2
      }
     },
     {
@@ -282,6 +266,17 @@
     },
     {
      "evidence": "UNTESTED",
+     "id": "M-QuadraticRetrofitBenefit",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P2.EcologicalAllocation"
+     ],
+     "text": "A site's net benefit from retrofit effort share x in [0,1] is b x - (q/2) x^2 - lambda c x with constant b, c and q > 0, so that marginal benefit falls linearly in effort over the whole range.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
      "id": "M-QuadraticStewards",
      "kind": "modelling",
      "open_plans": [],
@@ -359,18 +354,16 @@
     }
    ],
    "unproved": [
-    "P2.EcologicalAllocation",
     "P29.RedundancyBounds"
    ],
-   "unreviewed": [
-    "P2.SymbioticSurplus"
-   ]
+   "unreviewed": []
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
    "P11-LinearEmissionFactorCEMS": "runs/2026-12-21_P12",
    "P12-IndependentRoutesUnderpasses": "runs/2026-12-04_P2",
    "P12-NucleationIslandSize": "runs/2026-12-13_P2",
+   "P12-NucleationIslandSize2": "runs/2026-12-26_P2",
    "P2-ClosedCatchmentCAMELS": "runs/2026-12-23_P13",
    "P27-FuCurveCAMELS": "runs/2026-12-25_P2",
    "P6-NucleationIslandSize": "runs/2026-11-26_P6",
@@ -426,7 +419,7 @@
     "tests": [
      "M-Nucleation"
     ],
-    "verdict_run": null
+    "verdict_run": "runs/2026-12-26_P2"
    },
    "P2-ClosedCatchmentCAMELS": {
     "hypothesis": "Among CAMELS catchments with valid long-term means, at most 5% show a 1989-2009 water balance inconsistent with closure (Q > 1.1 P, or P - Q > 1.1 PET); a share of 15% or more contradicts the closed-catchment premise.",
@@ -720,7 +713,7 @@
     "premise_contradicted": false,
     "premises": [
      {
-      "evidence": "UNTESTED",
+      "evidence": "SUPPORTED",
       "id": "M-Nucleation",
       "kind": "modelling",
       "tested_by": [
@@ -735,6 +728,12 @@
         "empirical": "INCONCLUSIVE",
         "plan": "P12-NucleationIslandSize",
         "run_dir": "runs/2026-12-13_P2"
+       },
+       {
+        "claim_id": "C2",
+        "empirical": "SUPPORTED",
+        "plan": "P12-NucleationIslandSize2",
+        "run_dir": "runs/2026-12-26_P2"
        }
       ],
       "text": "A planted cluster of n trees on degraded land has establishment free energy G = -dmu*n + a*sigma*n^(2/3) with constant positive dmu, a and sigma (classical nucleation), so clusters below the critical size n* = (2*a*sigma/(3*dmu))^3 shrink and clusters above it grow."
@@ -784,12 +783,20 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P2.EcologicalAllocation": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-QuadraticRetrofitBenefit",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "A site's net benefit from retrofit effort share x in [0,1] is b x - (q/2) x^2 - lambda c x with constant b, c and q > 0, so that marginal benefit falls linearly in effort over the whole range."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P2.Harmonization": {
     "formal": "PROVED_CONDITIONAL",
@@ -820,7 +827,7 @@
     "premise_contradicted": false,
     "premises": [
      {
-      "evidence": "UNTESTED",
+      "evidence": "SUPPORTED",
       "id": "M-Nucleation",
       "kind": "modelling",
       "tested_by": [
@@ -835,6 +842,12 @@
         "empirical": "INCONCLUSIVE",
         "plan": "P12-NucleationIslandSize",
         "run_dir": "runs/2026-12-13_P2"
+       },
+       {
+        "claim_id": "C2",
+        "empirical": "SUPPORTED",
+        "plan": "P12-NucleationIslandSize2",
+        "run_dir": "runs/2026-12-26_P2"
        }
       ],
       "text": "A planted cluster of n trees on degraded land has establishment free energy G = -dmu*n + a*sigma*n^(2/3) with constant positive dmu, a and sigma (classical nucleation), so clusters below the critical size n* = (2*a*sigma/(3*dmu))^3 shrink and clusters above it grow."
@@ -845,12 +858,12 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P2.SymbioticSurplus": {
-    "formal": "PROVED_CONDITIONAL",
+    "formal": "PROVED",
     "premise_contradicted": false,
-    "premises": "UNCLASSIFIED",
-    "reason": "proved; its premises have not been reviewed",
-    "reviewed_by": null,
-    "status": "CONDITIONALLY_PROVED"
+    "premises": [],
+    "reason": "proved; the reviewed premise list is empty",
+    "reviewed_by": "policy",
+    "status": "FORMALLY_PROVED"
    },
    "P2.Tempo": {
     "formal": "PROVED_CONDITIONAL",
@@ -1364,6 +1377,22 @@
     },
     "run_dir": "runs/2026-12-25_P2",
     "status": "EMPIRICALLY_SUPPORTED"
+   },
+   {
+    "claim_id": "C2",
+    "date": "2026-12-26",
+    "empirical": "SUPPORTED",
+    "preregistration": {
+     "hypothesis": "Within restoration sites in southern Costa Rica, the per-capita net change (2007 to 2013) of live woody recruits in large (12x12 m) planted tree islands exceeds that in small (4x4 m) islands, as the nucleation free energy G = -dmu*n + a*sigma*n^(2/3) requires; a significant difference in the opposite direction contradicts it.",
+     "plan": "P12-NucleationIslandSize2",
+     "registered_at": "2026-12-25",
+     "registered_by": "owner",
+     "sha256": "26ea6346081b3598e94067f90092cc0a10c56d7ff94ddfb2a15db006d783f333",
+     "verdict": "SUPPORTED",
+     "verdict_file": "results/verdict.json"
+    },
+    "run_dir": "runs/2026-12-26_P2",
+    "status": "EMPIRICALLY_SUPPORTED"
    }
   ]
  },
@@ -1540,6 +1569,7 @@
   "P2.Afforestation",
   "P2.CarbonContinuity",
   "P2.DecisionInformationCapacity",
+  "P2.EcologicalAllocation",
   "P2.Harmonization",
   "P2.MultiRingAlignment",
   "P2.Restoration",
@@ -2358,6 +2388,21 @@
    "run_dir": "runs/2026-12-25_P2",
    "task": "P2-T011",
    "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Symbiotic Surplus Core"
+  },
+  {
+   "date": "2026-12-26",
+   "doi": null,
+   "labels": {
+    "ASSUMED": 1,
+    "PROVEN": 1,
+    "TESTED": 1
+   },
+   "manifest_sha256": "ef9e9cdbee0e629e9ad4908063c5720ed6478515b5fa52a63e410f797770e689",
+   "paper_built": true,
+   "project": "P2",
+   "run_dir": "runs/2026-12-26_P2",
+   "task": "P2-T012",
+   "title": "Re-certifying the Live Viridis OS Decision Kernels: A Lean Proof of the Ecological-Thermodynamic Allocation Core"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2704,11 +2749,22 @@
    "decision": "D-048",
    "path": "lean/ViridisStatements/P2/EcologicalAllocation.lean",
    "project": "P2",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "4055341aeb5ca8cb157a1f206d0876a8bc93d65bdd8b2249ec29b4ffc24534c8",
+    "claim_id": "C1",
+    "date": "2026-12-26",
+    "doi": null,
+    "run_dir": "runs/2026-12-26_P2"
+   },
    "sealed_at": "2026-12-04T21:11:58Z",
    "sealed_by": "policy",
    "sha256": "5b15c80d9c55e5081876692c2c1d4479549c94a375a41043888ff9b2daacf69f",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P2-T007"
   },
   "P2.Harmonization": {
@@ -3468,6 +3524,17 @@
    "run_dir": "runs/2026-12-25_P2",
    "task": "P2-T011",
    "text": "The preregistered test P27-FuCurveCAMELS of premise E-FuCurve, run unchanged on the CAMELS (US) attribute tables, returns SUPPORTED: 6 of 670 catchments (0.9%) violate the Budyko limits by more than 0.05; for 89.6% of 655 fitted catchments the observed precipitation elasticity of streamflow is within 50% of the fixed-w Fu prediction; Spearman correlation 0.595."
+  },
+  {
+   "claim_id": "C2",
+   "date": "2026-12-26",
+   "doi": null,
+   "entry": "code/test_nucleation.py",
+   "pinned_inputs": 1,
+   "project": "P2",
+   "run_dir": "runs/2026-12-26_P2",
+   "task": "P2-T012",
+   "text": "The preregistered test P12-NucleationIslandSize2 of premise M-Nucleation, run unchanged on the Zahawi et al. Coto Brus recruit file (Zenodo 4731126), returns SUPPORTED: over 13 sites with both small and large planted islands, the median within-site difference in per-capita log growth of live recruits (2007 to 2013, large minus small) is 0.84, one-sided exact Wilcoxon p = 0.021 (opposite direction p = 0.98)."
   }
  ]
 }
