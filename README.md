@@ -1,6 +1,6 @@
 # Viridis Research
 
-**Part of [Viridis Conservation](https://viridisconservation.com).** Read the research findings at [viridisconservation.com/findings](https://viridisconservation.com/findings).
+**Part of [Viridis Conservation](https://viridisconservation.com).** Read the research findings at [viridisconservation.com/findings](https://viridisconservation.com/findings). Viridis's [paid services](https://viridisconservation.com/services) are separate from this open project.
 
 **Working papers, not peer reviewed. Nothing here is field-validated.** A PROVEN
 label means a Lean 4 proof of a statement sealed in advance; it does not mean a
