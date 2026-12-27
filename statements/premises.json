@@ -1,4 +1,11 @@
 {
+  "pending_empty": {
+    "P29.RedundancyBounds": {
+      "rationale": "The module is pure mathematics about its own definitions (finite sums of weights times one minus a running maximum over reals). It states that weights and similarities are unchecked inputs and that the measure is a diagnostic outside any certified score; the five parts hold for every admissible input and make no claim that any similarity index or weight describes a real landscape. No field premise is listed.",
+      "run_dir": "runs/2026-12-27_P29",
+      "sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65"
+    }
+  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {

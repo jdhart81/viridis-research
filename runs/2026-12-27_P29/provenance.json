@@ -1,0 +1,77 @@
+{
+  "agent": {
+    "duration_api_ms": 220820,
+    "duration_ms": 326039,
+    "final_message": "I wrote a Lean proof of all five parts of `P29.RedundancyBounds`, and it gives `PASSED` on `viridis-lean-check`, with only the three allowed axioms. Only the verifier can award PROVEN.\n\n**Proof** (`out/proofs/P29.RedundancyBounds.lean`): it follows the route in the T004 notes. The key fact is that the running maximum of similarities stays between 0 and 1, so every novelty term does too.\n- **(a), (b), (e)** follow term by term from that bound and nonnegative weights.\n- **(c)** holds because an exact copy pushes the running maximum to exactly 1, so the new patch adds nothing.\n- **(d)** holds because with no similarity the running maximum stays at 0, so nothing is discounted.\n\nThe first draft passed, so I didn't use Aristotle, and no earlier Aristotle jobs were waiting.\n\n**Paper** (`out/paper/main.tex`): I extended the T006 paper with a proof section that includes the key lemmas as a Lean listing. The paper says plainly that this is not new mathematics and credits Leinster–Cobbold, Weitzman, Solow–Polasky, Rao and Leinster–Meckes. It also says what stays unsettled:\n- whether the total can fall when a patch is inserted earlier or the order is re-sorted;\n- whether the weights and similarities are right, since the statement doesn't check them;\n- the measure is a diagnostic, not part of any certified score.\n\nIt compiles with `latexmk -pdf` with no undefined references or citations, and I removed the build files.\n\n**Test plan for E-PowerLawSAR** (`out/plans/P29-GalapagosPowerSAR/`): it tests the power-law species–area premise on plant counts and areas for 30 Galápagos islands (Johnson & Raven 1973). The script fits log species against log area with and without a curvature term, using a decision rule fixed in `PLAN.md`. On the two made-up fixtures it returns SUPPORTED and CONTRADICTED as intended. Three caveats, all disclosed in the plan and the paper:\n- I didn't download the outcome file, but a web-search summary showed me the first four rows.\n- The proxy refused the github.io host, so I couldn't confirm the data URL actually serves the CSV. If it doesn't, the plan can't run.\n- These are island species–area data, while the premise is about nested areas within one region, so the test bears on it only indirectly.\n\n**run.json** has:\n- the formal claim;\n- the insertion question recorded as an open conjecture;\n- a premise review with no premises, because the statement is pure mathematics about its own definitions;\n- the plan proposal;\n- next steps.\n\nThe suggested next step is to fix a concrete similarity index and look for a small counterexample to insertion monotonicity before proposing a statement about it. `notes.md` and a 506-character `announcement.md` are also written.\n\nSources:\n- [Johnson & Raven 1973, Science](https://www.science.org/doi/10.1126/science.179.4076.893)\n- [faraway `gala` documentation](https://search.r-project.org/CRAN/refmans/faraway/html/gala.html)\n- [RDocumentation: gala](https://www.rdocumentation.org/packages/faraway/versions/1.0.8/topics/gala)",
+    "is_error": false,
+    "num_turns": 20,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "8a6a2a86-592d-423e-b464-9085312e0ca7",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 1.4942198,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 76453,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 76453,
+      "cache_read_input_tokens": 793839,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 36,
+      "iterations": [],
+      "output_tokens": 24929,
+      "output_tokens_details": {
+        "thinking_tokens": 4521
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 5
+    },
+    "bytes_down": 251069,
+    "bytes_up": 2398535,
+    "denied": {
+      "example.com (not on the allowlist)": 1,
+      "vincentarelbundock.github.io (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "35f25f4902517395a06069c8240e11abb0fd4c52",
+    "run_attempt": 1,
+    "run_id": 52074003612,
+    "run_started_at": "2026-12-27T07:17:18Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/52074003612",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-27",
+    "prior_runs": [
+      "runs/2026-12-13_P29a49127917069",
+      "runs/2026-12-13_P29a49118374734",
+      "runs/2026-12-13_P29a49113462452"
+    ],
+    "project": "P29",
+    "run_started_at": "2026-12-27T07:17:18Z",
+    "task": "P29-T007",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}

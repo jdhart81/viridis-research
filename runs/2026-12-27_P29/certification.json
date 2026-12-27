@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-27",
+  "engine_sha": "06339a579f935bff66dd152bc5c5c5caffe1a007",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "E-PowerLawSAR",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "e092b3466b6d7df872e320a066717af3b7bf8b4abf32a6b7d190b6cdf29619ef",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P29.RedundancyBounds",
+      "statement_sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65",
+      "text": "For all real weights k >= 0 and similarities s with 0 <= s i j <= 1 for j < i, the redundancy-discounted total distinct n = sum_{i<n} k i * novelty i (novelty 0 = 1, novelty i = 1 - max_{j<i} s i j) satisfies: (a) distinct n <= sum_{i<n} k i; (b) k 0 <= distinct n for n >= 1; (c) if s n j = 1 for some j < n then distinct (n+1) = distinct n; (d) if s i j = 0 for all j < i < n then distinct n = sum_{i<n} k i; (e) distinct n <= distinct (n+1).",
+      "trivial": false
+    },
+    "C2": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "Open question, no claim either way: whether distinct can fall when a patch is inserted earlier in the order, or the order is re-sorted, when the similarities come from real species compositions under a standard index (for arbitrary similarity data it can fall: 6 -> 2 in the sealed module's example)."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "e092b3466b6d7df872e320a066717af3b7bf8b4abf32a6b7d190b6cdf29619ef",
+      "durations": {
+        "check": 12.422,
+        "compile": 13.392,
+        "replay": 13.432
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P29.RedundancyBounds",
+      "statement_sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 24,
+  "plan_registrations": [
+    {
+      "detail": "outcome URL must be https on a host the agent may reach: https://vincentarelbundock.github.io/Rdatasets/csv/faraway/gala.csv (AR6)",
+      "plan_id": "P29-GalapagosPowerSAR",
+      "result": "rejected"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P29.RedundancyBounds"
+    }
+  ],
+  "project": "P29",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 10,
+    "entries": 12,
+    "resolved": [
+      "10.1007/BF02426650",
+      "10.1016/0040-5809(82)90004-1",
+      "10.1016/S0921-8009(02)00272-0",
+      "10.1017/S003060531200172X",
+      "10.1111/1365-2664.12014",
+      "10.1126/science.179.4076.893",
+      "10.1145/3372885.3373824",
+      "10.1890/10-2402.1",
+      "10.2307/2118476",
+      "10.3390/e18030088"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-27_P29",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P29-T007",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

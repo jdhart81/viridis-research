@@ -1,0 +1,48 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P29",
+  "task": "P29-T007",
+  "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, Kind-Separated Cover, and Bounds for Complexity Net of Spatial Redundancy",
+  "abstract": "Accounts that record only flows can show a gain while the standing stock that produced it is run down. The Standing Ledger is a bookkeeping rule that keeps standing ecological complexity on the books. Each node has a recognised level that rises only after a gain has persisted. A node that falls below its recognised level carries a shortfall, and gain elsewhere may cover that shortfall only like for like: inside one basin, from no lower condition class, never for a node that cannot be rebuilt within a restoration horizon, and never from economic gain for an ecological shortfall. Earlier sessions gave Lean proofs, under Lean 4.28.0 and the pinned Mathlib, of the sealed statements P29.StandingRatchet, P29.LikeForLikeCover and P29.KindSeparatedCover. The ledger's complexity score multiplies a site-level richness score by connected area, so two identical patches count twice. An earlier session therefore proposed a redundancy-discounted total, distinct(n) = sum_{i<n} k_i (1 - max_{j<i} s_{ij}), for patches in a fixed order with nonnegative weights k_i and similarities s_{ij} in [0,1]. It was sealed unchanged as P29.RedundancyBounds. In this paper we give a Lean proof of all five parts of that statement: (a) the total is at most the undiscounted sum; (b) it is at least the first patch's weight; (c) an exact copy adds nothing; (d) with no similarity nothing is discounted; and (e) appending a patch at the end never lowers the total. The proof rests on one fact. The running maximum of similarities lies in [0,1], so every novelty does too. Parts (a), (b) and (e) then follow term by term. For (c) the running maximum reaches 1, and for (d) it stays at 0. This is not new mathematics. The parts are elementary analogues of published properties of similarity-sensitive diversity (Leinster and Cobbold; Weitzman; Solow and Polasky; Rao; Leinster and Meckes), and we credit those works. The proof leaves open whether the total can fall when a patch is inserted earlier in the order or the order is re-sorted, for similarities that real compositions could produce. Weights and similarities are inputs the statement does not check. The measure is a diagnostic and is not part of any certified score. We also register for review a pre-specified test of the power-law species-area premise used elsewhere in the programme, on Galapagos plant data that we have not analysed.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "formal",
+      "statement_id": "P29.RedundancyBounds",
+      "proof_file": "proofs/P29.RedundancyBounds.lean",
+      "text": "For all real weights k >= 0 and similarities s with 0 <= s i j <= 1 for j < i, the redundancy-discounted total distinct n = sum_{i<n} k i * novelty i (novelty 0 = 1, novelty i = 1 - max_{j<i} s i j) satisfies: (a) distinct n <= sum_{i<n} k i; (b) k 0 <= distinct n for n >= 1; (c) if s n j = 1 for some j < n then distinct (n+1) = distinct n; (d) if s i j = 0 for all j < i < n then distinct n = sum_{i<n} k i; (e) distinct n <= distinct (n+1)."
+    },
+    {
+      "id": "C2",
+      "kind": "conjecture",
+      "text": "Open question, no claim either way: whether distinct can fall when a patch is inserted earlier in the order, or the order is re-sorted, when the similarities come from real species compositions under a standard index (for arbitrary similarity data it can fall: 6 -> 2 in the sealed module's example)."
+    }
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {
+      "statement_id": "P29.RedundancyBounds",
+      "rationale": "The module is pure mathematics about its own definitions (finite sums of weights times one minus a running maximum over reals). It states that weights and similarities are unchecked inputs and that the measure is a diagnostic outside any certified score; the five parts hold for every admissible input and make no claim that any similarity index or weight describes a real landscape. No field premise is listed.",
+      "premises": []
+    }
+  ],
+  "plan_proposals": [
+    {
+      "plan_id": "P29-GalapagosPowerSAR",
+      "hypothesis": "Across the 30 Galapagos islands of Johnson and Raven (1973), ln(plant species) is linear in ln(island area) with slope z whose 2-SE interval lies in (0, 1], and a quadratic term does not improve AIC by 2 or more.",
+      "tests": [
+        "E-PowerLawSAR"
+      ],
+      "entry": "code/sar_test.py",
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict",
+      "outcome_inputs": [
+        {
+          "path": "data/gala.csv",
+          "url": "https://vincentarelbundock.github.io/Rdatasets/csv/faraway/gala.csv"
+        }
+      ]
+    }
+  ],
+  "next_steps": "All four P29 sealed statements with proof tasks now have local PASSED proofs (StandingRatchet T002, LikeForLikeCover T003, KindSeparatedCover T006, RedundancyBounds T007). Natural next rung: fix a concrete similarity index (e.g. Jaccard or Sorensen on species sets) and seal a statement on whether distinct can fall under insertion earlier in the order for composition-derived similarities; search for a small counterexample first (brute force over tiny species sets) before proposing a theorem. Also: check whether plan P29-GalapagosPowerSAR registered; if its URL failed (github.io was refused by the proxy tonight, so it was unconfirmed), propose an alternative host for the same data. The P12-NucleationIslandSize plan still needs re-registration with the header fixed."
+}
