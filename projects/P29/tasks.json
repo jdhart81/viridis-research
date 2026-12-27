@@ -84,6 +84,19 @@
       "statement_id": "P29.KindSeparatedCover",
       "title": "Prove the kind-separated cover rule",
       "brief": "Prove the sealed statement P29.KindSeparatedCover. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit viridis-eco-funding 0.4.0 rule L5 as the source. inputs/context/StandingLedger.lean proves the same parts under a newer Lean with the core library only (theorem economic_cannot_cover_ecological and like_for_like_forever); it is a guide to the argument (induction over the history, with kind, class, basin and replacement time fixed by every attempt), not a proof to copy."
+    },
+    {
+      "id": "P29-T007",
+      "kind": "formal",
+      "rung": "extension",
+      "complete_when": "proven",
+      "depends_on": [
+        "P29-T004"
+      ],
+      "max_runs": 5,
+      "statement_id": "P29.RedundancyBounds",
+      "title": "Prove the bounds for complexity net of spatial redundancy",
+      "brief": "Prove the sealed statement P29.RedundancyBounds, all five parts (a) to (e). The paper states the model, each part and the proof, with the sanity checks and negative controls from the proposal. Say what it settles and what it does not: whether the total can fall when a patch is inserted earlier in the order or the order is re-sorted stays open, weights and similarities are inputs the statement does not check, and the measure is a diagnostic that is not part of any certified score. Say plainly that this is not new mathematics, and credit the sources named in the T004 rationale (Leinster and Cobbold 2012; Weitzman 1992; Solow and Polasky 1994; Rao 1982; Leinster and Meckes 2016). The T004 notes suggest a route: maxPrev lies in [0, 1], so novelty does too; parts (a), (b) and (e) then follow term by term; for (c) the running maximum reaches 1; for (d) it stays 0. inputs/context/StandingLedger.lean does not cover this statement."
     }
   ]
 }
