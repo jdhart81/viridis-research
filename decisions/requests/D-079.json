@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-079",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-28T08:05:23Z",
+  "posted_comment_id": 8143716097,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-8143716097",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P17.HarmonicNe proposed by runs/2026-12-28_P17"
 }
