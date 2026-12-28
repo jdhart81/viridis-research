@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinelanguage{lean}{
+  morekeywords={def,theorem,example,namespace,end,open,variable,import,by,fun,if,then,else},
+  morecomment=[l]{--}, morecomment=[s]{/-}{-/}, sensitive=true}
+\lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{gray}, columns=fullflexible, breaklines=true, frame=single,
+  extendedchars=true, inputencoding=utf8,
+  literate={α}{{$\alpha$}}1 {–}{{--}}1 {₀}{{$_0$}}1 {ℕ}{{$\mathbb{N}$}}1 {ℚ}{{$\mathbb{Q}$}}1
+    {ℝ}{{$\mathbb{R}$}}1 {→}{{$\to$}}1 {∀}{{$\forall$}}1 {∈}{{$\in$}}1 {∏}{{$\prod$}}1
+    {∑}{{$\sum$}}1 {∧}{{$\wedge$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {²}{{$^2$}}1 {⁰}{{$^0$}}1
+    {·}{{$\cdot$}}1 {≈}{{$\approx$}}1 {₂}{{$_2$}}1 {³}{{$^3$}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\title{Heterozygosity Decay and the Harmonic-Mean Effective Size:\\Proposed Lean Statements for Old-Growth Seed Programs}
+\author{Justin Hart\\Viridis LLC}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A seed program for old-growth restoration has to know how fast genetic diversity drains from a
+small stand, and why one bottleneck generation matters more than many good ones. Both answers
+are classical population-genetics arithmetic: under Wright--Fisher drift, expected
+heterozygosity is multiplied by $1-1/(2N_t)$ each generation, and the effective size of a
+fluctuating population is the harmonic mean of its per-generation sizes. We write these two
+results as precise Lean~4 statements over Mathlib, intended to be sealed as the formal targets
+\texttt{P17.HeterozygosityDecay} and \texttt{P17.HarmonicNe}. Each module carries worked
+examples and negative controls that are checked by kernel evaluation over the rationals:
+for instance, sizes $(1000,1000,10)$ give $N_e=500/17\approx 29.4$, which the arithmetic mean
+(670) overstates about 23-fold. These are proposals: no proof of either statement is claimed
+here. We also state what the model leaves out (mutation, migration, selection, and the gap
+between census and effective size). Finally, we register in advance a test of the
+species--area power-law premise used elsewhere in the programme, to be run on 34 published
+island data sets.
+\end{abstract}
+
+\section{Introduction}
+Rewilding old-growth forest one site at a time depends on seed. When the seed comes from few
+parents, or a stand passes through a single poor generation, the genetic diversity that the
+next generations can draw on falls, and drift alone cannot restore it. Practitioners use two
+classical rules to reason about this \citep{wright1931,crowkimura1970,frankham2014}:
+\begin{enumerate}
+\item under drift, heterozygosity decays geometrically, by a factor $1-1/(2N_t)$ per
+generation, where $N_t$ is the effective size;
+\item over several generations the effective size is the harmonic mean of the per-generation
+sizes, so a single bottleneck dominates it.
+\end{enumerate}
+Seed-sourcing guidance for broad-scale restoration rests on the same reasoning
+\citep{broadhurst2008}. This paper is the first step of project P17. It turns the two rules
+into exact statements that a computer can check, so that later tasks can prove them under a
+pinned toolchain. We ask for statements that are short, use only Mathlib definitions, and state
+every hypothesis. Each also carries checked examples and at least one negative control that
+shows why a hypothesis is needed.
+
+\paragraph{Contributions.} (i) Two Lean modules, \texttt{ViridisStatements.P17.HeterozygosityDecay}
+and \texttt{ViridisStatements.P17.HarmonicNe}, that compile against the pinned Mathlib and
+contain kernel-checked examples and negative controls. (ii) Rationales that list every
+hypothesis and say what the statements leave open. (iii) A pre-registered test plan, with
+fixtures, for the premise \texttt{E-PowerLawSAR}. We make no claim of novelty for the
+mathematics: these are textbook results.
+
+\section{Background}
+In the Wright--Fisher model a diploid population of effective size $N$ draws $2N$ gene copies
+at random each generation. The probability that two copies drawn in generation $t+1$ come
+from the same parental copy is $1/(2N)$. Hence the expected heterozygosity satisfies
+$H_{t+1}=(1-1/(2N_t))H_t$ \citep{wright1931,crowkimura1970}. When $N_t$ varies, iterating the
+recursion gives $H_t=H_0\prod_{i<t}(1-1/(2N_i))$. For large $N_i$ this is close to
+$H_0(1-1/(2N_e))^t$, where $N_e=t/\sum_i N_i^{-1}$ is the harmonic mean. The harmonic mean is
+at most the arithmetic mean and at most $t$ times the smallest $N_i$, which is why
+conservation guidance stresses the worst generation \citep{frankham2014}. Whether a seed mix
+increases diversity (the next rung, \texttt{P17.SeedMix}) builds on both statements and on
+the sourcing literature \citep{broadhurst2008}.
+
+The formal work uses Lean~4 \citep{lean4} and Mathlib \citep{mathlib2020}, at the toolchain
+\texttt{leanprover/lean4:v4.28.0} and Mathlib commit \texttt{8f9d9cff}.
+
+\section{Formal development}
+\subsection{Heterozygosity decay}
+\begin{definition}
+For $n$ in a field, $\mathrm{factor}(n)=1-1/(2n)$ and
+$\mathrm{predicted}(H_0,N,t)=H_0\prod_{i<t}\mathrm{factor}(N_i)$.
+\end{definition}
+\begin{proposition}[proposed target \texttt{P17.HeterozygosityDecay}]
+Let $H,N:\mathbb{N}\to\mathbb{R}$ with $0\le H_0$, $N_t\ge 1$ and
+$H_{t+1}=\mathrm{factor}(N_t)H_t$ for all $t$. Then (1) $H_t=\mathrm{predicted}(H_0,N,t)$;
+(2) $H_{t+1}\le H_t$; (3) if $N_i=c$ for all $i$, then $H_t=H_0(1-1/(2c))^t$.
+\end{proposition}
+\noindent The Lean form is:
+\begin{lstlisting}
+def factor (n : α) : α := 1 - 1 / (2 * n)
+
+/-- Closed form for heterozygosity after `t` generations:
+`H₀ * ∏_{i < t} (1 - 1 / (2 N i))`. -/
+def predicted (H₀ : α) (N : ℕ → α) (t : ℕ) : α :=
+  H₀ * ∏ i ∈ range t, factor (N i)
+
+/-- **Proposed sealed target `P17.HeterozygosityDecay`.** If heterozygosity follows the
+Wright–Fisher drift recursion with effective sizes `N t ≥ 1` and starts nonnegative, then
+(1) it equals the product closed form, (2) it never increases, and (3) with constant size `c`
+it equals `H 0 * (1 - 1 / (2 c)) ^ t`. -/
+def Statement : Prop :=
+  ∀ (H N : ℕ → ℝ),
+    0 ≤ H 0 →
+    (∀ t, 1 ≤ N t) →
+    (∀ t, H (t + 1) = factor (N t) * H t) →
+      (∀ t, H t = predicted (H 0) N t) ∧
+      (∀ t, H (t + 1) ≤ H t) ∧
+      (∀ c : ℝ, (∀ i, N i = c) → ∀ t, H t = H 0 * factor c ^ t)
+\end{lstlisting}
+\emph{Hand check.} Part (1) follows by induction on $t$. Since $N\ge 1$, each factor lies in
+$[1/2,1)$. So $H_t\ge 0$ by induction, and $H_{t+1}=f_tH_t\le H_t$. Part (3) is part (1)
+with every factor equal.
+
+\subsection{Harmonic-mean effective size}
+\begin{definition}
+For $N:\mathrm{Fin}\,t\to\mathbb{R}$, $\mathrm{ne}(N)=t/\sum_i 1/N_i$ and
+$\mathrm{arith}(N)=(\sum_i N_i)/t$.
+\end{definition}
+\begin{proposition}[proposed target \texttt{P17.HarmonicNe}]
+Let $t\ge1$ and $N_i>0$ for all $i$. Then (1) every $m$ with $m\le N_i$ for all $i$ (in
+particular $\min_i N_i$) satisfies $m\le \mathrm{ne}(N)$; (2)
+$\mathrm{ne}(N)\le\mathrm{arith}(N)$; (3) $\mathrm{ne}(N)\le t\,N_j$ for every $j$.
+\end{proposition}
+\begin{lstlisting}
+def ne {t : ℕ} (N : Fin t → α) : α := (t : α) / ∑ i, 1 / N i
+
+/-- Arithmetic mean `(∑_i N i) / t`, the planning error the statement guards against. -/
+def arith {t : ℕ} (N : Fin t → α) : α := (∑ i, N i) / (t : α)
+
+/-- **Proposed sealed target `P17.HarmonicNe`.** For positive per-generation effective sizes
+over `t ≥ 1` generations, the harmonic-mean effective size (1) is at least any common lower
+bound of the `N i`, in particular their minimum; (2) is at most their arithmetic mean; and
+(3) is at most `t` times any single `N j`. -/
+def Statement : Prop :=
+  ∀ (t : ℕ), 1 ≤ t → ∀ (N : Fin t → ℝ), (∀ i, 0 < N i) →
+    (∀ m : ℝ, (∀ i, m ≤ N i) → m ≤ ne N) ∧
+    ne N ≤ arith N ∧
+    (∀ j, ne N ≤ (t : ℝ) * N j)
+\end{lstlisting}
+\emph{Hand check.} (1) Each $1/N_i\le 1/m$ when $m>0$, and the case $m\le0$ is trivial.
+(2) By Cauchy--Schwarz with $\sqrt{N_i}$ and $1/\sqrt{N_i}$,
+$t^2\le(\sum N_i)(\sum 1/N_i)$. (3) $\sum_i 1/N_i\ge 1/N_j$.
+
+Part (1) quantifies over every common lower bound rather than writing $\min_i N_i$. This
+avoids putting a nonemptiness proof inside the statement, and the two forms are equivalent.
+
+\subsection{Design choices}
+The definitions are generic over any field. The statements are over $\mathbb{R}$, and the
+sanity checks run over $\mathbb{Q}$ by \texttt{decide +kernel}, so the kernel itself evaluates
+the worked numbers. Every definition lives in the statement's own namespace, and nothing
+outside Mathlib is imported.
+
+\section{Results}
+Both modules compile against the pinned toolchain. All their examples are checked by kernel
+evaluation (Table~\ref{tab:checks}). As a scratch check that the targets are not false, we
+also wrote short private proofs of both statements: induction for the first, and Mathlib's
+\texttt{Finset.sum\_mul\_sq\_le\_sq\_mul\_sq} for the second. These proofs are not part of
+this submission and no proof is claimed. Proving the statements is tasks P17-T002 and P17-T003.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Module & Check & Value \\
+\midrule
+Decay & $N=50,\ H_0=0.8,\ t=20$ & $H_{20}=0.8\cdot0.99^{20}\in(0.654,0.655)$ \\
+Decay & sizes $50,2,50$ vs.\ constant 50 & keeps $<0.74$ vs.\ $>0.97$ of $H_0$ \\
+Decay & negative control $N=1/4$ & factor $=-1$; $H_1<0<H_2$ \\
+HarmonicNe & $N=(1000,1000,10)$ & $N_e=500/17\approx29.4\in[10,30]$ \\
+HarmonicNe & arithmetic mean & $670$; overstates $N_e$ by $22.8\times$ \\
+HarmonicNe & negative control $N=(1,-2)$ & $\mathrm{ne}=4>\mathrm{arith}=-1/2$ \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls, each an \texttt{example} in the module.}
+\label{tab:checks}
+\end{table}
+
+The negative controls are listed below.
+\begin{lstlisting}
+/-- The model needs `N ≥ 1` (or at least `N > 1/2`): at `N = 1/4` the factor is `-1`. -/
+example : factor (1/4 : ℚ) = -1 := by decide +kernel
+
+/-- With `N = 1/4` the recursion makes heterozygosity negative after one generation and then
+increase again, so part 2 ("never increases") fails without the hypothesis `1 ≤ N t`. -/
+example : predicted (1 : ℚ) (fun _ => 1/4) 1 < 0 ∧
+    predicted (1 : ℚ) (fun _ => 1/4) 1 < predicted (1 : ℚ) (fun _ => 1/4) 2 := by
+  decide +kernel
+\end{lstlisting}
+\begin{lstlisting}
+/-- Using the arithmetic mean in place of `Ne` overstates it about 23-fold here
+(`670 / (500/17) = 22.78`): more than 22-fold, less than 23-fold. -/
+example : 22 * ne Nb < arith Nb ∧ arith Nb < 23 * ne Nb := by decide +kernel
+
+/-- Part 2 needs `0 < N i`: with sizes `1, -2` the "harmonic mean" is `4`, above the
+arithmetic mean `-1/2`. -/
+example : ne (![1, -2] : Fin 2 → ℚ) = 4 ∧
+    arith (![1, -2] : Fin 2 → ℚ) < ne (![1, -2] : Fin 2 → ℚ) := by
+  decide +kernel
+\end{lstlisting}
+
+\section{A pre-registered test of the power-law species--area premise}
+The programme's statement \texttt{P7.SpeciesArea} rests on the premise \texttt{E-PowerLawSAR}:
+species number scales as $S=kA^z$ with a single $0<z\le1$ over the whole range of areas. We
+wrote the test plan \texttt{P17-SARPowerLawIslands} before opening any outcome data. Its
+outcome data are the 34 island and habitat-island data sets compiled by \citet{gooriah2021},
+from a CC0 deposit, fetched from a public per-study CSV re-tabulation. For each data set with
+at least 8 islands of positive richness, the plan fits a power law, a quadratic and a
+continuous two-segment model in $\log A$. A data set \emph{departs} if the quadratic or
+breakpoint model beats the power law by more than 4 AICc units, or if the 95\% interval for
+$z$ lies wholly outside $(0,1]$. The verdict is \texttt{CONTRADICTED} if at least half the
+usable data sets depart, \texttt{SUPPORTED} if at most a fifth depart, and
+\texttt{NOT\_SUPPORTED} in between. It is \texttt{NOT\_ESTIMABLE} if fewer than 10 data sets
+are usable. On made-up fixtures the analysis returns \texttt{SUPPORTED} for noisy exact power
+laws and \texttt{CONTRADICTED} for a small-island plateau. The plan has not been run, and we
+report no result for it.
+
+\section{Limitations}
+A proof of either statement would show what follows from the definitions and hypotheses, not
+that they describe a real stand. The model is Wright--Fisher drift only, with no mutation,
+migration or selection. $N$ is the effective size, not the census count, and the two can
+differ by an order of magnitude. Generations are discrete and do not overlap, which
+long-lived trees violate. The decay statement concerns expected heterozygosity, not its
+variance across replicate populations. The link between the product formula and the harmonic
+mean is an approximation that neither statement contains. Nothing here says how to estimate
+$N_i$ for a real population. Nor does it say that any Viridis product, plan or seed mix works.
+
+\section{Reproducibility}
+The proposal modules are \texttt{proposals/P17.HeterozygosityDecay.lean} and
+\texttt{proposals/P17.HarmonicNe.lean}, and each has a rationale file. They compile with
+\texttt{lean} at \texttt{leanprover/lean4:v4.28.0} against Mathlib
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}, and all examples are kernel-checked. The
+test plan's code is standard-library Python and is under
+\texttt{plans/P17-SARPowerLawIslands/}, together with both fixtures.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-12-28 (P17-T001): first version. Proposed \texttt{P17.HeterozygosityDecay} and
+\texttt{P17.HarmonicNe} with checked examples and negative controls. Registered test plan
+\texttt{P17-SARPowerLawIslands} for premise \texttt{E-PowerLawSAR}. Premise review of
+\texttt{P29.RedundancyBounds}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

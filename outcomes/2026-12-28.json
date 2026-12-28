@@ -1,0 +1,46 @@
+{
+  "agent_minutes": 8.36,
+  "date": "2026-12-28",
+  "decision_requests": [
+    "D-078",
+    "D-079"
+  ],
+  "github": {
+    "event": "workflow_dispatch",
+    "head_sha": "f779d0532d9d52154a72af958daf1b9a3c972a8e",
+    "run_attempt": 1,
+    "run_id": 52246463969,
+    "run_started_at": "2026-12-28T07:17:08Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/52246463969",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "conjecture",
+      "label": "ASSUMED"
+    },
+    "C2": {
+      "kind": "conjecture",
+      "label": "ASSUMED"
+    }
+  },
+  "manifest_sha256": "447c972854ec74aedd624ed00e9e8a571e7d01227aad1e31d8e6ef28e73ed84d",
+  "paper_built": true,
+  "project": "P17",
+  "proposed_statements": [
+    "P17.HarmonicNe",
+    "P17.HeterozygosityDecay"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-28_P17",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P17-T001",
+  "title": "Heterozygosity Decay and the Harmonic-Mean Effective Size: Proposed Lean Statements for Old-Growth Seed Programs",
+  "written_at": "2026-12-28T08:05:17Z",
+  "written_by": "verify",
+  "zip_sha256": "8a54633cca85d894571a8c395ea54d8835494612c250bafd6de5786489fb2185"
+}

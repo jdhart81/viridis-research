@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P29.RedundancyBounds": {
-      "rationale": "The module is pure mathematics about its own definitions (finite sums of weights times one minus a running maximum over reals). It states that weights and similarities are unchecked inputs and that the measure is a diagnostic outside any certified score; the five parts hold for every admissible input and make no claim that any similarity index or weight describes a real landscape. No field premise is listed.",
-      "run_dir": "runs/2026-12-27_P29",
-      "sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -392,6 +385,22 @@
         "runs/2026-12-12_P29a49020690968"
       ],
       "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178"
+    },
+    "P29.RedundancyBounds": {
+      "premises": [
+        {
+          "id": "M-MaxSimilarityNovelty",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "The distinct ecological value a patch adds to those before it equals its weight times one minus its largest pairwise similarity to any single earlier patch, so joint overlap with several earlier patches does not reduce it further."
+        }
+      ],
+      "rationale": "The statement proper is mathematics about its own definitions (maxPrev, novelty, distinct), and the module calls the measure a diagnostic outside any certified score. But it ties the arithmetic to landscapes by reading novelty as 1 minus the largest similarity to any single earlier patch, so a patch covered jointly by several earlier patches counts as partly new. That is a modelling choice a field comparison of shared species could contradict. Since we are unsure, we list it.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-28_P17"
+      ],
+      "sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65"
     },
     "P29.StandingRatchet": {
       "premises": [],

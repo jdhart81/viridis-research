@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 63,
+  "merged_runs": 64,
   "problems": 0,
   "proven_statements": 41,
   "sealed_statements": 41,
@@ -10,7 +10,7 @@
  "epistemic": {
   "counts": {
    "claims": {
-    "CONJECTURED": 23,
+    "CONJECTURED": 25,
     "EMPIRICALLY_SUPPORTED": 4,
     "EXPERIMENTALLY_FALSIFIED": 2,
     "UNRESOLVED": 13
@@ -221,6 +221,17 @@
     },
     {
      "evidence": "UNTESTED",
+     "id": "M-MaxSimilarityNovelty",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P29.RedundancyBounds"
+     ],
+     "text": "The distinct ecological value a patch adds to those before it equals its weight times one minus its largest pairwise similarity to any single earlier patch, so joint overlap with several earlier patches does not reduce it further.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
      "id": "M-OnePoolFirstOrder",
      "kind": "modelling",
      "open_plans": [],
@@ -353,9 +364,7 @@
     }
    ],
    "unproved": [],
-   "unreviewed": [
-    "P29.RedundancyBounds"
-   ]
+   "unreviewed": []
   },
   "plan_verdicts": {
    "P10-LevinsHydrillaDistance": "runs/2026-12-09_P9",
@@ -954,9 +963,17 @@
    "P29.RedundancyBounds": {
     "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": "UNCLASSIFIED",
-    "reason": "proved; its premises have not been reviewed",
-    "reviewed_by": null,
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-MaxSimilarityNovelty",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "The distinct ecological value a patch adds to those before it equals its weight times one minus its largest pairwise similarity to any single earlier patch, so joint overlap with several earlier patches does not reduce it further."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
    },
    "P29.StandingRatchet": {
@@ -2422,6 +2439,19 @@
    "run_dir": "runs/2026-12-27_P29",
    "task": "P29-T007",
    "title": "The Standing Ledger: Ratchet, Like-for-Like Cover, Kind-Separated Cover, and Bounds for Complexity Net of Spatial Redundancy"
+  },
+  {
+   "date": "2026-12-28",
+   "doi": null,
+   "labels": {
+    "ASSUMED": 2
+   },
+   "manifest_sha256": "447c972854ec74aedd624ed00e9e8a571e7d01227aad1e31d8e6ef28e73ed84d",
+   "paper_built": true,
+   "project": "P17",
+   "run_dir": "runs/2026-12-28_P17",
+   "task": "P17-T001",
+   "title": "Heterozygosity Decay and the Harmonic-Mean Effective Size: Proposed Lean Statements for Old-Growth Seed Programs"
   }
  ],
  "schema": "viridis-certified-index-v1",
