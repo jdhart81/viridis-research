@@ -2399,7 +2399,7 @@
   },
   {
    "date": "2026-12-25",
-   "doi": null,
+   "doi": "10.5281/zenodo.25719117",
    "labels": {
     "PROVEN": 1,
     "TESTED": 1
@@ -2903,7 +2903,7 @@
     "candidate_sha256": "00e01ee7b7c4e2343184271988d95a022c8444550f05ef340c9d95d7840113e7",
     "claim_id": "C1",
     "date": "2026-12-25",
-    "doi": null,
+    "doi": "10.5281/zenodo.25719117",
     "run_dir": "runs/2026-12-25_P2"
    },
    "sealed_at": "2026-12-04T21:11:58Z",
@@ -3577,7 +3577,7 @@
   {
    "claim_id": "C2",
    "date": "2026-12-25",
-   "doi": null,
+   "doi": "10.5281/zenodo.25719117",
    "entry": "code/test_fu_curve.py",
    "pinned_inputs": 2,
    "project": "P2",
