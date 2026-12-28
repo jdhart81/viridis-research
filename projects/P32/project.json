@@ -1,0 +1,16 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P32/README.md",
+    "projects/P32/context/STATEMENT_PROPOSAL.md",
+    "projects/P32/context/EXTENSION.md"
+  ],
+  "id": "P32",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Build the formal core of gene flow between old-growth nodes: the equilibrium differentiation of Wright's island model under drift and migration and how fast it is reached, the proof that the one-migrant-per-generation rule is conservative in the exact island model, and how far apart two nodes can stand before seed and pollen exchange falls below one migrant per generation, each sealed under the standing sealing policy and proved under the pinned Lean toolchain.",
+  "title": "Gene flow between nodes: migration, differentiation and the one-migrant rule"
+}

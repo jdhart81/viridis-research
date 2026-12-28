@@ -59,6 +59,7 @@ its tasks that are not done.
 | P29 | Thermodynamic economics (Standing Ledger) | Standing Ledger, viridis-eco-funding, nature disclosure pack | research | known, extension | none | known | 0/4 | 1 |
 | P30 | Seed dispersal and natural regeneration | Old-growth seed nodes, node spacing, natural regeneration versus planting | research | known, extension | none | known | 0/4 | 1 |
 | P31 | Edges and core area | Old-growth interior habitat, Corridor Map parcel shape, reserve design | research | known, extension | none | known | 0/4 | 1 |
+| P32 | Gene flow between nodes | Old-growth node network, seed sourcing, node spacing | research | known, extension | none | known | 0/4 | 1 |
 
 Notes on the table:
 
@@ -73,8 +74,10 @@ Notes on the table:
   as in the nightly rotation. P30 (seed dispersal from old-growth nodes) was added on 2026-12-13 by
   the weekly topic scout. P31 (edges and core area) was added on 2026-12-20 by the weekly topic
   scout, which also queued extension rungs for P7 (P7.RestoreOrConnect) and P8
-  (P8.LightLimitedLER), whose known-rung tasks were all done. Rows other than P3, P5, P7, P8 and
-  P28 to P31 still show the state of 2026-11-28.
+  (P8.LightLimitedLER), whose known-rung tasks were all done. P32 (gene flow between nodes) was
+  added on 2026-12-27 by the weekly topic scout; no next rung was needed that week, since every
+  project with all its tasks done (P1, P4) needs an `open` or `field` task. Rows other than P3,
+  P5, P7, P8 and P28 to P32 still show the state of 2026-11-28.
 - P9 to P12 are new. Each has two known-rung statements to propose and prove, and an extension
   proposal queued behind them.
 
@@ -91,8 +94,8 @@ Notes on the table:
   data it needs). P1 has finished its extension rung, so its next proposal must be `open` or
   `field`; none is queued yet.
 - **Domains with no project:** grassland carbon. (Detection is covered by P16, invasive spread by
-  P24, wetland and peatland carbon by P28 from 2026-12-06, and edge effects and core area by P31
-  from 2026-12-20.)
+  P24, wetland and peatland carbon by P28 from 2026-12-06, edge effects and core area by P31
+  from 2026-12-20, and gene flow between nodes by P32 from 2026-12-27.)
 - **Zenodo for P9 to P12.** No approval requests or record notes were added for the new projects,
   to avoid decision IDs colliding with the nightly's. Until approved, their runs publish on GitHub
   only.

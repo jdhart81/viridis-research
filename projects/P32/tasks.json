@@ -1,0 +1,69 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P32-T001",
+      "kind": "proposal",
+      "rung": "known",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "title": "Propose sealed statements for the island-model equilibrium and the one-migrant bound",
+      "produces": [
+        "P32.IslandEquilibrium",
+        "P32.OneMigrant"
+      ],
+      "links": [
+        "P17",
+        "P30"
+      ],
+      "brief": "Draft 2 statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace. Include the sanity checks listed there as checked examples, and describe the negative control in the rationale. The rationale file lists every hypothesis and says what the statement does not settle."
+    },
+    {
+      "id": "P32-T002",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P32-T001"
+      ],
+      "max_runs": 5,
+      "title": "Prove the equilibrium and convergence of differentiation in the island model",
+      "statement_id": "P32.IslandEquilibrium",
+      "brief": "Prove the sealed statement P32.IslandEquilibrium. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. Say plainly that the island model assumes many equal nodes exchanging migrants with one common pool, discrete generations, no selection and no mutation, that N is an effective size and m a per-generation migration rate (both field inputs), and that the result is silent on any measured F_ST."
+    },
+    {
+      "id": "P32-T003",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P32-T001"
+      ],
+      "max_runs": 5,
+      "title": "Prove that the one-migrant rule is conservative in the exact island model",
+      "statement_id": "P32.OneMigrant",
+      "brief": "Prove the sealed statement P32.OneMigrant. The paper states the model, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. Say plainly that the bound holds inside the infinite-island model only; that real populations depart from it (unequal sizes, isolation by distance, selection, overlapping generations), so F_ST = 1/(1 + 4Nm) cannot be inverted to estimate gene flow (Whitlock and McCauley 1999); and that no target number of migrants, transfer plan or seed-sourcing rule is certified."
+    },
+    {
+      "id": "P32-T004",
+      "kind": "proposal",
+      "rung": "extension",
+      "complete_when": "statements_sealed",
+      "depends_on": [
+        "P32-T002",
+        "P32-T003"
+      ],
+      "max_runs": 3,
+      "title": "Propose a sealed statement for the widest node spacing that keeps one migrant per generation",
+      "produces": [
+        "P32.NodeSpacing"
+      ],
+      "links": [
+        "P30",
+        "P6"
+      ],
+      "brief": "Draft one statement, in one module in proposals/, exactly as specified in the section 'P32.NodeSpacing' of inputs/context/EXTENSION.md. It must go beyond the project's sealed known-rung statements: import them from inputs/statements/ where it helps, and say in the rationale which sealed statement it builds on and what it adds. Before writing the Lean, search the literature you can reach and record in the rationale what you found, with citations; if the result is already published, say so plainly and credit it (it is then an extension, not a new theorem). Mathlib only, every definition inside the statement's own namespace, no axiom. Include the sanity checks listed there as checked examples and describe the negative control in the rationale. Do not propose anything that restates a sealed statement."
+    }
+  ]
+}
