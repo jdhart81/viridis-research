@@ -2371,7 +2371,7 @@
   },
   {
    "date": "2026-12-23",
-   "doi": null,
+   "doi": "10.5281/zenodo.25719039",
    "labels": {
     "ASSUMED": 1,
     "PROVEN": 1,
@@ -2711,7 +2711,7 @@
     "candidate_sha256": "14d1236188ad80c42792ac2aaf6c71dde6ad8253475dc87c2998fb938eeb75b8",
     "claim_id": "C1",
     "date": "2026-12-23",
-    "doi": null,
+    "doi": "10.5281/zenodo.25719039",
     "run_dir": "runs/2026-12-23_P13"
    },
    "sealed_at": "2026-12-05T08:26:37Z",
@@ -3566,7 +3566,7 @@
   {
    "claim_id": "C3",
    "date": "2026-12-23",
-   "doi": null,
+   "doi": "10.5281/zenodo.25719039",
    "entry": "code/test_closed_catchment.py",
    "pinned_inputs": 2,
    "project": "P13",
