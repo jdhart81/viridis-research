@@ -48,6 +48,12 @@
       "status": "done",
       "url": "https://zenodo.org/records/25719020",
       "version": "2026-12-22_P2"
+    },
+    "2026-12-23_P13": {
+      "project": "P13",
+      "run_dir": "runs/2026-12-23_P13",
+      "status": "pending",
+      "version": "2026-12-23_P13"
     }
   }
 }
