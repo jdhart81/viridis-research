@@ -1,0 +1,24 @@
+{
+  "complete": false,
+  "errors": [],
+  "github_release": {
+    "id": 500426042,
+    "status": "done",
+    "tag": "week-2026-W52",
+    "url": "https://github.com/jdhart81/viridis-research/releases/tag/week-2026-W52"
+  },
+  "linkedin": {},
+  "runs": [
+    "runs/2026-12-21_P12",
+    "runs/2026-12-22_P2",
+    "runs/2026-12-23_P13",
+    "runs/2026-12-24_P27",
+    "runs/2026-12-25_P2",
+    "runs/2026-12-26_P2",
+    "runs/2026-12-27_P29"
+  ],
+  "schema": "viridis-week-v1",
+  "week": "2026-W52",
+  "withheld": {},
+  "zenodo": {}
+}
