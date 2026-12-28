@@ -36,9 +36,17 @@
       "version": "2026-12-21_P12"
     },
     "2026-12-22_P2": {
+      "approved_by": "D-005",
+      "concept_doi": "10.5281/zenodo.25719019",
+      "concept_recid": 25719019,
+      "deposition_id": 25719020,
+      "doi": "10.5281/zenodo.25719020",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719020",
       "project": "P2",
+      "record_id": 25719020,
       "run_dir": "runs/2026-12-22_P2",
-      "status": "pending",
+      "status": "done",
+      "url": "https://zenodo.org/records/25719020",
       "version": "2026-12-22_P2"
     }
   }
