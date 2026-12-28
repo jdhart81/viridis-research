@@ -4,7 +4,7 @@
   "merged_runs": 64,
   "problems": 0,
   "proven_statements": 41,
-  "sealed_statements": 41,
+  "sealed_statements": 43,
   "tested_claims": 14
  },
  "epistemic": {
@@ -17,7 +17,8 @@
    },
    "statements": {
     "CONDITIONALLY_PROVED": 27,
-    "FORMALLY_PROVED": 14
+    "FORMALLY_PROVED": 14,
+    "UNRESOLVED": 2
    }
   },
   "frontier": {
@@ -363,7 +364,10 @@
      "verdicts": {}
     }
    ],
-   "unproved": [],
+   "unproved": [
+    "P17.HarmonicNe",
+    "P17.HeterozygosityDecay"
+   ],
    "unreviewed": []
   },
   "plan_verdicts": {
@@ -715,6 +719,22 @@
     "reason": "proved from 2 premise(s) about the world that the proof does not establish",
     "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
+   },
+   "P17.HarmonicNe": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P17.HeterozygosityDecay": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
    },
    "P2.Afforestation": {
     "formal": "PROVED_CONDITIONAL",
@@ -2719,6 +2739,32 @@
    "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de",
    "status": "PROVEN",
    "task": "P13-T001"
+  },
+  "P17.HarmonicNe": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P17.HarmonicNe.Statement",
+   "decision": "D-079",
+   "path": "lean/ViridisStatements/P17/HarmonicNe.lean",
+   "project": "P17",
+   "proof": null,
+   "sealed_at": "2026-12-28T23:15:13Z",
+   "sealed_by": "policy",
+   "sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc",
+   "status": "SEALED_UNPROVEN",
+   "task": "P17-T001"
+  },
+  "P17.HeterozygosityDecay": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P17.HeterozygosityDecay.Statement",
+   "decision": "D-078",
+   "path": "lean/ViridisStatements/P17/HeterozygosityDecay.lean",
+   "project": "P17",
+   "proof": null,
+   "sealed_at": "2026-12-28T23:15:13Z",
+   "sealed_by": "policy",
+   "sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2",
+   "status": "SEALED_UNPROVEN",
+   "task": "P17-T001"
   },
   "P2.Afforestation": {
    "closed_by_single_tactic": false,
