@@ -22,9 +22,17 @@
   "withheld": {},
   "zenodo": {
     "2026-12-21_P12": {
+      "approved_by": "D-039",
+      "concept_doi": "10.5281/zenodo.25719000",
+      "concept_recid": 25719000,
+      "deposition_id": 25719001,
+      "doi": "10.5281/zenodo.25719001",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719001",
       "project": "P12",
+      "record_id": 25719001,
       "run_dir": "runs/2026-12-21_P12",
-      "status": "pending",
+      "status": "done",
+      "url": "https://zenodo.org/records/25719001",
       "version": "2026-12-21_P12"
     }
   }

@@ -2344,7 +2344,7 @@
   },
   {
    "date": "2026-12-21",
-   "doi": null,
+   "doi": "10.5281/zenodo.25719001",
    "labels": {
     "PROVEN": 1,
     "TESTED": 1
@@ -2639,7 +2639,7 @@
     "candidate_sha256": "739b9596d600bf6d238f6a0297ebc9eaa35ee1c85780c9df0e1b0df681940a51",
     "claim_id": "C1",
     "date": "2026-12-21",
-    "doi": null,
+    "doi": "10.5281/zenodo.25719001",
     "run_dir": "runs/2026-12-21_P12"
    },
    "sealed_at": "2026-12-03T08:16:14Z",
@@ -3555,7 +3555,7 @@
   {
    "claim_id": "C2",
    "date": "2026-12-21",
-   "doi": null,
+   "doi": "10.5281/zenodo.25719001",
    "entry": "code/test_linear_factor.py",
    "pinned_inputs": 1,
    "project": "P12",
