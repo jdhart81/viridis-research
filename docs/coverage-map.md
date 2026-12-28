@@ -60,6 +60,7 @@ its tasks that are not done.
 | P30 | Seed dispersal and natural regeneration | Old-growth seed nodes, node spacing, natural regeneration versus planting | research | known, extension | none | known | 0/4 | 1 |
 | P31 | Edges and core area | Old-growth interior habitat, Corridor Map parcel shape, reserve design | research | known, extension | none | known | 0/4 | 1 |
 | P32 | Gene flow between nodes | Old-growth node network, seed sourcing, node spacing | research | known, extension | none | known | 0/4 | 1 |
+| P33 | Learning and heat | Intelligence Bound audit, canon corrections, compute and regeneration | research | known | none | known | 0/3 | 1 |
 
 Notes on the table:
 
@@ -78,6 +79,10 @@ Notes on the table:
   added on 2026-12-27 by the weekly topic scout; no next rung was needed that week, since every
   project with all its tasks done (P1, P4) needs an `open` or `field` task. Rows other than P3,
   P5, P7, P8 and P28 to P32 still show the state of 2026-11-28.
+- P33 (learning and heat) was added on 2026-12-28 at the owner's request. It takes the energy half of
+  the Intelligence Bound, which every earlier Lean version assumes, and states what follows from
+  microscopic reversibility instead. It is separate from P5, whose known rung is finished and whose
+  next proposal is P5.CumulativeHeadroom. The Intelligence Bound stays a conjecture.
 - P9 to P12 are new. Each has two known-rung statements to propose and prove, and an extension
   proposal queued behind them.
 

@@ -1,0 +1,45 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P33-T001",
+      "kind": "proposal",
+      "rung": "known",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "title": "Propose sealed statements for heat and learning in a finite memory",
+      "produces": [
+        "P33.ToggleMemory",
+        "P33.LearningPowerBound"
+      ],
+      "links": [
+        "P5",
+        "P27"
+      ],
+      "brief": "Draft two statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. inputs/context/DRAFT_ToggleMemory.lean and inputs/context/DRAFT_LearningPowerBound.lean are complete drafts of the modules: check each by hand against the specification, and propose it as it stands unless you find a fault, in which case propose the corrected statement and explain the change. Check that no hypothesis or structure field is an energy price per bit or the bound itself, and say what you checked. Before proposing, search the literature you can reach and record what you found with citations; the physics is already published, so say so plainly and credit it. Mathlib only, every definition inside the statement's own namespace, no axiom. Keep the sanity checks and describe every negative control in the rationale. Claim no proof of either. Relay the scope exactly as README.md does: the Intelligence Bound stays a conjecture, the physics is known and credited to the sources README.md names, and at most the Lean proof may be new. Do not propose new wording for the conjecture."
+    },
+    {
+      "id": "P33-T002",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [],
+      "max_runs": 5,
+      "title": "Prove that the toggling memory records one bit per step without heat",
+      "statement_id": "P33.ToggleMemory",
+      "brief": "Prove the sealed statement P33.ToggleMemory. inputs/context/PROOF_ROUTE.md holds a route that closed the draft; adapt it if the sealed text differs, and say in the paper that the run started from it. The paper is a short correction note: state the device, the four parts and a worked example, say which premise of the canon it bears on (README.md, Finding 1), and say plainly that it concerns how information is counted and does not refute the Intelligence Bound. Relay the scope exactly as README.md does: the Intelligence Bound stays a conjecture, the physics is known and credited to the sources README.md names, and at most the Lean proof may be new. Do not propose new wording for the conjecture."
+    },
+    {
+      "id": "P33-T003",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [],
+      "max_runs": 5,
+      "title": "Prove the learning rate bound for a finite memory from microscopic reversibility",
+      "statement_id": "P33.LearningPowerBound",
+      "brief": "Prove the sealed statement P33.LearningPowerBound. inputs/context/PROOF_ROUTE.md holds a route that closed the draft; adapt it if the sealed text differs, and say in the paper that the run started from it. The paper states the model, the four parts and the proof idea, lists every input from physics (local detailed balance, one temperature, a world that is only read), works one numerical example, and sets out what is not shown: any other measure of learning, the factor D, any real system. Relay the scope exactly as README.md does: the Intelligence Bound stays a conjecture, the physics is known and credited to the sources README.md names, and at most the Lean proof may be new. Do not propose new wording for the conjecture."
+    }
+  ]
+}

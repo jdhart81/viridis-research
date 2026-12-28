@@ -1527,6 +1527,11 @@
    "status": "active",
    "title": "Gene flow between nodes: migration, differentiation and the one-migrant rule"
   },
+  "P33": {
+   "priority": 2,
+   "status": "active",
+   "title": "Learning and heat: what a power budget limits for a finite memory"
+  },
   "P4": {
    "priority": 1,
    "status": "active",
