@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-28",
+  "engine_sha": "233e261dc9980db888983233594aaa76595b14be",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "E-PowerLawSAR",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "P17.HeterozygosityDecay as proposed is provable in Lean/Mathlib by induction on t (each factor lies in [1/2,1) when N_t >= 1); left to P17-T002."
+    },
+    "C2": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "P17.HarmonicNe as proposed is provable in Lean/Mathlib via termwise bounds and Cauchy-Schwarz (AM-HM); left to P17-T003."
+    }
+  },
+  "lean": {},
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 6,
+  "plan_registrations": [
+    {
+      "detail": "at least one outcome input must be declared (AR6)",
+      "plan_id": "P17-SARPowerLawIslands",
+      "result": "rejected"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P29.RedundancyBounds"
+    }
+  ],
+  "project": "P17",
+  "proposals": [
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2",
+      "statement_id": "P17.HeterozygosityDecay",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    },
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc",
+      "statement_id": "P17.HarmonicNe",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    }
+  ],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 6,
+    "entries": 7,
+    "resolved": [
+      "10.1007/978-3-030-79876-5_37",
+      "10.1016/j.biocon.2013.12.036",
+      "10.1093/genetics/16.2.97",
+      "10.1111/geb.13361",
+      "10.1111/j.1752-4571.2008.00045.x",
+      "10.1145/3372885.3373824"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-28_P17",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P17-T001",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

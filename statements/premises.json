@@ -1,11 +1,4 @@
 {
-  "pending_empty": {
-    "P29.RedundancyBounds": {
-      "rationale": "The module is pure mathematics about its own definitions (finite sums of weights times one minus a running maximum over reals). It states that weights and similarities are unchecked inputs and that the measure is a diagnostic outside any certified score; the five parts hold for every admissible input and make no claim that any similarity index or weight describes a real landscape. No field premise is listed.",
-      "run_dir": "runs/2026-12-27_P29",
-      "sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65"
-    }
-  },
   "schema": "viridis-premises-v1",
   "statements": {
     "P1.BitQuad": {
@@ -189,6 +182,22 @@
         "runs/2026-12-23_P13"
       ],
       "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de"
+    },
+    "P17.HeterozygosityDecay": {
+      "premises": [
+        {
+          "id": "M-WrightFisherDrift",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "In the stand, expected heterozygosity falls each generation by exactly the factor 1 - 1/(2 N_t) for its effective size N_t, with no mutation, migration or selection and with discrete, non-overlapping generations."
+        }
+      ],
+      "rationale": "The statement proper is arithmetic about a recursion, and the module disclaims any claim about real populations. But it is presented as the rate at which heterozygosity drains from a small stand, so applying it in the field requires that drift in the stand follow the Wright-Fisher recursion with a known per-generation effective size and no mutation, migration or selection. A field study could contradict this, for example through gene flow from pollen or overlapping generations in long-lived trees. Since we are unsure, we list it.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-29_P17"
+      ],
+      "sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2"
     },
     "P2.Afforestation": {
       "premises": [
@@ -392,6 +401,22 @@
         "runs/2026-12-12_P29a49020690968"
       ],
       "sha256": "317d16f099d59ab318702fe9ea87caafe2203f4a4140fad28cade375e1193178"
+    },
+    "P29.RedundancyBounds": {
+      "premises": [
+        {
+          "id": "M-MaxSimilarityNovelty",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "The distinct ecological value a patch adds to those before it equals its weight times one minus its largest pairwise similarity to any single earlier patch, so joint overlap with several earlier patches does not reduce it further."
+        }
+      ],
+      "rationale": "The statement proper is mathematics about its own definitions (maxPrev, novelty, distinct), and the module calls the measure a diagnostic outside any certified score. But it ties the arithmetic to landscapes by reading novelty as 1 minus the largest similarity to any single earlier patch, so a patch covered jointly by several earlier patches counts as partly new. That is a modelling choice a field comparison of shared species could contradict. Since we are unsure, we list it.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-28_P17"
+      ],
+      "sha256": "39bea81a607e2d9c1e79969be57711790895b5caa86705db3d344d13a8cf0e65"
     },
     "P29.StandingRatchet": {
       "premises": [],

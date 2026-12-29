@@ -78,3 +78,13 @@ sealed, so this is safe, and it means one statement held back does not hold up t
 
 Seals follow the standing sealing policy (D-018). The project is not announceable: no LinkedIn post may
 be made from it automatically.
+
+## Reconciled with the canon, 29 December 2026
+
+Since this project was drafted, the Viridis canon gained a hand-built proof of the same bound:
+`FiniteMemoryIntelligenceBound.lean` (viridis-canon main `04afefb`, pull request 289), which also
+proves the richness and conditional core statements queued in P34. That file carries no engine seal
+and no verifier label. P33 remains the certified route: the statements here are sealed and proved by
+the engine independently, and a run that proves `P33.LearningPowerBound` should name the canon file
+as related work, not as its proof. Nothing here changes the status of the 2025 Intelligence Bound,
+which stays a conjecture. Approved for the queue by Justin Hart on 29 December 2026.

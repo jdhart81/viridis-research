@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 3.82,
+  "date": "2026-12-29",
+  "github": {
+    "event": "schedule",
+    "head_sha": "2219256ad758899ad648c211089e1fa6511803ee",
+    "run_attempt": 1,
+    "run_id": 52432449629,
+    "run_started_at": "2026-12-29T02:21:46Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/52432449629",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P17.HeterozygosityDecay",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "cc461c1e7109672aa6be6329d1aaf4d7bb1ddc1132f12759830718bc0090b879",
+  "paper_built": true,
+  "project": "P17",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P17.HeterozygosityDecay"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-29_P17",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P17-T002",
+  "title": "Diversity Loss in a Small Population: A Lean Proof of Heterozygosity Decay under Wright-Fisher Drift",
+  "written_at": "2026-12-29T03:00:21Z",
+  "written_by": "verify",
+  "zip_sha256": "ae974cc256f30334eeb26bab0dee9c236a5af3f3729ceaab439fc595879a0343"
+}

@@ -47,13 +47,13 @@
       "P12": {
         "approved_by": "D-039",
         "concept_recid": null,
-        "latest_deposition_id": 25178675,
+        "latest_deposition_id": 25719001,
         "record_note": "Scope and novelty. Project P12 machine-checks the carbon-nitrogen bookkeeping behind the Solar Wing nitrogen-delivery study: the ceiling a fixed C:N ratio puts on new carbon, when added nitrogen raises carbon gain and when it gives nothing, the carbon held in pools of different C:N ratios, and when delivered nitrogen gives a net carbon benefit after delivery emissions. These follow from Liebig's law of the minimum and fixed stoichiometry and are not new theorems. A fixed ratio and a sharp minimum are assumptions. Nothing here certifies a C:N ratio, a retention fraction, any delivery, any aircraft or any carbon outcome."
       },
       "P13": {
         "approved_by": "D-051",
         "concept_recid": null,
-        "latest_deposition_id": 25473671,
+        "latest_deposition_id": 25719039,
         "record_note": "Scope and novelty. Project P13 machine-checks the formal core of community conservation: the commons dilemma (individual gain against shared depletion) and proportional sharing of a common pool, with a matching rule as the extension. It builds on Hardin and Ostrom. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. Nothing here certifies any community's governance, payout, contribution or ecological outcome."
       },
       "P14": {
@@ -95,7 +95,7 @@
       "P2": {
         "approved_by": "D-005",
         "concept_recid": 23886035,
-        "latest_deposition_id": 25213629,
+        "latest_deposition_id": 25728904,
         "record_note": "Scope and novelty. Project P2 re-proves the formal cores of Viridis OS decision kernels so that anyone can re-check them with the current public Lean 4 toolchain. These are classical, elementary results, not new theorems: the first, Carbon Continuity, is the 2x2 case of the Collatz-Wielandt characterisation of the Perron root of a nonnegative matrix (A. Berman and R. J. Plemmons, Nonnegative Matrices in the Mathematical Sciences, SIAM 1994, doi:10.1137/1.9781611971262). Each result holds only inside its stated model. It says nothing about coefficient values for any site, whether deployed kernel code implements the rule faithfully, or any carbon-credit or treatment outcome."
       },
       "P20": {
@@ -143,7 +143,7 @@
       "P27": {
         "approved_by": "D-065",
         "concept_recid": null,
-        "latest_deposition_id": 25473701,
+        "latest_deposition_id": 25719072,
         "record_note": "Scope and novelty. Project P27 machine-checks the accounting that links computation to regeneration: the number of bit erasures an energy budget allows under a stated energy floor per bit, and the minimum regenerative investment I* = cE/rho that offsets a compute budget's emissions, with regeneration per bit as the extension. The floor (for example Landauer's k_B T ln 2) is an input, not something proved here. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model. The Intelligence Bound remains a conjecture and is not proved or relied on. Nothing here certifies a removal rate, a carbon intensity, an offset or any computing system's energy use."
       },
       "P28": {
@@ -155,7 +155,7 @@
       "P29": {
         "approved_by": "D-072",
         "concept_recid": null,
-        "latest_deposition_id": 25213634,
+        "latest_deposition_id": 25728908,
         "record_note": "Scope and novelty. Project P29 machine-checks the bookkeeping core of the Standing Ledger, an accounting rule for standing ecological and economic complexity within thermodynamic economics: a recognised level that rises only after a gain has persisted for a stated window, so that damage followed by repair earns nothing (the ratchet), and a cover rule under which recognised gain can answer for a shortfall only like for like, inside one basin, and never for a node marked irreversible, with total gain assigned equal to total cover applied; bounds on a redundancy-adjusted complexity measure are the extension. These are elementary consequences of the stated definitions, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which takes readings, baselines, classes, basins and the irreversible mark as inputs. The Intelligence Bound remains a conjecture and is not proved or relied on. Nothing here certifies any measurement, site, complexity score, credit, offset or economic account, or that a deployed ledger implements the rules faithfully."
       },
       "P3": {
@@ -177,7 +177,7 @@
         "record_note": "Scope and novelty. Project P31 machine-checks the arithmetic of edge effects in habitat design: the core area (a - 2d)(b - 2d) an a by b patch keeps once an edge band of depth d is removed, that a square keeps more core than any other rectangle of the same area, that cutting a square of side L into n^2 equal pieces leaves a total core of (L - 2nd)^2, and, as the extension, the factor (s/(s - 2d))^2 by which an edge band raises the habitat threshold of the Levins model for a species that lives only in core habitat. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which takes the edge band as sharp and of one depth, patches as rectangles or equal squares, and counts only the edge loss of fragmentation; the edge depth is an input, not a measurement made here. Nothing here certifies any parcel, reserve shape, buffer width, restoration plan or species outcome."
       },
       "P32": {
-        "approved_by": null,
+        "approved_by": "D-077",
         "concept_recid": null,
         "latest_deposition_id": null,
         "record_note": "Scope and novelty. Project P32 machine-checks the arithmetic of gene flow between nodes in Wright's island model: the recurrence F' = (1 - m)^2 (1/(2N) + (1 - 1/(2N)) F) for differentiation under drift and migration, its unique equilibrium F* = (1 - m)^2 / ((1 - m)^2 + 2N(1 - (1 - m)^2)) and the geometric rate at which it is approached, that F* falls as migration or effective size grows, that the exact equilibrium lies strictly below Wright's approximation 1/(1 + 4Nm) so that one migrant per generation keeps F* below 1/5, and, as the extension, the widest spacing s <= L log(N m0) at which two nodes with an exponential dispersal profile still exchange one migrant per generation. These are known results or elementary consequences of the stated models, not new theorems; we have not searched the literature exhaustively and claim no novelty. Each result holds only inside its stated model, which assumes many equal nodes exchanging with one common pool, discrete generations, no selection, no mutation and no isolation by distance; effective size, migration rate and dispersal length are inputs, not measurements made here. Nothing here certifies any seed-transfer plan, migrant target, node spacing, seed-sourcing rule or genetic outcome."
@@ -456,6 +456,55 @@
         "project": "P11",
         "record_id": 25473952,
         "week": "2026-W51"
+      },
+      "2026-12-21_P12": {
+        "doi": "10.5281/zenodo.25719001",
+        "doi_url": "https://doi.org/10.5281/zenodo.25719001",
+        "project": "P12",
+        "record_id": 25719001,
+        "week": "2026-W52"
+      },
+      "2026-12-22_P2": {
+        "doi": "10.5281/zenodo.25719020",
+        "doi_url": "https://doi.org/10.5281/zenodo.25719020",
+        "project": "P2",
+        "record_id": 25719020,
+        "week": "2026-W52"
+      },
+      "2026-12-23_P13": {
+        "doi": "10.5281/zenodo.25719039",
+        "doi_url": "https://doi.org/10.5281/zenodo.25719039",
+        "project": "P13",
+        "record_id": 25719039,
+        "week": "2026-W52"
+      },
+      "2026-12-24_P27": {
+        "doi": "10.5281/zenodo.25719072",
+        "doi_url": "https://doi.org/10.5281/zenodo.25719072",
+        "project": "P27",
+        "record_id": 25719072,
+        "week": "2026-W52"
+      },
+      "2026-12-25_P2": {
+        "doi": "10.5281/zenodo.25719117",
+        "doi_url": "https://doi.org/10.5281/zenodo.25719117",
+        "project": "P2",
+        "record_id": 25719117,
+        "week": "2026-W52"
+      },
+      "2026-12-26_P2": {
+        "doi": "10.5281/zenodo.25728904",
+        "doi_url": "https://doi.org/10.5281/zenodo.25728904",
+        "project": "P2",
+        "record_id": 25728904,
+        "week": "2026-W52"
+      },
+      "2026-12-27_P29": {
+        "doi": "10.5281/zenodo.25728908",
+        "doi_url": "https://doi.org/10.5281/zenodo.25728908",
+        "project": "P29",
+        "record_id": 25728908,
+        "week": "2026-W52"
       }
     },
     "sandbox_base_url": "https://sandbox.zenodo.org/api"

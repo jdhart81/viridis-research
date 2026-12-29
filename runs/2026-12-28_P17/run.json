@@ -1,0 +1,195 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P17",
+  "task": "P17-T001",
+  "title": "Heterozygosity Decay and the Harmonic-Mean Effective Size: Proposed Lean Statements for Old-Growth Seed Programs",
+  "abstract": "A seed program for old-growth restoration has to know how fast genetic diversity drains from a small stand, and why one bottleneck generation matters more than many good ones. Under Wright-Fisher drift, expected heterozygosity is multiplied by 1-1/(2N_t) each generation, and the effective size over several generations is the harmonic mean of the per-generation sizes. We write these as Lean 4 statements over Mathlib, proposed for sealing as P17.HeterozygosityDecay (closed product form, no increase, constant-size power form) and P17.HarmonicNe (between any common lower bound and the arithmetic mean, and at most t times any single generation's size). Each module carries worked examples and negative controls checked by kernel evaluation over the rationals. For example, sizes (1000,1000,10) give Ne=500/17, about 29.4, which the arithmetic mean of 670 overstates about 23-fold. No proof of either statement is claimed. We state what the model omits: mutation, migration and selection, and the gap between census and effective size. We also pre-register a test of the species-area power-law premise E-PowerLawSAR on 34 published island data sets.",
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "conjecture",
+      "text": "P17.HeterozygosityDecay as proposed is provable in Lean/Mathlib by induction on t (each factor lies in [1/2,1) when N_t >= 1); left to P17-T002."
+    },
+    {
+      "id": "C2",
+      "kind": "conjecture",
+      "text": "P17.HarmonicNe as proposed is provable in Lean/Mathlib via termwise bounds and Cauchy-Schwarz (AM-HM); left to P17-T003."
+    }
+  ],
+  "proposals": [
+    {
+      "statement_id": "P17.HeterozygosityDecay",
+      "file": "proposals/P17.HeterozygosityDecay.lean",
+      "rationale_file": "proposals/P17.HeterozygosityDecay.md"
+    },
+    {
+      "statement_id": "P17.HarmonicNe",
+      "file": "proposals/P17.HarmonicNe.lean",
+      "rationale_file": "proposals/P17.HarmonicNe.md"
+    }
+  ],
+  "premise_reviews": [
+    {
+      "statement_id": "P29.RedundancyBounds",
+      "rationale": "The statement proper is mathematics about its own definitions (maxPrev, novelty, distinct), and the module calls the measure a diagnostic outside any certified score. But it ties the arithmetic to landscapes by reading novelty as 1 minus the largest similarity to any single earlier patch, so a patch covered jointly by several earlier patches counts as partly new. That is a modelling choice a field comparison of shared species could contradict. Since we are unsure, we list it.",
+      "premises": [
+        {
+          "id": "M-MaxSimilarityNovelty",
+          "kind": "modelling",
+          "text": "The distinct ecological value a patch adds to those before it equals its weight times one minus its largest pairwise similarity to any single earlier patch, so joint overlap with several earlier patches does not reduce it further."
+        }
+      ]
+    }
+  ],
+  "plan_proposals": [
+    {
+      "plan_id": "P17-SARPowerLawIslands",
+      "hypothesis": "In at most a fifth of the 34 Gooriah et al. (2021) island species-area data sets does log richness depart from a single straight line in log area (quadratic or breakpoint better by more than 4 AICc) or have a power-law exponent whose 95% interval lies wholly outside (0,1]; if half or more depart, the premise is contradicted.",
+      "tests": [
+        "E-PowerLawSAR"
+      ],
+      "entry": "code/test_powerlaw_sar.py",
+      "verdict_file": "results/verdict.json",
+      "verdict_key": "verdict",
+      "outcome_inputs": [
+        {
+          "path": "data/gooriah2021/Andrade_2002.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Andrade_2002.csv"
+        },
+        {
+          "path": "data/gooriah2021/As_1984.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/As_1984.csv"
+        },
+        {
+          "path": "data/gooriah2021/Barun_2010.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Barun_2010.csv"
+        },
+        {
+          "path": "data/gooriah2021/Bell_2017.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Bell_2017.csv"
+        },
+        {
+          "path": "data/gooriah2021/Borges_2016.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Borges_2016.csv"
+        },
+        {
+          "path": "data/gooriah2021/Choi_2011.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Choi_2011.csv"
+        },
+        {
+          "path": "data/gooriah2021/Dasilva_2019.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Dasilva_2019.csv"
+        },
+        {
+          "path": "data/gooriah2021/Davidar_2001.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Davidar_2001.csv"
+        },
+        {
+          "path": "data/gooriah2021/Devy_1998.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Devy_1998.csv"
+        },
+        {
+          "path": "data/gooriah2021/Dueser_1979.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Dueser_1979.csv"
+        },
+        {
+          "path": "data/gooriah2021/Evans_2016.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Evans_2016.csv"
+        },
+        {
+          "path": "data/gooriah2021/Hatteland_2008.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Hatteland_2008.csv"
+        },
+        {
+          "path": "data/gooriah2021/Jonsson_2011.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Jonsson_2011.csv"
+        },
+        {
+          "path": "data/gooriah2021/Karger_2014.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Karger_2014.csv"
+        },
+        {
+          "path": "data/gooriah2021/Kotze_2000.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Kotze_2000.csv"
+        },
+        {
+          "path": "data/gooriah2021/Macdonald_2018.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Macdonald_2018.csv"
+        },
+        {
+          "path": "data/gooriah2021/Pereira_2017.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Pereira_2017.csv"
+        },
+        {
+          "path": "data/gooriah2021/Perillo_2017.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Perillo_2017.csv"
+        },
+        {
+          "path": "data/gooriah2021/Pierce_2003.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Pierce_2003.csv"
+        },
+        {
+          "path": "data/gooriah2021/Puspitasari_2016.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Puspitasari_2016.csv"
+        },
+        {
+          "path": "data/gooriah2021/Rangasamy_frogs_2014.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Rangasamy_frogs_2014.csv"
+        },
+        {
+          "path": "data/gooriah2021/Rangasamy_lizards_2014.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Rangasamy_lizards_2014.csv"
+        },
+        {
+          "path": "data/gooriah2021/Rocamora_2003.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Rocamora_2003.csv"
+        },
+        {
+          "path": "data/gooriah2021/Schilthuizen_2013.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Schilthuizen_2013.csv"
+        },
+        {
+          "path": "data/gooriah2021/Schrader_2019.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Schrader_2019.csv"
+        },
+        {
+          "path": "data/gooriah2021/Surendran_Vasudevan_2015_frogs.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Surendran_Vasudevan_2015_frogs.csv"
+        },
+        {
+          "path": "data/gooriah2021/Surendran_Vasudevan_2015_lizards.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Surendran_Vasudevan_2015_lizards.csv"
+        },
+        {
+          "path": "data/gooriah2021/Theurkauf_2017.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Theurkauf_2017.csv"
+        },
+        {
+          "path": "data/gooriah2021/Usher_1986.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Usher_1986.csv"
+        },
+        {
+          "path": "data/gooriah2021/Waqasakiti_2018.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Waqasakiti_2018.csv"
+        },
+        {
+          "path": "data/gooriah2021/Werden_2012.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Werden_2012.csv"
+        },
+        {
+          "path": "data/gooriah2021/Werner_Zalewski_2006.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Werner_Zalewski_2006.csv"
+        },
+        {
+          "path": "data/gooriah2021/Xu_2017.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Xu_2017.csv"
+        },
+        {
+          "path": "data/gooriah2021/Zagar_2013.csv",
+          "url": "https://raw.githubusercontent.com/jmcmeen/sars/main/tests/data/gooriah2021/Zagar_2013.csv"
+        }
+      ]
+    }
+  ],
+  "next_steps": "P17-T002: prove P17.HeterozygosityDecay once sealed (induction for the closed form; nonnegativity by induction; monotonicity from factor <= 1; part 3 by simp with prod_const). P17-T003: prove P17.HarmonicNe (part 1 split on m <= 0; part 2 via Finset.sum_mul_sq_le_sq_mul_sq with sqrt N and 1/sqrt N; part 3 via Finset.single_le_sum). Proof sketches are in notes.md. Check whether plan P17-SARPowerLawIslands registered (raw.githubusercontent.com must be an allowed host)."
+}

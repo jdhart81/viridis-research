@@ -1,0 +1,21 @@
+{
+  "schema": "viridis-run-v1",
+  "project": "P17",
+  "task": "P17-T002",
+  "title": "Diversity Loss in a Small Population: A Lean Proof of Heterozygosity Decay under Wright-Fisher Drift",
+  "abstract": "A seed program for old-growth restoration has to know how fast genetic diversity drains from a small stand. Under Wright-Fisher genetic drift with effective size N_t in generation t, expected heterozygosity obeys H_{t+1} = (1 - 1/(2N_t)) H_t (Wright 1931; Crow and Kimura 1970). We give a Lean 4 proof, against a pinned Mathlib, of the sealed statement P17.HeterozygosityDecay. If H_0 >= 0 and N_t >= 1 for every t, then (1) H_t equals the closed form H_0 times the product of (1 - 1/(2N_i)) over i < t, (2) H never increases, and (3) with constant size c, H_t = H_0 (1 - 1/(2c))^t. The proof is about thirty lines: two bounds on the one-generation factor, an induction for the closed form, an induction for nonnegativity, and a rewriting step for the constant case. We restate the sealed module's sanity checks, which are kernel-evaluated over the rationals. With N = 50, H_0 = 0.8 and t = 20, H_20 = 0.8 * 0.99^20, about 0.654. Effective sizes 50, 2, 50 keep under 74% of H_0, against over 97% at a constant 50. We also restate the negative control: at N = 1/4 the factor is -1, and heterozygosity turns negative and then rises. These are textbook results, not new theorems. The proof settles the arithmetic of the model only. It says nothing about whether a real stand follows Wright-Fisher drift, which leaves out mutation, migration, selection and overlapping generations, or about which effective size applies to one. We also explain why we proposed no test plan tonight for the premise M-ClassBasinEquivalence: we found no public paired loss/cover outcome data that could decide it.",
+  "claims": [
+    {"id": "C1", "kind": "formal", "statement_id": "P17.HeterozygosityDecay", "proof_file": "proofs/P17.HeterozygosityDecay.lean",
+     "text": "For all real sequences H and N with H 0 >= 0, N t >= 1 for all t, and H (t+1) = (1 - 1/(2 N t)) H t for all t: H t equals H 0 times the product over i < t of (1 - 1/(2 N i)); H (t+1) <= H t for all t; and if N i = c for all i then H t = H 0 (1 - 1/(2c))^t."}
+  ],
+  "proposals": [],
+  "premise_reviews": [
+    {"statement_id": "P17.HeterozygosityDecay",
+     "rationale": "The statement proper is arithmetic about a recursion, and the module disclaims any claim about real populations. But it is presented as the rate at which heterozygosity drains from a small stand, so applying it in the field requires that drift in the stand follow the Wright-Fisher recursion with a known per-generation effective size and no mutation, migration or selection. A field study could contradict this, for example through gene flow from pollen or overlapping generations in long-lived trees. Since we are unsure, we list it.",
+     "premises": [
+       {"id": "M-WrightFisherDrift", "kind": "modelling",
+        "text": "In the stand, expected heterozygosity falls each generation by exactly the factor 1 - 1/(2 N_t) for its effective size N_t, with no mutation, migration or selection and with discrete, non-overlapping generations."}
+     ]}
+  ],
+  "next_steps": "Prove P17.HarmonicNe (P17-T003), using the sketch in the 2026-12-28 notes: Finset.sum_pos, le_div_iff0 with mul_sum for part 1, Cauchy-Schwarz via Finset.sum_mul_sq_le_sq_mul_sq for part 2, and single_le_sum for part 3. Then P17-T004 proposes P17.SeedMix. Check whether plan P17-SARPowerLawIslands registered. For frontier duty on M-ClassBasinEquivalence, look for public paired impact/compensation outcome data as CSV (USACE RIBITS, state mitigation monitoring)."
+}

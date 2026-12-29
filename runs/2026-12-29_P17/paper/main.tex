@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinelanguage{lean}{
+  morekeywords={lemma,induction,with,intro,refine,have,rw,simp,unfold,exact,linarith,nlinarith,positivity,def,theorem,example,namespace,end,open,variable,import,by,fun,if,then,else},
+  morecomment=[l]{--}, morecomment=[s]{/-}{-/}, sensitive=true}
+\lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{gray}, columns=fullflexible, breaklines=true, frame=single,
+  extendedchars=true, inputencoding=utf8,
+  literate={α}{{$\alpha$}}1 {–}{{--}}1 {₀}{{$_0$}}1 {ℕ}{{$\mathbb{N}$}}1 {ℚ}{{$\mathbb{Q}$}}1
+    {ℝ}{{$\mathbb{R}$}}1 {→}{{$\to$}}1 {∀}{{$\forall$}}1 {∈}{{$\in$}}1 {∏}{{$\prod$}}1
+    {∑}{{$\sum$}}1 {∧}{{$\wedge$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {²}{{$^2$}}1 {⁰}{{$^0$}}1
+    {·}{{$\cdot$}}1 {≈}{{$\approx$}}1 {₂}{{$_2$}}1 {³}{{$^3$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\title{Diversity Loss in a Small Population:\\A Lean Proof of Heterozygosity Decay under Wright--Fisher Drift}
+\author{Justin Hart\\Viridis LLC}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A seed program for old-growth restoration has to know how fast genetic diversity drains from a
+small stand. Under Wright--Fisher drift with effective size $N_t$ in generation $t$, expected
+heterozygosity obeys $H_{t+1}=(1-1/(2N_t))H_t$ \citep{wright1931,crowkimura1970}. We give a
+Lean~4 proof, against a pinned Mathlib, of the sealed statement
+\texttt{P17.HeterozygosityDecay}. If $H_0\ge0$ and $N_t\ge1$ for all $t$, then (1) $H_t$ equals
+the closed form $H_0\prod_{i<t}(1-1/(2N_i))$, (2) $H$ never increases, and (3) with constant
+size $c$, $H_t=H_0(1-1/(2c))^t$. The proof is about thirty lines: two bounds on the
+one-generation factor and two inductions. We restate the module's kernel-checked sanity checks.
+With $N=50$, $H_0=0.8$ and $t=20$ the closed form gives $H_{20}\approx0.654$. One bottleneck
+generation of size~2 between two of size~50 keeps under 74\% of $H_0$, against over 97\% at a
+constant 50. We also restate a negative control showing that the size hypothesis is needed.
+These are textbook results, not new theorems. The proof settles the arithmetic of the model
+only. It does not settle whether any real stand follows Wright--Fisher drift, or which
+effective size applies to one.
+\end{abstract}
+
+\section{Introduction}
+Rewilding old-growth forest one site at a time depends on seed. When the seed comes from few
+parents, or a stand passes through a single poor generation, the genetic diversity that later
+generations can draw on falls, and drift alone cannot restore it. The classical rule for how
+fast this happens is that, under drift, expected heterozygosity is multiplied each generation
+by $1-1/(2N_t)$, where $N_t$ is the effective size \citep{wright1931,crowkimura1970}.
+Conservation guidance for minimum effective sizes \citep{frankham2014} and seed sourcing for
+broad-scale restoration \citep{broadhurst2008} reason from it.
+
+Project P17 states this population-genetics arithmetic as sealed Lean statements and proves
+them under a pinned toolchain. The previous session (P17-T001, 28 December 2026) proposed two
+statements. This paper reports the next step (P17-T002): a Lean proof of the first,
+\texttt{P17.HeterozygosityDecay}, which has since been sealed. We ask three questions. Does the
+closed form follow from the recursion? Does heterozygosity never increase? Does a constant size
+give a geometric decay? All three are needed before the next statements on the ladder, the
+harmonic-mean effective size (\texttt{P17.HarmonicNe}) and seed mixing (\texttt{P17.SeedMix}),
+can build on this one.
+
+\paragraph{What this settles and what it does not.} A proof here settles the mathematics of
+the model only. It does not show that a real population, landscape or programme behaves this
+way, that any Viridis product or plan works, or any field outcome. The model is Wright--Fisher
+drift only: no mutation, migration or selection. $N$ is the effective size, not the census
+count, and the two differ. The $N_i$ are effective sizes per generation. We make no claim of
+novelty. These are known results \citep{wright1931,crowkimura1970,frankham2014,broadhurst2008},
+here given a machine-checkable proof.
+
+\section{Background and related work}
+In the Wright--Fisher model a diploid population of effective size $N$ draws $2N$ gene copies at
+random each generation. The probability that two copies drawn in generation $t+1$ come from the
+same parental copy is $1/(2N)$. Hence the expected heterozygosity satisfies
+$H_{t+1}=(1-1/(2N_t))H_t$ \citep{wright1931,crowkimura1970}. Iterating the recursion gives the
+product form. For large $N_i$ the product is close to $H_0(1-1/(2N_e))^t$, where $N_e$ is the
+harmonic mean of the $N_i$, which is why a single bottleneck dominates the loss. Frankham et
+al.\ \citep{frankham2014} use this reasoning to recommend minimum effective sizes ($N_e\ge100$
+to avoid inbreeding depression and $N_e\ge1000$ to keep evolutionary potential). Broadhurst et
+al.\ \citep{broadhurst2008} argue that seed for broad-scale restoration should come from large,
+genetically diverse collections rather than from small, local remnants only. The formal work
+uses Lean~4 \citep{lean4} and Mathlib \citep{mathlib2020}.
+
+\section{The model and the sealed statement}
+\begin{definition}
+For $n$ in a field, $\mathrm{factor}(n)=1-1/(2n)$ is the fraction of heterozygosity kept in one
+generation at effective size $n$, and
+$\mathrm{predicted}(H_0,N,t)=H_0\prod_{i<t}\mathrm{factor}(N_i)$ is the closed form.
+\end{definition}
+\begin{theorem}[sealed statement \texttt{P17.HeterozygosityDecay}]\label{thm:main}
+Let $H,N:\mathbb{N}\to\mathbb{R}$ with $0\le H_0$, $1\le N_t$ and
+$H_{t+1}=\mathrm{factor}(N_t)\,H_t$ for all $t$. Then
+(1) $H_t=\mathrm{predicted}(H_0,N,t)$ for all $t$;
+(2) $H_{t+1}\le H_t$ for all $t$;
+(3) for every $c$ with $N_i=c$ for all $i$, $H_t=H_0\,\mathrm{factor}(c)^t$ for all $t$.
+\end{theorem}
+The sealed Lean form is:
+\begin{lstlisting}
+def factor (n : α) : α := 1 - 1 / (2 * n)
+
+def predicted (H₀ : α) (N : ℕ → α) (t : ℕ) : α :=
+  H₀ * ∏ i ∈ range t, factor (N i)
+
+def Statement : Prop :=
+  ∀ (H N : ℕ → ℝ),
+    0 ≤ H 0 →
+    (∀ t, 1 ≤ N t) →
+    (∀ t, H (t + 1) = factor (N t) * H t) →
+      (∀ t, H t = predicted (H 0) N t) ∧
+      (∀ t, H (t + 1) ≤ H t) ∧
+      (∀ c : ℝ, (∀ i, N i = c) → ∀ t, H t = H 0 * factor c ^ t)
+\end{lstlisting}
+
+\section{Formal development}
+\begin{lemma}[factor bounds]\label{lem:bounds}
+If $n\ge1$ then $0\le\mathrm{factor}(n)\le1$. (In fact $1/2\le\mathrm{factor}(n)<1$.)
+\end{lemma}
+\begin{proof}
+$2n\ge2>0$, so $0<1/(2n)\le1/2$. Hence $1/2\le 1-1/(2n)<1$.
+\end{proof}
+\begin{lemma}[closed form]\label{lem:closed}
+The recursion alone, with no hypothesis on $N$ or $H_0$, gives $H_t=\mathrm{predicted}(H_0,N,t)$.
+\end{lemma}
+\begin{proof}
+Induction on $t$. For $t=0$ the product is empty. For the step,
+$H_{k+1}=\mathrm{factor}(N_k)\,H_0\prod_{i<k}\mathrm{factor}(N_i)=H_0\prod_{i<k+1}\mathrm{factor}(N_i)$.
+\end{proof}
+\begin{lemma}[nonnegativity]\label{lem:nonneg}
+Under the hypotheses of Theorem~\ref{thm:main}, $H_t\ge0$ for all $t$.
+\end{lemma}
+\begin{proof}
+Induction on $t$, using $H_{k+1}=\mathrm{factor}(N_k)H_k$ and Lemma~\ref{lem:bounds}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part (1) is Lemma~\ref{lem:closed}. For part (2), $H_{t+1}=\mathrm{factor}(N_t)H_t\le H_t$
+because $0\le H_t$ (Lemma~\ref{lem:nonneg}) and $\mathrm{factor}(N_t)\le1$
+(Lemma~\ref{lem:bounds}). For part (3), rewrite with part (1). With every factor equal to
+$\mathrm{factor}(c)$, the product over \texttt{range t} is $\mathrm{factor}(c)^t$.
+\end{proof}
+Part (2) uses only $0\le\mathrm{factor}(N_t)\le1$, which already holds for $N_t\ge1/2$. The
+sealed hypothesis $N_t\ge1$ is stronger than the proof needs. It matches the model, since an
+effective size below one individual has no meaning. The complete candidate file follows. It
+is shown in full because it is short.
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P17.HeterozygosityDecay
+
+namespace Candidate
+
+open Finset ViridisStatements.P17.HeterozygosityDecay
+
+/-- For `n ≥ 1` the one-generation factor lies in `[1/2, 1)`; we need `0 ≤ factor n ≤ 1`. -/
+lemma factor_nonneg (n : ℝ) (hn : 1 ≤ n) : 0 ≤ factor n := by
+  unfold factor
+  have h : 1 / (2 * n) ≤ 1 / 2 := by
+    rw [div_le_div_iff₀ (by linarith) (by norm_num)]; linarith
+  linarith
+
+lemma factor_le_one (n : ℝ) (hn : 1 ≤ n) : factor n ≤ 1 := by
+  unfold factor
+  have h : 0 < 1 / (2 * n) := by positivity
+  linarith
+
+/-- Part 1: the recursion unrolls to the product closed form. -/
+lemma closed_form (H N : ℕ → ℝ) (hrec : ∀ t, H (t + 1) = factor (N t) * H t) :
+    ∀ t, H t = predicted (H 0) N t := by
+  intro t
+  induction t with
+  | zero => simp [predicted]
+  | succ k ih =>
+    rw [hrec k, ih, predicted, predicted, prod_range_succ]
+    ring
+
+/-- Heterozygosity stays nonnegative. -/
+lemma nonneg (H N : ℕ → ℝ) (h0 : 0 ≤ H 0) (hN : ∀ t, 1 ≤ N t)
+    (hrec : ∀ t, H (t + 1) = factor (N t) * H t) : ∀ t, 0 ≤ H t := by
+  intro t
+  induction t with
+  | zero => exact h0
+  | succ k ih => rw [hrec k]; exact mul_nonneg (factor_nonneg _ (hN k)) ih
+
+theorem main : ViridisStatements.P17.HeterozygosityDecay.Statement := by
+  intro H N h0 hN hrec
+  refine ⟨closed_form H N hrec, ?_, ?_⟩
+  · -- Part 2: no gain, since `0 ≤ H t` and `factor (N t) ≤ 1`.
+    intro t
+    rw [hrec t]
+    have := nonneg H N h0 hN hrec t
+    have := factor_le_one _ (hN t)
+    nlinarith
+  · -- Part 3: constant size gives a geometric decay.
+    intro c hc t
+    rw [closed_form H N hrec t, predicted]
+    simp [hc, prod_const, card_range]
+
+end Candidate
+\end{lstlisting}
+
+\section{Results}
+The proof file passes the project's local checker, \texttt{viridis-lean-check}, which runs
+the same stages as the verifier: denylist, compilation, statement match, axiom audit and
+kernel replay. It depends only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. It needed no automated prover. The checks that the sealed module carries,
+all evaluated by the kernel over $\mathbb{Q}$ with \texttt{decide +kernel}, are in
+Table~\ref{tab:checks}. They are consequences of the definitions and agree with
+Theorem~\ref{thm:main}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Check & Value \\
+\midrule
+$\mathrm{factor}(50)$ & $99/100$ \\
+$\mathrm{factor}(1)$, the smallest size allowed & $1/2$ \\
+$N=50,\ H_0=0.8,\ t=20$ & $H_{20}=0.8\cdot0.99^{20}\in(0.654,0.655)$ \\
+$t=0$ & $\mathrm{predicted}=H_0$ \\
+sizes $50,2,50$ vs.\ constant 50, $H_0=1$ & $<0.74$ vs.\ $>0.97$ \\
+negative control $N=1/4$ & factor $=-1$; $H_1<0$ and $H_1<H_2$ \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls in the sealed module.}
+\label{tab:checks}
+\end{table}
+
+The bottleneck row is the practical lesson. One generation at effective size~2 removes a
+quarter of the heterozygosity. Twenty-five generations at size~50 remove about the same
+amount, since $0.99^{25}\approx0.78$. The negative control shows why the hypothesis on $N$ is
+needed. At $N=1/4$ the factor is $-1$, heterozygosity turns negative, and part (2) fails.
+
+\section{Frontier duty: premise \texttt{M-ClassBasinEquivalence}}
+Tonight's first deliverable was a test plan for the premise \texttt{M-ClassBasinEquivalence},
+on which two proved P29 statements rest. It says that a node's standing complexity can be
+replaced by gain at another node in the same basin and of no lower condition class. A decisive
+test needs public outcome data that pair each loss site with its cover site, record basin and
+condition class for both, and measure ecological value on a common scale. Our search of the
+compensatory-mitigation literature found guidance documents and PDF reports, but no such
+paired data as a file at a stable URL. Meta-analyses of restored versus reference sites test
+only a weaker proxy. We therefore proposed no plan tonight, and we record candidate sources
+for a later session in the notes.
+
+\section{Premise review}
+The module states arithmetic only, but it is read as the rate at which diversity drains from a
+stand. We list one modelling premise, \texttt{M-WrightFisherDrift}: in the stand, expected
+heterozygosity falls each generation by exactly $1-1/(2N_t)$ for its effective size $N_t$, with
+no mutation, migration or selection, and with discrete, non-overlapping generations. Pollen
+gene flow into a stand, or overlapping generations in long-lived trees, could contradict it
+in the field.
+
+\section{Limitations}
+The proof shows what follows from the definitions and hypotheses, not that they describe a real
+stand. The model leaves out mutation, migration and selection. $N$ is the effective size, not
+the census count. Generations are discrete, which long-lived trees violate. The statement
+concerns expected heterozygosity, not its variance across replicate populations. It does not
+say how to estimate $N_t$, and it does not relate the product form to the harmonic-mean
+effective size, which is the subject of \texttt{P17.HarmonicNe} (not yet proved). Nothing here
+says that any Viridis product, plan or seed mix works.
+
+\section{Reproducibility}
+The proof is \texttt{proofs/P17.HeterozygosityDecay.lean}. It is checked against the sealed
+module \texttt{ViridisStatements.P17.HeterozygosityDecay} (SHA-256
+\texttt{f3bbb3f9\ldots85d2}) with Lean \texttt{leanprover/lean4:v4.28.0} and Mathlib
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}, by running
+\texttt{viridis-lean-check proofs/P17.HeterozygosityDecay.lean P17.HeterozygosityDecay}.
+No data or other code is involved.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-12-28 (P17-T001): first version. Proposed \texttt{P17.HeterozygosityDecay} and
+\texttt{P17.HarmonicNe} with checked examples and negative controls. Registered test plan
+\texttt{P17-SARPowerLawIslands} for premise \texttt{E-PowerLawSAR}. Premise review of
+\texttt{P29.RedundancyBounds}.
+\item 2026-12-29 (P17-T002): Lean proof of the sealed \texttt{P17.HeterozygosityDecay}. The
+paper is refocused on that proof. We added a premise review (\texttt{M-WrightFisherDrift}) and
+a frontier-duty report on \texttt{M-ClassBasinEquivalence} (no plan proposed). The proposal
+details for \texttt{P17.HarmonicNe} and the SAR plan stay in the 2026-12-28 version.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

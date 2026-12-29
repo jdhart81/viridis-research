@@ -1,0 +1,31 @@
+{
+  "body_md": "The run [`runs/2026-12-28_P17`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-28_P17) (task P17-T001) proposes a new formal target `P17.HeterozygosityDecay`.\n\n- File: [`runs/2026-12-28_P17/proposals/P17.HeterozygosityDecay.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-28_P17/proposals/P17.HeterozygosityDecay.lean), sha256 `f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2`\n- Rationale: [`runs/2026-12-28_P17/proposals/P17.HeterozygosityDecay.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-28_P17/proposals/P17.HeterozygosityDecay.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P17 · Diversity loss in a small population (proposal, rung `known`)\n\nModel (Wright 1931; Crow and Kimura 1970): under Wright–Fisher genetic drift with effective\nsize `N t` in generation `t`, expected heterozygosity obeys\n`H (t + 1) = (1 - 1 / (2 * N t)) * H t`.\nThis module states the arithmetic consequences of that recursion and nothing else.\n\n- `factor n = 1 - 1 / (2 * n)`: the fraction of heterozygosity kept in one generation at\n  effective size `n`. For `n ≥ 1` it lies in `[1/2, 1)`.\n- `predicted H₀ N t = H₀ * ∏_{i < t} factor (N i)`: the closed form.\n\nThe definitions are stated over any field, so that the sanity checks below can be run by\n`decide +kernel` over `ℚ`. The `Statement` is over `ℝ`.\n\n`Statement`: for every `H N : ℕ → ℝ` with `0 ≤ H 0`, `1 ≤ N t` for all `t`, and the recursion\nfor all `t`,\n1. closed form: `H t = predicted (H 0) N t` for all `t`;\n2. no gain: `H (t + 1) ≤ H t` for all `t`;\n3. constant size: if `N i = c` for all `i`, then `H t = H 0 * factor c ^ t` for all `t`.\n\nThe model is Wright–Fisher drift only: no mutation, migration or selection, and `N t` is the\n*effective* size, not the census count. The statement makes no claim about any real\npopulation or about which value of `N` applies to one.\n-/\n\nnamespace ViridisStatements.P17.HeterozygosityDecay\n\nopen Finset\n\nvariable {α : Type*} [Field α]\n\n/-- Fraction of heterozygosity kept in one generation of drift at effective size `n`:\n`1 - 1 / (2 n)`. -/\ndef factor (n : α) : α := 1 - 1 / (2 * n)\n\n/-- Closed form for heterozygosity after `t` generations:\n`H₀ * ∏_{i < t} (1 - 1 / (2 N i))`. -/\ndef predicted (H₀ : α) (N : ℕ → α) (t : ℕ) : α :=\n  H₀ * ∏ i ∈ range t, factor (N i)\n\n/-- **Proposed sealed target `P17.HeterozygosityDecay`.** If heterozygosity follows the\nWright–Fisher drift recursion with effective sizes `N t ≥ 1` and starts nonnegative, then\n(1) it equals the product closed form, (2) it never increases, and (3) with constant size `c`\nit equals `H 0 * (1 - 1 / (2 c)) ^ t`. -/\ndef Statement : Prop :=\n  ∀ (H N : ℕ → ℝ),\n    0 ≤ H 0 →\n    (∀ t, 1 ≤ N t) →\n    (∀ t, H (t + 1) = factor (N t) * H t) →\n      (∀ t, H t = predicted (H 0) N t) ∧\n      (∀ t, H (t + 1) ≤ H t) ∧\n      (∀ c : ℝ, (∀ i, N i = c) → ∀ t, H t = H 0 * factor c ^ t)\n\n/-! ## Sanity checks (over `ℚ`, by `decide +kernel`) -/\n\n/-- Constant effective size `50`. -/\ndef N50 : ℕ → ℚ := fun _ => 50\n\n/-- At `N = 50` one generation keeps `1 - 1/100 = 99/100` of heterozygosity. -/\nexample : factor (50 : ℚ) = 99/100 := by decide +kernel\n\n/-- At `N = 1`, the smallest size the statement allows, one generation keeps half. -/\nexample : factor (1 : ℚ) = 1/2 := by decide +kernel\n\n/-- Worked example: `N = 50`, `H₀ = 0.8`, `t = 20` gives `H₂₀ = 0.8 · 0.99²⁰ ≈ 0.654`. -/\nexample : predicted (4/5 : ℚ) N50 20 = 4/5 * (99/100) ^ 20 ∧\n    (654/1000 : ℚ) < predicted (4/5) N50 20 ∧ predicted (4/5 : ℚ) N50 20 < 655/1000 := by\n  decide +kernel\n\n/-- The closed form with no generations elapsed is `H₀`. -/\nexample : predicted (4/5 : ℚ) N50 0 = 4/5 := by decide +kernel\n\n/-- A bottleneck generation drains more: sizes `50, 2, 50` keep\n`0.99 · 0.75 · 0.99 ≈ 0.735`, against `0.99³ ≈ 0.970` at constant `50`. -/\nexample : predicted (1 : ℚ) (fun i => if i = 1 then 2 else 50) 3 < 74/100 ∧\n    97/100 < predicted (1 : ℚ) N50 3 := by\n  decide +kernel\n\n/-! ## Negative controls -/\n\n/-- The model needs `N ≥ 1` (or at least `N > 1/2`): at `N = 1/4` the factor is `-1`. -/\nexample : factor (1/4 : ℚ) = -1 := by decide +kernel\n\n/-- With `N = 1/4` the recursion makes heterozygosity negative after one generation and then\nincrease again, so part 2 (\"never increases\") fails without the hypothesis `1 ≤ N t`. -/\nexample : predicted (1 : ℚ) (fun _ => 1/4) 1 < 0 ∧\n    predicted (1 : ℚ) (fun _ => 1/4) 1 < predicted (1 : ℚ) (fun _ => 1/4) 2 := by\n  decide +kernel\n\nend ViridisStatements.P17.HeterozygosityDecay\n\n```\n</details>",
+  "created_at": "2026-12-28T08:05:18Z",
+  "created_by": "verify:52246463969",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P17",
+    "sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2",
+    "source_path": "runs/2026-12-28_P17/proposals/P17.HeterozygosityDecay.lean",
+    "statement_id": "P17.HeterozygosityDecay",
+    "task": "P17-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-078",
+  "posted_at": "2026-12-28T08:05:22Z",
+  "posted_comment_id": 8143715797,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-8143715797",
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P17.HeterozygosityDecay proposed by runs/2026-12-28_P17"
+}

@@ -1,0 +1,123 @@
+{
+  "complete": true,
+  "errors": [],
+  "github_release": {
+    "id": 500426042,
+    "status": "done",
+    "tag": "week-2026-W52",
+    "url": "https://github.com/jdhart81/viridis-research/releases/tag/week-2026-W52"
+  },
+  "linkedin": {},
+  "runs": [
+    "runs/2026-12-21_P12",
+    "runs/2026-12-22_P2",
+    "runs/2026-12-23_P13",
+    "runs/2026-12-24_P27",
+    "runs/2026-12-25_P2",
+    "runs/2026-12-26_P2",
+    "runs/2026-12-27_P29"
+  ],
+  "schema": "viridis-week-v1",
+  "week": "2026-W52",
+  "withheld": {},
+  "zenodo": {
+    "2026-12-21_P12": {
+      "approved_by": "D-039",
+      "concept_doi": "10.5281/zenodo.25719000",
+      "concept_recid": 25719000,
+      "deposition_id": 25719001,
+      "doi": "10.5281/zenodo.25719001",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719001",
+      "project": "P12",
+      "record_id": 25719001,
+      "run_dir": "runs/2026-12-21_P12",
+      "status": "done",
+      "url": "https://zenodo.org/records/25719001",
+      "version": "2026-12-21_P12"
+    },
+    "2026-12-22_P2": {
+      "approved_by": "D-005",
+      "concept_doi": "10.5281/zenodo.25719019",
+      "concept_recid": 25719019,
+      "deposition_id": 25719020,
+      "doi": "10.5281/zenodo.25719020",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719020",
+      "project": "P2",
+      "record_id": 25719020,
+      "run_dir": "runs/2026-12-22_P2",
+      "status": "done",
+      "url": "https://zenodo.org/records/25719020",
+      "version": "2026-12-22_P2"
+    },
+    "2026-12-23_P13": {
+      "approved_by": "D-051",
+      "concept_doi": "10.5281/zenodo.25719038",
+      "concept_recid": 25719038,
+      "deposition_id": 25719039,
+      "doi": "10.5281/zenodo.25719039",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719039",
+      "project": "P13",
+      "record_id": 25719039,
+      "run_dir": "runs/2026-12-23_P13",
+      "status": "done",
+      "url": "https://zenodo.org/records/25719039",
+      "version": "2026-12-23_P13"
+    },
+    "2026-12-24_P27": {
+      "approved_by": "D-065",
+      "concept_doi": "10.5281/zenodo.25719071",
+      "concept_recid": 25719071,
+      "deposition_id": 25719072,
+      "doi": "10.5281/zenodo.25719072",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719072",
+      "project": "P27",
+      "record_id": 25719072,
+      "run_dir": "runs/2026-12-24_P27",
+      "status": "done",
+      "url": "https://zenodo.org/records/25719072",
+      "version": "2026-12-24_P27"
+    },
+    "2026-12-25_P2": {
+      "approved_by": "D-005",
+      "concept_doi": "10.5281/zenodo.25719116",
+      "concept_recid": 25719116,
+      "deposition_id": 25719117,
+      "doi": "10.5281/zenodo.25719117",
+      "doi_url": "https://doi.org/10.5281/zenodo.25719117",
+      "project": "P2",
+      "record_id": 25719117,
+      "run_dir": "runs/2026-12-25_P2",
+      "status": "done",
+      "url": "https://zenodo.org/records/25719117",
+      "version": "2026-12-25_P2"
+    },
+    "2026-12-26_P2": {
+      "approved_by": "D-005",
+      "concept_doi": "10.5281/zenodo.25728903",
+      "concept_recid": 25728903,
+      "deposition_id": 25728904,
+      "doi": "10.5281/zenodo.25728904",
+      "doi_url": "https://doi.org/10.5281/zenodo.25728904",
+      "project": "P2",
+      "record_id": 25728904,
+      "run_dir": "runs/2026-12-26_P2",
+      "status": "done",
+      "url": "https://zenodo.org/records/25728904",
+      "version": "2026-12-26_P2"
+    },
+    "2026-12-27_P29": {
+      "approved_by": "D-072",
+      "concept_doi": "10.5281/zenodo.25728907",
+      "concept_recid": 25728907,
+      "deposition_id": 25728908,
+      "doi": "10.5281/zenodo.25728908",
+      "doi_url": "https://doi.org/10.5281/zenodo.25728908",
+      "project": "P29",
+      "record_id": 25728908,
+      "run_dir": "runs/2026-12-27_P29",
+      "status": "done",
+      "url": "https://zenodo.org/records/25728908",
+      "version": "2026-12-27_P29"
+    }
+  }
+}

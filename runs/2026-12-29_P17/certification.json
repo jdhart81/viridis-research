@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-29",
+  "engine_sha": "f8ffa3c8d554947801aebf3491e480b5b083dace",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-ClassBasinEquivalence",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "fa92322bd5acbf6366cc471843158735c007426de9f502ce9b76bf478f03e982",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P17.HeterozygosityDecay",
+      "statement_sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2",
+      "text": "For all real sequences H and N with H 0 >= 0, N t >= 1 for all t, and H (t+1) = (1 - 1/(2 N t)) H t for all t: H t equals H 0 times the product over i < t of (1 - 1/(2 N i)); H (t+1) <= H t for all t; and if N i = c for all i then H t = H 0 (1 - 1/(2c))^t.",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "fa92322bd5acbf6366cc471843158735c007426de9f502ce9b76bf478f03e982",
+      "durations": {
+        "check": 9.45,
+        "compile": 9.049,
+        "replay": 13.903
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P17.HeterozygosityDecay",
+      "statement_sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P17.HeterozygosityDecay"
+    }
+  ],
+  "project": "P17",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 6,
+    "entries": 7,
+    "resolved": [
+      "10.1007/978-3-030-79876-5_37",
+      "10.1016/j.biocon.2013.12.036",
+      "10.1093/genetics/16.2.97",
+      "10.1111/geb.13361",
+      "10.1111/j.1752-4571.2008.00045.x",
+      "10.1145/3372885.3373824"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-29_P17",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P17-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

@@ -1,0 +1,31 @@
+{
+  "body_md": "The run [`runs/2026-12-28_P17`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-28_P17) (task P17-T001) proposes a new formal target `P17.HarmonicNe`.\n\n- File: [`runs/2026-12-28_P17/proposals/P17.HarmonicNe.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-28_P17/proposals/P17.HarmonicNe.lean), sha256 `0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc`\n- Rationale: [`runs/2026-12-28_P17/proposals/P17.HarmonicNe.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-28_P17/proposals/P17.HarmonicNe.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P17 · One bottleneck caps effective size (proposal, rung `known`)\n\nModel (Wright 1931; Crow and Kimura 1970): over `t` generations with effective sizes\n`N 0, …, N (t - 1)`, the effective size of the whole period is the harmonic mean\n`ne N = t / ∑_i 1 / N i`. This module states three elementary bounds on that harmonic mean.\n\nThe definitions are stated over any field, so that the sanity checks below can be run by\n`decide +kernel` over `ℚ`. The `Statement` is over `ℝ`.\n\n`Statement`: for every `t ≥ 1` and `N : Fin t → ℝ` with `0 < N i` for all `i`,\n1. every common lower bound `m ≤ N i` (in particular the smallest `N i`) satisfies `m ≤ ne N`;\n2. `ne N ≤ (∑_i N i) / t` (harmonic mean at most the arithmetic mean);\n3. `ne N ≤ t * N j` for every `j` (one bottleneck caps the effective size).\n\nThe `N i` are effective sizes per generation, not census counts; census and effective size\ndiffer. The statement makes no claim about any real population or about how to estimate `N i`.\n-/\n\nnamespace ViridisStatements.P17.HarmonicNe\n\nopen Finset\n\nvariable {α : Type*} [Field α]\n\n/-- Effective size over `t` generations: the harmonic mean `t / ∑_i 1 / N i`. -/\ndef ne {t : ℕ} (N : Fin t → α) : α := (t : α) / ∑ i, 1 / N i\n\n/-- Arithmetic mean `(∑_i N i) / t`, the planning error the statement guards against. -/\ndef arith {t : ℕ} (N : Fin t → α) : α := (∑ i, N i) / (t : α)\n\n/-- **Proposed sealed target `P17.HarmonicNe`.** For positive per-generation effective sizes\nover `t ≥ 1` generations, the harmonic-mean effective size (1) is at least any common lower\nbound of the `N i`, in particular their minimum; (2) is at most their arithmetic mean; and\n(3) is at most `t` times any single `N j`. -/\ndef Statement : Prop :=\n  ∀ (t : ℕ), 1 ≤ t → ∀ (N : Fin t → ℝ), (∀ i, 0 < N i) →\n    (∀ m : ℝ, (∀ i, m ≤ N i) → m ≤ ne N) ∧\n    ne N ≤ arith N ∧\n    (∀ j, ne N ≤ (t : ℝ) * N j)\n\n/-! ## Sanity checks (over `ℚ`, by `decide +kernel`) -/\n\n/-- Three generations at sizes `1000, 1000, 10`: one bottleneck generation. -/\ndef Nb : Fin 3 → ℚ := ![1000, 1000, 10]\n\n/-- `Ne = 3 / (0.001 + 0.001 + 0.1) = 3 / 0.102 = 500/17 ≈ 29.4`. -/\nexample : ne Nb = 500/17 := by decide +kernel\n\n/-- Part 1 and 3 at the bottleneck: `10 ≤ Ne ≤ 3 · 10 = 30`. -/\nexample : (10 : ℚ) ≤ ne Nb ∧ ne Nb ≤ 3 * Nb 2 := by decide +kernel\n\n/-- Part 2: the arithmetic mean is `670`, far above `Ne`. -/\nexample : arith Nb = 670 ∧ ne Nb ≤ arith Nb := by decide +kernel\n\n/-- Constant size: `Ne` equals that size, and parts 1 and 2 hold with equality. -/\nexample : ne (![50, 50, 50, 50] : Fin 4 → ℚ) = 50 ∧ arith (![50, 50, 50, 50] : Fin 4 → ℚ) = 50 := by\n  decide +kernel\n\n/-! ## Negative controls -/\n\n/-- Using the arithmetic mean in place of `Ne` overstates it about 23-fold here\n(`670 / (500/17) = 22.78`): more than 22-fold, less than 23-fold. -/\nexample : 22 * ne Nb < arith Nb ∧ arith Nb < 23 * ne Nb := by decide +kernel\n\n/-- Part 2 needs `0 < N i`: with sizes `1, -2` the \"harmonic mean\" is `4`, above the\narithmetic mean `-1/2`. -/\nexample : ne (![1, -2] : Fin 2 → ℚ) = 4 ∧\n    arith (![1, -2] : Fin 2 → ℚ) < ne (![1, -2] : Fin 2 → ℚ) := by\n  decide +kernel\n\nend ViridisStatements.P17.HarmonicNe\n\n```\n</details>",
+  "created_at": "2026-12-28T08:05:18Z",
+  "created_by": "verify:52246463969",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P17",
+    "sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc",
+    "source_path": "runs/2026-12-28_P17/proposals/P17.HarmonicNe.lean",
+    "statement_id": "P17.HarmonicNe",
+    "task": "P17-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-079",
+  "posted_at": "2026-12-28T08:05:23Z",
+  "posted_comment_id": 8143716097,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-8143716097",
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P17.HarmonicNe proposed by runs/2026-12-28_P17"
+}
