@@ -1,0 +1,18 @@
+{
+  "announceable": false,
+  "context": [
+    "projects/P33/README.md",
+    "projects/P33/context/STATEMENT_PROPOSAL.md",
+    "projects/P33/context/PROOF_ROUTE.md",
+    "projects/P33/context/DRAFT_ToggleMemory.lean",
+    "projects/P33/context/DRAFT_LearningPowerBound.lean"
+  ],
+  "id": "P33",
+  "mode": "research",
+  "priority": 2,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Find what a power budget really limits when a system learns. First a correction: a one-bit memory that toggles on what it reads gives off no heat while its history records one bit per step, so no energy price per bit holds for the information in a learner's history. Then a bound that does follow from microscopic reversibility: the information a finite memory gains in its own updates, per second, is at most the heat it gives off per second over k_B T ln 2, plus its memory size spread over the run. The physics is known; the Intelligence Bound stays a conjecture.",
+  "title": "Learning and heat: what a power budget limits for a finite memory"
+}
