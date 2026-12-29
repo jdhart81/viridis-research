@@ -33,13 +33,19 @@ of real-change variances across species, with squares taken across two interleav
 | 6 | Cooling, steadiness, and richness against the energy ceiling | BBS richness with MODIS, 100 neighbouring route pairs | Within-pair slope of log ceiling on log bird richness | **Not met:** -0.05 (-0.50 to 0.49). Cooling met: 3.6 K lower per doubling of plant growth (6.7 to 0.4). Steadiness: cannot tell |
 | 7 | Tree richness against the energy ceiling | FIA plots (VT, MO, WI, GA) with MODIS, 80 neighbouring pairs | Within-pair slope of log ceiling on log tree richness | 0.045 (0.001 to 0.090); random re-pairing control 0.026 (-0.008 to 0.059), so not clear of the control |
 | 8 | No cheap substitute | BBS, 3,428 routes, 154,149 series | Share of real change not recovered by four substitutes | **0.927 (0.926 to 0.928).** Biased upward because the substitutes are noisy records |
+| 9 | RESTORE: restored against unrestored sites, entropy of the species mix at equal effort | Western Ghats birds (23 pairs); Bee Flat sage scrub and grassland (40 polygons); trajectories in 86 prairies, 53 vernal pools, Nachusa | Both controlled differences positive with intervals clear of zero | **Mixed, cannot tell.** Birds 0.144 bits (-0.002 to 0.290); sage scrub 0.076 (-0.109 to 0.259). No trajectory rises with age; native-only entropy in vernal pools falls 0.218 bits per decade (0.319 to 0.106) |
+| 10 | RESTORE replication on fresh controlled studies | European rivers (20 pairs, four groups); Costa Rica birds (13 sites, random assignment); Australian rainforest ants (34 sites) | Random-effects pooled difference over the three | **Still cannot tell:** 0.261 bits (-0.095 to 0.617). Costa Rica birds 0.605 (0.411 to 0.852); rivers 0.125 (-0.053 to 0.308), aquatic plants alone 0.542 (0.290 to 0.810); ants 0.023 (-0.304 to 0.369). Not part of the verdict: all five controlled studies pooled 0.199 (0.014 to 0.384) |
+| 11 | Connectivity: does the gain grow with connection to intact forest? | Western Ghats birds with MODIS MOD44B tree cover within 2 km | Slope of gain on tree cover across 23 pairs | **Cannot tell, leans against:** -0.112 bits per 10 points (-0.300 to 0.054). Tree cover spans only 32% to 54% and does not separate forest from plantation |
 
 ## What this supports
 
 - RICH: supported (tests 3 and 5), with an exponent near 0.8 to 1, not exponential. Part of the slope
   may be mechanical (control in test 5).
 - NOSUB: supported for birds against a place's own past and nearby places only (test 8).
-- RESTORE: untested.
+- RESTORE: holds in some systems, not shown as a general rule (tests 9 and 10). All five controlled
+  studies lean positive and the one randomised experiment is clear, but neither declared test cleared
+  zero. Intact reference sites hold more than restored ones wherever a reference exists.
+- Corridors (gain depends on connection to intact habitat): untested in any meaningful way (test 11).
 - Richer ground captures more heat: weak (tests 6 and 7). Cooling changes the ceiling by about 1%.
 
 ## Known weaknesses
@@ -48,5 +54,9 @@ of real-change variances across species, with squares taken across two interleav
 - Test 5 does not use fixed places, so change in where people sampled counts as change.
 - Test 7 departed from its plan: Oregon had no eligible plot, so 80 pairs in four states, not 100 in five.
 - Cross-species covariance is ignored, which overstates modes.
+- Tests 9 to 11 use published restoration studies, which lean toward clear results; restoration was
+  assigned at random only in the Costa Rica study. Test 10's ant step first returned no result
+  (draws with no ants gave an undefined entropy) and was rerun scoring them as zero bits.
+- Tests 9 to 11 count species, native or not. They do not measure genetic diversity.
 - Tests 6 and 7 need `modis.ornl.gov`, and test 7 `apps.fs.usda.gov`; tests 1 to 3 and 8 need
-  `sciencebase.gov`; tests 4 and 5 need `zenodo.org`.
+  `sciencebase.gov`; tests 4, 5 and 9 to 11 need `zenodo.org`; test 11 also `modis.ornl.gov`.

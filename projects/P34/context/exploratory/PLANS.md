@@ -38,3 +38,18 @@ in the Viridis project record. "Post hoc" marks anything decided after an outcom
    rest of the bird region. Linear predictor fitted on even years and scored on odd, and the reverse;
    per species where at least 2,000 fitting rows. Primary: share of real change not recovered.
    Reading fixed: above 0.5 with the interval clear supports the premise.
+9. **RESTORE (five Zenodo restoration datasets).** Measure: Shannon entropy in bits of the species mix
+   at equal effort, all species; 200 subsampling draws. Primary: birds, mean within-pair difference
+   restored minus unrestored; sage scrub, actively restored minus not, 2015/2017/2019, stratified by
+   habitat. Rule: supported if both are positive with 95% intervals clear of zero; not supported if
+   either is negative and clear, or both are zero or below; otherwise mixed. Secondary: entropy
+   against age in prairies and vernal pools; Nachusa plantings against other transects. Controls:
+   label shuffle; benchmark position.
+10. **RESTORE replication.** Datasets from ten fixed Zenodo searches, included if species-level
+   abundance with at least 8 restored and 8 unrestored units. Rivers collapsed to one value per river.
+   Primary: DerSimonian and Laird pooled difference over three independent studies. Rule: replicated
+   if positive and clear of zero; contradicted if negative and clear; otherwise still cannot tell.
+11. **Connectivity.** Western Ghats birds only (the one controlled dataset with coordinates). Primary:
+   slope of the round 1 gain on MOD44B 2019 percent tree cover within 2 km across 23 pairs. Secondary:
+   site entropy on tree cover; both on distance to the nearest benchmark point. Rule: supported if the
+   primary slope is positive and clear of zero; contradicted if negative and clear; else cannot tell.

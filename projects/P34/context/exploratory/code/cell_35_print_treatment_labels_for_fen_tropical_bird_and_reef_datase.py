@@ -1,0 +1,6 @@
+f=pd.read_csv(f'{C}/21916511/Data_wide_FMW2026.csv',encoding='latin-1'); 
+print('FEN', pd.crosstab(f['site.status'],f['year']).to_string()); print(f.groupby('site.status')['site.ID'].nunique().to_dict(), 'microhab',f.microhabitat.value_counts().to_dict()); print(list(f.columns[14:40]), f.iloc[:,30:].stack().describe()[['min','50%','max']].to_dict() if f.iloc[:,30:].dtypes.eq(float).all() else f.iloc[:,25:35].dtypes.to_dict())
+o=pd.read_csv(f'{C}/4731130/Observations.csv',encoding='latin-1'); print('ISLAS', o.treat.value_counts().to_dict(), 'sites',o.site.nunique(), pd.crosstab(o.site,o.treat).shape, o.groupby(['site','treat']).apply(lambda g:g[['year','month','day','period']].drop_duplicates().shape[0]).describe()[['min','50%','max']].to_dict(), o.code.nunique())
+print(open(f'{C}/4731130/ReadMe.txt',encoding='latin-1').read()[600:2200])
+r=pd.read_csv(f'{C}/5274948/dat_FULL_JAPPL_2020_01139.csv',encoding='latin-1'); print('REEF', r.Treatment.value_counts().to_dict(), 'sites',r.Site.nunique(), r.groupby(['Site','Treatment']).Deployment.nunique().describe()[['min','50%','max']].to_dict(), r.Species.nunique(), r.Year.unique())
+print(pd.crosstab(r.Site,r.Treatment).head(12).to_string())

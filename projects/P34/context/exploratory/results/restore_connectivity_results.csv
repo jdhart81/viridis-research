@@ -1,0 +1,5 @@
+test,n,estimate,lo95,hi95
+C1 PRIMARY: gain (bits) per 10 points of tree cover within 2 km,23,-0.11211469590242114,-0.30006792671486987,0.05421164452359453
+"C2: site H (bits) per 10 points of tree cover, type as covariate",46,-0.005737721721905662,-0.09428068608851042,0.08395034163174128
+C1 distance: gain (bits) per km from nearest benchmark point,23,0.023151180385688797,-0.06382351015874319,0.10803745782667548
+"C2 distance: site H (bits) per km from nearest benchmark point, type as covariate",46,0.02634260740870269,-0.013947997687239266,0.06631512214704086

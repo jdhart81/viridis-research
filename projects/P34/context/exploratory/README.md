@@ -1,4 +1,4 @@
-# Exploratory package: richness and independent change (28 December 2026)
+# Exploratory package: richness, independent change and restoration (28 and 29 December 2026)
 
 Status: exploratory. Not an engine run; no verifier label. See `../EXPLORATORY_RESULTS.md` for what
 each test found and its limits. Research program: Justin Hart (Viridis LLC). AI use: an AI assistant
@@ -27,6 +27,8 @@ own script and pin its inputs by hash. The satellite fetches (cells 20 and 22) t
 | BioTIME, 2021 release | Zenodo record 5026943 | See the record; individual studies carry their own licences |
 | MODIS land products MOD11A2, MOD16A2GF, MOD17A3HGF | ORNL DAAC subset service, modis.ornl.gov | NASA open data |
 | Forest Inventory and Analysis plot, condition and tree tables | USDA Forest Service FIA DataMart | US Government work, public domain. Public plot coordinates are blurred |
+| Restoration studies used in tests 9 to 11 | Zenodo records 5533358, 6562629, 4015462, 8360228, 5507748, 4995012, 4731130, 5012595 | CC0 |
+| MODIS vegetation continuous fields MOD44B (test 11) | ORNL DAAC subset service, modis.ornl.gov | NASA open data |
 
 The result tables hold derived values only. `forest_plot_pairs.csv` carries the blurred public plot
 coordinates as published.
