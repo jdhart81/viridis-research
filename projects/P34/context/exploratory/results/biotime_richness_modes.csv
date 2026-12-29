@@ -1,0 +1,22 @@
+study,taxa,realm,sites,years,transitions,usable_species,modes_of_real_change
+18,Terrestrial plants,Terrestrial,8,23,21,33,22.781474048462908
+58,Birds,Terrestrial,5,17,16,15,3.9736578349133858
+196,Benthos,Marine,15,31,29,97,48.605934012150044
+229,Fish,Freshwater,5,19,18,24,60.067668962942896
+247,Freshwater invertebrates,Freshwater,5,31,30,23,20.23968884504255
+253,Freshwater invertebrates,Freshwater,7,29,28,68,16.425600894608905
+272,Marine invertebrates,Marine,35,13,12,27,13.383130661901417
+273,Marine invertebrates,Marine,33,12,11,19,14.519615939017068
+300,Terrestrial invertebrates,Terrestrial,215,12,11,14,12.21413459414091
+308,Mammals,Terrestrial,100,15,12,9,7.298796527219304
+313,Terrestrial invertebrates,Terrestrial,19,18,17,34,15.976092861317133
+316,Reptiles,Terrestrial,9,18,17,9,6.65049870868104
+336,Terrestrial plants,Terrestrial,24,14,13,57,40.61060489049074
+340,Terrestrial plants,Terrestrial,4,14,13,30,14.457535914569727
+357,Mammals,Terrestrial,5,11,10,5,2.1399773665915305
+359,Fish,Marine,8,12,11,31,13.177292307915947
+366,Mammals,Terrestrial,9,21,20,15,12.772270273993069
+428,All,Marine,35,53,42,50,14.213504726683075
+469,Benthos,Marine,16,26,25,32,7.058234691311281
+471,Terrestrial plants,Terrestrial,16,10,9,59,28.001007718143576
+477,Marine invertebrates,Marine,6,14,13,12,9.691492079470356

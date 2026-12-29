@@ -1,0 +1,16 @@
+{
+  "announceable": true,
+  "context": [
+    "projects/P34/README.md",
+    "projects/P34/context/STATEMENT_PROPOSAL.md",
+    "projects/P34/context/EXPLORATORY_RESULTS.md"
+  ],
+  "id": "P34",
+  "mode": "research",
+  "priority": 3,
+  "related_identifiers": [],
+  "schema": "viridis-project-v1",
+  "status": "active",
+  "summary": "Bring the small self-contained pieces behind the program's direction into the nightly record: that a world of n two-state parts holds at most n log 2 of entropy (attained by fair independent parts, and only log 2 when the parts are locked together), that the participation ratio of variances lies between 1 and the number of parts, and that the energy ceiling P / (k_B T ln 2) scales as T / T' under cooling, each sealed under the standing sealing policy and proved under the pinned Lean toolchain, with the field premises RICH, NOSUB and RESTORE named as unproved.",
+  "title": "Richness and what there is to know: parts, modes and the ceiling"
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "viridis-tasks-v1",
+  "tasks": [
+    {
+      "id": "P34-T001",
+      "kind": "proposal",
+      "rung": "known",
+      "complete_when": "statements_sealed",
+      "depends_on": [],
+      "max_runs": 3,
+      "title": "Propose sealed statements for the capacity of a world of parts, effective modes and the ceiling's scaling",
+      "produces": [
+        "P34.PartsCapacity",
+        "P34.EffectiveModes",
+        "P34.CeilingScaling"
+      ],
+      "brief": "Draft 3 statements, one module each in proposals/, exactly as specified in inputs/context/STATEMENT_PROPOSAL.md. Read README.md first: it says what this project does and does not claim. Check each 'check before proposing' note by hand before you write the Lean. Write the mathematics in Lean over Mathlib only, with every definition inside the statement's own namespace. Include the sanity checks listed there as checked examples, and describe the negative control in the rationale. The rationale file lists every hypothesis, names the field premises RICH, NOSUB and RESTORE as unproved, and says what the statement does not settle."
+    },
+    {
+      "id": "P34-T002",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P34-T001"
+      ],
+      "max_runs": 5,
+      "title": "Prove the entropy capacity of a world of two-state parts and the locked-parts control",
+      "statement_id": "P34.PartsCapacity",
+      "brief": "Prove the sealed statement P34.PartsCapacity. The paper states the definitions, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. Say plainly that a PROVEN label covers the mathematics only, that the field premises RICH, NOSUB and RESTORE are not proved, and that inputs/context/EXPLORATORY_RESULTS.md is exploratory with no verifier label. Say that the number of states grows exponentially with the number of parts while the entropy bound grows linearly, and that equality needs fair independent parts."
+    },
+    {
+      "id": "P34-T003",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P34-T001"
+      ],
+      "max_runs": 5,
+      "title": "Prove the bounds on the participation ratio of variances",
+      "statement_id": "P34.EffectiveModes",
+      "brief": "Prove the sealed statement P34.EffectiveModes. The paper states the definitions, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. Say plainly that a PROVEN label covers the mathematics only, that the field premises RICH, NOSUB and RESTORE are not proved, and that inputs/context/EXPLORATORY_RESULTS.md is exploratory with no verifier label. Say that more parts do not by themselves give more modes, and that estimating modes from field data needs noise-corrected variances."
+    },
+    {
+      "id": "P34-T004",
+      "kind": "formal",
+      "rung": "known",
+      "complete_when": "proven",
+      "depends_on": [
+        "P34-T001"
+      ],
+      "max_runs": 5,
+      "title": "Prove how the energy ceiling scales with power and temperature",
+      "statement_id": "P34.CeilingScaling",
+      "brief": "Prove the sealed statement P34.CeilingScaling. The paper states the definitions, each part and the proof, with the sanity checks from the proposal. Say what it settles and what it does not, exactly as README.md does, and credit the sources it names. Say plainly that a PROVEN label covers the mathematics only, that the field premises RICH, NOSUB and RESTORE are not proved, and that inputs/context/EXPLORATORY_RESULTS.md is exploratory with no verifier label. Say that a few kelvin of cooling near 300 K changes the ceiling by about one percent and that nothing here shows any real system comes near the ceiling."
+    }
+  ]
+}
