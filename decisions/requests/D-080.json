@@ -7,8 +7,9 @@
     "type": "zenodo_concept"
   },
   "id": "D-080",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-29T20:28:31Z",
+  "posted_comment_id": 8198897968,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-8198897968",
   "schema": "viridis-decision-request-v1",
   "title": "Approve Zenodo records for project P33"
 }
