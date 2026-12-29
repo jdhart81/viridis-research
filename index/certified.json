@@ -1,9 +1,9 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 64,
+  "merged_runs": 65,
   "problems": 0,
-  "proven_statements": 41,
+  "proven_statements": 42,
   "sealed_statements": 43,
   "tested_claims": 14
  },
@@ -16,9 +16,9 @@
     "UNRESOLVED": 13
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 27,
+    "CONDITIONALLY_PROVED": 28,
     "FORMALLY_PROVED": 14,
-    "UNRESOLVED": 2
+    "UNRESOLVED": 1
    }
   },
   "frontier": {
@@ -354,6 +354,17 @@
     },
     {
      "evidence": "UNTESTED",
+     "id": "M-WrightFisherDrift",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P17.HeterozygosityDecay"
+     ],
+     "text": "In the stand, expected heterozygosity falls each generation by exactly the factor 1 - 1/(2 N_t) for its effective size N_t, with no mutation, migration or selection and with discrete, non-overlapping generations.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
      "id": "P-LandauerLearning",
      "kind": "physical",
      "open_plans": [],
@@ -365,8 +376,7 @@
     }
    ],
    "unproved": [
-    "P17.HarmonicNe",
-    "P17.HeterozygosityDecay"
+    "P17.HarmonicNe"
    ],
    "unreviewed": []
   },
@@ -729,12 +739,20 @@
     "status": "UNRESOLVED"
    },
    "P17.HeterozygosityDecay": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-WrightFisherDrift",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "In the stand, expected heterozygosity falls each generation by exactly the factor 1 - 1/(2 N_t) for its effective size N_t, with no mutation, migration or selection and with discrete, non-overlapping generations."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P2.Afforestation": {
     "formal": "PROVED_CONDITIONAL",
@@ -1607,6 +1625,7 @@
   "P12.StoichiometricCeiling",
   "P13.CommonsDilemma",
   "P13.ProportionalShare",
+  "P17.HeterozygosityDecay",
   "P2.Afforestation",
   "P2.CarbonContinuity",
   "P2.DecisionInformationCapacity",
@@ -2472,6 +2491,19 @@
    "run_dir": "runs/2026-12-28_P17",
    "task": "P17-T001",
    "title": "Heterozygosity Decay and the Harmonic-Mean Effective Size: Proposed Lean Statements for Old-Growth Seed Programs"
+  },
+  {
+   "date": "2026-12-29",
+   "doi": null,
+   "labels": {
+    "PROVEN": 1
+   },
+   "manifest_sha256": "cc461c1e7109672aa6be6329d1aaf4d7bb1ddc1132f12759830718bc0090b879",
+   "paper_built": true,
+   "project": "P17",
+   "run_dir": "runs/2026-12-29_P17",
+   "task": "P17-T002",
+   "title": "Diversity Loss in a Small Population: A Lean Proof of Heterozygosity Decay under Wright-Fisher Drift"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2759,11 +2791,22 @@
    "decision": "D-078",
    "path": "lean/ViridisStatements/P17/HeterozygosityDecay.lean",
    "project": "P17",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "fa92322bd5acbf6366cc471843158735c007426de9f502ce9b76bf478f03e982",
+    "claim_id": "C1",
+    "date": "2026-12-29",
+    "doi": null,
+    "run_dir": "runs/2026-12-29_P17"
+   },
    "sealed_at": "2026-12-28T23:15:13Z",
    "sealed_by": "policy",
    "sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P17-T001"
   },
   "P2.Afforestation": {

@@ -183,6 +183,22 @@
       ],
       "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de"
     },
+    "P17.HeterozygosityDecay": {
+      "premises": [
+        {
+          "id": "M-WrightFisherDrift",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "In the stand, expected heterozygosity falls each generation by exactly the factor 1 - 1/(2 N_t) for its effective size N_t, with no mutation, migration or selection and with discrete, non-overlapping generations."
+        }
+      ],
+      "rationale": "The statement proper is arithmetic about a recursion, and the module disclaims any claim about real populations. But it is presented as the rate at which heterozygosity drains from a small stand, so applying it in the field requires that drift in the stand follow the Wright-Fisher recursion with a known per-generation effective size and no mutation, migration or selection. A field study could contradict this, for example through gene flow from pollen or overlapping generations in long-lived trees. Since we are unsure, we list it.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-29_P17"
+      ],
+      "sha256": "f3bbb3f9e869c94c17358b282a51a40f8cd950b54431cb3f025a1e17022b85d2"
+    },
     "P2.Afforestation": {
       "premises": [
         {
