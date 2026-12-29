@@ -1,0 +1,107 @@
+study,taxa,group,micro,realm,area_sq_km,years,median_samples_per_year,usable_species,modes_of_real_change,in_earlier_run
+18,Terrestrial plants,flora,False,Terrestrial,5.59e-06,28,22.0,49,17.793842943335665,True
+54,Terrestrial invertebrates,fauna,False,Terrestrial,0.16,24,305.0,17,13.21072838241695,False
+56,Mammals,fauna,False,Terrestrial,4.84e-06,20,697.0,21,17.619523933198355,False
+58,Birds,fauna,False,Terrestrial,0.16,17,5.0,14,2.9152206445325253,True
+71,Marine plants,flora,True,Marine,4092385.0,10,161.5,128,98.62966580194089,False
+78,Benthos,fauna,False,Marine,148740.0,21,7.0,64,4.159485059536961,False
+81,Mammals,fauna,False,Marine,4258.0,14,105.0,3,3.241237739340828,False
+85,Marine invertebrates,fauna,False,Marine,171011.0,12,100.0,37,27.2362239164766,False
+97,Marine invertebrates,fauna,True,Marine,25486615.0,19,20.0,86,49.11513583775717,False
+108,Birds,fauna,False,Marine,162783730.0,29,1032.0,78,58.62325202929005,False
+112,Fish,fauna,False,Marine,31877769.0,22,8652.0,148,87.99719099062139,False
+117,Marine invertebrates,fauna,False,Marine,28138739.0,37,26.0,36,22.807370795489398,False
+119,Fish,fauna,False,Marine,595377.0,41,370.0,102,30.57884186987492,False
+121,Fish,fauna,False,Marine,24095725.0,11,867.0,68,48.213003989388376,False
+123,Fish,fauna,False,Marine,37572.0,10,188.0,82,14.212531399314853,False
+125,Fish,fauna,False,Marine,101680.0,12,166.5,30,14.830257699857233,False
+127,Fish,fauna,False,Marine,61329.0,10,64.0,19,12.351665524591043,False
+152,Marine invertebrates,fauna,True,Marine,8834130.0,15,26.0,12,6.198403075400355,False
+163,Benthos,fauna,False,Marine,6794596.0,12,916.5,204,76.40312054360126,False
+166,All,mixed,False,Marine,114454343.0,25,5902.0,92,79.30801644742952,False
+169,All,mixed,False,Marine,1350384.0,20,2612.0,97,62.97084611065345,False
+171,Mammals,fauna,False,Marine,106190.0,17,136.0,12,12.251512716518482,False
+172,All,mixed,False,Marine,1579112.0,12,3076.0,29,35.95465660183494,False
+176,Marine invertebrates,fauna,True,Marine,945329.0,12,168.5,84,32.19669326511122,False
+180,Fish,fauna,False,Marine,7229693.0,26,2071.5,147,140.04487243666276,False
+182,All,mixed,False,Marine,167455.0,22,270.0,31,13.66174060695228,False
+183,Marine invertebrates,fauna,False,Marine,621101.0,13,333.0,16,6.68536497135537,False
+189,Fish,fauna,False,Marine,182.0,10,169.0,120,30.476359505970624,False
+190,Fish,fauna,False,Marine,126.0,10,206.0,105,14.467354866473176,False
+191,Marine invertebrates,fauna,False,Marine,1789437.0,22,123.0,302,207.18817841895006,False
+192,Mammals,fauna,False,Marine,12743839.0,42,78.0,6,5.0478415662771186,False
+196,Benthos,fauna,False,Marine,582.0,35,102.0,119,49.57671748375391,True
+200,Marine invertebrates,fauna,False,Marine,1789437.0,27,83.0,514,354.7503520901035,False
+204,Benthos,fauna,False,Marine,3600.0,18,39.0,109,77.82398270138773,False
+213,Benthos,fauna,False,Marine,1974891.901,48,775.0,385,184.63179971987168,False
+214,Terrestrial plants,flora,False,Terrestrial,195089.0,77,52.0,31,18.821132565155747,False
+217,Birds,fauna,False,Terrestrial,1057570.23,14,3282.5,182,94.52968325481378,False
+221,Terrestrial plants,flora,False,Terrestrial,1780.416593,18,8.5,19,9.732870080771159,False
+225,Birds,fauna,False,Terrestrial,4.8e-06,12,343.0,123,28.588708181897744,False
+232,Fish,fauna,False,Marine,260933526.4,19,86.0,28,19.06222423114874,False
+236,Fish,fauna,False,Freshwater,5.2e-06,12,11.0,9,12.562042905295636,False
+237,Freshwater invertebrates,fauna,True,Freshwater,27.6324553,19,49.0,50,38.67872754120002,False
+238,Freshwater invertebrates,fauna,True,Freshwater,23.3820162,20,36.0,22,15.486646840609213,False
+240,Terrestrial plants,flora,False,Terrestrial,4.8e-06,13,200.0,69,16.126682513117785,False
+243,Terrestrial plants,flora,False,Terrestrial,0.017999,22,115.0,29,21.594850006168965,False
+246,Fish,fauna,False,Marine,0.0277758,15,24.0,61,11.146393198425509,False
+247,Freshwater invertebrates,fauna,True,Freshwater,207.0,32,131.0,23,18.899425580101365,True
+248,Terrestrial plants,flora,False,Terrestrial,5.5e-06,13,6.0,17,5.125264597706886,False
+249,Terrestrial invertebrates,fauna,False,Terrestrial,7.1e-06,18,30.5,552,118.51582537069683,False
+252,Fish,fauna,False,Marine,45701.35866,13,87.0,16,16.26038437820975,False
+253,Freshwater invertebrates,fauna,True,Freshwater,50.3684383,29,63.0,77,26.034837842745947,True
+254,Freshwater plants,flora,True,Freshwater,0.0173698,20,30.0,114,58.62923653727002,False
+271,Fish,fauna,False,Marine,2406.908358,15,41.0,42,33.36636050216641,False
+272,Marine invertebrates,fauna,False,Marine,2388.30704,15,39.0,29,29.776198389282833,True
+273,Marine invertebrates,fauna,False,Marine,2388.30704,15,39.0,21,9.570819593289961,True
+288,Fish,fauna,False,Marine,850424.1638,28,292.5,70,44.15678678826949,False
+290,Fish,fauna,False,Marine,12097636.68,12,184.0,107,70.10525430825948,False
+292,Fish,fauna,False,Marine,12648600.07,10,151.5,5,3.545171937511361,False
+297,Marine invertebrates,fauna,False,Marine,134.1094637,11,184.0,8,12.445054342359425,False
+300,Terrestrial invertebrates,fauna,False,Terrestrial,5.5399885,25,243.0,16,12.50652349742384,True
+301,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,30,4.0,13,12.68768911227551,False
+308,Mammals,fauna,False,Terrestrial,5.2e-06,21,1241.0,10,7.440986644180278,True
+310,Marine invertebrates,fauna,True,Marine,208608451.6,11,71.0,165,97.53925354496845,False
+311,Mammals,fauna,False,Terrestrial,5.2e-06,33,27.0,11,6.068938941727473,False
+313,Terrestrial invertebrates,fauna,False,Terrestrial,5.7e-06,18,76.5,33,19.300060678880175,True
+316,Reptiles,fauna,False,Terrestrial,190.0,18,118.0,13,8.352925739460673,True
+321,Mammals,fauna,False,Terrestrial,9.9991855,13,850.0,13,10.37389308071378,False
+327,Mammals,fauna,False,Terrestrial,2.0,17,7305.0,8,5.064984486921327,False
+330,Marine invertebrates,fauna,True,Marine,22004244.77,44,55.0,270,214.4261275209522,False
+336,Terrestrial plants,flora,False,Terrestrial,4.7e-06,14,48.0,12,5.8485925069879885,True
+340,Terrestrial plants,flora,False,Terrestrial,4.8e-06,14,9.0,34,11.824075982853731,True
+354,Marine plants,flora,True,Marine,55061562.15,24,147.0,216,186.73568408156763,False
+357,Mammals,fauna,False,Terrestrial,5.3e-06,13,41.0,6,1.7521852147018573,True
+359,Fish,fauna,False,Marine,2322.130273,12,41.5,37,15.796770507877861,True
+366,Mammals,fauna,False,Terrestrial,4.8e-06,25,15.0,20,16.712502469891977,True
+375,Terrestrial invertebrates,fauna,False,Terrestrial,847042.0432,11,421.0,123,109.62202821639148,False
+378,Marine invertebrates,fauna,False,Marine,5.5e-06,12,7.5,15,101.053568049621,False
+419,Birds,fauna,False,Marine,9.4e-06,19,16.0,30,15.103633236315048,False
+420,Birds,fauna,False,Terrestrial,1.8904809,11,4.0,11,0.6335355560766122,False
+427,Freshwater invertebrates,fauna,True,Freshwater,5.4e-06,32,15.0,31,7.295719659977335,False
+428,All,mixed,False,Marine,46030.97913,97,118.0,55,24.243477441752567,True
+430,Fish,fauna,False,Freshwater,1018302.234,32,284.0,43,29.336188744236438,False
+431,Fish,fauna,False,Freshwater,1051174.475,32,73.0,22,14.44824897140651,False
+432,Fish,fauna,False,Freshwater,992158.6953,19,58.0,21,13.338572512415066,False
+433,Freshwater invertebrates,fauna,True,Freshwater,1844.671555,18,29.0,9,4.293153782961889,False
+466,Fish,fauna,False,Marine,733592.1,23,77.0,56,4.037256825474082,False
+468,Benthos,fauna,False,Marine,65.55521396,31,120.0,84,30.07117105760147,False
+469,Benthos,fauna,False,Marine,5054.066472,30,16.0,33,32.77379025285525,True
+471,Terrestrial plants,flora,False,Terrestrial,1.0,10,766.5,67,26.55790408048384,True
+473,Terrestrial plants,flora,False,Terrestrial,1.0,14,39.5,20,11.587786747879386,False
+477,Marine invertebrates,fauna,False,Marine,1.0,15,53.0,15,10.943565756202801,True
+500,Marine invertebrates,fauna,False,Marine,3454.0,12,29.5,114,32.72718660316021,False
+505,All,mixed,False,Marine,445.0,11,69.0,87,64.95156281294034,False
+528,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,30,4.0,17,18.057328734596215,False
+529,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,26,4.0,18,12.145613542603028,False
+530,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,32,4.0,18,10.683152481656636,False
+531,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,27,4.0,15,18.548560498539153,False
+532,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,32,4.0,16,11.761708770686845,False
+533,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,30,4.0,16,13.239749827146928,False
+534,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,32,4.0,16,12.72729557389512,False
+535,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,17,4.0,15,7.8145297040790735,False
+536,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,20,4.0,15,11.253798166791878,False
+537,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,17,4.0,21,14.734475593385685,False
+538,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,20,4.0,19,15.27335723445485,False
+539,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,17,4.0,18,8.122591293119811,False
+540,Terrestrial invertebrates,fauna,False,Terrestrial,4e-09,20,4.0,17,10.053809056390314,False
