@@ -1,0 +1,20 @@
+import pandas as pd
+C='/root/claude-science-work/claude-042486f3/.cache/restore'
+pd.set_option('display.width',200,'display.max_columns',30,'display.max_colwidth',30,'display.max_rows',80)
+b=pd.read_csv(f'{C}/6562629/BF_Transects_PI_Combined11-22_Tidy.csv',encoding='latin-1',low_memory=False)
+print('BF Data.Type',b['Data.Type'].value_counts().to_dict()); print('Habitat',b.Habitat.value_counts().to_dict())
+print(b.groupby(['Restoration.Type','Year'])['Polygon.ID'].nunique().unstack().fillna(0).astype(int).to_string())
+print(b.groupby('Restoration.Type').agg(polys=('Polygon.ID','nunique'),rows=('Year','size')).to_string())
+print(b.groupby(['Polygon.ID','Year']).agg(tr=('Transect','nunique'),pins=('Pin.Num','nunique')).describe().loc[['min','50%','max']].to_string())
+p=pd.read_csv(f'{C}/6562629/PFR_PI_Combined21-22_Tidy.csv',encoding='latin-1')
+print('PFR', p.groupby(['Year','Restoration.Status']).agg(samples=('Sample','nunique'),polys=('Polygon','nunique'),pts=('Point','nunique')).to_string())
+d=pd.read_csv(f'{C}/5533358/data.csv',encoding='latin-1'); h=pd.read_csv(f'{C}/5533358/habitat_data.csv',encoding='latin-1')
+print('BIRDS site types',h.Site_type.value_counts().to_dict(),'| counts per type',d.groupby('Site_type').agg(sites=('Site_ID','nunique'),visits=('Date','nunique'),rows=('Species','size')).to_dict('index'), d.BirdMamm.value_counts().to_dict())
+print(sorted(h.Site_ID)[:40])
+v=pd.read_csv(f'{C}/8360228/chronosequence.csv',encoding='latin-1',low_memory=False); print('VP chrono',v.shape,list(v.columns)); print(v.head(3).to_string())
+for c in v.columns:
+    if v[c].nunique()<40: print('  ',c,v[c].nunique(),list(v[c].dropna().unique()[:40]))
+n=pd.read_csv(f'{C}/8360228/np_percent_cover.csv',encoding='latin-1'); print('VP np',n.shape,list(n.columns)); print({c:n[c].nunique() for c in n.columns})
+f=pd.read_csv(f'{C}/4015462/Retrospective_full_data_final.csv',encoding='latin-1'); print('93 prairies type',f.type.value_counts().to_dict(),'age',sorted(f.age.astype(str).unique())[:40],'quadrats',f.quadrats.describe()[['min','50%','max']].to_dict())
+na=pd.read_csv(f'{C}/5507748/Nachusa_veg_transect_data1994_2016.csv',encoding='latin-1',low_memory=False)
+t=na.groupby('Transect').agg(unit=('Unit','first'),years=('Sample_Year','nunique'),first=('Sample_Year','min'),last=('Sample_Year','max'),quads=('Quadrat','nunique')); print(t.to_string())
