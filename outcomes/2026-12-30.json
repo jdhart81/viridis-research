@@ -1,0 +1,43 @@
+{
+  "agent_minutes": 8.43,
+  "date": "2026-12-30",
+  "github": {
+    "event": "schedule",
+    "head_sha": "24969be050189d3c63c3bbfa88642add3d0c4b53",
+    "run_attempt": 1,
+    "run_id": 52646819795,
+    "run_started_at": "2026-12-30T00:33:40Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/52646819795",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P17.HarmonicNe",
+      "trivial": false
+    },
+    "C2": {
+      "kind": "conjecture",
+      "label": "ASSUMED"
+    }
+  },
+  "manifest_sha256": "2555ce6c634020b13355bcd5622214ff8df3b9125539e27b2511962ef0d53b06",
+  "paper_built": true,
+  "project": "P17",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P17.HarmonicNe"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-30_P17",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P17-T003",
+  "title": "One Bottleneck Caps Effective Size: A Lean Proof of the Harmonic-Mean Bounds on Effective Population Size",
+  "written_at": "2026-12-30T01:36:21Z",
+  "written_by": "verify",
+  "zip_sha256": "0b116e38c3a761b0a43cf562bbbb1aa72bdd8f6bab08d9b76643330ad8cf6be3"
+}

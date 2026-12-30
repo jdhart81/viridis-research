@@ -1,24 +1,23 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 65,
+  "merged_runs": 66,
   "problems": 0,
-  "proven_statements": 42,
+  "proven_statements": 43,
   "sealed_statements": 43,
   "tested_claims": 14
  },
  "epistemic": {
   "counts": {
    "claims": {
-    "CONJECTURED": 25,
+    "CONJECTURED": 26,
     "EMPIRICALLY_SUPPORTED": 4,
     "EXPERIMENTALLY_FALSIFIED": 2,
     "UNRESOLVED": 13
    },
    "statements": {
-    "CONDITIONALLY_PROVED": 28,
-    "FORMALLY_PROVED": 14,
-    "UNRESOLVED": 1
+    "CONDITIONALLY_PROVED": 29,
+    "FORMALLY_PROVED": 14
    }
   },
   "frontier": {
@@ -126,6 +125,17 @@
       "P12.StoichiometricCeiling"
      ],
      "text": "New biomass in a stand is built at a carbon-to-nitrogen ratio r that does not change when the stand's nitrogen supply changes.",
+     "verdicts": {}
+    },
+    {
+     "evidence": "UNTESTED",
+     "id": "M-HarmonicMeanNe",
+     "kind": "modelling",
+     "open_plans": [],
+     "statements": [
+      "P17.HarmonicNe"
+     ],
+     "text": "Over a period of fluctuating size, the stand loses heterozygosity at the rate of a constant Wright-Fisher population whose effective size is the harmonic mean of its per-generation effective sizes.",
      "verdicts": {}
     },
     {
@@ -375,9 +385,7 @@
      "verdicts": {}
     }
    ],
-   "unproved": [
-    "P17.HarmonicNe"
-   ],
+   "unproved": [],
    "unreviewed": []
   },
   "plan_verdicts": {
@@ -731,12 +739,20 @@
     "status": "CONDITIONALLY_PROVED"
    },
    "P17.HarmonicNe": {
-    "formal": "UNPROVED",
+    "formal": "PROVED_CONDITIONAL",
     "premise_contradicted": false,
-    "premises": null,
-    "reason": "no kernel-checked proof of the sealed statement",
-    "reviewed_by": null,
-    "status": "UNRESOLVED"
+    "premises": [
+     {
+      "evidence": "UNTESTED",
+      "id": "M-HarmonicMeanNe",
+      "kind": "modelling",
+      "tested_by": [],
+      "text": "Over a period of fluctuating size, the stand loses heterozygosity at the rate of a constant Wright-Fisher population whose effective size is the harmonic mean of its per-generation effective sizes."
+     }
+    ],
+    "reason": "proved from 1 premise(s) about the world that the proof does not establish",
+    "reviewed_by": "policy",
+    "status": "CONDITIONALLY_PROVED"
    },
    "P17.HeterozygosityDecay": {
     "formal": "PROVED_CONDITIONAL",
@@ -1635,6 +1651,7 @@
   "P12.StoichiometricCeiling",
   "P13.CommonsDilemma",
   "P13.ProportionalShare",
+  "P17.HarmonicNe",
   "P17.HeterozygosityDecay",
   "P2.Afforestation",
   "P2.CarbonContinuity",
@@ -2514,6 +2531,20 @@
    "run_dir": "runs/2026-12-29_P17",
    "task": "P17-T002",
    "title": "Diversity Loss in a Small Population: A Lean Proof of Heterozygosity Decay under Wright-Fisher Drift"
+  },
+  {
+   "date": "2026-12-30",
+   "doi": null,
+   "labels": {
+    "ASSUMED": 1,
+    "PROVEN": 1
+   },
+   "manifest_sha256": "2555ce6c634020b13355bcd5622214ff8df3b9125539e27b2511962ef0d53b06",
+   "paper_built": true,
+   "project": "P17",
+   "run_dir": "runs/2026-12-30_P17",
+   "task": "P17-T003",
+   "title": "One Bottleneck Caps Effective Size: A Lean Proof of the Harmonic-Mean Bounds on Effective Population Size"
   }
  ],
  "schema": "viridis-certified-index-v1",
@@ -2788,11 +2819,22 @@
    "decision": "D-079",
    "path": "lean/ViridisStatements/P17/HarmonicNe.lean",
    "project": "P17",
-   "proof": null,
+   "proof": {
+    "axioms": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ],
+    "candidate_sha256": "1fbc5dee41d73439f09dec2ca4d0b7493554469fce7b35d91a347f6a260deba0",
+    "claim_id": "C1",
+    "date": "2026-12-30",
+    "doi": null,
+    "run_dir": "runs/2026-12-30_P17"
+   },
    "sealed_at": "2026-12-28T23:15:13Z",
    "sealed_by": "policy",
    "sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc",
-   "status": "SEALED_UNPROVEN",
+   "status": "PROVEN",
    "task": "P17-T001"
   },
   "P17.HeterozygosityDecay": {

@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstdefinelanguage{lean}{
+  morekeywords={lemma,induction,with,intro,refine,have,rw,simp,unfold,exact,linarith,nlinarith,positivity,def,theorem,example,namespace,end,open,variable,import,by,fun,if,then,else,calc,field_simp,only,at},
+  morecomment=[l]{--}, morecomment=[s]{/-}{-/}, sensitive=true}
+\lstset{language=lean, basicstyle=\ttfamily\small, keywordstyle=\color{blue!60!black}\bfseries,
+  commentstyle=\color{gray}, columns=fullflexible, breaklines=true, frame=single,
+  extendedchars=true, inputencoding=utf8,
+  literate={α}{{$\alpha$}}1 {–}{{--}}1 {₀}{{$_0$}}1 {ℕ}{{$\mathbb{N}$}}1 {ℚ}{{$\mathbb{Q}$}}1
+    {ℝ}{{$\mathbb{R}$}}1 {→}{{$\to$}}1 {∀}{{$\forall$}}1 {∈}{{$\in$}}1 {∏}{{$\prod$}}1
+    {∑}{{$\sum$}}1 {∧}{{$\wedge$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1 {²}{{$^2$}}1 {⁰}{{$^0$}}1
+    {·}{{$\cdot$}}1 {≈}{{$\approx$}}1 {₂}{{$_2$}}1 {³}{{$^3$}}1 {⟨}{{$\langle$}}1 {⟩}{{$\rangle$}}1 {√}{{$\surd$}}1 {•}{{$\bullet$}}1 {⊢}{{$\vdash$}}1}
+
+\newtheorem{definition}{Definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\title{One Bottleneck Caps Effective Size:\\A Lean Proof of the Harmonic-Mean Bounds on Effective Population Size}
+\author{Justin Hart\\Viridis LLC}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A seed program for old-growth restoration has to know why a single poor generation matters
+more than many good ones. Over $t$ generations with per-generation effective sizes
+$N_0,\dots,N_{t-1}$, the effective size of the whole period is the harmonic mean
+$N_e=t/\sum_i 1/N_i$ \citep{wright1931,crowkimura1970}. We give a Lean~4 proof, against a
+pinned Mathlib, of the sealed statement \texttt{P17.HarmonicNe}. For every $t\ge1$ and positive
+real sizes, (1) every common lower bound of the $N_i$, in particular the smallest, is at most
+$N_e$; (2) $N_e$ is at most the arithmetic mean; and (3) $N_e\le t\,N_j$ for every $j$, so one
+bottleneck caps the effective size whatever the other generations do. The proof is about
+fifty lines. Part~1 bounds each reciprocal term, part~2 is the Cauchy--Schwarz inequality
+applied to $\sqrt{N_i}$ and $1/\sqrt{N_i}$, and part~3 keeps a single term of the reciprocal
+sum. With sizes $1000,1000,10$ the module's kernel-evaluated check gives
+$N_e=500/17\approx29.4$. That is within the bottleneck cap of~30 and far below the arithmetic
+mean of~670, which would overstate $N_e$ about 23-fold. These are textbook results, not new
+theorems. The proof settles the arithmetic of the harmonic-mean model only. It does not settle
+whether drift in a real stand over a period matches that of a constant population at the
+harmonic mean, or how to estimate per-generation effective sizes.
+\end{abstract}
+
+\section{Introduction}
+Rewilding old-growth forest one site at a time depends on seed, and seed carries the genetic
+diversity of the parents it came from. The previous paper in this series gave a Lean proof that,
+under Wright--Fisher drift, expected heterozygosity is multiplied each generation by
+$1-1/(2N_t)$ (\texttt{P17.HeterozygosityDecay}). When the size $N_t$ varies, the loss over a
+period is governed, to first order, by the \emph{harmonic} mean of the sizes
+\citep{wright1931,crowkimura1970}. The harmonic mean is dominated by its smallest terms.
+Conservation genetics therefore stresses that a population's long-run effective size is close to
+its size in the worst generations \citep{frankham2014}, and that restoration seed should not
+pass through a narrow collection bottleneck \citep{broadhurst2008}.
+
+This paper reports project task P17-T003: a Lean proof of the sealed statement
+\texttt{P17.HarmonicNe}, proposed on 28 December 2026 and since sealed. It answers three
+questions. Is the effective size of a period at least its worst generation? Is it at most the
+naive arithmetic mean? Does one bottleneck generation cap it, however large the others are?
+
+\paragraph{What this settles and what it does not.} A proof here settles the mathematics of the
+model only. It does not show that a real population, landscape or programme behaves this way,
+that any Viridis product or plan works, or any field outcome. The underlying model is
+Wright--Fisher drift only, with no mutation, migration or selection. $N$ is the effective size,
+not the census count, and the two differ. The $N_i$ here are effective sizes per generation.
+We make no claim of novelty. These are known results
+\citep{wright1931,crowkimura1970,frankham2014,broadhurst2008}, here given a machine-checkable
+proof.
+
+\section{Background and related work}
+Wright \citep{wright1931} showed that a population whose size fluctuates across generations
+loses heterozygosity, to first order in $1/N$, at the rate of a constant population whose size
+is the harmonic mean of the per-generation sizes. Crow and Kimura \citep{crowkimura1970} give
+the textbook treatment. Since the harmonic mean is at most the arithmetic mean, and is dragged
+towards the smallest values, a short bottleneck has a lasting effect. Frankham et al.\
+\citep{frankham2014} use effective-size thresholds ($N_e\ge100$ to limit inbreeding depression
+in the short term, $N_e\ge1000$ to retain evolutionary potential) and stress that census counts
+overstate $N_e$. Broadhurst et al.\ \citep{broadhurst2008} apply this reasoning to seed supply
+for broadscale restoration. The formal work uses Lean~4 \citep{lean4} and Mathlib
+\citep{mathlib2020}. The same project's previous paper proves the per-generation decay
+recursion. This paper proves the harmonic-mean bounds, which are the second statement on the
+P17 ladder.
+
+\section{The model and the sealed statement}
+\begin{definition}
+For $t\in\mathbb{N}$ and $N:\{0,\dots,t-1\}\to F$ in a field $F$,
+$\mathrm{ne}(N)=t/\sum_i 1/N_i$ is the harmonic-mean effective size and
+$\mathrm{arith}(N)=(\sum_i N_i)/t$ is the arithmetic mean.
+\end{definition}
+\begin{theorem}[sealed statement \texttt{P17.HarmonicNe}]\label{thm:main}
+Let $t\ge1$ and $N:\mathrm{Fin}\,t\to\mathbb{R}$ with $N_i>0$ for all $i$. Then
+(1) $m\le\mathrm{ne}(N)$ for every $m$ with $m\le N_i$ for all $i$;
+(2) $\mathrm{ne}(N)\le\mathrm{arith}(N)$;
+(3) $\mathrm{ne}(N)\le t\,N_j$ for every $j$.
+\end{theorem}
+The sealed Lean form is:
+\begin{lstlisting}
+def ne {t : ℕ} (N : Fin t → α) : α := (t : α) / ∑ i, 1 / N i
+
+def arith {t : ℕ} (N : Fin t → α) : α := (∑ i, N i) / (t : α)
+
+def Statement : Prop :=
+  ∀ (t : ℕ), 1 ≤ t → ∀ (N : Fin t → ℝ), (∀ i, 0 < N i) →
+    (∀ m : ℝ, (∀ i, m ≤ N i) → m ≤ ne N) ∧
+    ne N ≤ arith N ∧
+    (∀ j, ne N ≤ (t : ℝ) * N j)
+\end{lstlisting}
+
+\section{Formal development}
+Write $S=\sum_i 1/N_i$.
+\begin{lemma}\label{lem:pos}
+If $t\ge1$ and all $N_i>0$ then $S>0$.
+\end{lemma}
+\begin{proof}
+$\mathrm{Fin}\,t$ is nonempty and every term is positive (\texttt{Finset.sum\_pos}).
+\end{proof}
+\begin{lemma}[part 1]
+If $m\le N_i$ for all $i$ then $m\le t/S$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:pos} the claim is $mS\le t$, that is $\sum_i m/N_i\le\sum_i 1$. Each term
+satisfies $m/N_i\le1$ because $N_i>0$ and $m\le N_i$. No case split on the sign of $m$ is needed.
+\end{proof}
+\begin{lemma}[part 2]
+$t/S\le(\sum_i N_i)/t$.
+\end{lemma}
+\begin{proof}
+Apply Cauchy--Schwarz, $(\sum_i f_ig_i)^2\le(\sum_i f_i^2)(\sum_i g_i^2)$
+(\texttt{Finset.sum\_mul\_sq\_le\_sq\_mul\_sq}), to $f_i=\sqrt{N_i}$ and $g_i=1/\sqrt{N_i}$. Since
+$f_ig_i=1$, $f_i^2=N_i$ and $g_i^2=1/N_i$, it gives $t^2\le(\sum_iN_i)\,S$. Cross-multiplying,
+with $S>0$ and $t>0$, gives the claim.
+\end{proof}
+\begin{lemma}[part 3]
+$t/S\le t\,N_j$ for every $j$.
+\end{lemma}
+\begin{proof}
+All terms of $S$ are nonnegative, so $S\ge1/N_j$ (\texttt{Finset.single\_le\_sum}). Hence
+$t/S\le t/(1/N_j)=t\,N_j$.
+\end{proof}
+Theorem~\ref{thm:main} is the conjunction of the three lemmas. Taking $m=\min_iN_i$ in part~1
+and $j=\arg\min_iN_i$ in part~3 gives $\min_iN_i\le N_e\le t\min_iN_i$. The complete
+candidate file follows.
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P17.HarmonicNe
+
+namespace Candidate
+
+open Finset ViridisStatements.P17.HarmonicNe
+
+/-- The sum of reciprocals is positive when `t ≥ 1` and every `N i > 0`. -/
+lemma recip_sum_pos {t : ℕ} (ht : 1 ≤ t) (N : Fin t → ℝ) (hN : ∀ i, 0 < N i) :
+    0 < ∑ i, 1 / N i := by
+  haveI : Nonempty (Fin t) := ⟨⟨0, ht⟩⟩
+  exact Finset.sum_pos (fun i _ => one_div_pos.mpr (hN i)) Finset.univ_nonempty
+
+/-- Part 1: any common lower bound is at most the harmonic mean. -/
+lemma part1 {t : ℕ} (ht : 1 ≤ t) (N : Fin t → ℝ) (hN : ∀ i, 0 < N i)
+    (m : ℝ) (hm : ∀ i, m ≤ N i) : m ≤ ne N := by
+  have hS := recip_sum_pos ht N hN
+  unfold ne
+  rw [le_div_iff₀ hS, mul_sum]
+  have : ∀ i ∈ (univ : Finset (Fin t)), m * (1 / N i) ≤ 1 := by
+    intro i _
+    rw [mul_one_div, div_le_one (hN i)]
+    exact hm i
+  calc ∑ i, m * (1 / N i) ≤ ∑ _i : Fin t, (1 : ℝ) := sum_le_sum this
+    _ = t := by simp
+
+/-- Part 2: harmonic mean at most arithmetic mean (Cauchy–Schwarz). -/
+lemma part2 {t : ℕ} (ht : 1 ≤ t) (N : Fin t → ℝ) (hN : ∀ i, 0 < N i) :
+    ne N ≤ arith N := by
+  have hS := recip_sum_pos ht N hN
+  have htpos : (0 : ℝ) < t := by exact_mod_cast ht
+  have hcs := Finset.sum_mul_sq_le_sq_mul_sq (univ : Finset (Fin t))
+    (fun i => Real.sqrt (N i)) (fun i => 1 / Real.sqrt (N i))
+  have h1 : ∀ i, Real.sqrt (N i) * (1 / Real.sqrt (N i)) = 1 := by
+    intro i
+    have : 0 < Real.sqrt (N i) := Real.sqrt_pos.mpr (hN i)
+    field_simp
+  have h2 : ∀ i, Real.sqrt (N i) ^ 2 = N i := fun i => Real.sq_sqrt (hN i).le
+  have h3 : ∀ i, (1 / Real.sqrt (N i)) ^ 2 = 1 / N i := by
+    intro i; rw [div_pow, one_pow, h2]
+  simp only [h1, h2, h3, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one] at hcs
+  unfold ne arith
+  rw [div_le_div_iff₀ hS htpos]
+  nlinarith [hcs]
+
+/-- Part 3: one bottleneck caps the effective size. -/
+lemma part3 {t : ℕ} (ht : 1 ≤ t) (N : Fin t → ℝ) (hN : ∀ i, 0 < N i) (j : Fin t) :
+    ne N ≤ (t : ℝ) * N j := by
+  have hS := recip_sum_pos ht N hN
+  have hj : 1 / N j ≤ ∑ i, 1 / N i :=
+    single_le_sum (f := fun i => 1 / N i) (fun i _ => (one_div_pos.mpr (hN i)).le) (mem_univ j)
+  unfold ne
+  calc (t : ℝ) / ∑ i, 1 / N i ≤ (t : ℝ) / (1 / N j) :=
+        div_le_div_of_nonneg_left (Nat.cast_nonneg t) (one_div_pos.mpr (hN j)) hj
+    _ = (t : ℝ) * N j := by rw [div_div_eq_mul_div, div_one]
+
+theorem main : ViridisStatements.P17.HarmonicNe.Statement := by
+  intro t ht N hN
+  exact ⟨part1 ht N hN, part2 ht N hN, part3 ht N hN⟩
+
+end Candidate
+\end{lstlisting}
+
+\section{Results}
+The proof file passes the project's local checker, \texttt{viridis-lean-check}, which runs the
+same stages as the verifier: denylist, compilation, statement match, axiom audit and kernel
+replay. It depends only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+No automated prover was needed. The first compile failed only because a lemma name
+(\texttt{div\_one\_div}) does not exist in the pinned Mathlib. The second compile passed. The
+sealed module carries the checks in Table~\ref{tab:checks}, all evaluated by the kernel over
+$\mathbb{Q}$ with \texttt{decide +kernel}. They agree with Theorem~\ref{thm:main}.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Check & Value \\
+\midrule
+sizes $1000,1000,10$ & $N_e=500/17\approx29.4$ \\
+parts 1 and 3 at the bottleneck & $10\le N_e\le3\cdot10=30$ \\
+part 2 & arithmetic mean $670\ge N_e$ \\
+constant size 50 over 4 generations & $N_e=\mathrm{arith}=50$ \\
+negative control: arithmetic mean in place of $N_e$ & $22\,N_e<670<23\,N_e$ \\
+negative control: sizes $1,-2$ & ``$N_e$''$=4>-1/2=$ arith; part 2 fails \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls in the sealed module.}
+\label{tab:checks}
+\end{table}
+
+The bottleneck row is the practical lesson. One generation at effective size~10 holds the
+effective size of a three-generation period below~30, however large the other two generations
+are. A plan that uses the arithmetic mean would expect~670. The last row shows why positivity
+is a hypothesis. With a negative ``size'' the reciprocal sum can shrink, and part~2 fails.
+
+Part~3 is deliberately coarse. As the other sizes grow without bound, $N_e\to t\,N_j$, so the
+factor~$t$ cannot be improved in general. In the example, $29.4$ is already close to the cap
+of~$30$.
+
+\begin{remark}[observation, not formalised]\label{rem:jensen}
+The function $y\mapsto\log(1-y/2)$ is concave on $[0,1]$. By Jensen's inequality applied to
+$y_i=1/N_i$ with $N_i\ge1$,
+$\prod_i(1-1/(2N_i))\le(1-1/(2N_e))^t$, with equality when all $N_i$ are equal. Plugging the
+harmonic-mean $N_e$ into the constant-size decay formula therefore slightly \emph{overstates}
+retained heterozygosity. For sizes $50,2,50$ the exact product is $0.7351$, and the
+harmonic-mean formula ($N_e=50/9$) gives $0.7536$. We have no Lean proof of this remark. It is
+a candidate for a later statement linking \texttt{P17.HeterozygosityDecay} and
+\texttt{P17.HarmonicNe}.
+\end{remark}
+
+\section{Frontier duty: premise \texttt{M-ClassBasinEquivalence}}
+Tonight's first deliverable was a test plan for \texttt{M-ClassBasinEquivalence}, on which two
+proved P29 statements rest. It says that a node's standing complexity can be replaced by gain
+at another node in the same basin and of no lower condition class. A decisive test needs public
+outcome data that pair each loss site with its cover site, record basin and condition class for
+both, and score value on one scale. We searched again. The closest public dataset we found pairs
+restored with reference tidal marshes, by preference within the same watershed (Dryad,
+doi:10.5061/dryad.31zcrjdwr). It records no condition class, and its reference sites are not
+loss sites. It could test only a weaker proxy, and its files are served through a redirecting
+download endpoint. USACE RIBITS ledgers link credits to permits, but we found no stable
+direct-file export that scores impact and compensation sites on one scale. We therefore
+proposed no plan, and the notes record what a later session could try.
+
+\section{Premise review}
+The module states inequalities about a harmonic mean, and it disclaims any claim about real
+populations. It is read, however, as the effective size of a real multi-generation period. We
+list one modelling premise, \texttt{M-HarmonicMeanNe}: over a period of fluctuating size, the
+stand loses heterozygosity at the rate of a constant Wright--Fisher population whose size is the
+harmonic mean of its per-generation effective sizes. Remark~\ref{rem:jensen} shows that this
+holds only approximately even inside the model. Overlapping generations in long-lived trees,
+or pollen and seed flow between stands, could break it in the field.
+
+\section{Limitations}
+The proof shows what follows from the definitions and hypotheses, not that they describe a real
+stand. The harmonic-mean rule is a first-order approximation within Wright--Fisher drift, which
+leaves out mutation, migration and selection and assumes discrete generations. The $N_i$ are
+effective, not census, sizes, and the statement does not say how to estimate them. Part~3 is
+coarse by a factor of $t$. The statement is about one period of $t$ generations and says
+nothing about recovery after it. Nothing here says that any Viridis product, plan or seed mix
+works.
+
+\section{Reproducibility}
+The proof is \texttt{proofs/P17.HarmonicNe.lean}. It is checked against the sealed module
+\texttt{ViridisStatements.P17.HarmonicNe} (SHA-256 \texttt{0e2d41c6\ldots fdf0cc}, sealed by
+D-079) with Lean \texttt{leanprover/lean4:v4.28.0} and Mathlib
+\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}, by running
+\texttt{viridis-lean-check proofs/P17.HarmonicNe.lean P17.HarmonicNe}. No data or other code
+is involved.
+
+\section{Changelog}
+\begin{itemize}
+\item 2026-12-28 (P17-T001): first version. Proposed \texttt{P17.HeterozygosityDecay} and
+\texttt{P17.HarmonicNe} with checked examples and negative controls. Registered test plan
+\texttt{P17-SARPowerLawIslands} for premise \texttt{E-PowerLawSAR}.
+\item 2026-12-29 (P17-T002): Lean proof of \texttt{P17.HeterozygosityDecay}. Added the premise
+review \texttt{M-WrightFisherDrift}. No plan for \texttt{M-ClassBasinEquivalence}.
+\item 2026-12-30 (P17-T003): Lean proof of \texttt{P17.HarmonicNe}. The paper is refocused on
+it, and the decay proof is cited as the previous step (see the 2026-12-29 version for its
+listing). Added the premise review \texttt{M-HarmonicMeanNe} and the Jensen observation
+(Remark~\ref{rem:jensen}, unformalised). Again no plan for \texttt{M-ClassBasinEquivalence}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

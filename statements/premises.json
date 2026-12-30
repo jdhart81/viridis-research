@@ -183,6 +183,22 @@
       ],
       "sha256": "1e3b491bbbef9988d2d47dae8be2cbddfebe51aa6240812cc15e8637cead80de"
     },
+    "P17.HarmonicNe": {
+      "premises": [
+        {
+          "id": "M-HarmonicMeanNe",
+          "kind": "modelling",
+          "tested_by": [],
+          "text": "Over a period of fluctuating size, the stand loses heterozygosity at the rate of a constant Wright-Fisher population whose effective size is the harmonic mean of its per-generation effective sizes."
+        }
+      ],
+      "rationale": "The statement is pure inequalities about a harmonic mean, and the module disclaims any claim about real populations. But it is presented as the effective size of a multi-generation period of a real stand, which rests on the modelling result that drift over a period with varying size equals drift at a constant size equal to the harmonic mean. That holds only approximately, with discrete generations and no migration or selection. Since we are unsure, we list it.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2026-12-30_P17"
+      ],
+      "sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc"
+    },
     "P17.HeterozygosityDecay": {
       "premises": [
         {

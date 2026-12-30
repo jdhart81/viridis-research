@@ -1,0 +1,36 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P17",
+ "task": "P17-T003",
+ "title": "One Bottleneck Caps Effective Size: A Lean Proof of the Harmonic-Mean Bounds on Effective Population Size",
+ "abstract": "A seed program for old-growth restoration has to know why a single poor generation matters more than many good ones. Over t generations with per-generation effective sizes N_0,...,N_{t-1}, the effective size of the whole period is the harmonic mean Ne = t / sum_i 1/N_i (Wright 1931; Crow and Kimura 1970). We give a Lean 4 proof, against a pinned Mathlib, of the sealed statement P17.HarmonicNe. For every t >= 1 and positive real sizes N_i: (1) every common lower bound of the N_i, in particular the smallest, is at most Ne; (2) Ne is at most the arithmetic mean; and (3) Ne <= t * N_j for every j, so one bottleneck caps the effective size whatever the other generations do. The proof is about fifty lines. Part 1 bounds each reciprocal term, part 2 is the Cauchy-Schwarz inequality applied to sqrt(N_i) and 1/sqrt(N_i), and part 3 keeps a single term of the reciprocal sum. We restate the sealed module's kernel-evaluated sanity checks. With sizes 1000, 1000 and 10, Ne = 500/17, about 29.4, within the bottleneck cap of 30 and far below the arithmetic mean of 670. Planning with the arithmetic mean would overstate Ne about 23-fold. A negative control shows that part 2 needs positive sizes. These are textbook results, not new theorems. The proof settles the arithmetic of the harmonic-mean model only. It does not settle whether a real stand's drift over a period is that of a constant population at the harmonic mean, or how to estimate per-generation effective sizes, which differ from census counts. We also explain why we again proposed no test plan for the premise M-ClassBasinEquivalence.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P17.HarmonicNe",
+   "proof_file": "proofs/P17.HarmonicNe.lean",
+   "text": "For every natural t >= 1 and every N : Fin t -> R with all N i > 0, the harmonic mean ne N = t / sum_i 1/N i satisfies: (1) m <= ne N for every m with m <= N i for all i; (2) ne N <= (sum_i N i)/t; (3) ne N <= t * N j for every j."
+  },
+  {
+   "id": "C2",
+   "kind": "conjecture",
+   "text": "Observation with a hand argument, not formalised: since log(1 - y/2) is concave in y = 1/N, the product of (1 - 1/(2 N_i)) over t generations is at most (1 - 1/(2 Ne))^t with Ne the harmonic mean, so using the harmonic-mean effective size in the constant-size decay formula slightly overstates retained heterozygosity, with equality when all N_i are equal."
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P17.HarmonicNe",
+   "rationale": "The statement is pure inequalities about a harmonic mean, and the module disclaims any claim about real populations. But it is presented as the effective size of a multi-generation period of a real stand, which rests on the modelling result that drift over a period with varying size equals drift at a constant size equal to the harmonic mean. That holds only approximately, with discrete generations and no migration or selection. Since we are unsure, we list it.",
+   "premises": [
+    {
+     "id": "M-HarmonicMeanNe",
+     "kind": "modelling",
+     "text": "Over a period of fluctuating size, the stand loses heterozygosity at the rate of a constant Wright-Fisher population whose effective size is the harmonic mean of its per-generation effective sizes."
+    }
+   ]
+  }
+ ],
+ "next_steps": "P17-T004: propose P17.SeedMix (concavity of 1 - sum p_a^2 under seed mixing, gain equal to the weighted spread between sources; link to P14.SimpsonBounds), and search and credit the composite/admixture provenancing literature. Consider a later statement that links the HeterozygosityDecay product to the harmonic mean (product <= (1 - 1/(2 Ne))^t). Frontier duty on M-ClassBasinEquivalence: check whether Dryad doi:10.5061/dryad.31zcrjdwr has a direct non-redirecting file URL (proxy test only), or find state mitigation monitoring exports that score impact and mitigation sites on one scale."
+}

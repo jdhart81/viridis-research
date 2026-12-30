@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-30",
+  "engine_sha": "6ab1a37a5cab33690a35fe3e80c42d460afe36ba",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-ClassBasinEquivalence",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "1fbc5dee41d73439f09dec2ca4d0b7493554469fce7b35d91a347f6a260deba0",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P17.HarmonicNe",
+      "statement_sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc",
+      "text": "For every natural t >= 1 and every N : Fin t -> R with all N i > 0, the harmonic mean ne N = t / sum_i 1/N i satisfies: (1) m <= ne N for every m with m <= N i for all i; (2) ne N <= (sum_i N i)/t; (3) ne N <= t * N j for every j.",
+      "trivial": false
+    },
+    "C2": {
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "NOT_APPLICABLE",
+        "reason": "stated without proof or test",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONJECTURED"
+      },
+      "kind": "conjecture",
+      "label": "ASSUMED",
+      "reason": "conjecture",
+      "text": "Observation with a hand argument, not formalised: since log(1 - y/2) is concave in y = 1/N, the product of (1 - 1/(2 N_i)) over t generations is at most (1 - 1/(2 Ne))^t with Ne the harmonic mean, so using the harmonic-mean effective size in the constant-size decay formula slightly overstates retained heterozygosity, with equality when all N_i are equal."
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "1fbc5dee41d73439f09dec2ca4d0b7493554469fce7b35d91a347f6a260deba0",
+      "durations": {
+        "check": 54.636,
+        "compile": 59.293,
+        "replay": 47.076
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P17.HarmonicNe",
+      "statement_sha256": "0e2d41c6a0a768c7583736d750a4f1668bb134de5a8720ddcbd7a61b49fdf0cc",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 8,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "1 premise(s) recorded; the proof is reported as conditional (PV4)",
+      "result": "accepted",
+      "statement_id": "P17.HarmonicNe"
+    }
+  ],
+  "project": "P17",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 5,
+    "entries": 6,
+    "resolved": [
+      "10.1007/978-3-030-79876-5_37",
+      "10.1016/j.biocon.2013.12.036",
+      "10.1093/genetics/16.2.97",
+      "10.1111/j.1752-4571.2008.00045.x",
+      "10.1145/3372885.3373824"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-30_P17",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P17-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

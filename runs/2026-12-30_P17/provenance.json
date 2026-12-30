@@ -1,0 +1,75 @@
+{
+  "agent": {
+    "duration_api_ms": 186196,
+    "duration_ms": 505933,
+    "final_message": "I proved `P17.HarmonicNe`, and the local `viridis-lean-check` gives `PASSED`. The proof depends only on `propext`, `Classical.choice` and `Quot.sound`. Only the verifier can award PROVEN.\n\n**The proof** (`out/proofs/P17.HarmonicNe.lean`, about 50 lines, no Aristotle jobs). Write S for the sum of the reciprocals 1/Nᵢ; it is positive.\n- **Part 1** (any common lower bound m ≤ Ne): each term m/Nᵢ is at most 1, so m·S ≤ t. This works whatever the sign of m.\n- **Part 2** (Ne ≤ arithmetic mean): Cauchy–Schwarz applied to √Nᵢ and 1/√Nᵢ gives t² ≤ (ΣN)·S.\n- **Part 3** (Ne ≤ t·Nⱼ, the bottleneck cap): S is at least its single term 1/Nⱼ.\n\nThe first compile failed only on a lemma name that doesn't exist in this Mathlib (`div_one_div`); the second passed.\n\n**Frontier duty (`M-ClassBasinEquivalence`):** I proposed no plan, and `notes.md` explains why under \"Frontier duty\". The closest public data is a Dryad dataset pairing restored with reference tidal marshes (doi:10.5061/dryad.31zcrjdwr). It records no condition class, its reference sites are not loss sites, and its downloads go through a redirecting endpoint, so it could only test a weaker version of the premise. I found no direct-file export from RIBITS (the Army Corps mitigation-credit tracking system) either. I opened no outcome data.\n\n**Paper and record:**\n- **Paper:** `paper/main.tex` builds on the 2026-12-29 paper. It covers the model, each part's proof, the full Lean listing, the sealed module's checks (sizes 1000, 1000, 10 give Ne = 500/17 ≈ 29.4, under the cap of 30 and about 23 times below the arithmetic mean of 670), limitations and a changelog. It follows the README on what the proof settles and what it does not, and cites Wright, Crow & Kimura, Frankham et al. and Broadhurst et al. I carried those references over from the prior run without re-checking them tonight. The paper compiles with `latexmk -pdf`, and I removed the build files from `out/`.\n- **Extra observation (claim C2, a conjecture, not in Lean):** by Jensen's inequality, putting the harmonic-mean Ne into the constant-size decay formula slightly overstates how much heterozygosity is kept. For sizes 50, 2, 50 the exact value is 0.7351 against 0.7536 from the formula.\n- **`run.json`:** has the formal claim, that conjecture and one premise review. The review lists `M-HarmonicMeanNe` (modelling): a real stand with fluctuating size loses diversity at the rate of a constant population at the harmonic mean.\n- **Next step:** the next session should propose `P17.SeedMix` (P17-T004).\n\nFiles are in `out/`:\n- `run.json`\n- `notes.md`\n- `proofs/P17.HarmonicNe.lean`\n- `paper/main.tex`\n- `paper/refs.bib`",
+    "is_error": false,
+    "num_turns": 13,
+    "permission_denials": [],
+    "present": true,
+    "session_id": "741499cb-8b34-453d-a8b4-b1fae7d02b76",
+    "stop_reason": "end_turn",
+    "subtype": "success",
+    "total_cost_usd": 0.99027,
+    "type": "result",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 51078,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "cache_creation_input_tokens": 51078,
+      "cache_read_input_tokens": 334510,
+      "fallback_credit": null,
+      "inference_geo": "global",
+      "input_tokens": 24,
+      "iterations": [],
+      "output_tokens": 17352,
+      "output_tokens_details": {
+        "thinking_tokens": 2819
+      },
+      "server_tool_use": {
+        "web_fetch_requests": 0,
+        "web_search_requests": 0
+      },
+      "service_tier": "standard",
+      "speed": "standard"
+    }
+  },
+  "agent_exit_code": 0,
+  "agent_timed_out": false,
+  "claude_code_version": "2.1.308",
+  "effort": "medium",
+  "egress": {
+    "allowed": {
+      "api.anthropic.com": 5
+    },
+    "bytes_down": 194712,
+    "bytes_up": 1064986,
+    "denied": {
+      "example.com (not on the allowlist)": 1
+    }
+  },
+  "github": {
+    "event": "schedule",
+    "head_sha": "24969be050189d3c63c3bbfa88642add3d0c4b53",
+    "run_attempt": 1,
+    "run_id": 52646819795,
+    "run_started_at": "2026-12-30T00:33:40Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/52646819795",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "model": "opus",
+  "plan": {
+    "date": "2026-12-30",
+    "prior_runs": [
+      "runs/2026-12-29_P17",
+      "runs/2026-12-28_P17"
+    ],
+    "project": "P17",
+    "run_started_at": "2026-12-30T00:33:40Z",
+    "task": "P17-T003",
+    "task_kind": "formal"
+  },
+  "schema": "viridis-provenance-v1"
+}
