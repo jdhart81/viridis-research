@@ -4,7 +4,7 @@
   "merged_runs": 67,
   "problems": 0,
   "proven_statements": 43,
-  "sealed_statements": 43,
+  "sealed_statements": 45,
   "tested_claims": 14
  },
  "epistemic": {
@@ -17,7 +17,8 @@
    },
    "statements": {
     "CONDITIONALLY_PROVED": 29,
-    "FORMALLY_PROVED": 14
+    "FORMALLY_PROVED": 14,
+    "UNRESOLVED": 2
    }
   },
   "frontier": {
@@ -385,7 +386,10 @@
      "verdicts": {}
     }
    ],
-   "unproved": [],
+   "unproved": [
+    "P20.BestSingleParcel",
+    "P20.CoverageSubmodular"
+   ],
    "unreviewed": []
   },
   "plan_verdicts": {
@@ -942,6 +946,22 @@
     "reason": "proved from 1 premise(s) about the world that the proof does not establish",
     "reviewed_by": "policy",
     "status": "CONDITIONALLY_PROVED"
+   },
+   "P20.BestSingleParcel": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
+   },
+   "P20.CoverageSubmodular": {
+    "formal": "UNPROVED",
+    "premise_contradicted": false,
+    "premises": null,
+    "reason": "no kernel-checked proof of the sealed statement",
+    "reviewed_by": null,
+    "status": "UNRESOLVED"
    },
    "P27.BitBudget": {
     "formal": "PROVED_CONDITIONAL",
@@ -3087,6 +3107,32 @@
    "sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
    "status": "PROVEN",
    "task": "P2-T014"
+  },
+  "P20.BestSingleParcel": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P20.BestSingleParcel.Statement",
+   "decision": "D-082",
+   "path": "lean/ViridisStatements/P20/BestSingleParcel.lean",
+   "project": "P20",
+   "proof": null,
+   "sealed_at": "2026-12-31T07:22:06Z",
+   "sealed_by": "policy",
+   "sha256": "af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa",
+   "status": "SEALED_UNPROVEN",
+   "task": "P20-T001"
+  },
+  "P20.CoverageSubmodular": {
+   "closed_by_single_tactic": false,
+   "constant": "ViridisStatements.P20.CoverageSubmodular.Statement",
+   "decision": "D-081",
+   "path": "lean/ViridisStatements/P20/CoverageSubmodular.lean",
+   "project": "P20",
+   "proof": null,
+   "sealed_at": "2026-12-31T07:22:06Z",
+   "sealed_by": "policy",
+   "sha256": "ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b",
+   "status": "SEALED_UNPROVEN",
+   "task": "P20-T001"
   },
   "P27.BitBudget": {
    "closed_by_single_tactic": false,
