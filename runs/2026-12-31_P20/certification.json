@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-31",
+  "engine_sha": "1211a0d27259167aad8d27fa3116332e3f65d579",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-BackwardSAR",
+    "result": "not_registered"
+  },
+  "labels": {},
+  "lean": {},
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 5,
+  "plan_registrations": [],
+  "premise_reviews": [],
+  "project": "P20",
+  "proposals": [
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b",
+      "statement_id": "P20.CoverageSubmodular",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    },
+    {
+      "compiled": true,
+      "messages": [],
+      "probe": {
+        "aesop": "not_closed",
+        "decide": "not_closed",
+        "linarith": "not_closed",
+        "norm_num": "not_closed",
+        "omega": "not_closed",
+        "rfl": "not_closed",
+        "simp": "not_closed",
+        "simp_all": "not_closed",
+        "tauto": "not_closed",
+        "trivial": "not_closed"
+      },
+      "sha256": "af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa",
+      "statement_id": "P20.BestSingleParcel",
+      "status": "compiled; no probe tactic closes it; submitted for sealing",
+      "trivial": false,
+      "violations": []
+    }
+  ],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 3,
+    "entries": 4,
+    "resolved": [
+      "10.1002/ecy.2861",
+      "10.1007/BF01588971",
+      "10.1038/35012251"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2026-12-31_P20",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P20-T001",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

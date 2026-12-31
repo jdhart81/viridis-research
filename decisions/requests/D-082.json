@@ -1,0 +1,30 @@
+{
+  "body_md": "The run [`runs/2026-12-31_P20`](https://github.com/jdhart81/viridis-research/tree/main/runs/2026-12-31_P20) (task P20-T001) proposes a new formal target `P20.BestSingleParcel`.\n\n- File: [`runs/2026-12-31_P20/proposals/P20.BestSingleParcel.lean`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-31_P20/proposals/P20.BestSingleParcel.lean), sha256 `af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa`\n- Rationale: [`runs/2026-12-31_P20/proposals/P20.BestSingleParcel.md`](https://github.com/jdhart81/viridis-research/blob/main/runs/2026-12-31_P20/proposals/P20.BestSingleParcel.md)\n- Verifier: compiles with the pinned toolchain; not closed by `aesop`, `decide`, `linarith`, `norm_num`, `omega`, `rfl`, `simp`, `simp_all`, `tauto`, `trivial`.\n\nSealing fixes these exact bytes as a target. Any later proof of it can be labelled PROVEN, so read the definitions, not just the theorem.\n\n<details><summary>Statement source</summary>\n\n```lean\nimport Mathlib\n\n/-!\n# P20 · The best parcel covers a fair share\n\nModel: as in `P20.CoverageSubmodular`, parcel `p` of type `α` covers the finite set `cover p` of\nspecies of type `β`, taken as a given input. If a nonempty selection `A` of `k = A.card` parcels\ntogether covers `U = (A.biUnion cover).card` species, then some parcel of `A` alone covers at\nleast `U / k` species. The statement is written without division: `U ≤ k * (cover x).card`.\n\n`Statement` (for all types `α`, `β` with decidable equality on `β`, every `cover` and every\nnonempty `A`): there is `x ∈ A` with `(A.biUnion cover).card ≤ A.card * (cover x).card`.\n\nThis is the pigeonhole step at the start of the greedy coverage guarantee (Nemhauser, Wolsey and\nFisher 1978). It is mathematics about finite sets only. Every parcel counts as one unit of budget\n(equal cost per parcel); budgets with unequal costs are a later extension. No claim is made about\nany real landscape, survey or reserve.\n-/\n\nnamespace ViridisStatements.P20.BestSingleParcel\n\n/-- **Proposed sealed target `P20.BestSingleParcel`.** -/\ndef Statement : Prop :=\n  ∀ (α β : Type) [DecidableEq β] (cover : α → Finset β) (A : Finset α),\n    A.Nonempty → ∃ x ∈ A, (A.biUnion cover).card ≤ A.card * (cover x).card\n\n/-! ## Sanity checks -/\n\n/-- Three parcels covering 12 species together: `{0,…,3}`, `{4,…,7}` and `{8,…,11}`, disjoint. -/\ndef exCover : Fin 3 → Finset (Fin 12) :=\n  ![{0, 1, 2, 3}, {4, 5, 6, 7}, {8, 9, 10, 11}]\n\n/-- Witness: the three parcels cover 12 species together, and one of them covers at least\n`12 / 3 = 4`. -/\nexample : (Finset.univ.biUnion exCover).card = 12 ∧\n    ∃ x ∈ (Finset.univ : Finset (Fin 3)), 12 ≤ 3 * (exCover x).card := by\n  decide\n\n/-- Witness with overlap: parcels `{0,1,2,3,4,5}`, `{0,1}`, `{6,7,8,9,10,11}` also cover 12, and\nthe first and third reach the share `4`; the second alone does not. -/\nexample : (Finset.univ.biUnion\n      (![{0, 1, 2, 3, 4, 5}, {0, 1}, {6, 7, 8, 9, 10, 11}] : Fin 3 → Finset (Fin 12))).card = 12 ∧\n    ¬ (12 ≤ 3 * ({0, 1} : Finset (Fin 12)).card) := by\n  decide\n\n/-- Negative control: with `A` empty there is no parcel to choose, so the conclusion fails even\nthough `0 ≤ 0 * c` for every `c`; the hypothesis `A.Nonempty` is needed. -/\nexample : ¬ ∃ x ∈ (∅ : Finset (Fin 3)),\n    ((∅ : Finset (Fin 3)).biUnion exCover).card ≤ (∅ : Finset (Fin 3)).card * (exCover x).card := by\n  decide\n\nend ViridisStatements.P20.BestSingleParcel\n\n```\n</details>",
+  "created_at": "2026-12-31T01:25:27Z",
+  "created_by": "verify:52870403449",
+  "effect": {
+    "probe": {
+      "aesop": "not_closed",
+      "decide": "not_closed",
+      "linarith": "not_closed",
+      "norm_num": "not_closed",
+      "omega": "not_closed",
+      "rfl": "not_closed",
+      "simp": "not_closed",
+      "simp_all": "not_closed",
+      "tauto": "not_closed",
+      "trivial": "not_closed"
+    },
+    "project": "P20",
+    "sha256": "af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa",
+    "source_path": "runs/2026-12-31_P20/proposals/P20.BestSingleParcel.lean",
+    "statement_id": "P20.BestSingleParcel",
+    "task": "P20-T001",
+    "type": "seal_statement"
+  },
+  "id": "D-082",
+  "posted_at": null,
+  "posted_comment_id": null,
+  "schema": "viridis-decision-request-v1",
+  "title": "Seal statement P20.BestSingleParcel proposed by runs/2026-12-31_P20"
+}

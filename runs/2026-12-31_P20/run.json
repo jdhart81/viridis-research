@@ -1,0 +1,21 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P20",
+ "task": "P20-T001",
+ "title": "Which parcels first? Proposed formal statements for diminishing returns of species coverage and the fair share of the best parcel",
+ "abstract": "Conservation buyers with a limited budget must decide which parcels to secure first. When each parcel contributes a list of species, the number of species covered by a selection has diminishing returns, which is what makes greedy ranking provably near-optimal. We fix two precise Lean 4 targets over Mathlib. P20.CoverageSubmodular states that coverage (the size of the union of species lists) is monotone and submodular, with the gains compared in the integers. P20.BestSingleParcel states that if k parcels together cover U species, one of them alone covers at least U/k, written without division. Both are classical results (Nemhauser, Wolsey and Fisher 1978). We give the statement modules, sanity checks and negative controls evaluated by decide, and the hypotheses and omissions of each. We claim no proof. We also explain why no preregistered test of the backward species-area premise could be proposed tonight.",
+ "claims": [],
+ "proposals": [
+  {
+   "statement_id": "P20.CoverageSubmodular",
+   "file": "proposals/P20.CoverageSubmodular.lean",
+   "rationale_file": "proposals/P20.CoverageSubmodular.md"
+  },
+  {
+   "statement_id": "P20.BestSingleParcel",
+   "file": "proposals/P20.BestSingleParcel.lean",
+   "rationale_file": "proposals/P20.BestSingleParcel.md"
+  }
+ ],
+ "next_steps": "Once Justin seals both statements, P20-T002 proves P20.CoverageSubmodular (hint: Finset.card_union_add_card_inter, Finset.inter_subset_inter_left, omega) and P20-T003 proves P20.BestSingleParcel (hint: Finset.exists_max_image, Finset.card_biUnion_le, Finset.sum_le_sum). Then P20-T004 proposes P20.GreedyGuarantee. Frontier duty for M-BackwardSAR is still open: look for a directly served CSV on an allowed host with whole-remnant species counts, a pre-loss species-area curve and the time since loss (for example a land-bridge island system)."
+}

@@ -1,7 +1,7 @@
 {
  "boundary": "Derived from the record at the commit that holds this file. PROVEN: a Lean proof of a statement sealed in advance, checked by the kernel on standard axioms; it certifies the formal statement, not its ecological or physical interpretation. TESTED: the verifier re-ran the analysis on inputs pinned by hash and reproduced the reported numbers; it certifies the computation, not the data's origin or the conclusion. Everything else in the record is ASSUMED or CONJECTURE. Epistemic status (I24) is given beside these labels on two independent tracks. Formal: a proof is FORMALLY_PROVED only when its reviewed list of premises about the world is empty, and CONDITIONALLY_PROVED otherwise. Empirical: a claim is EMPIRICALLY_SUPPORTED or EXPERIMENTALLY_FALSIFIED only by the verdict of an analysis plan registered before the run and re-executed on pinned data; a reproduced computation with no such plan is UNRESOLVED. A proof never raises the empirical track and a test never raises the formal one.",
  "counts": {
-  "merged_runs": 66,
+  "merged_runs": 67,
   "problems": 0,
   "proven_statements": 43,
   "sealed_statements": 43,
@@ -2545,6 +2545,17 @@
    "run_dir": "runs/2026-12-30_P17",
    "task": "P17-T003",
    "title": "One Bottleneck Caps Effective Size: A Lean Proof of the Harmonic-Mean Bounds on Effective Population Size"
+  },
+  {
+   "date": "2026-12-31",
+   "doi": null,
+   "labels": {},
+   "manifest_sha256": "690d7c2fe9c719037e27c4585be23a7616ae54a0ad090aa561c0e52eeddcf22d",
+   "paper_built": true,
+   "project": "P20",
+   "run_dir": "runs/2026-12-31_P20",
+   "task": "P20-T001",
+   "title": "Which parcels first? Proposed formal statements for diminishing returns of species coverage and the fair share of the best parcel"
   }
  ],
  "schema": "viridis-certified-index-v1",

@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,
+  keywordstyle=\color{blue!60!black},commentstyle=\color{green!40!black},
+  morekeywords={def,theorem,example,namespace,end,import,by,fun},
+  morecomment=[l]{--},morecomment=[s]{/-}{-/},
+  escapeinside={(*@}{@*)}}
+
+\newtheorem{proposition}{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\title{Which parcels first? Proposed formal statements for diminishing returns of species coverage and the fair share of the best parcel}
+\author{Justin Hart\\Viridis LLC}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conservation buyers with a limited budget must decide which parcels of land to secure first. When each parcel
+contributes a list of species (or habitat types), the number of species covered by a selection of parcels has
+diminishing returns, and this is what makes a simple greedy ranking provably near-optimal. This paper starts
+the P20 project by fixing two precise targets in the Lean~4 proof assistant over Mathlib. The first,
+\texttt{P20.CoverageSubmodular}, states that coverage, the size of the union of the species lists, is monotone and
+submodular. The second, \texttt{P20.BestSingleParcel}, states that if $k$ parcels together cover $U$ species, one of
+them alone covers at least $U/k$. Both are classical results (Nemhauser, Wolsey and Fisher, 1978). We give the
+statement modules, the sanity checks and negative controls that are evaluated by \texttt{decide}, and the hypotheses
+and omissions of each. We make no claim of proof: the statements are proposals for sealing, and proofs are
+later tasks. We also record why no preregistered test of the backward species--area premise could be proposed tonight.
+\end{abstract}
+
+\section{Introduction}
+Systematic conservation planning chooses sites so that together they represent as many features as possible
+\citep{margules2000}. Under a budget measured in parcels, the question is which parcels come first. Greedy ranking
+by marginal gain, which picks at each step the parcel that adds the most uncovered species, is the simplest answer
+and the basis of many prioritization tools \citep{moilanen2009}. Its worst-case guarantee, that $k$ greedy picks
+reach at least $1-(1-1/k)^k \ge 1-1/e$ of the best $k$-parcel coverage, rests on two facts about coverage:
+monotonicity with diminishing returns (submodularity), and the pigeonhole step saying the best single parcel already
+achieves a $1/k$ share \citep{nemhauser1978}.
+
+The Viridis programme fixes such statements as sealed Lean modules before anyone tries to prove them, so that a
+later proof is checked against a target that cannot drift. This paper reports the drafting of the first two
+P20 targets (task P20-T001). The mathematics is known. What we add is a precise, self-contained formulation with
+explicit hypotheses and controls that a machine can check.
+
+\section{Background and related work}
+A set function $f$ on subsets of a finite ground set is \emph{submodular} if
+$f(B\cup\{x\})-f(B)\le f(A\cup\{x\})-f(A)$ whenever $A\subseteq B$. Coverage functions
+$f(A)=|\bigcup_{p\in A} C_p|$ are the standard example. Nemhauser, Wolsey and Fisher \citep{nemhauser1978}
+analysed greedy maximization of monotone submodular functions under a cardinality constraint, which yields the
+$1-1/e$ bound. In reserve selection the corresponding principle is \emph{complementarity}: a parcel is worth what
+it adds to those already chosen \citep{margules2000,moilanen2009}.
+
+\section{Formal development}
+\begin{definition}
+Let $\alpha$ be a type of parcels and $\beta$ a type of species, and let $C:\alpha\to\mathrm{Finset}\,\beta$ give each
+parcel's species list. For a finite selection $A$, $\mathrm{cov}(A)=|\bigcup_{p\in A}C_p|$.
+\end{definition}
+
+\begin{proposition}[proposed target \texttt{P20.CoverageSubmodular}]
+For all $A\subseteq B$ and every parcel $x$: (1) $\mathrm{cov}(A)\le\mathrm{cov}(B)$; and
+(2) $\mathrm{cov}(B\cup\{x\})-\mathrm{cov}(B)\le\mathrm{cov}(A\cup\{x\})-\mathrm{cov}(A)$, with the differences taken in $\mathbb{Z}$.
+\end{proposition}
+\noindent\emph{Hand check.} The new species $C_x\setminus\bigcup B$ form a subset of $C_x\setminus\bigcup A$, because
+$\bigcup A\subseteq\bigcup B$. Part~(1) is the same inclusion.
+
+\begin{proposition}[proposed target \texttt{P20.BestSingleParcel}]
+For every nonempty finite $A$ there is $x\in A$ with $|\bigcup_{p\in A}C_p|\le |A|\cdot|C_x|$.
+\end{proposition}
+\noindent\emph{Hand check.} $|\bigcup_{p\in A}C_p|\le\sum_{p\in A}|C_p|\le|A|\max_{p\in A}|C_p|$, and the maximum is
+attained because $A$ is finite and nonempty.
+
+\paragraph{Formulation choices.} The submodularity gains are cast to $\mathbb{Z}$, so truncated subtraction on
+$\mathbb{N}$ cannot make the inequality vacuous or weaker. Forming $A\cup\{x\}$ needs decidable equality on
+parcels, a hypothesis that the project specification, which names only decidable equality on species, does not list.
+The fair-share statement is written without division.
+
+\paragraph{Lean statements.} The core of each module (the full files, with their documentation and checks, are in
+\texttt{proposals/}):
+\begin{lstlisting}
+/-- Number of species covered by the selection `A` when parcel `p` covers `cover p`. -/
+def cov {(*@$\alpha$@*) (*@$\beta$@*) : Type} [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*)) (A : Finset (*@$\alpha$@*)) : (*@$\mathbb{N}$@*) :=
+  (A.biUnion cover).card
+
+/-- **Proposed sealed target `P20.CoverageSubmodular`.** -/
+def Statement : Prop :=
+  (*@$\forall$@*) ((*@$\alpha$@*) (*@$\beta$@*) : Type) [DecidableEq (*@$\alpha$@*)] [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*)) (A B : Finset (*@$\alpha$@*)) (x : (*@$\alpha$@*)),
+    A (*@$\subseteq$@*) B (*@$\to$@*)
+      -- 1. coverage never decreases
+      cov cover A (*@$\le$@*) cov cover B (*@$\wedge$@*)
+      -- 2. diminishing returns
+      ((cov cover (insert x B) : (*@$\mathbb{Z}$@*)) - cov cover B (*@$\le$@*) (cov cover (insert x A) : (*@$\mathbb{Z}$@*)) - cov cover A)
+\end{lstlisting}
+\begin{lstlisting}
+/-- **Proposed sealed target `P20.BestSingleParcel`.** -/
+def Statement : Prop :=
+  (*@$\forall$@*) ((*@$\alpha$@*) (*@$\beta$@*) : Type) [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*)) (A : Finset (*@$\alpha$@*)),
+    A.Nonempty (*@$\to$@*) (*@$\exists$@*) x (*@$\in$@*) A, (A.biUnion cover).card (*@$\le$@*) A.card * (cover x).card
+\end{lstlisting}
+
+\section{Results: sanity checks and controls}
+Both modules compile under the pinned toolchain. Each carries \texttt{example}s closed by \texttt{decide}
+(Table~\ref{tab:checks}).
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lp{0.68\textwidth}@{}}
+\toprule
+Module & Check \\
+\midrule
+CoverageSubmodular & $a=\{1,2,3\}$, $b=\{3,4\}$, $x=\{3,4,5\}$: gain of $x$ after $\{a\}$ is 2, after $\{a,b\}$ is 1. \\
+ & Negative control: summing parcel sizes (double counting overlaps) gives gain 3 in both cases; additivity shows no diminishing returns, so the union is essential. \\
+BestSingleParcel & Three disjoint parcels covering 12 species: one covers at least 4. \\
+ & With overlap ($\{0..5\},\{0,1\},\{6..11\}$): the guarantee concerns the best parcel; $\{0,1\}$ alone falls short. \\
+ & Negative control: for $A=\emptyset$ no witness exists, so the hypothesis $A$ nonempty is needed. \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative controls included in the proposed modules.}
+\label{tab:checks}
+\end{table}
+
+\section{Frontier duty: the backward species--area premise}
+The programme asked for a preregistered test of the premise \texttt{M-BackwardSAR}, under which a remnant keeping a
+fraction $a$ of the area holds $S(aA)$ species, where $S$ is the pre-loss species--area curve. We did not propose a test.
+A decisive test needs whole-remnant species counts, a pre-loss curve and the time since loss. The best public candidate
+we found, FragSAD \citep{chase2019}, records species abundances in effort-standardized samples within fragments,
+and those are not whole-remnant counts. Its host was also not reachable from our environment. Details are in
+\texttt{notes.md}.
+
+\section{Limitations}
+These statements are mathematics about finite sets. Species lists per parcel are inputs. Occupancy errors carry through
+unchanged. Each species counts once and equally. Abundance, persistence, spatial configuration and connectivity
+are ignored. Every parcel costs the same, and budgets with unequal costs are a planned extension. We give no proofs
+here. The statements are proposals that become targets only once sealed. They are known results, not new theorems.
+
+\section{Reproducibility}
+The proposed modules are the files
+\begin{center}\texttt{proposals/P20.CoverageSubmodular.lean}\quad and\quad \texttt{proposals/P20.BestSingleParcel.lean},\end{center}
+checked with Lean \texttt{v4.28.0} and the Mathlib commit
+\begin{center}\texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}.\end{center}
+Running \texttt{lean} on each file re-checks every sanity
+example. The rationales are in the matching \texttt{.md} files.
+
+\section{Next steps}
+P20-T002 and P20-T003 prove the two statements once they are sealed. P20-T004 then proposes
+\texttt{P20.GreedyGuarantee}, the $1-(1-1/k)^k$ bound.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-31 (P20-T001): first version. Drafted both statement proposals, their checks and rationales, and
+recorded the frontier-duty outcome for \texttt{M-BackwardSAR}.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

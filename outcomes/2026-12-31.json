@@ -1,0 +1,37 @@
+{
+  "agent_minutes": 8.73,
+  "date": "2026-12-31",
+  "decision_requests": [
+    "D-081",
+    "D-082"
+  ],
+  "github": {
+    "event": "schedule",
+    "head_sha": "24969be050189d3c63c3bbfa88642add3d0c4b53",
+    "run_attempt": 1,
+    "run_id": 52870403449,
+    "run_started_at": "2026-12-31T00:26:50Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/52870403449",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {},
+  "manifest_sha256": "690d7c2fe9c719037e27c4585be23a7616ae54a0ad090aa561c0e52eeddcf22d",
+  "paper_built": true,
+  "project": "P20",
+  "proposed_statements": [
+    "P20.BestSingleParcel",
+    "P20.CoverageSubmodular"
+  ],
+  "proven_statements": [],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2026-12-31_P20",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P20-T001",
+  "title": "Which parcels first? Proposed formal statements for diminishing returns of species coverage and the fair share of the best parcel",
+  "written_at": "2026-12-31T01:25:25Z",
+  "written_by": "verify",
+  "zip_sha256": "3151a258cfd3b5283356960243fdc1b2e8ad87eb8a40dafa1c7dfba5b50451d4"
+}
