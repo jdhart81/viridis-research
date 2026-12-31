@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-082",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-31T01:25:32Z",
+  "posted_comment_id": 8240538347,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-8240538347",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P20.BestSingleParcel proposed by runs/2026-12-31_P20"
 }

@@ -23,8 +23,9 @@
     "type": "seal_statement"
   },
   "id": "D-081",
-  "posted_at": null,
-  "posted_comment_id": null,
+  "posted_at": "2026-12-31T01:25:31Z",
+  "posted_comment_id": 8240538100,
+  "posted_url": "https://github.com/jdhart81/viridis-engine/issues/1#issuecomment-8240538100",
   "schema": "viridis-decision-request-v1",
   "title": "Seal statement P20.CoverageSubmodular proposed by runs/2026-12-31_P20"
 }
