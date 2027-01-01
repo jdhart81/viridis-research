@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 3.33,
+  "date": "2027-01-01",
+  "github": {
+    "event": "schedule",
+    "head_sha": "62112cba914cabab2acfca1b75df5a7032133204",
+    "run_attempt": 1,
+    "run_id": 53062082209,
+    "run_started_at": "2027-01-01T00:26:42Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/53062082209",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P20.CoverageSubmodular",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "4748090f97bd7ba6d80628920eac0e8a094c09186a225defcb9b8407ceab96a6",
+  "paper_built": true,
+  "project": "P20",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P20.CoverageSubmodular"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2027-01-01_P20",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P20-T002",
+  "title": "Which parcels first? A Lean proof that species coverage has diminishing returns",
+  "written_at": "2027-01-01T01:22:02Z",
+  "written_by": "verify",
+  "zip_sha256": "c7fcfd5c7d9b42b8510f28bc464a7429db2ea5050dd0f0343ba93d8d55b71f1d"
+}

@@ -1,0 +1,25 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P20",
+ "task": "P20-T002",
+ "title": "Which parcels first? A Lean proof that species coverage has diminishing returns",
+ "abstract": "Conservation buyers with a limited budget must decide which parcels of land to secure first. Suppose each parcel contributes a list of species (or habitat types). The number of species covered by a selection of parcels then has diminishing returns, and this is what makes a simple greedy ranking provably near-optimal. The P20 project formalises this reasoning in the Lean 4 proof assistant over Mathlib. An earlier session proposed two targets, which are now sealed. In this paper we give a Lean proof of the first, P20.CoverageSubmodular. Let coverage be the size of the union of the species lists. Coverage is monotone, and the gain from adding a parcel to a larger selection is never more than the gain from adding it to a smaller one, with the gains compared in the integers. The proof takes a few lines. It uses inclusion-exclusion for the union of the new parcel's list with the already-covered set, and the fact that the overlap with a larger covered set can only grow. This is the classical submodularity of set coverage (Nemhauser, Wolsey and Fisher, 1978), not a new theorem. The result concerns finite sets only. Species lists are inputs, and nothing is claimed about any real landscape. We also record why we could not yet propose a preregistered test of the backward species-area premise.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P20.CoverageSubmodular",
+   "proof_file": "proofs/P20.CoverageSubmodular.lean",
+   "text": "For any parcels with finite species lists, the number of distinct species covered by a selection (size of the union) never decreases when the selection grows, and the integer gain from adding a parcel x to a selection B is at most the gain from adding x to any subset A of B (submodularity of set coverage)."
+  }
+ ],
+ "proposals": [],
+ "premise_reviews": [
+  {
+   "statement_id": "P20.CoverageSubmodular",
+   "rationale": "The sealed module is mathematics about finite sets and its own definition of coverage (size of a union of given finite sets); it states explicitly that species lists are inputs and that no claim is made about any real landscape, survey or reserve. Whether real species lists are correct, or whether distinct-species count is the right value of a selection, is outside the statement, so no field premise is listed.",
+   "premises": []
+  }
+ ],
+ "next_steps": "P20-T003: prove P20.BestSingleParcel (route: Finset.exists_max_image on cover-card over A, Finset.card_biUnion_le, Finset.sum_le_sum / Finset.sum_le_card_nsmul). Then P20-T004 proposes P20.GreedyGuarantee. Frontier duty M-BackwardSAR still open: Itescu et al. 2020 (Zenodo 4122429) is xlsx only and Jones et al. 2016 is journal supplement; look for a directly served CSV of island/remnant richness with area and isolation time, and note both papers already report isolation-time effects (plan would not be blind)."
+}

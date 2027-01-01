@@ -1,0 +1,91 @@
+{
+  "date": "2027-01-01",
+  "engine_sha": "c3c8e16ad274b484eca4860437a4b87cd4ab2730",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-BackwardSAR",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "022f3176eb5171abefcdc647c238e6b4d38ff25d6938fd2e109ddb4b88545189",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P20.CoverageSubmodular",
+      "statement_sha256": "ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b",
+      "text": "For any parcels with finite species lists, the number of distinct species covered by a selection (size of the union) never decreases when the selection grows, and the integer gain from adding a parcel x to a selection B is at most the gain from adding x to any subset A of B (submodularity of set coverage).",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "022f3176eb5171abefcdc647c238e6b4d38ff25d6938fd2e109ddb4b88545189",
+      "durations": {
+        "check": 10.177,
+        "compile": 13.404,
+        "replay": 11.64
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P20.CoverageSubmodular",
+      "statement_sha256": "ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 7,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P20.CoverageSubmodular"
+    }
+  ],
+  "project": "P20",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 5,
+    "entries": 6,
+    "resolved": [
+      "10.1002/ecy.2861",
+      "10.1007/BF01588971",
+      "10.1016/j.biocon.2016.04.036",
+      "10.1038/35012251",
+      "10.1111/geb.13024"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2027-01-01_P20",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P20-T002",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

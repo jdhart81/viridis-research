@@ -1,0 +1,204 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,
+  keywordstyle=\color{blue!60!black},commentstyle=\color{green!40!black},
+  morekeywords={def,theorem,example,namespace,end,import,by,fun,have,intro,refine,exact,rw,unfold,omega,open},
+  morecomment=[l]{--},morecomment=[s]{/-}{-/},
+  escapeinside={(*@}{@*)}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Which parcels first? A Lean proof that species coverage has diminishing returns}
+\author{Justin Hart\\Viridis LLC}
+\date{1 January 2027}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Conservation buyers with a limited budget must decide which parcels of land to secure first. Suppose each parcel
+contributes a list of species (or habitat types). The number of species covered by a selection of parcels then has
+diminishing returns, and this is what makes a simple greedy ranking provably near-optimal. The P20 project formalises
+this reasoning in the Lean~4 proof assistant over Mathlib. An earlier session proposed two targets, which are now sealed.
+In this paper we give a Lean proof of the first, \texttt{P20.CoverageSubmodular}. Let coverage be the size of the union
+of the species lists. Coverage is monotone, and the gain from adding a parcel to a larger selection is never more than
+the gain from adding it to a smaller one, with the gains compared in the integers. The proof takes a few lines. It uses
+inclusion--exclusion for the union of the new parcel's list with the already-covered set, and the fact that the overlap
+with a larger covered set can only grow. This is the classical submodularity of set coverage (Nemhauser, Wolsey and
+Fisher, 1978), not a new theorem. The result concerns finite sets only. Species lists are inputs, and nothing is
+claimed about any real landscape. We also record why we could not yet propose a preregistered test of the backward
+species--area premise.
+\end{abstract}
+
+\section{Introduction}
+Systematic conservation planning chooses sites so that together they represent as many features as possible
+\citep{margules2000}. When the budget is a number of parcels, the question is which parcels come first. Greedy
+ranking by marginal gain picks at each step the parcel that adds the most uncovered species. It is the simplest answer
+and the basis of many prioritization tools \citep{moilanen2009}. Its worst-case guarantee is that $k$ greedy picks
+reach at least $1-(1-1/k)^k \ge 1-1/e$ of the best $k$-parcel coverage. The guarantee rests on two facts about
+coverage: it is monotone with diminishing returns (submodular), and the best single parcel already achieves a $1/k$
+share \citep{nemhauser1978}.
+
+The Viridis programme fixes such statements as sealed Lean modules before anyone tries to prove them. A later proof is
+then checked against a target that cannot drift. The first session (P20-T001) drafted two targets, and both have since
+been sealed. This paper reports task P20-T002, a Lean proof of the first target, \texttt{P20.CoverageSubmodular}. The
+second target, \texttt{P20.BestSingleParcel}, is task P20-T003 and is not addressed here.
+
+\paragraph{What this settles and what it does not.} Once accepted, the proof settles one mathematical fact. In the
+model where each parcel has a fixed finite species list and a selection is worth the size of the union of its lists,
+value is monotone and submodular. It does not settle that any real landscape, survey or reserve programme behaves this
+way. It does not settle that greedy ranking is near-optimal: that is the later target \texttt{P20.GreedyGuarantee},
+which also needs \texttt{P20.BestSingleParcel}. It does not settle that any Viridis product or plan works. Species
+lists per parcel are inputs, and occupancy errors in them (project P16) carry through unchanged. Every parcel is
+assumed to cost the same, and budgets with unequal costs are a planned extension. The result is known
+\citep{nemhauser1978}. Our contribution is a machine-checkable proof against a fixed statement.
+
+\section{Background and related work}
+A set function $f$ on subsets of a finite ground set is \emph{submodular} if
+$f(B\cup\{x\})-f(B)\le f(A\cup\{x\})-f(A)$ whenever $A\subseteq B$. Coverage functions
+$f(A)=|\bigcup_{p\in A} C_p|$ are the standard example. Nemhauser, Wolsey and Fisher \citep{nemhauser1978}
+analysed greedy maximisation of monotone submodular functions under a cardinality constraint, which yields the
+$1-1/e$ bound. In reserve selection the corresponding principle is \emph{complementarity}: a parcel is worth what
+it adds to those already chosen \citep{margules2000,moilanen2009}.
+
+\section{Model and statement}
+\begin{definition}
+Let $\alpha$ be a type of parcels and $\beta$ a type of species, both with decidable equality, and let
+$C:\alpha\to\mathrm{Finset}\,\beta$ give each parcel's species list. For a finite selection $A$,
+$\mathrm{cov}(A)=|\bigcup_{p\in A}C_p|$. In Lean this is \texttt{(A.biUnion cover).card}.
+\end{definition}
+
+\begin{theorem}[sealed target \texttt{P20.CoverageSubmodular}]\label{thm:main}
+For all types $\alpha,\beta$, every $C$, all finite $A\subseteq B$ and every parcel $x$:
+(1) $\mathrm{cov}(A)\le\mathrm{cov}(B)$; and
+(2) $\mathrm{cov}(B\cup\{x\})-\mathrm{cov}(B)\le\mathrm{cov}(A\cup\{x\})-\mathrm{cov}(A)$, with both sides in $\mathbb{Z}$.
+\end{theorem}
+
+The gains are cast to $\mathbb{Z}$, so truncated subtraction on $\mathbb{N}$ cannot weaken the inequality. The parcel
+$x$ may already belong to $A$ or $B$. In that case the corresponding gain is $0$, and the statement still holds.
+
+\section{Proof}
+Write $U_A=\bigcup_{p\in A}C_p$.
+\begin{lemma}[monotonicity]\label{lem:mono}
+If $A\subseteq B$ then $U_A\subseteq U_B$, hence $\mathrm{cov}(A)\le\mathrm{cov}(B)$.
+\end{lemma}
+\begin{lemma}[gain formula]\label{lem:gain}
+For every $A$ and $x$, $\mathrm{cov}(A\cup\{x\}) + |C_x\cap U_A| = |C_x| + \mathrm{cov}(A)$.
+\end{lemma}
+\begin{proof}
+$U_{A\cup\{x\}} = C_x\cup U_A$, and $|S\cup T|+|S\cap T|=|S|+|T|$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part (1) is Lemma~\ref{lem:mono}. For part (2), Lemma~\ref{lem:gain} gives the gain
+$\mathrm{cov}(A\cup\{x\})-\mathrm{cov}(A)=|C_x|-|C_x\cap U_A|$, and likewise for $B$. By Lemma~\ref{lem:mono},
+$C_x\cap U_A\subseteq C_x\cap U_B$, so the overlap is no smaller for $B$ and the gain is no larger. The
+final step is linear arithmetic over the integers.
+\end{proof}
+
+\paragraph{Lean proof.} The candidate file \texttt{proofs/P20.CoverageSubmodular.lean} follows this argument
+line by line. The linear-arithmetic step, including the casts from $\mathbb{N}$ to $\mathbb{Z}$, is closed by
+\texttt{omega}.
+\begin{lstlisting}
+theorem cov_mono {(*@$\alpha$@*) (*@$\beta$@*) : Type} [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*)) {A B : Finset (*@$\alpha$@*)}
+    (h : A (*@$\subseteq$@*) B) : cov cover A (*@$\le$@*) cov cover B :=
+  Finset.card_le_card (Finset.biUnion_subset_biUnion_of_subset_left cover h)
+
+theorem biUnion_insert_eq {(*@$\alpha$@*) (*@$\beta$@*) : Type} [DecidableEq (*@$\alpha$@*)] [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*))
+    (A : Finset (*@$\alpha$@*)) (x : (*@$\alpha$@*)) : (insert x A).biUnion cover = cover x (*@$\cup$@*) A.biUnion cover :=
+  Finset.biUnion_insert
+
+theorem cov_insert_add {(*@$\alpha$@*) (*@$\beta$@*) : Type} [DecidableEq (*@$\alpha$@*)] [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*))
+    (A : Finset (*@$\alpha$@*)) (x : (*@$\alpha$@*)) :
+    cov cover (insert x A) + (cover x (*@$\cap$@*) A.biUnion cover).card
+      = (cover x).card + cov cover A := by
+  unfold cov
+  rw [biUnion_insert_eq]
+  exact Finset.card_union_add_card_inter _ _
+
+theorem main : ViridisStatements.P20.CoverageSubmodular.Statement := by
+  intro (*@$\alpha$@*) (*@$\beta$@*) _ _ cover A B x hAB
+  refine (*@$\langle$@*)cov_mono cover hAB, ?_(*@$\rangle$@*)
+  have hA := cov_insert_add cover A x
+  have hB := cov_insert_add cover B x
+  have hI : (cover x (*@$\cap$@*) A.biUnion cover).card (*@$\le$@*) (cover x (*@$\cap$@*) B.biUnion cover).card :=
+    Finset.card_le_card
+      (Finset.inter_subset_inter_left (Finset.biUnion_subset_biUnion_of_subset_left cover hAB))
+  omega
+\end{lstlisting}
+The project's checker (\texttt{viridis-lean-check}), which runs the verifier's stages, accepted the file on its
+first run. It compiled, matched the sealed statement, depended only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and replayed in the kernel. We did not need the automated prover
+Aristotle.
+
+\section{Sanity checks}
+The sealed module contains checks closed by \texttt{decide} (Table~\ref{tab:checks}). They pin the statement to the
+intended meaning. The negative control shows why the union matters: double-counted area is additive, so the
+inequality in Theorem~\ref{thm:main} would hold there only with equality and would show no drop.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}p{0.92\textwidth}@{}}
+\toprule
+Parcels $a=\{1,2,3\}$, $b=\{3,4\}$, $x=\{3,4,5\}$: gain of $x$ after $\{a\}$ is $2$ (species 4, 5); after $\{a,b\}$ it is $1$ (species 5). \\
+Both parts of the statement on this instance, with $A=\{a\}$ and $B=\{a,b\}$. \\
+Negative control: with parcel sizes summed (overlaps double-counted), the gain of $x$ is $3$ after $\{a\}$ and still $3$ after $\{a,b\}$. \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative control in the sealed module \texttt{P20.CoverageSubmodular}.}
+\label{tab:checks}
+\end{table}
+
+\section{Frontier duty: the backward species--area premise}
+The programme asked for a preregistered test of the premise \texttt{M-BackwardSAR}. Under it, a remnant keeping a
+fraction $a$ of the area holds $S(aA)$ species, where $S$ is the pre-loss species--area curve, whatever the time since
+loss. One testable implication is the clause about time since loss. In a regression of log richness on log area and
+time since isolation, a clearly nonzero time coefficient would contradict the premise. We found two suitable data sources:
+Aegean land-bridge islands \citep{itescu2020} and reservoir land-bridge islands \citep{jones2016}. Neither is served as a
+plain CSV, JSON or text file on an allowed host. The Aegean data are published only as a spreadsheet archive, and
+the reservoir database is journal supplementary material. Both papers also already report effects of isolation time.
+A plan fixed now would therefore not be blind to the direction of the result. We proposed no plan. As in the first
+session, FragSAD \citep{chase2019} was set aside because it records within-fragment samples rather than
+whole-remnant counts.
+
+\section{Limitations}
+Theorem~\ref{thm:main} is mathematics about finite sets. Species lists per parcel are inputs, and occupancy errors carry
+through unchanged. Each species counts once and with equal weight. Abundance, persistence, spatial configuration
+and connectivity are ignored. Every parcel costs the same. A proof shows what follows from the model, not that the
+model describes a real landscape. The result is a known theorem.
+
+\section{Reproducibility}
+The candidate proof is \texttt{proofs/P20.CoverageSubmodular.lean}. It targets the sealed module with
+SHA-256 \texttt{ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b}, under Lean \texttt{v4.28.0} and
+Mathlib commit \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. Running
+\begin{center}\texttt{viridis-lean-check proofs/P20.CoverageSubmodular.lean P20.CoverageSubmodular}\end{center}
+repeats all checks.
+
+\section{Next steps}
+P20-T003 proves \texttt{P20.BestSingleParcel}. The suggested route is \texttt{Finset.exists\_max\_image},
+\texttt{Finset.card\_biUnion\_le} and \texttt{Finset.sum\_le\_sum}. After that, P20-T004 proposes
+\texttt{P20.GreedyGuarantee}, the $1-(1-1/k)^k$ bound.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-31 (P20-T001): first version. Drafted both statement proposals, their checks and rationales, and
+recorded the frontier-duty outcome for \texttt{M-BackwardSAR}.
+\item 2027-01-01 (P20-T002): added the Lean proof of the sealed \texttt{P20.CoverageSubmodular} (model, lemmas, proof,
+listing). Updated the title and abstract. Revisited the frontier duty with land-bridge island sources
+\citep{itescu2020,jones2016}. Still no plan was proposed.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}
