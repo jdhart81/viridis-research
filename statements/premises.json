@@ -1,9 +1,9 @@
 {
   "pending_empty": {
-    "P20.CoverageSubmodular": {
-      "rationale": "The sealed module is mathematics about finite sets and its own definition of coverage (size of a union of given finite sets); it states explicitly that species lists are inputs and that no claim is made about any real landscape, survey or reserve. Whether real species lists are correct, or whether distinct-species count is the right value of a selection, is outside the statement, so no field premise is listed.",
-      "run_dir": "runs/2027-01-01_P20",
-      "sha256": "ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b"
+    "P20.BestSingleParcel": {
+      "rationale": "Pure pigeonhole on finite sets: some member of a nonempty family has size at least the union's size divided by the family size. The module disclaims any claim about real landscapes. Equal cost per parcel is a scope choice (budget = A.card), not an assertion about nature, so no field premise is listed.",
+      "run_dir": "runs/2027-01-02_P20",
+      "sha256": "af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa"
     }
   },
   "schema": "viridis-premises-v1",
@@ -354,6 +354,16 @@
       "runs": [],
       "sha256": "a966ef3b1e3bb10cb9336686d71ec5c8b85c442fc1a21e6d3c2a13c7b6622179",
       "source": "Bootstrap review by a Claude session on 2026-11-22, read from the sealed module; merged by the owner. Recorded as policy so that later nightly reviews can still add a premise (PV6)."
+    },
+    "P20.CoverageSubmodular": {
+      "premises": [],
+      "rationale": "The sealed module is mathematics about finite sets and its own definition of coverage (size of a union of given finite sets); it states explicitly that species lists are inputs and that no claim is made about any real landscape, survey or reserve. Whether real species lists are correct, or whether distinct-species count is the right value of a selection, is outside the statement, so no field premise is listed. | Independent reading: the module defines coverage as the size of a union of given finite sets and proves monotonicity and submodularity of that set function. It states that species lists are inputs and that no claim is made about any real landscape, survey or reserve, so no field premise is listed.",
+      "reviewed_by": "policy",
+      "runs": [
+        "runs/2027-01-01_P20",
+        "runs/2027-01-02_P20"
+      ],
+      "sha256": "ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b"
     },
     "P27.BitBudget": {
       "premises": [

@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage[numbers]{natbib}
+\usepackage{hyperref}
+
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,breaklines=true,frame=single,
+  keywordstyle=\color{blue!60!black},commentstyle=\color{green!40!black},
+  morekeywords={def,theorem,example,namespace,end,import,by,fun,have,intro,refine,exact,rw,unfold,omega,open},
+  morecomment=[l]{--},morecomment=[s]{/-}{-/},
+  escapeinside={(*@}{@*)}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{Which parcels first? Lean proofs that species coverage has diminishing returns and that the best parcel covers a fair share}
+\author{Justin Hart\\Viridis LLC}
+\date{2 January 2027}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Conservation buyers with a limited budget must decide which parcels of land to secure first. Suppose each parcel
+contributes a list of species (or habitat types), and a selection is worth the number of distinct species it covers.
+The classical guarantee for greedy ranking then rests on two facts. Coverage has diminishing returns, and among any
+$k$ parcels the best one alone covers at least a $1/k$ share of what the $k$ cover together. The P20 project formalises
+this reasoning in the Lean~4 proof assistant over Mathlib, against statements sealed before any proof was attempted.
+An earlier session gave a Lean proof of the first fact, \texttt{P20.CoverageSubmodular}. In this paper we also give a
+Lean proof of the second, \texttt{P20.BestSingleParcel}: for every nonempty selection $A$ there is a parcel $x\in A$
+with $|\bigcup_{p\in A}C_p|\le |A|\cdot|C_x|$. The proof is three steps. Pick the parcel with the largest list. The union
+is no larger than the sum of the list sizes, and that sum is no larger than $|A|$ times the largest size. Both results
+are known \citep{nemhauser1978} and concern finite sets only. Species lists are inputs, every parcel counts as one unit
+of budget, and nothing is claimed about any real landscape. We also explain why we did not propose a preregistered
+test of the independent-links premise behind the corridor reliability statement of project P6.
+On a strictly serial route, the product rule holds by construction for conditional link rates. A test needs per-link rates
+measured on animals not selected by earlier links, and we found no openly served data with that design.
+\end{abstract}
+
+\section{Introduction}
+Systematic conservation planning chooses sites so that together they represent as many features as possible
+\citep{margules2000}. When the budget is a number of parcels, the question is which parcels come first. Greedy
+ranking by marginal gain picks at each step the parcel that adds the most uncovered species. It is the simplest answer
+and the basis of many prioritization tools \citep{moilanen2009}. Its worst-case guarantee is that $k$ greedy picks
+reach at least $1-(1-1/k)^k \ge 1-1/e$ of the best $k$-parcel coverage. The guarantee rests on two facts about
+coverage: it is monotone with diminishing returns (submodular), and the best single parcel already achieves a $1/k$
+share \citep{nemhauser1978}.
+
+The Viridis programme fixes such statements as sealed Lean modules before anyone tries to prove them. A later proof is
+then checked against a target that cannot drift. The first session (P20-T001) drafted two targets, and both have since
+been sealed. Task P20-T002 gave a Lean proof of the first target, \texttt{P20.CoverageSubmodular}
+(Section~\ref{sec:sub}). This paper adds task P20-T003, a Lean proof of the second target,
+\texttt{P20.BestSingleParcel} (Section~\ref{sec:best}). With both in place, the project's \emph{known} rung is complete.
+
+\paragraph{What this settles and what it does not.} Once accepted, the two proofs settle two mathematical facts. Take
+the model where each parcel has a fixed finite species list and a selection is worth the size of the union of its lists.
+Then value is monotone and submodular, and in every nonempty selection of $k$ parcels some parcel alone covers at least
+$1/k$ of what the selection covers. They do not settle that any real landscape, survey or reserve programme behaves
+this way. They do not settle that greedy ranking is near-optimal: that is the later target
+\texttt{P20.GreedyGuarantee} (task P20-T004), which builds on both. It does not settle that any Viridis product or plan works. Species
+lists per parcel are inputs, and occupancy errors in them (project P16) carry through unchanged. Every parcel is
+assumed to cost the same, and budgets with unequal costs are a planned extension. The result is known
+\citep{nemhauser1978}. Our contribution is a machine-checkable proof against a fixed statement.
+
+\section{Background and related work}
+A set function $f$ on subsets of a finite ground set is \emph{submodular} if
+$f(B\cup\{x\})-f(B)\le f(A\cup\{x\})-f(A)$ whenever $A\subseteq B$. Coverage functions
+$f(A)=|\bigcup_{p\in A} C_p|$ are the standard example. Nemhauser, Wolsey and Fisher \citep{nemhauser1978}
+analysed greedy maximisation of monotone submodular functions under a cardinality constraint, which yields the
+$1-1/e$ bound. In reserve selection the corresponding principle is \emph{complementarity}: a parcel is worth what
+it adds to those already chosen \citep{margules2000,moilanen2009}. The first step of the greedy analysis is an
+averaging (pigeonhole) argument. The $k$ parcels of an optimal selection together cover $\mathrm{OPT}$ species,
+so one of them covers at least $\mathrm{OPT}/k$, and the first greedy pick does at least as well. Applied to the
+residual coverage after each pick, the same argument gives the geometric recursion behind $1-(1-1/k)^k$
+\citep{nemhauser1978}.
+
+\section{Diminishing returns: \texttt{P20.CoverageSubmodular}}\label{sec:sub}
+\subsection{Model and statement}
+\begin{definition}
+Let $\alpha$ be a type of parcels and $\beta$ a type of species, both with decidable equality, and let
+$C:\alpha\to\mathrm{Finset}\,\beta$ give each parcel's species list. For a finite selection $A$,
+$\mathrm{cov}(A)=|\bigcup_{p\in A}C_p|$. In Lean this is \texttt{(A.biUnion cover).card}.
+\end{definition}
+
+\begin{theorem}[sealed target \texttt{P20.CoverageSubmodular}]\label{thm:main}
+For all types $\alpha,\beta$, every $C$, all finite $A\subseteq B$ and every parcel $x$:
+(1) $\mathrm{cov}(A)\le\mathrm{cov}(B)$; and
+(2) $\mathrm{cov}(B\cup\{x\})-\mathrm{cov}(B)\le\mathrm{cov}(A\cup\{x\})-\mathrm{cov}(A)$, with both sides in $\mathbb{Z}$.
+\end{theorem}
+
+The gains are cast to $\mathbb{Z}$, so truncated subtraction on $\mathbb{N}$ cannot weaken the inequality. The parcel
+$x$ may already belong to $A$ or $B$. In that case the corresponding gain is $0$, and the statement still holds.
+
+\subsection{Proof}
+Write $U_A=\bigcup_{p\in A}C_p$.
+\begin{lemma}[monotonicity]\label{lem:mono}
+If $A\subseteq B$ then $U_A\subseteq U_B$, hence $\mathrm{cov}(A)\le\mathrm{cov}(B)$.
+\end{lemma}
+\begin{lemma}[gain formula]\label{lem:gain}
+For every $A$ and $x$, $\mathrm{cov}(A\cup\{x\}) + |C_x\cap U_A| = |C_x| + \mathrm{cov}(A)$.
+\end{lemma}
+\begin{proof}
+$U_{A\cup\{x\}} = C_x\cup U_A$, and $|S\cup T|+|S\cap T|=|S|+|T|$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Part (1) is Lemma~\ref{lem:mono}. For part (2), Lemma~\ref{lem:gain} gives the gain
+$\mathrm{cov}(A\cup\{x\})-\mathrm{cov}(A)=|C_x|-|C_x\cap U_A|$, and likewise for $B$. By Lemma~\ref{lem:mono},
+$C_x\cap U_A\subseteq C_x\cap U_B$, so the overlap is no smaller for $B$ and the gain is no larger. The
+final step is linear arithmetic over the integers.
+\end{proof}
+
+\paragraph{Lean proof.} The candidate file \texttt{proofs/P20.CoverageSubmodular.lean} follows this argument
+line by line. The linear-arithmetic step, including the casts from $\mathbb{N}$ to $\mathbb{Z}$, is closed by
+\texttt{omega}.
+\begin{lstlisting}
+theorem cov_mono {(*@$\alpha$@*) (*@$\beta$@*) : Type} [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*)) {A B : Finset (*@$\alpha$@*)}
+    (h : A (*@$\subseteq$@*) B) : cov cover A (*@$\le$@*) cov cover B :=
+  Finset.card_le_card (Finset.biUnion_subset_biUnion_of_subset_left cover h)
+
+theorem biUnion_insert_eq {(*@$\alpha$@*) (*@$\beta$@*) : Type} [DecidableEq (*@$\alpha$@*)] [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*))
+    (A : Finset (*@$\alpha$@*)) (x : (*@$\alpha$@*)) : (insert x A).biUnion cover = cover x (*@$\cup$@*) A.biUnion cover :=
+  Finset.biUnion_insert
+
+theorem cov_insert_add {(*@$\alpha$@*) (*@$\beta$@*) : Type} [DecidableEq (*@$\alpha$@*)] [DecidableEq (*@$\beta$@*)] (cover : (*@$\alpha$@*) (*@$\to$@*) Finset (*@$\beta$@*))
+    (A : Finset (*@$\alpha$@*)) (x : (*@$\alpha$@*)) :
+    cov cover (insert x A) + (cover x (*@$\cap$@*) A.biUnion cover).card
+      = (cover x).card + cov cover A := by
+  unfold cov
+  rw [biUnion_insert_eq]
+  exact Finset.card_union_add_card_inter _ _
+
+theorem main : ViridisStatements.P20.CoverageSubmodular.Statement := by
+  intro (*@$\alpha$@*) (*@$\beta$@*) _ _ cover A B x hAB
+  refine (*@$\langle$@*)cov_mono cover hAB, ?_(*@$\rangle$@*)
+  have hA := cov_insert_add cover A x
+  have hB := cov_insert_add cover B x
+  have hI : (cover x (*@$\cap$@*) A.biUnion cover).card (*@$\le$@*) (cover x (*@$\cap$@*) B.biUnion cover).card :=
+    Finset.card_le_card
+      (Finset.inter_subset_inter_left (Finset.biUnion_subset_biUnion_of_subset_left cover hAB))
+  omega
+\end{lstlisting}
+The project's checker (\texttt{viridis-lean-check}), which runs the verifier's stages, accepted the file on its
+first run. It compiled, matched the sealed statement, depended only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, and replayed in the kernel. We did not need the automated prover
+Aristotle.
+
+\subsection{Sanity checks}
+The sealed module contains checks closed by \texttt{decide} (Table~\ref{tab:checks}). They pin the statement to the
+intended meaning. The negative control shows why the union matters: double-counted area is additive, so the
+inequality in Theorem~\ref{thm:main} would hold there only with equality and would show no drop.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}p{0.92\textwidth}@{}}
+\toprule
+Parcels $a=\{1,2,3\}$, $b=\{3,4\}$, $x=\{3,4,5\}$: gain of $x$ after $\{a\}$ is $2$ (species 4, 5); after $\{a,b\}$ it is $1$ (species 5). \\
+Both parts of the statement on this instance, with $A=\{a\}$ and $B=\{a,b\}$. \\
+Negative control: with parcel sizes summed (overlaps double-counted), the gain of $x$ is $3$ after $\{a\}$ and still $3$ after $\{a,b\}$. \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative control in the sealed module \texttt{P20.CoverageSubmodular}.}
+\label{tab:checks}
+\end{table}
+
+\section{The best parcel covers a fair share: \texttt{P20.BestSingleParcel}}\label{sec:best}
+\subsection{Model and statement}
+The model is the one of Section~\ref{sec:sub}. Parcel $p$ covers the finite set $C_p$ of species, taken as given, and a
+selection $A$ of $k=|A|$ parcels covers $U=\mathrm{cov}(A)$ species. Each parcel counts as one unit of budget.
+\begin{theorem}[sealed target \texttt{P20.BestSingleParcel}]\label{thm:best}
+For all types $\alpha,\beta$ (with decidable equality on $\beta$), every $C:\alpha\to\mathrm{Finset}\,\beta$ and every
+nonempty finite $A$, there is $x\in A$ with
+\[
+  \Bigl|\,\bigcup_{p\in A} C_p\Bigr| \;\le\; |A|\cdot|C_x| .
+\]
+\end{theorem}
+The statement avoids division. Read as $|C_x|\ge U/k$, it says that the best single parcel of any selection achieves
+at least the average share of that selection's coverage. In Lean the conclusion is
+\texttt{(A.biUnion cover).card $\le$ A.card * (cover x).card}. Both sides are natural numbers, so no rounding
+or truncated subtraction is involved.
+
+\subsection{Proof}
+\begin{proof}
+Since $A$ is nonempty and finite, some $x\in A$ maximises $|C_p|$ over $p\in A$. Then
+\[
+  \Bigl|\bigcup_{p\in A}C_p\Bigr| \;\le\; \sum_{p\in A}|C_p| \;\le\; \sum_{p\in A}|C_x| \;=\; |A|\cdot|C_x| .
+\]
+The first inequality is the union bound (a species covered by several parcels is counted once on the left and
+several times on the right). The second holds termwise by the choice of $x$. The last step sums a constant.
+\end{proof}
+The argument proves slightly more than the statement asks: the parcel with the \emph{largest list} is always a
+witness. The statement itself only asserts that some witness exists.
+
+\paragraph{Lean proof.} The candidate file \texttt{proofs/P20.BestSingleParcel.lean} is the calculation above, one
+Mathlib lemma per step. \texttt{Finset.exists\_max\_image} gives the maximiser, \texttt{Finset.card\_biUnion\_le}
+is the union bound, \texttt{Finset.sum\_le\_sum} is the termwise step, and \texttt{Finset.sum\_const} with
+\texttt{smul\_eq\_mul} sums the constant.
+\begin{lstlisting}
+import Mathlib
+import ViridisStatements.P20.BestSingleParcel
+
+namespace Candidate
+
+theorem main : ViridisStatements.P20.BestSingleParcel.Statement := by
+  intro (*@$\alpha$@*) (*@$\beta$@*) _ cover A hA
+  obtain (*@$\langle$@*)x, hx, hmax(*@$\rangle$@*) := Finset.exists_max_image A (fun p => (cover p).card) hA
+  refine (*@$\langle$@*)x, hx, ?_(*@$\rangle$@*)
+  calc (A.biUnion cover).card (*@$\le$@*) (*@$\sum$@*) p (*@$\in$@*) A, (cover p).card := Finset.card_biUnion_le
+    _ (*@$\le$@*) (*@$\sum$@*) _p (*@$\in$@*) A, (cover x).card := Finset.sum_le_sum hmax
+    _ = A.card * (cover x).card := by rw [Finset.sum_const, smul_eq_mul]
+
+end Candidate
+\end{lstlisting}
+The project's checker accepted the file on its first run. It compiled, matched the sealed statement, depended only on
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and replayed in the kernel. We did not submit
+anything to Aristotle.
+
+\subsection{Sanity checks}
+The sealed module carries three checks closed by \texttt{decide} (Table~\ref{tab:checksbest}). The disjoint example
+attains the bound with equality, since every parcel covers exactly $12/3=4$. The overlapping example shows that the
+statement is existential and not universal, because a small parcel can fall below the share. The negative control
+shows that nonemptiness is needed. With $A$ empty the inequality $0\le 0\cdot c$ is true for every $c$, but there is
+no parcel to name, so the existential fails.
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}p{0.92\textwidth}@{}}
+\toprule
+Disjoint parcels $\{0,\dots,3\}$, $\{4,\dots,7\}$, $\{8,\dots,11\}$ cover $12$ species together, and one covers at least $12/3=4$. \\
+Overlapping parcels $\{0,\dots,5\}$, $\{0,1\}$, $\{6,\dots,11\}$ also cover $12$. The first and third reach the share $4$, but the second ($|\{0,1\}|=2$, $12>3\cdot 2$) does not. \\
+Negative control: for $A=\emptyset$ there is no $x\in A$, so the conclusion fails; \texttt{A.Nonempty} is needed. \\
+\bottomrule
+\end{tabular}
+\caption{Sanity checks and negative control in the sealed module \texttt{P20.BestSingleParcel}.}
+\label{tab:checksbest}
+\end{table}
+
+\subsection{How the two results combine}
+Let $O$ be an optimal selection of $k$ parcels. Applying Theorem~\ref{thm:best} to $O$ shows that the single best
+parcel covers at least $\mathrm{cov}(O)/k$. The greedy first pick is at least as good, because it maximises
+$|C_x|$ over all parcels. The full guarantee repeats this step on the residual problem: after greedy has chosen $G$,
+some parcel of $O$ adds at least $(\mathrm{cov}(O)-\mathrm{cov}(G))/k$. Proving this needs the two sealed facts
+together, summing submodular gains over the parcels of $O$, and it is the content of the future target
+\texttt{P20.GreedyGuarantee}. We do not claim it here.
+
+\section{Premise review}
+The programme asks each session to say what a proved statement assumes about the world. We read both sealed P20
+modules again. Each defines coverage as the size of a union of given finite sets and proves an inequality about it.
+Each also states that species lists are inputs and that no claim is made about any real landscape, survey or reserve.
+We therefore list no field premise for \texttt{P20.CoverageSubmodular} (an independent second reading, agreeing with
+the first) or for \texttt{P20.BestSingleParcel}. Equal cost per parcel is a scope choice of the model (the budget is
+$|A|$), not an assertion about nature. Whether distinct-species count is the right value of a selection is a question
+of how the theorems are used, not of their truth.
+
+\section{Frontier duty}
+\subsection{Tonight: the independent-links premise}
+Tonight's first deliverable was a test plan for \texttt{M-IndependentLinks}. This premise underlies the serial-route
+formula of the P6 statement \texttt{P6.SerialParallel}. It says that an animal's success in crossing each link of a
+corridor route is independent of its success on the others, so route success is the product of per-link crossing
+probabilities. We proposed no plan. We did open repository metadata and abstracts, but no outcome data file.
+
+The main obstacle is conceptual. On a strictly serial route, link $j+1$ is attempted only by animals that crossed
+link $j$. End-to-end success is then \emph{always} the product of the conditional per-link rates, by the chain rule.
+So a reach-by-reach survival analysis of one tagged cohort cannot contradict the premise. The premise has content only
+when per-link rates are measured on animals not selected by earlier links and then compared with the end-to-end success
+of a single cohort. Designs that do this include staged or paired releases, or a fresh sample at each link. Individual
+heterogeneity in crossing ability would make such a product underestimate route success.
+
+The candidate data we found do not meet this need. Reach-wise smolt capture histories have the chain-rule problem. A
+field study of juvenile brown trout at a fishway \citep{lothian2021} has openly licensed CSV files, but it concerns
+repeated attempts at a single structure, not distinct links. Its file layout is also documented only in a spreadsheet
+we did not open, so an analysis could not be fixed blind. A laboratory raceway study of repeated barrier exposure is
+served only as a spreadsheet. A study of fish passing successive weirs already reports in its abstract that earlier
+passage success raises later passage, so a plan fixed now would not be blind to the direction of the result. The
+notebook gives the details.
+
+\subsection{Earlier nights: the backward species--area premise}
+The programme also asked for a preregistered test of the premise \texttt{M-BackwardSAR}. Under it, a remnant keeping a
+fraction $a$ of the area holds $S(aA)$ species, where $S$ is the pre-loss species--area curve, whatever the time since
+loss. One testable implication is the clause about time since loss. In a regression of log richness on log area and
+time since isolation, a clearly nonzero time coefficient would contradict the premise. We found two suitable data sources:
+Aegean land-bridge islands \citep{itescu2020} and reservoir land-bridge islands \citep{jones2016}. Neither is served as a
+plain CSV, JSON or text file on an allowed host. The Aegean data are published only as a spreadsheet archive, and
+the reservoir database is journal supplementary material. Both papers also already report effects of isolation time.
+A plan fixed now would therefore not be blind to the direction of the result. We proposed no plan. As in the first
+session, FragSAD \citep{chase2019} was set aside because it records within-fragment samples rather than
+whole-remnant counts.
+
+\section{Limitations}
+Theorems~\ref{thm:main} and~\ref{thm:best} are mathematics about finite sets. Species lists per parcel are inputs, and
+occupancy errors carry through unchanged. Each species counts once and with equal weight. Abundance, persistence,
+spatial configuration and connectivity are ignored. Every parcel costs the same, and budgets with unequal costs are a
+planned extension for which the $1/k$ share would have to be replaced by a cost-weighted share. A proof shows what
+follows from the model, not that the model describes a real landscape. Both results are known theorems
+\citep{nemhauser1978}, and neither is the greedy guarantee itself.
+
+\section{Reproducibility}
+The candidate proofs are \texttt{proofs/P20.CoverageSubmodular.lean} (from the 2027-01-01 session) and
+\texttt{proofs/P20.BestSingleParcel.lean} (this session). They target the sealed modules with SHA-256
+\texttt{ff86a94a5dfd774b776daed2db0e4ad6251947c39fb58d5d0b6d2e858209bc3b} and
+\texttt{af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa} respectively, under Lean
+\texttt{v4.28.0} and Mathlib commit \texttt{8f9d9cff6bd728b17a24e163c9402775d9e6a365}. Running
+\begin{center}\texttt{viridis-lean-check proofs/P20.BestSingleParcel.lean P20.BestSingleParcel}\end{center}
+(and the analogous command for the first file) repeats all checks. No data or analysis code is involved.
+
+\section{Next steps}
+P20-T004 proposes \texttt{P20.GreedyGuarantee}, the $1-(1-1/k)^k$ bound. A useful helper lemma is the iterated form
+of submodularity: the gain of a set $T$ over $B$ is at most the sum of the single-parcel gains over $B$. Combined with
+the averaging step of Theorem~\ref{thm:best}, it gives the residual recursion. For \texttt{M-IndependentLinks}, the
+next session should look for a staged or paired-release telemetry design, or for a study in which the same marked
+animals are observed at several distinct crossing structures, with a directly served CSV.
+
+\section*{Changelog}
+\begin{itemize}
+\item 2026-12-31 (P20-T001): first version. Drafted both statement proposals, their checks and rationales, and
+recorded the frontier-duty outcome for \texttt{M-BackwardSAR}.
+\item 2027-01-01 (P20-T002): added the Lean proof of the sealed \texttt{P20.CoverageSubmodular} (model, lemmas, proof,
+listing). Updated the title and abstract. Revisited the frontier duty with land-bridge island sources
+\citep{itescu2020,jones2016}. Still no plan was proposed.
+\item 2027-01-02 (P20-T003): added the Lean proof of the sealed \texttt{P20.BestSingleParcel} (statement, proof,
+listing, sanity checks), a section on how the two results combine, and a premise-review section. Recorded the
+frontier-duty outcome for \texttt{M-IndependentLinks} (no plan), citing \citet{lothian2021}. Updated the title and
+abstract.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

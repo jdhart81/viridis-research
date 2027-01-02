@@ -1,0 +1,39 @@
+{
+  "agent_minutes": 6.28,
+  "date": "2027-01-02",
+  "github": {
+    "event": "schedule",
+    "head_sha": "2adab5501346cd90048081e207fab97ba25df80e",
+    "run_attempt": 1,
+    "run_id": 53224294104,
+    "run_started_at": "2027-01-02T00:40:12Z",
+    "run_url": "https://github.com/jdhart81/viridis-engine/actions/runs/53224294104",
+    "verified_via_api": true,
+    "workflow": "nightly.yml"
+  },
+  "labels": {
+    "C1": {
+      "kind": "formal",
+      "label": "PROVEN",
+      "statement_id": "P20.BestSingleParcel",
+      "trivial": false
+    }
+  },
+  "manifest_sha256": "6ed7bc30d6af50c2ec41658f087cfa55363cf8760652638dc39e8d7e3a77da57",
+  "paper_built": true,
+  "project": "P20",
+  "proposed_statements": [],
+  "proven_statements": [
+    "P20.BestSingleParcel"
+  ],
+  "reason": "",
+  "references_ok": true,
+  "run_dir": "runs/2027-01-02_P20",
+  "schema": "viridis-outcome-v1",
+  "status": "MERGED",
+  "task": "P20-T003",
+  "title": "Which parcels first? Lean proofs that species coverage has diminishing returns and that the best parcel covers a fair share",
+  "written_at": "2027-01-02T02:42:39Z",
+  "written_by": "verify",
+  "zip_sha256": "1dc60496553c16f5083f9f190e930ccdf5f2a3a628a3ae712427d56f4e2e69b5"
+}

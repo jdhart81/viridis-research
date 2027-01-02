@@ -1,0 +1,97 @@
+{
+  "date": "2027-01-02",
+  "engine_sha": "948d8478539c512bd6c3588583289ea099e2b8fb",
+  "epistemic_problems": [],
+  "frontier_duty": {
+    "plan_ids": [],
+    "premise": "M-IndependentLinks",
+    "result": "not_registered"
+  },
+  "labels": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "3bc9499d064ad0ead5346b8caf6faf9d1dcfa4e697753555dfff257066acfd8d",
+      "epistemic": {
+        "empirical": "NOT_APPLICABLE",
+        "formal": "PROVED_CONDITIONAL",
+        "premises": "UNCLASSIFIED",
+        "reason": "proved; its premises have not been reviewed",
+        "schema": "viridis-epistemic-v1",
+        "status": "CONDITIONALLY_PROVED"
+      },
+      "kind": "formal",
+      "label": "PROVEN",
+      "reason": "passed denylist, compile, statement match, axiom audit and kernel replay",
+      "statement_id": "P20.BestSingleParcel",
+      "statement_sha256": "af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa",
+      "text": "For any nonempty finite selection A of parcels with finite species lists, some parcel x in A alone covers at least a 1/|A| share of the species the whole selection covers: |union of the lists over A| <= |A| * |cover x| (pigeonhole).",
+      "trivial": false
+    }
+  },
+  "lean": {
+    "C1": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "candidate_sha256": "3bc9499d064ad0ead5346b8caf6faf9d1dcfa4e697753555dfff257066acfd8d",
+      "durations": {
+        "check": 51.146,
+        "compile": 58.706,
+        "replay": 56.479
+      },
+      "messages": [],
+      "ok": true,
+      "stage": "passed",
+      "statement_id": "P20.BestSingleParcel",
+      "statement_sha256": "af8daff0cc75f082c027257ab8e27b612d47f575d3816a5fd0da7f351b49bfaa",
+      "violations": []
+    }
+  },
+  "mathlib_rev": "8f9d9cff6bd728b17a24e163c9402775d9e6a365",
+  "paper_built": true,
+  "pdf_pages": 9,
+  "plan_registrations": [],
+  "premise_reviews": [
+    {
+      "detail": "second concurring review; no premise about the world (PV5)",
+      "result": "accepted",
+      "statement_id": "P20.CoverageSubmodular"
+    },
+    {
+      "detail": "first of two concurring reviews needed for an empty list (PV5)",
+      "result": "pending",
+      "statement_id": "P20.BestSingleParcel"
+    }
+  ],
+  "project": "P20",
+  "proposals": [],
+  "quarantined": [],
+  "reexecution": {},
+  "references": {
+    "all_resolved": true,
+    "dois": 6,
+    "entries": 7,
+    "resolved": [
+      "10.1002/ece3.7964",
+      "10.1002/ecy.2861",
+      "10.1007/BF01588971",
+      "10.1016/j.biocon.2016.04.036",
+      "10.1038/35012251",
+      "10.1111/geb.13024"
+    ],
+    "unchecked": [],
+    "unresolved": []
+  },
+  "run_dir": "runs/2027-01-02_P20",
+  "sandbox_image": "ubuntu:24.04@sha256:68ee22004a9109b44973313b02ff7b1de250f1de0f5ecb628d73f579aaff33ac",
+  "schema": "viridis-certification-v1",
+  "task": "P20-T003",
+  "tex_image": "viridis-tex:e09d6953e401368f",
+  "toolchain": "leanprover/lean4:v4.28.0"
+}

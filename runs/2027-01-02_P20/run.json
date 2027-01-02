@@ -1,0 +1,30 @@
+{
+ "schema": "viridis-run-v1",
+ "project": "P20",
+ "task": "P20-T003",
+ "title": "Which parcels first? Lean proofs that species coverage has diminishing returns and that the best parcel covers a fair share",
+ "abstract": "Conservation buyers with a limited budget must decide which parcels of land to secure first. Suppose each parcel contributes a list of species (or habitat types), and a selection is worth the number of distinct species it covers. The classical guarantee for greedy ranking then rests on two facts. Coverage has diminishing returns, and among any k parcels the best one alone covers at least a 1/k share of what the k cover together. The P20 project formalises this reasoning in Lean 4 over Mathlib, against statements sealed before any proof was attempted. An earlier session gave a Lean proof of the first fact (P20.CoverageSubmodular). Here we also give a Lean proof of the second, P20.BestSingleParcel: for every nonempty selection A there is a parcel x in A whose list size times |A| is at least the size of the union of A's lists. The proof has three steps: pick the parcel with the largest list, apply the union bound, and bound each term by the maximum. Both results are known (Nemhauser, Wolsey and Fisher 1978) and concern finite sets only. Species lists are inputs, every parcel counts as one unit of budget, and nothing is claimed about any real landscape. We also explain why we did not propose a preregistered test of the independent-links premise behind the P6 corridor reliability statement. On a strictly serial route the product rule holds by construction for conditional link rates. A test needs per-link rates measured on animals not selected by earlier links, and we found no openly served data with that design.",
+ "claims": [
+  {
+   "id": "C1",
+   "kind": "formal",
+   "statement_id": "P20.BestSingleParcel",
+   "proof_file": "proofs/P20.BestSingleParcel.lean",
+   "text": "For any nonempty finite selection A of parcels with finite species lists, some parcel x in A alone covers at least a 1/|A| share of the species the whole selection covers: |union of the lists over A| <= |A| * |cover x| (pigeonhole)."
+  }
+ ],
+ "proposals": [],
+ "next_steps": "P20-T004: propose P20.GreedyGuarantee (k greedy picks reach at least 1-(1-1/k)^k of the best k-parcel coverage). Suggested helper: iterated submodularity (gain of a set T over B <= sum of single-parcel gains over B), combined with the averaging step of BestSingleParcel on the residual. Frontier duty M-IndependentLinks remains open. A serial-chain CJS analysis cannot test it (chain rule), so look for staged/paired-release telemetry, or the same marked animals at several distinct crossing structures, with a directly served CSV (e.g. DART JSATS release-group tables if the host is allowed). Lothian & Lucas 2021 (Zenodo 7076199) has CSVs, but for a single fishway with its schema only in README.xlsx. M-BackwardSAR also remains open (see the 2027-01-01 notes).",
+ "premise_reviews": [
+  {
+   "statement_id": "P20.CoverageSubmodular",
+   "rationale": "Independent reading: the module defines coverage as the size of a union of given finite sets and proves monotonicity and submodularity of that set function. It states that species lists are inputs and that no claim is made about any real landscape, survey or reserve, so no field premise is listed.",
+   "premises": []
+  },
+  {
+   "statement_id": "P20.BestSingleParcel",
+   "rationale": "Pure pigeonhole on finite sets: some member of a nonempty family has size at least the union's size divided by the family size. The module disclaims any claim about real landscapes. Equal cost per parcel is a scope choice (budget = A.card), not an assertion about nature, so no field premise is listed.",
+   "premises": []
+  }
+ ]
+}
